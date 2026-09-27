@@ -77,6 +77,7 @@ export default function GetCounsellingPage() {
     preferredDomain: '',
   });
 
+  const [customDomain, setCustomDomain] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -122,8 +123,9 @@ export default function GetCounsellingPage() {
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes('@')) {
-      setError('Please provide a valid email address.');
+    const trimmedEmail = formData.email.trim();
+    if (trimmedEmail && (!trimmedEmail.includes('@') || !trimmedEmail.includes('.'))) {
+      setError('Please provide a valid email address or leave it empty.');
       return;
     }
 
@@ -152,6 +154,16 @@ export default function GetCounsellingPage() {
       return;
     }
 
+    const finalDomain =
+      formData.preferredDomain === 'Other'
+        ? customDomain.trim()
+        : formData.preferredDomain;
+
+    if (formData.preferredDomain === 'Other' && !finalDomain) {
+      setError('Please specify your domain in the text box provided.');
+      return;
+    }
+
     setLoading(true);
     setError('');
 
@@ -162,13 +174,13 @@ export default function GetCounsellingPage() {
         body: JSON.stringify({
           name: formData.name.trim(),
           phone: cleanPhone,
-          email: formData.email.trim(),
+          email: trimmedEmail || '',
           collegeName: formData.collegeName.trim(),
           education: formData.education,
           branch: formData.branch.trim(),
           year: formData.year,
-          preferredDomain: formData.preferredDomain,
-          course: formData.preferredDomain,
+          preferredDomain: finalDomain,
+          course: finalDomain,
           source: 'verified_internship_application',
         }),
       });
@@ -326,7 +338,7 @@ export default function GetCounsellingPage() {
                 maxWidth: '520px',
                 margin: '0 auto 24px',
               }}>
-                Hi <strong>{formData.name}</strong>, your application for the <strong>{formData.preferredDomain}</strong> AICTE, MSME &amp; ISO 9001:2015 verified internship has been registered. Our program coordinator will review your profile and connect via Call/WhatsApp within <strong>24 hours</strong>.
+                Hi <strong>{formData.name}</strong>, your application for the <strong>{formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</strong> AICTE, MSME &amp; ISO 9001:2015 verified internship has been registered. Our program coordinator will review your profile and connect via Call/WhatsApp within <strong>24 hours</strong>.
               </p>
 
               <div style={{
@@ -344,9 +356,10 @@ export default function GetCounsellingPage() {
                 gap: '8px',
               }}>
                 <div><strong>📱 Contact:</strong> +91 {formData.phone}</div>
+                {formData.email.trim() && <div><strong>📧 Email:</strong> {formData.email.trim()}</div>}
                 <div><strong>🎓 Qualification:</strong> {formData.education} ({formData.branch})</div>
                 <div><strong>🏛️ College:</strong> {formData.collegeName}</div>
-                <div><strong>🎯 Internship Domain:</strong> {formData.preferredDomain}</div>
+                <div><strong>🎯 Internship Domain:</strong> {formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</div>
                 <div><strong>📜 Certifications:</strong> AICTE Compliant • MSME Registered • ISO 9001:2015</div>
               </div>
 
@@ -580,10 +593,10 @@ export default function GetCounsellingPage() {
                     </div>
                   </div>
 
-                  {/* Email Address */}
+                  {/* Email Address (Optional) */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-                      Email Address <span style={{ color: '#ef4444' }}>*</span>
+                      Email Address <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 500 }}>(Optional)</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Mail size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -592,8 +605,7 @@ export default function GetCounsellingPage() {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="rahul@example.com"
-                        required
+                        placeholder="rahul@example.com (optional)"
                         style={{
                           width: '100%',
                           padding: '12px 14px 12px 40px',
@@ -828,7 +840,12 @@ export default function GetCounsellingPage() {
                       <select
                         name="preferredDomain"
                         value={formData.preferredDomain}
-                        onChange={handleChange}
+                        onChange={(e) => {
+                          handleChange(e);
+                          if (e.target.value !== 'Other') {
+                            setCustomDomain('');
+                          }
+                        }}
                         required
                         disabled={domainsLoading}
                         style={{
@@ -849,13 +866,56 @@ export default function GetCounsellingPage() {
                         <option value="">
                           {domainsLoading ? 'Loading verified domains...' : 'Select Internship Domain...'}
                         </option>
-                        {domains.map((dom) => (
-                          <option key={dom.id || dom.name} value={dom.name} style={{ color: '#0f172a' }}>
-                            {dom.name}
-                          </option>
-                        ))}
+                        {domains
+                          .filter((dom) => !dom.name.toLowerCase().startsWith('other'))
+                          .map((dom) => (
+                            <option key={dom.id || dom.name} value={dom.name} style={{ color: '#0f172a' }}>
+                              {dom.name}
+                            </option>
+                          ))}
+                        <option value="Other" style={{ color: '#2563eb', fontWeight: 700 }}>
+                          Other / Write Domain...
+                        </option>
                       </select>
                     </div>
+
+                    {/* Custom Domain Input when "Other" is selected */}
+                    {formData.preferredDomain === 'Other' && (
+                      <div style={{ marginTop: '10px' }}>
+                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#2563eb', marginBottom: '6px' }}>
+                          Write / Specify Your Domain <span style={{ color: '#ef4444' }}>*</span>
+                        </label>
+                        <div style={{ position: 'relative' }}>
+                          <Compass size={16} color="#2563eb" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                          <input
+                            type="text"
+                            name="customDomain"
+                            value={customDomain}
+                            onChange={(e) => {
+                              setCustomDomain(e.target.value);
+                              if (error) setError('');
+                            }}
+                            placeholder="e.g. Embedded Systems, Blockchain, UI/UX, VLSI..."
+                            required
+                            autoFocus
+                            style={{
+                              width: '100%',
+                              padding: '12px 14px 12px 40px',
+                              borderRadius: '12px',
+                              border: '1.5px solid #3b82f6',
+                              fontSize: '14px',
+                              color: '#0f172a',
+                              backgroundColor: '#eff6ff',
+                              boxSizing: 'border-box',
+                              outline: 'none',
+                              transition: 'all 0.2s',
+                            }}
+                            onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
+                            onBlur={(e) => { e.target.style.borderColor = '#3b82f6'; e.target.style.backgroundColor = '#eff6ff'; }}
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 
