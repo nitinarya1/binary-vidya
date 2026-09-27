@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import QRCode from 'qrcode';
 import styles from './certificate.module.css';
 import {
-  Printer,
   Download,
   Share2,
   Check,
@@ -13,8 +13,10 @@ import {
   ShieldCheck,
   Award,
   ExternalLink,
-  QrCode,
-  Sparkles,
+  GraduationCap,
+  FileCheck2,
+  Scroll,
+  FileText,
 } from 'lucide-react';
 
 interface CertificateData {
@@ -22,13 +24,15 @@ interface CertificateData {
   studentName: string;
   courseTitle: string;
   courseSlug?: string;
-  batchName: string;
-  instructor: string;
-  issuedAt: string;
-  grade: string;
-  status: string;
-  verificationUrl: string;
+  batchName?: string;
+  instructor?: string;
+  issuedAt?: string;
+  grade?: string;
+  status?: string;
+  verificationUrl?: string;
 }
+
+type CredentialType = 'internship' | 'training' | 'lor' | 'excellence';
 
 export default function CertificateDetailPage() {
   const params = useParams();
@@ -38,6 +42,8 @@ export default function CertificateDetailPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [credentialType, setCredentialType] = useState<CredentialType>('internship');
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
   useEffect(() => {
     async function loadCertificate() {
@@ -49,6 +55,14 @@ export default function CertificateDetailPage() {
 
         if (data.success && data.certificate) {
           setCert(data.certificate);
+
+          // Infer initial credential type if applicable
+          const titleLower = (data.certificate.courseTitle || '').toLowerCase();
+          if (titleLower.includes('training') && !titleLower.includes('internship')) {
+            setCredentialType('training');
+          } else {
+            setCredentialType('internship');
+          }
         } else {
           setErrorMsg(data.message || 'Certificate not found');
         }
@@ -61,6 +75,31 @@ export default function CertificateDetailPage() {
     }
     loadCertificate();
   }, [certificateId]);
+
+  // Generate Real QR Code for instant phone camera verification
+  useEffect(() => {
+    if (!cert?.certificateId) return;
+
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://binaryvidya.com';
+    const verifyUrl = `${origin}/certificates/${encodeURIComponent(cert.certificateId)}`;
+
+    QRCode.toDataURL(
+      verifyUrl,
+      {
+        width: 140,
+        margin: 1,
+        color: {
+          dark: '#0f172a',
+          light: '#ffffff',
+        },
+      },
+      (err, url) => {
+        if (!err && url) {
+          setQrDataUrl(url);
+        }
+      }
+    );
+  }, [cert?.certificateId]);
 
   const handlePrint = () => {
     window.print();
@@ -78,31 +117,80 @@ export default function CertificateDetailPage() {
     if (!cert) return;
     const certUrl = encodeURIComponent(window.location.href);
     const certName = encodeURIComponent(`${cert.courseTitle} - Binary Vidya`);
-    const shareUrl = `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${certName}&organizationName=Binary+Vidya&issueYear=${new Date(
-      cert.issuedAt
-    ).getFullYear()}&issueMonth=${new Date(cert.issuedAt).getMonth() + 1}&certUrl=${certUrl}&certId=${encodeURIComponent(
+    const issueYear = cert.issuedAt ? new Date(cert.issuedAt).getFullYear() : new Date().getFullYear();
+    const issueMonth = cert.issuedAt ? new Date(cert.issuedAt).getMonth() + 1 : new Date().getMonth() + 1;
+    const shareUrl = `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${certName}&organizationName=Binary+Vidya&issueYear=${issueYear}&issueMonth=${issueMonth}&certUrl=${certUrl}&certId=${encodeURIComponent(
       cert.certificateId
     )}`;
     window.open(shareUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const formattedDate = cert?.issuedAt
-    ? new Date(cert.issuedAt).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
-    : 'September 2026';
+  // Clean domain name from course title (e.g. "AI-ML", "Frontend Web Development")
+  const cleanDomain = useMemo(() => {
+    if (!cert?.courseTitle) return 'AI-ML & FULL STACK DEVELOPMENT';
+    let cleaned = cert.courseTitle
+      .replace(/2-month industrial internship/i, '')
+      .replace(/training & internship/i, '')
+      .replace(/industrial internship/i, '')
+      .replace(/masterclass/i, '')
+      .replace(/weekend cohort/i, '')
+      .trim();
+    if (cleaned.endsWith('—') || cleaned.endsWith('-')) {
+      cleaned = cleaned.slice(0, -1).trim();
+    }
+    return cleaned.toUpperCase() || 'FRONTEND WEB DEVELOPMENT';
+  }, [cert?.courseTitle]);
+
+  // Dynamic Content depending on selected credential type
+  const credentialConfig = useMemo(() => {
+    const name = cert?.studentName || 'RECIPIENT NAME';
+
+    switch (credentialType) {
+      case 'training':
+        return {
+          mainTitle: 'CERTIFICATE OF TRAINING',
+          subTitle: 'COMPLETION',
+          presentation: 'This is presented to',
+          completionLead: 'for successfully completing Intensive Technical Training in',
+          appraisal: `During this technical program, ${name} demonstrated solid proficiency in core fundamentals, system architecture, and production engineering. The practical assignments and hands-on modules were evaluated and successfully completed.`,
+        };
+      case 'lor':
+        return {
+          mainTitle: 'LETTER OF RECOMMENDATION',
+          subTitle: 'OFFICIAL ENDORSEMENT',
+          presentation: 'This letter of recommendation is proudly presented to:',
+          completionLead: 'in recognition of exemplary technical competence and dedication in',
+          appraisal: `During the tenure of this program, ${name} demonstrated exceptional problem-solving skills, architectural rigor, and professional diligence. The practical capstone contributions and project deliverables were thoroughly evaluated and found exceptional. We strongly recommend them for upcoming engineering roles.`,
+        };
+      case 'excellence':
+        return {
+          mainTitle: 'CERTIFICATE OF EXCELLENCE',
+          subTitle: 'OUTSTANDING MERIT & HONORS',
+          presentation: 'This is presented to',
+          completionLead: 'in recognition of outstanding academic performance and merit in',
+          appraisal: `Awarded to ${name} for ranking among top cohort performers with stellar technical mastery, exemplary commitment, and distinguished contribution in high-performance application engineering.`,
+        };
+      case 'internship':
+      default:
+        return {
+          mainTitle: 'CERTIFICATE OF INTERNSHIP',
+          subTitle: 'COMPLETION',
+          presentation: 'This is presented to',
+          completionLead: 'for successfully completing 2-Months internship/Training in',
+          appraisal: `During this program, ${name} demonstrated solid proficiency in ${cleanDomain}. The practical capstone contributions and project deliverables were evaluated and found exceptional.`,
+        };
+    }
+  }, [credentialType, cert?.studentName, cleanDomain]);
 
   if (loading) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#ffffff' }}>
           <div
             style={{
               width: '44px',
               height: '44px',
-              border: '3px solid #2563eb',
+              border: '3px solid #3b82f6',
               borderTopColor: 'transparent',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite',
@@ -119,11 +207,11 @@ export default function CertificateDetailPage() {
   if (errorMsg || !cert) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#1e293b', borderRadius: '16px' }}>
+        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#1e293b', borderRadius: '16px', color: '#ffffff' }}>
           <ShieldCheck size={44} color="#ef4444" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>Certificate Not Found</h2>
           <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.6, margin: '0 0 24px' }}>
-            {errorMsg || 'The requested certificate could not be located in our verifiable credential registry.'}
+            {errorMsg || 'The requested certificate could not be located in our verified credential registry.'}
           </p>
           <Link href="/lms" className={styles.printBtn}>
             <ArrowLeft size={16} /> Return to LMS
@@ -133,9 +221,11 @@ export default function CertificateDetailPage() {
     );
   }
 
+  const originHost = typeof window !== 'undefined' ? window.location.host : 'binaryvidya.com';
+
   return (
     <div className={styles.pageContainer}>
-      {/* Top Action Controls Bar */}
+      {/* Top Action Bar */}
       <div className={styles.topActionsBar}>
         <Link href="/lms" className={styles.backLink}>
           <ArrowLeft size={15} /> Back to LMS
@@ -157,101 +247,170 @@ export default function CertificateDetailPage() {
         </div>
       </div>
 
-      {/* The Printable Official Certificate */}
-      <div className={styles.certFrame} id="official-certificate-frame">
-        <div className={styles.certOuterBorder}>
-          <div className={styles.certInnerBorder}>
-            {/* Background Security Watermark */}
-            <div className={styles.watermark}>BV</div>
+      {/* Credential Type Switcher Tabs */}
+      <div className={styles.typeTabsContainer}>
+        <button
+          type="button"
+          onClick={() => setCredentialType('internship')}
+          className={`${styles.typeTabBtn} ${credentialType === 'internship' ? styles.typeTabBtnActive : ''}`}
+        >
+          <GraduationCap size={15} />
+          <span>Internship Certificate</span>
+        </button>
 
-            {/* Header: Emblem & Academy Title */}
-            <div className={styles.certHeader}>
-              <div className={styles.brandEmblem}>BV</div>
-              <div style={{ textAlign: 'left' }}>
-                <h5 className={styles.academyTitle}>Binary Vidya Technical Academy</h5>
-                <h1 className={styles.certMainTitle}>Certificate of Excellence</h1>
-              </div>
+        <button
+          type="button"
+          onClick={() => setCredentialType('training')}
+          className={`${styles.typeTabBtn} ${credentialType === 'training' ? styles.typeTabBtnActive : ''}`}
+        >
+          <FileCheck2 size={15} />
+          <span>Training Certificate</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCredentialType('lor')}
+          className={`${styles.typeTabBtn} ${credentialType === 'lor' ? styles.typeTabBtnActive : ''}`}
+        >
+          <Scroll size={15} />
+          <span>Letter of Recommendation (LOR)</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCredentialType('excellence')}
+          className={`${styles.typeTabBtn} ${credentialType === 'excellence' ? styles.typeTabBtnActive : ''}`}
+        >
+          <Award size={15} />
+          <span>Certificate of Excellence</span>
+        </button>
+      </div>
+
+      {/* THE OFFICIAL PRINTABLE CERTIFICATE */}
+      <div className={styles.certificateWrapper}>
+        <div className={styles.certCard} id="official-certificate-canvas">
+          {/* Top-Right Angled Geometric Polygons */}
+          <svg className={styles.topRightAccent} viewBox="0 0 260 200" fill="none" preserveAspectRatio="none">
+            {/* Deep Royal Blue Main Polygon */}
+            <path d="M70 0L260 160V0H70Z" fill="#1e40af" />
+            {/* Cyan Accent Polygon */}
+            <path d="M0 0L260 200V160L70 0H0Z" fill="#0284c7" />
+          </svg>
+
+          {/* Bottom-Left Angled Geometric Polygons */}
+          <svg className={styles.bottomLeftAccent} viewBox="0 0 260 200" fill="none" preserveAspectRatio="none">
+            {/* Deep Royal Blue Main Polygon */}
+            <path d="M0 40L190 200H0V40Z" fill="#1e40af" />
+            {/* Cyan Accent Polygon */}
+            <path d="M0 0L260 200H190L0 40V0Z" fill="#0284c7" />
+          </svg>
+
+          {/* Background Security Watermark */}
+          <div className={styles.watermark}>
+            <img src="/images/binary-vidya-icon.png" alt="Binary Vidya Watermark" className={styles.watermarkImg} />
+          </div>
+
+          {/* Top Metadata Header Row */}
+          <div className={styles.topMetaRow}>
+            <div className={styles.topMetaLeft}>
+              <div>AN ISO 9001:2015 CERTIFIED PLATFORM</div>
+              <div>MSME ID: UDYAM-UP-39-0075667</div>
             </div>
 
-            {/* Gold Divider Ribbon */}
-            <div className={styles.goldDivider} />
+            <div className={styles.topMetaRight}>
+              <div>NIC Codes: 85499 | 78100</div>
+            </div>
+          </div>
 
-            <p className={styles.presentationText}>This verified credential is proudly presented to:</p>
+          {/* Center Certificate Content */}
+          <div className={styles.certBody}>
+            {/* Binary Vidya Emblem with Cap */}
+            <div className={styles.brandLogoBox}>
+              <img
+                src="/images/binary-vidya-icon.png"
+                alt="Binary Vidya"
+                className={styles.brandLogoImg}
+              />
+              <span className={styles.brandWordmarkText}>Binary Vidya</span>
+            </div>
+
+            {/* Certificate Type Title */}
+            <h1 className={styles.certMainTitle}>{credentialConfig.mainTitle}</h1>
+            <div className={styles.certSubTitle}>{credentialConfig.subTitle}</div>
+
+            {/* Presentation Intro */}
+            <p className={styles.presentationLead}>{credentialConfig.presentation}</p>
 
             {/* Recipient Full Name */}
             <h2 className={styles.studentName} id="cert-student-name">
               {cert.studentName}
             </h2>
 
-            {/* Achievement Text */}
-            <p className={styles.achievementDesc}>
-              for successful and demonstrated mastery in the comprehensive technical specialization program:
-            </p>
+            {/* Completion Lead */}
+            <p className={styles.completionLead}>{credentialConfig.completionLead}</p>
 
-            {/* Course Title Badge */}
-            <div className={styles.courseTitleBadge} id="cert-course-title">
-              {cert.courseTitle}
+            {/* Domain Title */}
+            <h3 className={styles.domainName}>{cleanDomain}</h3>
+
+            {/* Evaluation Appraisal Paragraph */}
+            <p className={styles.appraisalText}>{credentialConfig.appraisal}</p>
+          </div>
+
+          {/* Bottom Badges, QR Code, and Official Signature */}
+          <div className={styles.certFooterRow}>
+            {/* Left Accredited Badges: AICTE + ISO */}
+            <div className={styles.footerLeftBadges}>
+              <img
+                src="/images/cert-aicte-logo.png"
+                alt="AICTE Approved - All India Council for Technical Education"
+                className={styles.aicteBadge}
+                title="AICTE Accredited Technical Council"
+              />
+              <img
+                src="/images/cert-iso-logo.png"
+                alt="ISO 9001:2015 Quality Certified"
+                className={styles.isoBadge}
+                title="ISO 9001:2015 Certified"
+              />
             </div>
 
-            <p style={{ margin: '0 0 20px 0', fontSize: '13px', color: '#64748b' }}>
-              Academic Track: <strong style={{ color: '#0f172a' }}>{cert.batchName}</strong> • Honors Distinction:{' '}
-              <strong style={{ color: '#059669' }}>{cert.grade || 'Verified Honors'}</strong>
-            </p>
-
-            {/* Footer Row: Signatures, Seal, and Verification Details */}
-            <div className={styles.certFooterRow}>
-              {/* Academic Director Signature */}
-              <div className={styles.signBlock}>
-                <div className={styles.signScript}>Nitin Arya</div>
-                <div className={styles.signLine} />
-                <div className={styles.signTitle}>Academic Director</div>
-                <div className={styles.signRole}>Binary Vidya Faculty Council</div>
+            {/* Center Dynamic Scannable QR Code */}
+            <div className={styles.qrCodeSection}>
+              <div className={styles.qrFrame} title="Scan with camera to verify authenticity">
+                <span className={styles.qrCornerTL} />
+                <span className={styles.qrCornerTR} />
+                <span className={styles.qrCornerBL} />
+                <span className={styles.qrCornerBR} />
+                {qrDataUrl ? (
+                  <img src={qrDataUrl} alt="Verify Certificate QR Code" className={styles.qrImage} />
+                ) : (
+                  <div style={{ width: 62, height: 62, background: '#f1f5f9' }} />
+                )}
               </div>
+            </div>
 
-              {/* Official Gold Medallion Seal */}
-              <div className={styles.officialSeal}>
-                <div className={styles.sealMedallion}>
-                  <span>★ OFFICIAL ★</span>
-                  <Award size={18} />
-                  <span>SEAL</span>
-                </div>
-                <span style={{ fontSize: '9px', fontWeight: 800, color: '#b45309', letterSpacing: '0.5px' }}>
-                  256-BIT CRYPTO VERIFIED
-                </span>
-              </div>
+            {/* Right: Signature & Title */}
+            <div className={styles.signatureSection}>
+              <img
+                src="/images/cert-signature.png"
+                alt="Founder & Academic Director Signature"
+                className={styles.signatureImage}
+              />
+              <div className={styles.signatureTitle}>Founder &amp; Academic Director</div>
+              <div className={styles.signatureOrg}>Binary Vidya</div>
+            </div>
+          </div>
 
-              {/* Verification QR & Certificate ID */}
-              <div className={styles.verifyBlock}>
-                <div className={styles.qrContainer}>
-                  {/* Dynamic Scalable Vector QR pattern */}
-                  <svg width="50" height="50" viewBox="0 0 100 100" fill="#0f172a">
-                    <rect x="10" y="10" width="25" height="25" fill="#0f172a" />
-                    <rect x="15" y="15" width="15" height="15" fill="#ffffff" />
-                    <rect x="18" y="18" width="9" height="9" fill="#0f172a" />
-                    <rect x="65" y="10" width="25" height="25" fill="#0f172a" />
-                    <rect x="70" y="15" width="15" height="15" fill="#ffffff" />
-                    <rect x="73" y="18" width="9" height="9" fill="#0f172a" />
-                    <rect x="10" y="65" width="25" height="25" fill="#0f172a" />
-                    <rect x="15" y="70" width="15" height="15" fill="#ffffff" />
-                    <rect x="18" y="73" width="9" height="9" fill="#0f172a" />
-                    <rect x="42" y="42" width="16" height="16" fill="#0f172a" />
-                    <rect x="45" y="10" width="8" height="20" fill="#0f172a" />
-                    <rect x="42" y="68" width="16" height="18" fill="#0f172a" />
-                    <rect x="68" y="45" width="22" height="8" fill="#0f172a" />
-                    <rect x="68" y="65" width="10" height="20" fill="#0f172a" />
-                    <rect x="82" y="75" width="10" height="12" fill="#0f172a" />
-                  </svg>
-                </div>
-                <div className={styles.certMetaText}>
-                  <div>
-                    Certificate ID: <span className={styles.certIdHighlight}>{cert.certificateId}</span>
-                  </div>
-                  <div>Issued Date: {formattedDate}</div>
-                  <div style={{ color: '#2563eb', fontWeight: 700, fontSize: '10px' }}>
-                    binaryvidya.com/certificates/{cert.certificateId}
-                  </div>
-                </div>
-              </div>
+          {/* Bottom Left Small Verification ID & URL */}
+          <div className={styles.bottomMetaDetails}>
+            <div>
+              Certificate ID: <span className={styles.certIdText}>{cert.certificateId}</span>
+            </div>
+            <div>
+              Verification URL:{' '}
+              <span className={styles.certVerifyUrl}>
+                {originHost}/certificates/{cert.certificateId}
+              </span>
             </div>
           </div>
         </div>

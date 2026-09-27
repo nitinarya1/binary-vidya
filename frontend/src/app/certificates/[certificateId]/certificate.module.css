@@ -1,22 +1,27 @@
+/* ==========================================================================
+   OFFICIAL VERIFIED CERTIFICATE STYLES — BINARY VIDYA
+   Matches Institutional AICTE / ISO Accredited Design
+   ========================================================================== */
+
 .pageContainer {
   min-height: 100vh;
-  background: #0b0f19;
-  color: #f8fafc;
+  background: #0f172a;
+  color: #0f172a;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 20px 80px;
+  padding: 30px 16px 80px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Top Action Control Header */
+/* TOP CONTROLS & CREDENTIAL SWITCHER */
 .topActionsBar {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1060px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -27,12 +32,12 @@
   gap: 8px;
   color: #94a3b8;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition: all 0.2s ease;
 }
 
@@ -44,19 +49,20 @@
 .actionsGroup {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .printBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  padding: 9px 18px;
+  border-radius: 9px;
+  background: #2563eb;
   color: #ffffff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   border: none;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
@@ -64,16 +70,16 @@
 }
 
 .printBtn:hover {
+  background: #1d4ed8;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
 }
 
 .shareBtn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #e2e8f0;
@@ -88,293 +94,458 @@
   color: #ffffff;
 }
 
-/* Certificate Frame Container */
-.certFrame {
+/* CREDENTIAL TABS SELECTOR */
+.typeTabsContainer {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1060px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.typeTabBtn {
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+
+.typeTabBtn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.typeTabBtnActive {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* CERTIFICATE CANVAS FRAME */
+.certificateWrapper {
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  justify-content: center;
+}
+
+.certCard {
+  width: 100%;
+  max-width: 1040px;
+  aspect-ratio: 1.414 / 1;
+  min-height: 680px;
   background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
-  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-}
-
-/* Outer Border with Deep Navy & Gold Accents */
-.certOuterBorder {
-  border: 3px solid #0f172a;
-  border-radius: 12px;
-  padding: 14px;
-  position: relative;
-  background: #ffffff;
-  background-image: radial-gradient(#f8fafc 15%, transparent 16%), radial-gradient(#f1f5f9 15%, transparent 16%);
-  background-size: 60px 60px;
-  background-position: 0 0, 30px 30px;
-}
-
-/* Inner Ornate Gold Border */
-.certInnerBorder {
-  border: 1.5px solid #d97706;
-  border-radius: 8px;
-  padding: 36px 44px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  background: #ffffff;
-  box-shadow: inset 0 0 40px rgba(245, 158, 11, 0.04);
+  justify-content: space-between;
+  padding: 32px 48px 30px;
 }
 
-/* Security Guilloche Watermark Pattern in Background */
+/* CORNER GEOMETRIC POLYGONS */
+.topRightAccent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bottomLeftAccent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 250px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* BACKGROUND WATERMARK EMBLEM */
 .watermark {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.035;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  height: 380px;
+  opacity: 0.045;
   pointer-events: none;
-  font-size: 160px;
-  font-weight: 900;
-  color: #0f172a;
-  user-select: none;
-  letter-spacing: -6px;
-}
-
-/* Header Area */
-.certHeader {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.brandEmblem {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  border: 2px solid #d97706;
-  color: #ffffff;
+  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 20px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
 }
 
-.academyTitle {
-  font-size: 13px;
-  font-weight: 800;
-  color: #d97706;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 0;
+.watermarkImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.certMainTitle {
-  font-size: 28px;
-  font-weight: 900;
-  color: #0f172a;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin: 4px 0 0 0;
-  font-family: 'Times New Roman', Georgia, serif;
-}
-
-/* Ribbon Divider */
-.goldDivider {
-  width: 140px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #d97706, transparent);
-  margin: 16px auto 20px;
-}
-
-.presentationText {
-  font-size: 13px;
-  color: #64748b;
-  font-style: italic;
-  margin: 0 0 10px 0;
-  letter-spacing: 0.5px;
-}
-
-/* Student Recipient Name */
-.studentName {
-  font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: 38px;
-  font-weight: 900;
-  color: #0f172a;
-  margin: 0 0 14px 0;
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-color: #d97706;
-  text-underline-offset: 8px;
-}
-
-.achievementDesc {
-  font-size: 14px;
-  color: #475569;
-  max-width: 720px;
-  line-height: 1.7;
-  margin: 0 auto 16px;
-}
-
-.courseTitleBadge {
-  font-size: 22px;
-  font-weight: 800;
-  color: #1d4ed8;
-  margin: 0 0 24px 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* Certificate Footer Details */
-.certFooterRow {
+/* TOP METADATA ROW */
+.topMetaRow {
   width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #e2e8f0;
-  gap: 20px;
-}
-
-.signBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 180px;
-}
-
-.signScript {
-  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
-  font-size: 28px;
-  color: #1e293b;
-  margin-bottom: 2px;
-  user-select: none;
-}
-
-.signLine {
-  width: 100%;
-  height: 1.5px;
-  background: #cbd5e1;
-  margin-bottom: 6px;
-}
-
-.signTitle {
-  font-size: 11px;
-  font-weight: 800;
-  color: #0f172a;
-  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
   letter-spacing: 0.5px;
-  margin: 0;
-}
-
-.signRole {
-  font-size: 10px;
-  color: #64748b;
-  margin: 2px 0 0 0;
-}
-
-/* Center Official Gold Seal */
-.officialSeal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.sealMedallion {
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fef3c7 0%, #f59e0b 70%, #d97706 100%);
-  border: 3px double #b45309;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
-  color: #78350f;
-  font-weight: 900;
-  font-size: 9px;
-  text-align: center;
+  line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
-/* Verification Code & QR Block */
-.verifyBlock {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.topMetaLeft {
   text-align: left;
 }
 
-.qrContainer {
-  width: 60px;
+.topMetaRight {
+  text-align: right;
+  padding-right: 80px; /* leaves room for top-right geometric accent */
+}
+
+/* CERTIFICATE CENTER BODY */
+.certBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 10px 0;
+}
+
+/* BRAND LOGO */
+.brandLogoBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.brandLogoImg {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.brandWordmarkText {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1e3a8a;
+  letter-spacing: 0.8px;
+}
+
+/* CERTIFICATE TITLES */
+.certMainTitle {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.15;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.certSubTitle {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin: 4px 0 16px;
+}
+
+.presentationLead {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+/* RECIPIENT NAME (LARGE & BOLD) */
+.studentName {
+  font-size: 44px;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  line-height: 1.1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.completionLead {
+  font-size: 14.5px;
+  color: #334155;
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+
+.domainName {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 12px;
+}
+
+.appraisalText {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #475569;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* FOOTER CREDENTIALS & SIGNATURES ROW */
+.certFooterRow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 16px;
+  padding-bottom: 2px;
+}
+
+.footerLeftBadges {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.aicteBadge {
   height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.isoBadge {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* REAL QR CODE DISPLAY */
+.qrCodeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qrFrame {
+  position: relative;
+  padding: 6px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 4px;
 }
 
-.certMetaText {
-  font-size: 11px;
-  color: #475569;
+.qrCornerTL,
+.qrCornerTR,
+.qrCornerBL,
+.qrCornerBR {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #0f172a;
+  pointer-events: none;
+}
+
+.qrCornerTL {
+  top: 0;
+  left: 0;
+  border-top: 2.5px solid #0f172a;
+  border-left: 2.5px solid #0f172a;
+}
+
+.qrCornerTR {
+  top: 0;
+  right: 0;
+  border-top: 2.5px solid #0f172a;
+  border-right: 2.5px solid #0f172a;
+}
+
+.qrCornerBL {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2.5px solid #0f172a;
+  border-left: 2.5px solid #0f172a;
+}
+
+.qrCornerBR {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2.5px solid #0f172a;
+  border-right: 2.5px solid #0f172a;
+}
+
+.qrImage {
+  width: 62px;
+  height: 62px;
+  display: block;
+}
+
+/* SIGNATURE BLOCK */
+.signatureSection {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 220px;
+}
+
+.signatureImage {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.signatureTitle {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.signatureOrg {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-top: 1px;
+}
+
+/* BOTTOM CERTIFICATE VERIFICATION METADATA */
+.bottomMetaDetails {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 600;
+  text-align: left;
   line-height: 1.5;
 }
 
-.certIdHighlight {
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: 800;
+.certIdText {
   color: #0f172a;
+  font-weight: 800;
 }
 
-/* PRINT-SPECIFIC STYLES - A4 LANDSCAPE VECTOR CLEAN */
+.certVerifyUrl {
+  color: #1d4ed8;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* PRINT MEDIA QUERIES FOR CRISP PDF EXPORT */
 @media print {
   @page {
-    size: landscape;
+    size: A4 landscape;
     margin: 0;
+  }
+
+  .topActionsBar,
+  .typeTabsContainer {
+    display: none !important;
   }
 
   .pageContainer {
     background: #ffffff !important;
     padding: 0 !important;
     min-height: auto !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 
-  .topActionsBar {
-    display: none !important;
+  .certificateWrapper {
+    max-width: 100% !important;
   }
 
-  .certFrame {
+  .certCard {
     box-shadow: none !important;
     border-radius: 0 !important;
     max-width: 100% !important;
     width: 100vw !important;
     height: 100vh !important;
-    padding: 10px !important;
+    page-break-inside: avoid !important;
+    padding: 36px 48px !important;
+  }
+}
+
+/* RESPONSIVE FOR MOBILE AND TABLET */
+@media (max-width: 768px) {
+  .certCard {
+    padding: 24px 18px 20px;
+    min-height: auto;
+    aspect-ratio: auto;
   }
 
-  .certOuterBorder {
-    height: calc(100vh - 24px) !important;
-    box-sizing: border-box !important;
+  .studentName {
+    font-size: 26px;
   }
 
-  .certInnerBorder {
-    height: calc(100% - 30px) !important;
-    box-sizing: border-box !important;
-    padding: 24px 36px !important;
+  .certMainTitle {
+    font-size: 20px;
+  }
+
+  .topMetaRow {
+    font-size: 9px;
+  }
+
+  .topMetaRight {
+    padding-right: 0;
+  }
+
+  .domainName {
+    font-size: 16px;
+  }
+
+  .appraisalText {
+    font-size: 11.5px;
+  }
+
+  .certFooterRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .footerLeftBadges {
+    justify-content: center;
+  }
+
+  .bottomMetaDetails {
+    text-align: center;
   }
 }
