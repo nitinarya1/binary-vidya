@@ -1066,98 +1066,7 @@ export default function SuperAdminDashboard() {
           </div>
 
           <div className={styles.navActions}>
-            {/* Live WebRTC Classroom Quick Launch & Schedule */}
-            <button
-              onClick={() => setScheduleLiveModalOpen(true)}
-              className={styles.quickAddCourseBtn}
-              style={{
-                background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                color: '#ffffff',
-                border: 'none',
-                boxShadow: '0 2px 8px rgba(239, 68, 68, 0.4)',
-                cursor: 'pointer',
-              }}
-              title="Schedule Live Session or Go Live"
-            >
-              <Radio size={14} />
-              <span>Schedule / Go Live</span>
-            </button>
 
-            {/* Quick Actions - Strictly guarded by module permissions (Desktop) */}
-            {canManageCourses && (
-              <button
-                onClick={() => {
-                  setEditingCourse(null);
-                  setCourseModalOpen(true);
-                }}
-                className={styles.quickAddCourseBtn}
-                title="Add Course"
-              >
-                <Plus size={15} />
-                <span>Add Course</span>
-              </button>
-            )}
-
-            {canManageTraining && (
-              <button
-                onClick={() => {
-                  setActiveTab('training');
-                  setEditingTraining(null);
-                  setTrainingModalOpen(true);
-                }}
-                className={styles.quickAddTrainingBtn}
-                title="Add New Training & Internship Program"
-              >
-                <Plus size={15} />
-                <span>Add Program</span>
-              </button>
-            )}
-
-            {canManageCareers && (
-              <button
-                onClick={() => {
-                  setActiveTab('careers');
-                  setEditingCareer(null);
-                  setCareerModalOpen(true);
-                }}
-                className={styles.quickAddCareerBtn}
-                title="Post Career Opportunity"
-              >
-                <Plus size={15} />
-                <span>Add Career</span>
-              </button>
-            )}
-
-            {canManageTeam && (
-              <button
-                onClick={() => {
-                  setActiveTab('team');
-                  setEditingMember(null);
-                  setTeamModalOpen(true);
-                }}
-                className={styles.quickAddTeamBtn}
-                title="Add Staff Member (HR, Content, Operations, Mentors)"
-              >
-                <UserPlus size={15} />
-                <span>+ Add Team</span>
-              </button>
-            )}
-
-            {canManageCoupons && (
-              <button
-                onClick={() => {
-                  setActiveTab('coupons');
-                  setEditingCoupon(null);
-                  setCouponModalOpen(true);
-                }}
-                className={styles.quickAddTeamBtn}
-                style={{ background: 'rgba(16, 185, 129, 0.18)', borderColor: '#10b981', color: '#10b981' }}
-                title="Create Promo Discount Coupon"
-              >
-                <Tag size={14} />
-                <span>+ Coupon</span>
-              </button>
-            )}
 
             {/* Quick Refresh Button */}
             <button
@@ -1338,86 +1247,109 @@ export default function SuperAdminDashboard() {
             </p>
           </div>
 
-          <div className={styles.headerActions}>
-            {/* Launch Live Studio & Schedule */}
+        </section>
+
+        {/* Line 2: Responsive Action Command Bar for All Devices */}
+        <section className={styles.actionToolbarLine}>
+          <button
+            type="button"
+            onClick={() => setScheduleLiveModalOpen(true)}
+            className={`${styles.toolbarBtn} ${styles.liveStudioBtn}`}
+            title="Schedule Live Masterclass or Launch WebRTC Studio"
+          >
+            <Radio size={16} />
+            <span>Schedule / Go Live</span>
+          </button>
+
+          {canManageCourses && (
             <button
-              onClick={() => setScheduleLiveModalOpen(true)}
-              className={styles.primaryActionBtn}
-              style={{
-                background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                border: 'none',
-                boxShadow: '0 4px 14px rgba(239, 68, 68, 0.4)',
-                cursor: 'pointer',
+              type="button"
+              onClick={() => {
+                setEditingCourse(null);
+                setCourseModalOpen(true);
               }}
-              title="Schedule Live Masterclass or Go Live"
+              className={`${styles.toolbarBtn} ${styles.courseBtn}`}
+              title="Add New Technical Course"
             >
-              <Radio size={16} /> Schedule / Go Live Studio
+              <Plus size={16} />
+              <span>+ Add Course</span>
             </button>
+          )}
 
-            {canManageCourses && (
-              <button
-                onClick={() => {
-                  setEditingCourse(null);
-                  setCourseModalOpen(true);
-                }}
-                className={styles.primaryActionBtn}
-              >
-                <Plus size={16} /> Add New Course
-              </button>
-            )}
+          {canManageTraining && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('training');
+                setEditingTraining(null);
+                setTrainingModalOpen(true);
+              }}
+              className={`${styles.toolbarBtn} ${styles.programBtn}`}
+              title="Add New Training & Internship Program"
+            >
+              <Plus size={16} />
+              <span>+ Add Program</span>
+            </button>
+          )}
 
-            {canManageTraining && (
-              <button
-                onClick={() => {
-                  setEditingTraining(null);
-                  setTrainingModalOpen(true);
-                }}
-                className={styles.secondaryActionBtn}
-              >
-                <Plus size={16} /> Add Internship
-              </button>
-            )}
+          {canManageCareers && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('careers');
+                setEditingCareer(null);
+                setCareerModalOpen(true);
+              }}
+              className={`${styles.toolbarBtn} ${styles.careerBtn}`}
+              title="Post Career Opportunity"
+            >
+              <Plus size={16} />
+              <span>+ Add Career</span>
+            </button>
+          )}
 
-            {canManageCareers && (
-              <button
-                onClick={() => {
-                  setEditingCareer(null);
-                  setCareerModalOpen(true);
-                }}
-                className={styles.secondaryActionBtn}
-              >
-                <Plus size={16} /> Post Career
-              </button>
-            )}
+          {canManageTeam && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('team');
+                setEditingMember(null);
+                setTeamModalOpen(true);
+              }}
+              className={`${styles.toolbarBtn} ${styles.teamBtn}`}
+              title="Add Staff Member (HR, Content, Operations)"
+            >
+              <UserPlus size={16} />
+              <span>+ Add Team</span>
+            </button>
+          )}
 
-            {canManageTeam && (
-              <button
-                onClick={() => {
-                  setActiveTab('team');
-                  setEditingMember(null);
-                  setTeamModalOpen(true);
-                }}
-                className={styles.secondaryActionBtn}
-                style={{ background: 'rgba(99, 102, 241, 0.3)', borderColor: '#818cf8', color: '#ffffff' }}
-              >
-                <UserPlus size={16} /> Add Team Member
-              </button>
-            )}
+          {canManageCoupons && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('coupons');
+                setEditingCoupon(null);
+                setCouponModalOpen(true);
+              }}
+              className={`${styles.toolbarBtn} ${styles.couponBtn}`}
+              title="Create Promo Discount Coupon"
+            >
+              <Tag size={15} />
+              <span>+ Coupon</span>
+            </button>
+          )}
 
-            {canManageCoupons && (
-              <button
-                onClick={() => {
-                  setActiveTab('coupons');
-                  setEditingCoupon(null);
-                  setCouponModalOpen(true);
-                }}
-                className={styles.secondaryActionBtn}
-                style={{ background: 'rgba(16, 185, 129, 0.2)', borderColor: '#10b981', color: '#34d399' }}
-              >
-                <Tag size={16} /> Create Coupon
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={handleRefresh}
+            className={`${styles.toolbarBtn} ${styles.refreshBtn}`}
+            title="Refresh Dashboard Data"
+            disabled={isRefreshing}
+          >
+            <RefreshCw size={15} className={isRefreshing ? styles.spinning : ''} />
+            <span>Refresh</span>
+          </button>
         </section>
 
         {/* Global Key Metrics Grid - Only show allowed metrics */}

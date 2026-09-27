@@ -102,6 +102,66 @@ export async function POST(req: Request) {
   }
 }
 
+// PUT /api/live/sessions (Update / Edit / Change status of live session)
+export async function PUT(req: Request) {
+  try {
+    await connectDB();
+    const body = await req.json();
+    const {
+      id,
+      meetingId,
+      title,
+      courseTitle,
+      courseId,
+      targetType,
+      thumbnail,
+      description,
+      scheduledAt,
+      status,
+      instructorName,
+    } = body;
+
+    const targetId = id || meetingId;
+    if (!targetId) {
+      return NextResponse.json({ success: false, message: 'Missing session ID or meeting ID' }, { status: 400 });
+    }
+
+    const updateFields: any = {};
+    if (title !== undefined) updateFields.title = title;
+    if (courseTitle !== undefined) updateFields.courseTitle = courseTitle;
+    if (courseId !== undefined) updateFields.courseId = courseId;
+    if (targetType !== undefined) updateFields.targetType = targetType;
+    if (thumbnail !== undefined) updateFields.thumbnail = thumbnail;
+    if (description !== undefined) updateFields.description = description;
+    if (instructorName !== undefined) updateFields.instructorName = instructorName;
+    if (scheduledAt !== undefined) updateFields.scheduledAt = new Date(scheduledAt);
+    if (status !== undefined) {
+      updateFields.status = status;
+      if (status === 'live') updateFields.startedAt = new Date();
+      if (status === 'ended') updateFields.endedAt = new Date();
+    }
+
+    const updated = await LiveSession.findOneAndUpdate(
+      { $or: [{ meetingId: targetId }, { _id: targetId.match(/^[0-9a-fA-F]{24}$/) ? targetId : null }] },
+      { $set: updateFields },
+      { new: true }
+    );
+
+    if (!updated) {
+      return NextResponse.json({ success: false, message: 'Session not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Live session updated successfully',
+      session: updated,
+    });
+  } catch (err: any) {
+    console.error('[PUT /api/live/sessions Error]:', err);
+    return NextResponse.json({ success: false, message: 'Failed to update session' }, { status: 500 });
+  }
+}
+
 // DELETE /api/live/sessions
 export async function DELETE(req: Request) {
   try {
