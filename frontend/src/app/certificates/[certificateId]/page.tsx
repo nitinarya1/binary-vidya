@@ -17,6 +17,8 @@ import {
   FileCheck2,
   Scroll,
   FileText,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 
 interface CertificateData {
@@ -44,6 +46,27 @@ export default function CertificateDetailPage() {
   const [copied, setCopied] = useState(false);
   const [credentialType, setCredentialType] = useState<CredentialType>('internship');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [scaleMode, setScaleMode] = useState<'fit' | 'full'>('fit');
+  const [scaleFactor, setScaleFactor] = useState(1);
+
+  useEffect(() => {
+    const updateScale = () => {
+      if (typeof window === 'undefined') return;
+      const width = window.innerWidth;
+      if (width < 1040) {
+        const padding = width < 600 ? 24 : 40;
+        const availableWidth = width - padding;
+        const newScale = Math.min(1, Math.max(0.28, availableWidth / 1000));
+        setScaleFactor(newScale);
+      } else {
+        setScaleFactor(1);
+      }
+    };
+
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   useEffect(() => {
     async function loadCertificate() {
@@ -241,6 +264,18 @@ export default function CertificateDetailPage() {
             <ExternalLink size={15} /> Add to LinkedIn
           </button>
 
+          {scaleFactor < 1 && (
+            <button
+              type="button"
+              onClick={() => setScaleMode(scaleMode === 'fit' ? 'full' : 'fit')}
+              className={styles.shareBtn}
+              title={scaleMode === 'fit' ? 'Zoom to 100% view' : 'Fit certificate to screen'}
+            >
+              {scaleMode === 'fit' ? <Maximize2 size={15} /> : <Minimize2 size={15} />}
+              <span>{scaleMode === 'fit' ? '100% Zoom' : 'Fit Screen'}</span>
+            </button>
+          )}
+
           <button type="button" onClick={handlePrint} className={styles.printBtn} id="download-certificate-btn">
             <Download size={16} /> Download PDF / Print
           </button>
@@ -288,7 +323,24 @@ export default function CertificateDetailPage() {
 
       {/* THE OFFICIAL PRINTABLE CERTIFICATE */}
       <div className={styles.certificateWrapper}>
-        <div className={styles.certCard} id="official-certificate-canvas">
+        <div
+          className={styles.scaleContainer}
+          style={{
+            width: scaleMode === 'fit' && scaleFactor < 1 ? `${Math.round(1000 * scaleFactor)}px` : '1000px',
+            height: scaleMode === 'fit' && scaleFactor < 1 ? `${Math.round(707 * scaleFactor)}px` : '707px',
+          }}
+        >
+          <div
+            className={styles.certCard}
+            style={{
+              transform: scaleMode === 'fit' && scaleFactor < 1 ? `scale(${scaleFactor})` : 'none',
+              transformOrigin: 'top left',
+              position: scaleMode === 'fit' && scaleFactor < 1 ? 'absolute' : 'relative',
+              top: 0,
+              left: 0,
+            }}
+            id="official-certificate-canvas"
+          >
           {/* Top-Right Angled Geometric Polygons */}
           <svg className={styles.topRightAccent} viewBox="0 0 260 200" fill="none" preserveAspectRatio="none">
             {/* Deep Royal Blue Main Polygon */}
@@ -416,5 +468,6 @@ export default function CertificateDetailPage() {
         </div>
       </div>
     </div>
+  </div>
   );
 }

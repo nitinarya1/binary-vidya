@@ -140,13 +140,26 @@
   max-width: 1060px;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+}
+
+.scaleContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: width 0.15s ease, height 0.15s ease;
 }
 
 .certCard {
-  width: 100%;
-  max-width: 1040px;
+  width: 1000px;
+  min-width: 1000px;
+  height: 707px;
+  min-height: 707px;
   aspect-ratio: 1.414 / 1;
-  min-height: 680px;
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
@@ -156,7 +169,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 32px 48px 30px;
+  padding: 34px 48px 28px;
+  flex-shrink: 0;
 }
 
 /* CORNER GEOMETRIC POLYGONS */
@@ -489,6 +503,15 @@
 
   .certificateWrapper {
     max-width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .scaleContainer {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    position: static !important;
   }
 
   .certCard {
@@ -497,55 +520,9 @@
     max-width: 100% !important;
     width: 100vw !important;
     height: 100vh !important;
+    position: relative !important;
+    transform: none !important;
     page-break-inside: avoid !important;
     padding: 36px 48px !important;
-  }
-}
-
-/* RESPONSIVE FOR MOBILE AND TABLET */
-@media (max-width: 768px) {
-  .certCard {
-    padding: 24px 18px 20px;
-    min-height: auto;
-    aspect-ratio: auto;
-  }
-
-  .studentName {
-    font-size: 26px;
-  }
-
-  .certMainTitle {
-    font-size: 20px;
-  }
-
-  .topMetaRow {
-    font-size: 9px;
-  }
-
-  .topMetaRight {
-    padding-right: 0;
-  }
-
-  .domainName {
-    font-size: 16px;
-  }
-
-  .appraisalText {
-    font-size: 11.5px;
-  }
-
-  .certFooterRow {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    text-align: center;
-  }
-
-  .footerLeftBadges {
-    justify-content: center;
-  }
-
-  .bottomMetaDetails {
-    text-align: center;
   }
 }
