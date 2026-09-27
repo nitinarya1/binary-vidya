@@ -316,6 +316,8 @@ export default function MyLearningDashboardPage() {
       }
     }
     fetchLiveSessions();
+    const interval = setInterval(fetchLiveSessions, 7000);
+    return () => clearInterval(interval);
   }, []);
 
   // Helper to check if a live session is for a specific enrolled course
@@ -508,137 +510,7 @@ export default function MyLearningDashboardPage() {
 
           {/* Main Dashboard Body */}
           <main className={styles.mainLayout}>
-            {/* Live WebRTC Classroom Banner - Shown IF AND ONLY IF a live class is currently active for student's purchased course */}
-            {activeLiveSession && (
-              <div className={styles.liveBanner}>
-                <div className={styles.liveBannerLeft}>
-                  <div className={styles.livePulseIcon}>
-                    <Radio size={24} />
-                  </div>
-                  <div>
-                    <div className={styles.liveBadgeRow}>
-                      <span className={styles.livePill}>
-                        <span className={styles.liveBlinkDot} />
-                        Live Now
-                      </span>
-                      <span className={styles.liveCohortTag}>
-                        {activeLiveSession.courseTitle}
-                      </span>
-                    </div>
-                    <h3 className={styles.liveBannerTitle}>
-                      {activeLiveSession.title}
-                    </h3>
-                    <p className={styles.liveBannerDesc}>
-                      {activeLiveSession.description ||
-                        'Interactive live classroom with live coding, Q&A doubts, and verified attendance for certification.'}
-                    </p>
-                  </div>
-                </div>
 
-                <div className={styles.liveBannerRight}>
-                  <Link
-                    href={`/live/${activeLiveSession.meetingId}`}
-                    className={styles.liveJoinBtn}
-                  >
-                    <Video size={18} />
-                    Join Live Classroom
-                    <ArrowRight size={16} />
-                  </Link>
-                  <div className={styles.liveFeatureTags}>
-                    <span className={styles.liveTag}>Zero-Lag WebRTC</span>
-                    <span className={styles.liveTag}>Instant Doubts Chat</span>
-                    <span className={styles.liveTag}>Auto Attendance</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Upcoming Scheduled Live Classes Section */}
-            {upcomingScheduledSessions.length > 0 && (
-              <section className={styles.scheduledSection}>
-                <div className={styles.scheduledHeader}>
-                  <h3 className={styles.scheduledSectionTitle}>
-                    <Calendar size={18} color="#2563eb" />
-                    Upcoming Scheduled Live Masterclasses ({upcomingScheduledSessions.length})
-                  </h3>
-                  <span style={{ fontSize: '13px', color: '#64748b' }}>
-                    Scheduled by your instructors • Access opens at class time
-                  </span>
-                </div>
-
-                <div className={styles.scheduledGrid}>
-                  {upcomingScheduledSessions.map((session) => (
-                    <div key={session._id || session.meetingId} className={styles.scheduledCard}>
-                      <div className={styles.scheduledThumbArea}>
-                        {session.thumbnail ? (
-                          <img
-                            src={session.thumbnail}
-                            alt={session.title}
-                            className={styles.scheduledThumbImg}
-                          />
-                        ) : (
-                          <div
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              background: 'linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)',
-                              color: '#818cf8',
-                            }}
-                          >
-                            <Radio size={36} />
-                          </div>
-                        )}
-                        <div className={styles.scheduledBadgePill}>
-                          <Clock size={11} color="#fbbf24" />
-                          <span>Scheduled</span>
-                        </div>
-                        <div className={styles.scheduledProgramBadge}>
-                          {session.targetType === 'internship' ? 'Training & Internship' : 'Technical Course'}
-                        </div>
-                      </div>
-
-                      <div className={styles.scheduledCardBody}>
-                        <div className={styles.scheduledDateTime}>
-                          <Calendar size={13} />
-                          <span>
-                            {session.scheduledAt
-                              ? new Date(session.scheduledAt).toLocaleString('en-US', {
-                                  weekday: 'short',
-                                  month: 'short',
-                                  day: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit',
-                                })
-                              : 'Upcoming Cohort'}
-                          </span>
-                        </div>
-
-                        <h4 className={styles.scheduledCardTitle}>{session.title}</h4>
-                        <p className={styles.scheduledCardDesc}>
-                          {session.description || 'Interactive live masterclass with live code demonstration and doubt clearing.'}
-                        </p>
-
-                        <div className={styles.scheduledCardFooter}>
-                          <span className={styles.scheduledFacultyName}>
-                            Faculty: {session.instructorName || 'Lead Faculty'}
-                          </span>
-                          <Link
-                            href={`/live/${session.meetingId}`}
-                            className={styles.scheduledJoinBtn}
-                          >
-                            <span>Open Classroom</span>
-                            <ArrowRight size={13} />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
 
             {/* Filter Tabs Bar */}
             <div className={styles.controlsBar}>
@@ -754,148 +626,44 @@ export default function MyLearningDashboardPage() {
                         </span>
                       </div>
 
-                      {/* Actions */}
-                      <div className={styles.cardFooter} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                        {(() => {
-                          const cardActiveLive = liveSessions.find(
-                            (s) => s.status === 'live' && isSessionForSpecificCourse(s, enrolled)
-                          );
-                          const cardScheduledLive = liveSessions.find(
-                            (s) => s.status === 'scheduled' && isSessionForSpecificCourse(s, enrolled)
-                          );
-
-                          if (cardActiveLive) {
-                            return (
-                              <Link
-                                href={`/live/${cardActiveLive.meetingId}`}
-                                style={{
-                                  padding: '12px 18px',
-                                  borderRadius: '10px',
-                                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                                  color: '#ffffff',
-                                  fontSize: '13px',
-                                  fontWeight: 800,
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '7px',
-                                  textDecoration: 'none',
-                                  boxShadow: '0 3px 12px rgba(239, 68, 68, 0.4)',
-                                }}
-                              >
-                                <Radio size={16} /> Join Live Class
-                              </Link>
-                            );
-                          }
-
-                          if (cardScheduledLive) {
-                            return (
-                              <Link
-                                href={`/live/${cardScheduledLive.meetingId}`}
-                                style={{
-                                  padding: '12px 16px',
-                                  borderRadius: '10px',
-                                  background: '#eff6ff',
-                                  border: '1.5px solid #bfdbfe',
-                                  color: '#1d4ed8',
-                                  fontSize: '13px',
-                                  fontWeight: 800,
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '6px',
-                                  textDecoration: 'none',
-                                }}
-                                title={`Live Class Scheduled for ${new Date(cardScheduledLive.scheduledAt).toLocaleDateString()}`}
-                              >
-                                <Calendar size={15} color="#2563eb" /> Live Class Scheduled
-                              </Link>
-                            );
-                          }
-
-                          return null;
-                        })()}
-
+                      {/* Actions - Minimal Light Theme Simple Buttons Without Boxes */}
+                      <div className={styles.cardFooter} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
                         <button
                           type="button"
                           onClick={() => handleStartLearning(enrolled)}
-                          className={styles.startLearningBtn}
+                          className={styles.minimalStartBtn}
                         >
-                          <PlayCircle size={16} /> Start Learning
+                          <PlayCircle size={17} /> Enter Batch &amp; Lectures &rarr;
                         </button>
 
                         {enrolled.certificateId ? (
                           <button
                             type="button"
                             onClick={() => handleClaimOrDownloadCertificate(enrolled)}
-                            style={{
-                              padding: '12px 18px',
-                              borderRadius: '10px',
-                              background: '#ecfdf5',
-                              border: '1.5px solid #6ee7b7',
-                              color: '#065f46',
-                              fontSize: '13px',
-                              fontWeight: 800,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              whiteSpace: 'nowrap',
-                              boxShadow: '0 2px 8px rgba(16, 185, 129, 0.2)',
-                              transition: 'all 0.2s ease',
-                            }}
+                            className={styles.minimalCertBtn}
                             title="View official verified certificate"
                           >
-                            <Award size={16} color="#059669" />
-                            View / Download Certificate
+                            <Award size={15} />
+                            View Certificate
                           </button>
                         ) : enrolled.certificateUnlocked ? (
                           <button
                             type="button"
                             onClick={() => handleClaimOrDownloadCertificate(enrolled)}
-                            style={{
-                              padding: '12px 18px',
-                              borderRadius: '10px',
-                              background: '#fef3c7',
-                              border: '1.5px solid #fcd34d',
-                              color: '#92400e',
-                              fontSize: '13px',
-                              fontWeight: 800,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              whiteSpace: 'nowrap',
-                              boxShadow: '0 2px 8px rgba(245, 158, 11, 0.2)',
-                              transition: 'all 0.2s ease',
-                            }}
+                            className={styles.minimalClaimBtn}
                             title="Claim your verified completion certificate"
                           >
-                            <Award size={16} color="#d97706" />
+                            <Award size={15} />
                             Claim Certificate
                           </button>
                         ) : (
-                          <button
-                            type="button"
-                            onClick={() => handleClaimOrDownloadCertificate(enrolled)}
-                            style={{
-                              padding: '12px 18px',
-                              borderRadius: '10px',
-                              background: '#f8fafc',
-                              border: '1.5px solid #e2e8f0',
-                              color: '#64748b',
-                              fontSize: '13px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              whiteSpace: 'nowrap',
-                              transition: 'all 0.2s ease',
-                            }}
+                          <span
+                            className={styles.minimalLockedText}
                             title={`Complete all ${enrolled.totalLessons} videos to unlock certificate`}
                           >
-                            <Lock size={15} color="#94a3b8" />
-                            Locked ({enrolled.completedLessonsCount}/{enrolled.totalLessons} Videos)
-                          </button>
+                            <Lock size={14} />
+                            Cert. Locked ({enrolled.completedLessonsCount}/{enrolled.totalLessons})
+                          </span>
                         )}
                       </div>
                     </div>
@@ -945,6 +713,91 @@ export default function MyLearningDashboardPage() {
               </button>
             </div>
 
+            {/* Inside-Batch Live Classroom Banner: Live Only Appears Inside Batch When Clicked */}
+            {(() => {
+              const batchActiveLive = liveSessions.find(
+                (s) => s.status === 'live' && isSessionForSpecificCourse(s, activeLectureCourse)
+              );
+              const batchScheduledLive = liveSessions.find(
+                (s) => s.status === 'scheduled' && isSessionForSpecificCourse(s, activeLectureCourse)
+              );
+
+              if (batchActiveLive) {
+                return (
+                  <div className={styles.batchLiveBanner}>
+                    <div className={styles.batchLiveLeft}>
+                      <div className={styles.batchLivePulse}>
+                        <Radio size={20} />
+                      </div>
+                      <div>
+                        <div className={styles.batchLiveTagRow}>
+                          <span className={styles.batchLiveBadge}>
+                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#ffffff', display: 'inline-block' }} />
+                            Live Class in Progress
+                          </span>
+                          <span className={styles.batchLiveSubtitle}>
+                            Faculty: {batchActiveLive.instructorName || 'Lead Faculty'}
+                          </span>
+                        </div>
+                        <h4 className={styles.batchLiveTitle}>{batchActiveLive.title}</h4>
+                        <p className={styles.batchLiveDesc}>
+                          {batchActiveLive.description || 'Interactive live session with real-time video, instant doubt chat, and auto attendance.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/live/${batchActiveLive.meetingId}`}
+                      className={styles.enterClassroomBtn}
+                    >
+                      <Video size={16} />
+                      Enter Classroom
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                );
+              }
+
+              if (batchScheduledLive) {
+                return (
+                  <div className={styles.batchScheduledBanner}>
+                    <div className={styles.batchScheduledLeft}>
+                      <div className={styles.batchScheduledIcon}>
+                        <Clock size={18} />
+                      </div>
+                      <div>
+                        <div className={styles.batchScheduledTagRow}>
+                          <span className={styles.batchScheduledBadge}>Scheduled Live Class</span>
+                          <span className={styles.batchScheduledTime}>
+                            {batchScheduledLive.scheduledAt
+                              ? new Date(batchScheduledLive.scheduledAt).toLocaleString('en-US', {
+                                  weekday: 'short',
+                                  month: 'short',
+                                  day: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })
+                              : 'Upcoming Cohort'}
+                          </span>
+                        </div>
+                        <h4 className={styles.batchScheduledTitle}>{batchScheduledLive.title}</h4>
+                        <p className={styles.batchScheduledDesc}>
+                          {batchScheduledLive.description || 'Live class scheduled for this batch. The option to enter classroom will unlock once the instructor starts the live session.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className={styles.waitingClassroomPill} title="Classroom unlocks when instructor goes live">
+                      <Clock size={14} />
+                      Class Not Started Yet
+                    </div>
+                  </div>
+                );
+              }
+
+              return null;
+            })()}
+
             {/* Split Screen Theater Layout */}
             <div className={styles.theaterLayout}>
               {/* Left Column: Custom In-Website Video Player */}
@@ -958,6 +811,10 @@ export default function MyLearningDashboardPage() {
                       poster={currentPlayingLesson.lesson.thumbnail || activeLectureCourse.thumbnail}
                       autoPlay={true}
                       onEnded={handleNextLesson}
+                      onBack={() => {
+                        setActiveLectureCourse(null);
+                        setCurrentPlayingLesson(null);
+                      }}
                     />
 
                     {/* Lesson Details & Navigation Controls */}

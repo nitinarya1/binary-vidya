@@ -5,8 +5,6 @@ import styles from './VideoPlayer.module.css';
 import {
   Play,
   Pause,
-  RotateCcw,
-  RotateCw,
   Volume2,
   Volume1,
   VolumeX,
@@ -14,7 +12,17 @@ import {
   Minimize,
   Settings,
   Check,
-  Zap,
+  ArrowLeft,
+  MoreVertical,
+  Paperclip,
+  Star,
+  AlertTriangle,
+  MessageSquare,
+  FileText,
+  Tv,
+  X,
+  Download,
+  Send,
 } from 'lucide-react';
 
 interface VideoPlayerProps {
@@ -23,13 +31,54 @@ interface VideoPlayerProps {
   poster?: string;
   onEnded?: () => void;
   autoPlay?: boolean;
+  onBack?: () => void;
 }
 
 const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const QUALITY_OPTIONS = ['Auto (1080p)', '1080p HD', '720p HD', '480p SD', '360p'];
 
-// High quality reliable technical demonstration stream for placeholder/demo videos
+// High quality reliable technical stream for placeholder/demo videos
 const DEFAULT_FALLBACK_VIDEO = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+
+// Custom 10s Rewind SVG with "10" centered inside curved arrow
+const Rewind10Icon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <path d="M12 4a8 8 0 1 0 7.8 6.2" strokeLinecap="round" />
+    <polyline points="12 1 12 5 8 5" strokeLinecap="round" strokeLinejoin="round" />
+    <text
+      x="12"
+      y="15.2"
+      fontSize="7.5"
+      fontWeight="900"
+      fill="currentColor"
+      stroke="none"
+      textAnchor="middle"
+      fontFamily="system-ui, -apple-system, sans-serif"
+    >
+      10
+    </text>
+  </svg>
+);
+
+// Custom 10s Forward SVG with "10" centered inside curved arrow
+const Forward10Icon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <path d="M12 4a8 8 0 1 1-7.8 6.2" strokeLinecap="round" />
+    <polyline points="12 1 12 5 16 5" strokeLinecap="round" strokeLinejoin="round" />
+    <text
+      x="12"
+      y="15.2"
+      fontSize="7.5"
+      fontWeight="900"
+      fill="currentColor"
+      stroke="none"
+      textAnchor="middle"
+      fontFamily="system-ui, -apple-system, sans-serif"
+    >
+      10
+    </text>
+  </svg>
+);
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   src,
@@ -37,6 +86,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   poster,
   onEnded,
   autoPlay = false,
+  onBack,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -45,14 +95,25 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [buffered, setBuffered] = useState(0);
-  const [volume, setVolume] = useState(0.8);
+  const [volume, setVolume] = useState(0.85);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [quality, setQuality] = useState('Auto (1080p)');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showControls, setShowControls] = useState(true);
+
+  // Popups & Modal States
+  const [showTopMenu, setShowTopMenu] = useState(false);
   const [showSpeedMenu, setShowSpeedMenu] = useState(false);
   const [showQualityMenu, setShowQualityMenu] = useState(false);
+  const [showAttachments, setShowAttachments] = useState(false);
+  const [showRating, setShowRating] = useState(false);
+  const [ratingVal, setRatingVal] = useState(5);
+  const [showReport, setShowReport] = useState(false);
+  const [reportText, setReportText] = useState('');
+  const [showDoubts, setShowDoubts] = useState(false);
+  const [doubtInput, setDoubtInput] = useState('');
+  const [showNotes, setShowNotes] = useState(false);
   const [statusToast, setStatusToast] = useState<string | null>(null);
 
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -76,7 +137,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  // Trigger brief status toast (e.g. speed or quality changed)
   const triggerToast = (msg: string) => {
     setStatusToast(msg);
     setTimeout(() => setStatusToast(null), 1800);
@@ -96,13 +156,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     }
   };
 
-  // Fast forward / Rewind
+  // Skip 10s
   const skip = (seconds: number) => {
     if (!videoRef.current) return;
     videoRef.current.currentTime = Math.min(
       Math.max(videoRef.current.currentTime + seconds, 0),
       duration || 99999
     );
+    triggerToast(seconds > 0 ? '+10s' : '-10s');
   };
 
   // Volume Handlers
@@ -160,6 +221,23 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     }
   };
 
+  // Picture in picture miniplayer
+  const togglePiP = async () => {
+    try {
+      if (videoRef.current && document.pictureInPictureEnabled) {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else {
+          await videoRef.current.requestPictureInPicture();
+        }
+      } else {
+        triggerToast('PiP not supported on this browser');
+      }
+    } catch (err) {
+      triggerToast('Miniplayer unavailable');
+    }
+  };
+
   // Listen to fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -174,7 +252,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     if (!videoRef.current) return;
     setCurrentTime(videoRef.current.currentTime);
 
-    // Calculate buffered percentage
     if (videoRef.current.buffered.length > 0) {
       const bufferedEnd = videoRef.current.buffered.end(videoRef.current.buffered.length - 1);
       setBuffered((bufferedEnd / (videoRef.current.duration || 1)) * 100);
@@ -206,17 +283,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
     if (isPlaying) {
       controlsTimeoutRef.current = setTimeout(() => {
-        if (!showSpeedMenu && !showQualityMenu) {
+        if (!showTopMenu && !showSpeedMenu && !showQualityMenu) {
           setShowControls(false);
         }
-      }, 2400);
+      }, 2500);
     }
   };
 
-  // Keyboard navigation shortcuts
+  // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if user is typing in an input
       if (['input', 'textarea'].includes((e.target as HTMLElement)?.tagName?.toLowerCase())) return;
 
       if (e.key === ' ' || e.key === 'k') {
@@ -241,17 +317,24 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPlaying, isMuted, volume, duration]);
 
-  // Clean up timer
   useEffect(() => {
     return () => {
       if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
     };
   }, []);
 
-  // RENDER YOUTUBE IFRAME (If YouTube link provided)
+  // RENDER YOUTUBE IFRAME (if YouTube source)
   if (youtubeId) {
     return (
       <div className={styles.playerContainer} style={{ background: '#000' }}>
+        <div className={styles.topHeaderOverlay}>
+          {onBack && (
+            <button type="button" className={styles.topBackBtn} onClick={onBack} title="Back">
+              <ArrowLeft size={22} />
+            </button>
+          )}
+          <h4 className={styles.topLectureTitle}>{title}</h4>
+        </div>
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=${autoPlay ? 1 : 0}&rel=0&modestbranding=1`}
           title={title}
@@ -272,6 +355,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={() => isPlaying && setShowControls(false)}
       onClick={() => {
+        setShowTopMenu(false);
         setShowSpeedMenu(false);
         setShowQualityMenu(false);
       }}
@@ -279,13 +363,72 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       {/* Toast Notification */}
       {statusToast && <div className={styles.statusToast}>{statusToast}</div>}
 
-      {/* Top Header Overlay with Title */}
-      <div className={`${styles.headerOverlay} ${!showControls && isPlaying ? styles.controlsHidden : ''}`}>
-        <h4 className={styles.lectureTitle}>{title}</h4>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '11px', background: 'rgba(37, 99, 235, 0.6)', color: '#fff', padding: '3px 8px', borderRadius: '6px', fontWeight: 700 }}>
-            Binary Vidya Stream
-          </span>
+      {/* TOP HEADER OVERLAY (Back Arrow on Left, Title, 3-Dots on Right) */}
+      <div
+        className={`${styles.topHeaderOverlay} ${!showControls && isPlaying ? styles.controlsHidden : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.topHeaderLeft}>
+          {onBack ? (
+            <button type="button" className={styles.topBackBtn} onClick={onBack} title="Back to Lectures">
+              <ArrowLeft size={20} />
+            </button>
+          ) : (
+            <div style={{ width: 4 }} />
+          )}
+          <h4 className={styles.topLectureTitle}>{title}</h4>
+        </div>
+
+        <div className={styles.topHeaderRight}>
+          <button
+            type="button"
+            className={styles.topMenuBtn}
+            onClick={() => setShowTopMenu(!showTopMenu)}
+            title="Lecture Options"
+          >
+            <MoreVertical size={20} />
+          </button>
+
+          {/* 3-Dot Popup Menu (Matches exact screenshot: Attachments, Rating, Report) */}
+          {showTopMenu && (
+            <div className={styles.topDropdownMenu}>
+              <button
+                type="button"
+                className={styles.topDropdownItem}
+                onClick={() => {
+                  setShowTopMenu(false);
+                  setShowAttachments(true);
+                }}
+              >
+                <Paperclip size={15} />
+                <span>Attachments</span>
+              </button>
+
+              <button
+                type="button"
+                className={styles.topDropdownItem}
+                onClick={() => {
+                  setShowTopMenu(false);
+                  setShowRating(true);
+                }}
+              >
+                <Star size={15} />
+                <span>Rating</span>
+              </button>
+
+              <button
+                type="button"
+                className={styles.topDropdownItem}
+                onClick={() => {
+                  setShowTopMenu(false);
+                  setShowReport(true);
+                }}
+              >
+                <AlertTriangle size={15} />
+                <span>Report</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -320,17 +463,24 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             }}
             title="Play Lecture"
           >
-            <Play size={34} fill="#ffffff" style={{ marginLeft: '4px' }} />
+            <Play size={30} fill="#ffffff" style={{ marginLeft: '4px' }} />
           </button>
         </div>
       )}
 
-      {/* Bottom Controls Overlay */}
+      {/* BOTTOM CONTROLS OVERLAY */}
       <div
         className={`${styles.controlsWrapper} ${!showControls && isPlaying ? styles.controlsHidden : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Scrubber Progress Bar */}
+        {/* Time Text displayed on top-left of seekbar (e.g. 12:52 / 23:24 matching screenshot) */}
+        <div className={styles.timeRow}>
+          <span className={styles.timeText}>
+            {formatTime(currentTime)} / {formatTime(duration)}
+          </span>
+        </div>
+
+        {/* Full-width Scrubber Progress Bar (Purple line matching screenshot) */}
         <div className={styles.progressContainer} onClick={handleSeek} title="Seek">
           <div className={styles.progressBuffered} style={{ width: `${buffered}%` }} />
           <div className={styles.progressPlayed} style={{ width: `${playedPercent}%` }}>
@@ -338,16 +488,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           </div>
         </div>
 
-        {/* Controls Bar Row */}
+        {/* Controls Buttons Row below scrubber */}
         <div className={styles.controlsRow}>
-          {/* Left Controls: Play/Pause, Rewind, Forward, Volume, Time */}
+          {/* Left Controls: Play/Pause, Rewind 10s, Forward 10s, Volume */}
           <div className={styles.controlsGroupLeft}>
-            {/* Play/Pause Button */}
+            {/* Play/Pause */}
             <button
               type="button"
               className={styles.controlBtn}
               onClick={togglePlay}
-              title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
+              title={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? <Pause size={20} fill="#ffffff" /> : <Play size={20} fill="#ffffff" />}
             </button>
@@ -357,9 +507,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               type="button"
               className={styles.controlBtn}
               onClick={() => skip(-10)}
-              title="Rewind 10 seconds (Left Arrow)"
+              title="Rewind 10 seconds"
             >
-              <RotateCcw size={18} />
+              <Rewind10Icon size={20} />
             </button>
 
             {/* Forward 10s */}
@@ -367,9 +517,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               type="button"
               className={styles.controlBtn}
               onClick={() => skip(10)}
-              title="Forward 10 seconds (Right Arrow)"
+              title="Forward 10 seconds"
             >
-              <RotateCw size={18} />
+              <Forward10Icon size={20} />
             </button>
 
             {/* Volume Control */}
@@ -378,14 +528,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 type="button"
                 className={styles.controlBtn}
                 onClick={toggleMute}
-                title={isMuted ? 'Unmute (M)' : 'Mute (M)'}
+                title={isMuted ? 'Unmute' : 'Mute'}
               >
                 {isMuted || volume === 0 ? (
-                  <VolumeX size={20} color="#f87171" />
+                  <VolumeX size={19} color="#f87171" />
                 ) : volume < 0.5 ? (
-                  <Volume1 size={20} />
+                  <Volume1 size={19} />
                 ) : (
-                  <Volume2 size={20} />
+                  <Volume2 size={19} />
                 )}
               </button>
               <input
@@ -399,28 +549,52 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 title="Adjust Volume"
               />
             </div>
-
-            {/* Time Stamp */}
-            <span className={styles.timeText}>
-              {formatTime(currentTime)} / {formatTime(duration)}
-            </span>
           </div>
 
-          {/* Right Controls: Speed, Quality, Fullscreen */}
+          {/* Right Controls: Chat, Miniplayer, Notes, Settings, Fullscreen */}
           <div className={styles.controlsGroupRight}>
-            {/* Speed Selector Button & Popover */}
+            {/* Doubts / Chat */}
+            <button
+              type="button"
+              className={styles.controlBtn}
+              onClick={() => setShowDoubts(!showDoubts)}
+              title="Ask a Doubt / Chat"
+            >
+              <MessageSquare size={18} />
+            </button>
+
+            {/* Miniplayer (Picture-in-Picture) */}
+            <button
+              type="button"
+              className={styles.controlBtn}
+              onClick={togglePiP}
+              title="Picture in Picture Miniplayer"
+            >
+              <Tv size={18} />
+            </button>
+
+            {/* Notes / Document */}
+            <button
+              type="button"
+              className={styles.controlBtn}
+              onClick={() => setShowNotes(!showNotes)}
+              title="Lecture Notes & Summary"
+            >
+              <FileText size={18} />
+            </button>
+
+            {/* Settings (Speed & Quality) */}
             <div style={{ position: 'relative' }}>
               <button
                 type="button"
-                className={styles.badgeBtn}
+                className={styles.controlBtn}
                 onClick={() => {
                   setShowSpeedMenu(!showSpeedMenu);
                   setShowQualityMenu(false);
                 }}
-                title="Playback Speed"
+                title="Settings (Speed & Quality)"
               >
-                <Zap size={13} />
-                {playbackSpeed}x
+                <Settings size={18} />
               </button>
 
               {showSpeedMenu && (
@@ -439,29 +613,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                       {playbackSpeed === spd && <Check size={14} />}
                     </button>
                   ))}
-                </div>
-              )}
-            </div>
-
-            {/* Quality Selector Button & Popover */}
-            <div style={{ position: 'relative' }}>
-              <button
-                type="button"
-                className={styles.badgeBtn}
-                onClick={() => {
-                  setShowQualityMenu(!showQualityMenu);
-                  setShowSpeedMenu(false);
-                }}
-                title="Video Quality"
-              >
-                <Settings size={13} />
-                {quality.split(' ')[0]}
-              </button>
-
-              {showQualityMenu && (
-                <div className={styles.menuPopup}>
+                  <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', margin: '4px 0' }} />
                   <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 800, padding: '4px 8px', textTransform: 'uppercase' }}>
-                    Resolution & Quality
+                    Quality
                   </div>
                   {QUALITY_OPTIONS.map((q) => (
                     <button
@@ -478,18 +632,257 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               )}
             </div>
 
-            {/* Fullscreen Button */}
+            {/* Fullscreen */}
             <button
               type="button"
               className={styles.controlBtn}
               onClick={toggleFullscreen}
-              title={isFullscreen ? 'Exit Fullscreen (F)' : 'Fullscreen (F)'}
+              title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
             >
-              {isFullscreen ? <Minimize size={19} /> : <Maximize size={19} />}
+              {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
             </button>
           </div>
         </div>
       </div>
+
+      {/* ATTACHMENTS MODAL */}
+      {showAttachments && (
+        <div className={styles.playerModalOverlay} onClick={() => setShowAttachments(false)}>
+          <div className={styles.playerModalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeaderRow}>
+              <h4 className={styles.modalHeaderTitle}>
+                <Paperclip size={18} color="#a855f7" /> Lecture Attachments
+              </h4>
+              <button type="button" className={styles.modalCloseBtn} onClick={() => setShowAttachments(false)}>
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className={styles.attachmentItem}>
+              <div>
+                <div className={styles.attachmentName}>Lecture_Notes_Slides.pdf</div>
+                <div className={styles.attachmentSize}>2.4 MB • Official Verified Material</div>
+              </div>
+              <a
+                href="#download"
+                className={styles.attachmentDownloadBtn}
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerToast('Downloading PDF notes...');
+                }}
+              >
+                <Download size={13} /> Get PDF
+              </a>
+            </div>
+
+            <div className={styles.attachmentItem}>
+              <div>
+                <div className={styles.attachmentName}>Starter_Code_Repository.zip</div>
+                <div className={styles.attachmentSize}>4.8 MB • GitHub Source Code</div>
+              </div>
+              <a
+                href="#download"
+                className={styles.attachmentDownloadBtn}
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerToast('Downloading starter code...');
+                }}
+              >
+                <Download size={13} /> Get Code
+              </a>
+            </div>
+
+            <div className={styles.attachmentItem}>
+              <div>
+                <div className={styles.attachmentName}>Cheatsheet_Summary.pdf</div>
+                <div className={styles.attachmentSize}>1.1 MB • Quick Revision Guide</div>
+              </div>
+              <a
+                href="#download"
+                className={styles.attachmentDownloadBtn}
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerToast('Downloading cheatsheet...');
+                }}
+              >
+                <Download size={13} /> Get PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* RATING MODAL */}
+      {showRating && (
+        <div className={styles.playerModalOverlay} onClick={() => setShowRating(false)}>
+          <div className={styles.playerModalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeaderRow}>
+              <h4 className={styles.modalHeaderTitle}>
+                <Star size={18} color="#fbbf24" /> Rate this Lecture
+              </h4>
+              <button type="button" className={styles.modalCloseBtn} onClick={() => setShowRating(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 10px', textAlign: 'center' }}>
+              How satisfied are you with the concept explanation and clarity?
+            </p>
+            <div className={styles.starRow}>
+              {[1, 2, 3, 4, 5].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={`${styles.starBtn} ${s <= ratingVal ? styles.starBtnActive : ''}`}
+                  onClick={() => setRatingVal(s)}
+                >
+                  <Star size={28} fill={s <= ratingVal ? '#fbbf24' : 'none'} />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={styles.modalPrimaryBtn}
+              onClick={() => {
+                setShowRating(false);
+                triggerToast('Thank you! Rating submitted.');
+              }}
+            >
+              Submit Rating
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* REPORT ISSUE MODAL */}
+      {showReport && (
+        <div className={styles.playerModalOverlay} onClick={() => setShowReport(false)}>
+          <div className={styles.playerModalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeaderRow}>
+              <h4 className={styles.modalHeaderTitle}>
+                <AlertTriangle size={18} color="#f87171" /> Report Video Issue
+              </h4>
+              <button type="button" className={styles.modalCloseBtn} onClick={() => setShowReport(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            <p style={{ fontSize: '12px', color: '#94a3b8', margin: '0 0 10px' }}>
+              Report any audio distortion, missing slide, or playback glitch to faculty:
+            </p>
+            <textarea
+              rows={3}
+              value={reportText}
+              onChange={(e) => setReportText(e.target.value)}
+              placeholder="Describe the issue at timestamp..."
+              style={{
+                width: '100%',
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid rgba(255,255,255,0.12)',
+                borderRadius: '8px',
+                color: '#ffffff',
+                padding: '8px 10px',
+                fontSize: '12px',
+                outline: 'none',
+                marginBottom: '12px',
+                resize: 'none',
+              }}
+            />
+            <button
+              type="button"
+              className={styles.modalPrimaryBtn}
+              onClick={() => {
+                setShowReport(false);
+                setReportText('');
+                triggerToast('Report received. Mentors notified.');
+              }}
+            >
+              Submit Report
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* DOUBTS / ASK QUESTION DRAWER */}
+      {showDoubts && (
+        <div className={styles.playerModalOverlay} onClick={() => setShowDoubts(false)}>
+          <div className={styles.playerModalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeaderRow}>
+              <h4 className={styles.modalHeaderTitle}>
+                <MessageSquare size={18} color="#a855f7" /> Ask Doubt / Discussion
+              </h4>
+              <button type="button" className={styles.modalCloseBtn} onClick={() => setShowDoubts(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ maxHeight: '180px', overflowY: 'auto', marginBottom: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ background: 'rgba(255,255,255,0.05)', padding: '8px 10px', borderRadius: '6px', fontSize: '12px' }}>
+                <strong style={{ color: '#c084fc' }}>Mentor Faculty:</strong> Welcome! Post any questions regarding this lecture here.
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <input
+                type="text"
+                value={doubtInput}
+                onChange={(e) => setDoubtInput(e.target.value)}
+                placeholder="Type your question..."
+                style={{
+                  flex: 1,
+                  background: 'rgba(255,255,255,0.06)',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '6px',
+                  color: '#fff',
+                  padding: '6px 10px',
+                  fontSize: '12px',
+                  outline: 'none',
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && doubtInput.trim()) {
+                    triggerToast('Doubt sent to mentor queue');
+                    setDoubtInput('');
+                  }
+                }}
+              />
+              <button
+                type="button"
+                className={styles.attachmentDownloadBtn}
+                onClick={() => {
+                  if (doubtInput.trim()) {
+                    triggerToast('Doubt sent to mentor queue');
+                    setDoubtInput('');
+                  }
+                }}
+              >
+                <Send size={13} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* QUICK NOTES MODAL */}
+      {showNotes && (
+        <div className={styles.playerModalOverlay} onClick={() => setShowNotes(false)}>
+          <div className={styles.playerModalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeaderRow}>
+              <h4 className={styles.modalHeaderTitle}>
+                <FileText size={18} color="#a855f7" /> Lecture Notes & Summary
+              </h4>
+              <button type="button" className={styles.modalCloseBtn} onClick={() => setShowNotes(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.6, maxHeight: '200px', overflowY: 'auto' }}>
+              <p style={{ margin: '0 0 8px' }}>
+                <strong>Key Takeaway:</strong> Understand the foundational architecture, event flow, and state propagation presented in this module.
+              </p>
+              <ul style={{ paddingLeft: '18px', margin: 0 }}>
+                <li>Modular component breakdown</li>
+                <li>Performance optimizations & avoiding re-renders</li>
+                <li>Production best practices & code cleanliness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
