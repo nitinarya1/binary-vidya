@@ -193,84 +193,55 @@
   background: #000;
 }
 
-/* SIMULATED STAGE / WEBRTC PLACEHOLDER CANVAS */
-.simulationCanvas {
+/* CLEAN LIVE STAGE */
+.cleanLiveStage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+  background: #090d16;
   position: relative;
-  padding: 30px;
+}
+
+.cleanLivePlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #ffffff;
+  padding: 40px 20px;
   text-align: center;
 }
 
-.screenMockup {
-  width: 88%;
-  max-width: 900px;
-  height: 60%;
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  margin-bottom: 20px;
-}
-
-.mockupHeader {
-  height: 36px;
-  background: #f8fafc;
+.liveBroadcastIconRing {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1.5px solid rgba(59, 130, 246, 0.4);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  border-bottom: 1px solid #e2e8f0;
+  justify-content: center;
+  color: #3b82f6;
+  animation: pulse 2s infinite;
 }
 
-.mockupDots {
-  display: flex;
-  gap: 6px;
-}
-
-.dotRed { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
-.dotYellow { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
-.dotGreen { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
-
-.mockupTitle {
-  font-size: 11px;
+.cleanLiveTitle {
+  font-size: 18px;
   font-weight: 700;
-  color: #64748b;
-  letter-spacing: 0.5px;
+  color: #f8fafc;
+  max-width: 600px;
 }
 
-.mockupBody {
-  flex: 1;
-  padding: 24px;
-  text-align: left;
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 13px;
-  color: #2563eb;
-  line-height: 1.6;
-  overflow: hidden;
-  background: #fafafa;
-}
-
-.streamInfoPill {
-  display: inline-flex;
+.cleanLiveMeta {
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
-  color: #1d4ed8;
   font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  color: #94a3b8;
 }
 
 /* INSTRUCTOR OVERLAY PIN */

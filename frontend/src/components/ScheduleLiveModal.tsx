@@ -22,6 +22,7 @@ import {
   AlertCircle,
   RefreshCw,
   Square,
+  Layers,
 } from 'lucide-react';
 import { compressThumbnail } from '../lib/imageCompressor';
 
@@ -29,6 +30,7 @@ export interface ProgramOption {
   id: string;
   title: string;
   slug?: string;
+  chapters?: Array<{ title: string; lessons?: any[] }>;
 }
 
 export interface LiveSessionRecord {
@@ -39,6 +41,7 @@ export interface LiveSessionRecord {
   courseTitle: string;
   courseId: string;
   targetType?: 'course' | 'internship';
+  section?: string;
   thumbnail?: string;
   instructorName?: string;
   instructorEmail?: string;
@@ -81,6 +84,7 @@ export function ScheduleLiveModal({
   // Form Fields
   const [targetType, setTargetType] = useState<'course' | 'internship'>('internship');
   const [selectedProgramId, setSelectedProgramId] = useState('');
+  const [section, setSection] = useState('training');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [scheduledAt, setScheduledAt] = useState('');
@@ -113,6 +117,7 @@ export function ScheduleLiveModal({
   const resetForm = () => {
     setEditingSessionId(null);
     setTargetType('internship');
+    setSection('training');
     setTitle('');
     setDescription('');
     setThumbnail('');
@@ -126,10 +131,10 @@ export function ScheduleLiveModal({
 
     if (trainingPrograms.length > 0) {
       setSelectedProgramId(trainingPrograms[0].id);
-      setTitle(`${trainingPrograms[0].title} — Weekend Live Masterclass`);
+      setTitle(`${trainingPrograms[0].title} — Live Masterclass`);
     } else if (courses.length > 0) {
       setSelectedProgramId(courses[0].id);
-      setTitle(`${courses[0].title} — Weekend Live Masterclass`);
+      setTitle(`${courses[0].title} — Live Masterclass`);
     } else {
       setSelectedProgramId('');
     }
@@ -158,6 +163,7 @@ export function ScheduleLiveModal({
     setThumbnail(session.thumbnail || '');
     setTargetType(session.targetType === 'course' ? 'course' : 'internship');
     setSelectedProgramId(session.courseId || '');
+    setSection(session.section || (session.targetType === 'course' ? 'General' : 'training'));
 
     if (session.scheduledAt) {
       const d = new Date(session.scheduledAt);
@@ -174,7 +180,15 @@ export function ScheduleLiveModal({
     const list = targetType === 'internship' ? trainingPrograms : courses;
     const found = list.find((p) => p.id === progId);
     if (found) {
-      setTitle(`${found.title} — Weekend Live Masterclass`);
+      setTitle(`${found.title} — Live Masterclass`);
+      if (targetType === 'course') {
+        const chapters = found.chapters || [];
+        if (chapters.length > 0) {
+          setSection(chapters[0].title);
+        } else {
+          setSection('Section 1 - Fundamentals');
+        }
+      }
     }
   };
 
@@ -183,9 +197,16 @@ export function ScheduleLiveModal({
     const list = type === 'internship' ? trainingPrograms : courses;
     if (list.length > 0) {
       setSelectedProgramId(list[0].id);
-      setTitle(`${list[0].title} — Weekend Live Masterclass`);
+      setTitle(`${list[0].title} — Live Masterclass`);
+      if (type === 'internship') {
+        setSection('training');
+      } else {
+        const chs = list[0].chapters || [];
+        setSection(chs[0]?.title || 'Section 1 - Fundamentals');
+      }
     } else {
       setSelectedProgramId('');
+      setSection(type === 'internship' ? 'training' : 'General');
     }
   };
 
@@ -234,9 +255,10 @@ export function ScheduleLiveModal({
             courseTitle: selectedProgram.title,
             courseId: selectedProgram.id,
             targetType,
+            section: section || 'training',
             thumbnail,
             instructorName: instructorName || 'Binary Vidya Lead Faculty',
-            description: description.trim() || 'Weekend live batch interactive masterclass with live code and Q&A.',
+            description: description.trim(),
             scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : new Date().toISOString(),
             status: mode,
           }),
@@ -260,10 +282,11 @@ export function ScheduleLiveModal({
             courseTitle: selectedProgram.title,
             courseId: selectedProgram.id,
             targetType,
+            section: section || 'training',
             thumbnail,
             instructorName: instructorName || 'Binary Vidya Lead Faculty',
             instructorEmail,
-            description: description.trim() || 'Interactive weekend live cohort session with live code demonstration and Q&A.',
+            description: description.trim(),
             scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : new Date().toISOString(),
             status: mode,
           }),
@@ -363,7 +386,13 @@ export function ScheduleLiveModal({
   });
 
   const activeLiveCount = sessions.filter((s) => s.status === 'live').length;
-  const scheduledCount = sessions.filter((s) => s.status === 'scheduled').length;
+
+  const formatSectionLabel = (sec?: string) => {
+    if (!sec || sec === 'training') return 'Training';
+    if (sec === 'minor') return 'Minor Project';
+    if (sec === 'major') return 'Major Project';
+    return sec;
+  };
 
   return (
     <div
@@ -427,7 +456,7 @@ export function ScheduleLiveModal({
                 Live Masterclass &amp; WebRTC Studio
               </h3>
               <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b' }}>
-                Schedule interactive cohort lectures, broadcast live, or manage existing schedules.
+                Schedule classes, select curriculum section (Training / Minor / Major), or manage broadcasts.
               </p>
             </div>
           </div>
@@ -636,7 +665,7 @@ export function ScheduleLiveModal({
                     No Live Sessions Found
                   </h4>
                   <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748b', maxWidth: '380px', marginInline: 'auto' }}>
-                    There are no live classes matching this filter. Schedule a weekend cohort masterclass to get started.
+                    There are no live classes matching this filter.
                   </p>
                   <button
                     type="button"
@@ -715,7 +744,7 @@ export function ScheduleLiveModal({
                           )}
 
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
                               {isLive ? (
                                 <span
                                   style={{
@@ -764,6 +793,25 @@ export function ScheduleLiveModal({
                                   ENDED
                                 </span>
                               )}
+
+                              {/* Section Badge */}
+                              <span
+                                style={{
+                                  background: '#f8fafc',
+                                  border: '1px solid #cbd5e1',
+                                  color: '#0f172a',
+                                  fontSize: '11px',
+                                  fontWeight: 700,
+                                  padding: '2px 8px',
+                                  borderRadius: '5px',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                }}
+                              >
+                                <Layers size={10} color="#2563eb" />
+                                {formatSectionLabel(session.section)}
+                              </span>
 
                               <span
                                 style={{
@@ -1007,7 +1055,7 @@ export function ScheduleLiveModal({
               {/* Select Specific Course or Program */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                  Assign to Enrolled Batch / Program <span style={{ color: '#ef4444' }}>*</span>
+                  Assign to Program / Batch <span style={{ color: '#ef4444' }}>*</span>
                 </label>
                 <select
                   value={selectedProgramId}
@@ -1029,8 +1077,95 @@ export function ScheduleLiveModal({
                     </option>
                   ))}
                 </select>
+              </div>
+
+              {/* Select Section (Training, Minor Project, Major Project, or Course Chapter) */}
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                  Curriculum Section <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                {targetType === 'internship' ? (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                    {[
+                      { key: 'training', label: '1. Training' },
+                      { key: 'minor', label: '2. Minor Project' },
+                      { key: 'major', label: '3. Major Project' },
+                    ].map((sec) => (
+                      <button
+                        key={sec.key}
+                        type="button"
+                        onClick={() => setSection(sec.key)}
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: '8px',
+                          border: section === sec.key ? '2px solid #059669' : '1px solid #cbd5e1',
+                          background: section === sec.key ? '#ecfdf5' : '#ffffff',
+                          color: section === sec.key ? '#065f46' : '#64748b',
+                          fontSize: '12.5px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          textAlign: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        {sec.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div>
+                    {(() => {
+                      const selectedCourse = courses.find((c) => c.id === selectedProgramId);
+                      const chapters = selectedCourse?.chapters || [];
+
+                      if (chapters.length > 0) {
+                        return (
+                          <select
+                            value={section}
+                            onChange={(e) => setSection(e.target.value)}
+                            style={{
+                              width: '100%',
+                              padding: '10px 14px',
+                              borderRadius: '10px',
+                              border: '1px solid #cbd5e1',
+                              fontSize: '13.5px',
+                              color: '#0f172a',
+                              background: '#ffffff',
+                              outline: 'none',
+                            }}
+                          >
+                            {chapters.map((ch, idx) => (
+                              <option key={ch.title || idx} value={ch.title || `Chapter ${idx + 1}`}>
+                                Chapter {idx + 1}: {ch.title}
+                              </option>
+                            ))}
+                            <option value="General Live Session">General Live Masterclass</option>
+                          </select>
+                        );
+                      }
+
+                      return (
+                        <input
+                          type="text"
+                          value={section}
+                          onChange={(e) => setSection(e.target.value)}
+                          placeholder="e.g. Chapter 1: Core Fundamentals"
+                          style={{
+                            width: '100%',
+                            padding: '10px 14px',
+                            borderRadius: '10px',
+                            border: '1px solid #cbd5e1',
+                            fontSize: '13.5px',
+                            color: '#0f172a',
+                            outline: 'none',
+                          }}
+                        />
+                      );
+                    })()}
+                  </div>
+                )}
                 <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block' }}>
-                  Live broadcast will appear inside this program's batch view for enrolled students.
+                  Students will see this live session under their {targetType === 'internship' ? 'selected track (Training / Minor / Major)' : 'chapter section'}.
                 </span>
               </div>
 
@@ -1059,7 +1194,7 @@ export function ScheduleLiveModal({
               {/* Scheduled Date & Time */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                  Scheduled Date &amp; Time (Indian Standard Time)
+                  Scheduled Date &amp; Time
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <input
@@ -1181,7 +1316,7 @@ export function ScheduleLiveModal({
                       {compressing ? 'Compressing...' : 'Browse Image'}
                     </button>
                     <span style={{ fontSize: '11.5px', color: '#64748b', display: 'block', marginTop: '4px' }}>
-                      Recommended: 1280x720 (16:9). Auto-compressed for rapid live loading.
+                      Recommended: 1280x720 (16:9). Auto-compressed.
                     </span>
                   </div>
                 </div>
@@ -1190,13 +1325,13 @@ export function ScheduleLiveModal({
               {/* Description */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                  Session Agenda &amp; Curriculum Notes
+                  Session Notes (Optional)
                 </label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Topics covered, coding exercises, Q&A guidelines..."
+                  placeholder="Notes, instructions or topics..."
                   style={{
                     width: '100%',
                     padding: '10px 14px',
@@ -1289,7 +1424,7 @@ export function ScheduleLiveModal({
                     ) : (
                       <>
                         <Radio size={16} />
-                        <span>{editingSessionId ? 'Update & Broadcast Live' : 'Go Live Now (Launch Studio)'}</span>
+                        <span>{editingSessionId ? 'Update & Broadcast Live' : 'Go Live Now'}</span>
                       </>
                     )}
                   </button>

@@ -5,6 +5,7 @@ export interface ILiveSession extends Document {
   courseTitle: string;
   courseId: string;
   targetType?: 'course' | 'internship' | 'all';
+  section?: string;
   thumbnail?: string;
   instructorName: string;
   instructorEmail: string;
@@ -36,6 +37,7 @@ const LiveSessionSchema = new Schema<ILiveSession>(
       enum: ['course', 'internship', 'all'],
       default: 'course',
     },
+    section: { type: String, default: 'training' },
     thumbnail: { type: String, default: '' },
     instructorName: { type: String, default: 'Binary Vidya Lead Faculty' },
     instructorEmail: { type: String, required: true },

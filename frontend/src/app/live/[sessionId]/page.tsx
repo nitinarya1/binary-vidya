@@ -440,12 +440,12 @@ export default function LiveClassroomPage() {
         <div className={styles.navRight}>
           <div className={styles.attendeeCountBadge}>
             <Users size={14} color="#2563eb" />
-            <span>{Math.max(attendeeCount, attendees.length || 1)} Engineers Online</span>
+            <span>{Math.max(attendeeCount, attendees.length || 1)} Online</span>
           </div>
 
           <div className={styles.attendanceBadge}>
             <CheckCircle2 size={14} color="#10b981" />
-            <span>{watchedMinutes}m Verified Attendance</span>
+            <span>{watchedMinutes}m Attendance</span>
           </div>
 
           <Link href="/my-learning" className={styles.leaveBtn}>
@@ -502,21 +502,18 @@ export default function LiveClassroomPage() {
 
                 {isInstructor ? (
                   <div style={{ width: '100%', marginTop: '8px' }}>
-                    <p style={{ fontSize: '13px', color: '#475569', marginBottom: '14px' }}>
-                      You are the host instructor for this class. Ready to begin? Click below to go live.
-                    </p>
                     <button
                       onClick={handleStartBroadcast}
                       className={styles.instructorStartBroadcastBtn}
                       type="button"
                     >
                       <Radio size={18} />
-                      <span>Start Live Broadcast Now</span>
+                      <span>Start Live Broadcast</span>
                     </button>
                   </div>
                 ) : (
                   <div className={styles.waitingMessageNotice}>
-                    Waiting for the faculty instructor to start streaming. The live video stage will open automatically here as soon as the broadcast begins! Feel free to ask doubts in the live chat on the right.
+                    Waiting for instructor to start broadcast...
                   </div>
                 )}
               </div>
@@ -526,11 +523,8 @@ export default function LiveClassroomPage() {
             <div className={styles.waitingRoomContainer}>
               <div className={styles.waitingCard}>
                 <CheckCircle2 size={44} color="#10b981" />
-                <h2 className={styles.waitingTitle}>Live Session Concluded</h2>
-                <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.5 }}>
-                  This interactive cohort has ended. Your total watch duration of <strong>{watchedMinutes} minutes</strong> has been recorded towards your completion certification.
-                </p>
-                <Link href="/lms" className={styles.leaveBtn} style={{ color: '#ffffff', background: '#2563eb', borderColor: '#3b82f6', marginTop: '10px' }}>
+                <h2 className={styles.waitingTitle}>Live Session Ended</h2>
+                <Link href="/my-learning" className={styles.leaveBtn} style={{ color: '#ffffff', background: '#2563eb', borderColor: '#3b82f6', marginTop: '10px' }}>
                   Return to LMS
                 </Link>
               </div>
@@ -547,51 +541,24 @@ export default function LiveClassroomPage() {
                   className={styles.liveVideoPlayer}
                 />
               ) : (
-                /* Simulated Stage / Interactive WebRTC Ready Canvas */
-                <div className={styles.simulationCanvas}>
-                  <div className={styles.screenMockup}>
-                    <div className={styles.mockupHeader}>
-                      <div className={styles.mockupDots}>
-                        <span className={styles.dotRed} />
-                        <span className={styles.dotYellow} />
-                        <span className={styles.dotGreen} />
-                      </div>
-                      <span className={styles.mockupTitle}>
-                        VS CODE &bull; live-cohort-demo.tsx &bull; Binary Vidya Studio
-                      </span>
-                      <Radio size={14} color="#10b981" />
+                <div className={styles.cleanLiveStage}>
+                  <video
+                    ref={remoteVideoRef}
+                    autoPlay
+                    playsInline
+                    controls
+                    className={styles.liveVideoPlayer}
+                  />
+                  <div className={styles.cleanLivePlaceholder}>
+                    <div className={styles.liveBroadcastIconRing}>
+                      <Radio size={28} />
                     </div>
-                    <div className={styles.mockupBody}>
-                      <div style={{ color: '#64748b' }}>// Binary Vidya Weekend Live Cohort Stream</div>
-                      <div style={{ color: '#0f172a', marginTop: '6px' }}>
-                        <span style={{ color: '#2563eb', fontWeight: 600 }}>import</span> React, {'{'} useState, useEffect {'}'}{' '}
-                        <span style={{ color: '#2563eb', fontWeight: 600 }}>from</span> <span style={{ color: '#059669' }}>'react'</span>;
-                      </div>
-                      <div style={{ color: '#0f172a' }}>
-                        <span style={{ color: '#2563eb', fontWeight: 600 }}>import</span> {'{'} io {'}'}{' '}
-                        <span style={{ color: '#2563eb', fontWeight: 600 }}>from</span> <span style={{ color: '#059669' }}>'socket.io-client'</span>;
-                      </div>
-                      <br />
-                      <div style={{ color: '#0f172a' }}>
-                        <span style={{ color: '#2563eb', fontWeight: 600 }}>export const</span>{' '}
-                        <span style={{ color: '#7c3aed', fontWeight: 700 }}>RealtimeClassroom</span> = () =&gt; {'{'}
-                      </div>
-                      <div style={{ paddingLeft: '20px', color: '#475569' }}>
-                        const [webrtcFeed, setFeed] = useState(true);
-                        <br />
-                        <span style={{ color: '#059669', fontStyle: 'italic' }}>// Live WebRTC Audio/Video &amp; Socket.io signaling active</span>
-                        <br />
-                        return &lt;<span style={{ color: '#7c3aed', fontWeight: 700 }}>ProductionLMSStage</span> feed={'webrtcFeed'} /&gt;;
-                      </div>
-                      <div style={{ color: '#0f172a' }}>{'}'};</div>
+                    <div className={styles.cleanLiveTitle}>{sessionData?.title || 'Live Classroom'}</div>
+                    <div className={styles.cleanLiveMeta}>
+                      <span>{sessionData?.courseTitle}</span>
+                      <span>&bull;</span>
+                      <span>Instructor: {sessionData?.instructorName}</span>
                     </div>
-                  </div>
-
-                  <div className={styles.streamInfoPill}>
-                    <Sparkles size={16} color="#60a5fa" />
-                    <span>
-                      Faculty: <strong>{sessionData?.instructorName || 'Nitin Arya (Technical Lead)'}</strong> &bull; Weekend Batch Live
-                    </span>
                   </div>
                 </div>
               )}
@@ -741,13 +708,15 @@ export default function LiveClassroomPage() {
             </button>
           </div>
 
-          {/* Pinned Announcement */}
-          <div className={styles.pinnedStrip}>
-            <Pin size={14} className={styles.pinnedIcon} />
-            <div style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              <strong>Pinned:</strong> Weekend cohort repository &bull; github.com/binary-vidya/production-lms
+          {/* Pinned Announcement - only if set by admin */}
+          {sessionData?.pinnedAnnouncement && (
+            <div className={styles.pinnedStrip}>
+              <Pin size={14} className={styles.pinnedIcon} />
+              <div style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {sessionData.pinnedAnnouncement}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Messages Feed */}
           {activeTab === 'attendees' ? (

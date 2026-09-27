@@ -62,6 +62,7 @@ export async function POST(req: Request) {
       courseTitle,
       courseId,
       targetType = 'course',
+      section = 'training',
       thumbnail = '',
       instructorName,
       instructorEmail,
@@ -81,11 +82,12 @@ export async function POST(req: Request) {
       courseTitle,
       courseId,
       targetType,
+      section,
       thumbnail,
       instructorName: instructorName || 'Binary Vidya Lead Faculty',
       instructorEmail,
       meetingId,
-      description: description || 'Weekend live batch interactive masterclass with live code and Q&A.',
+      description: description || '',
       scheduledAt: scheduledAt ? new Date(scheduledAt) : new Date(),
       status: status === 'live' ? 'live' : 'scheduled',
       startedAt: status === 'live' ? new Date() : undefined,
@@ -114,6 +116,7 @@ export async function PUT(req: Request) {
       courseTitle,
       courseId,
       targetType,
+      section,
       thumbnail,
       description,
       scheduledAt,
@@ -131,6 +134,7 @@ export async function PUT(req: Request) {
     if (courseTitle !== undefined) updateFields.courseTitle = courseTitle;
     if (courseId !== undefined) updateFields.courseId = courseId;
     if (targetType !== undefined) updateFields.targetType = targetType;
+    if (section !== undefined) updateFields.section = section;
     if (thumbnail !== undefined) updateFields.thumbnail = thumbnail;
     if (description !== undefined) updateFields.description = description;
     if (instructorName !== undefined) updateFields.instructorName = instructorName;
