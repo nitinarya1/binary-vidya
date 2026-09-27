@@ -77,7 +77,7 @@ function WatchContent() {
   const searchParams = useSearchParams();
   const courseIdParam = searchParams.get('courseId');
 
-  const { token, isLoading: authLoading } = useAuth();
+  const { user, token, isLoading: authLoading } = useAuth();
 
   const [courses, setCourses] = useState<EnrolledCourse[]>([]);
   const [liveSessions, setLiveSessions] = useState<LiveSession[]>([]);
@@ -94,34 +94,149 @@ function WatchContent() {
 
   const [completedLessonKeys, setCompletedLessonKeys] = useState<Set<string>>(new Set());
 
-  // 1. Fetch Enrolled Courses
-  const fetchEnrolledCourses = async () => {
-    if (!token) return;
+  // 1. Fetch Enrolled Courses with Fallback to Course / Internship APIs
+  const loadCourseData = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/enrollments/my-learning', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      if (data.success && Array.isArray(data.courses)) {
-        setCourses(data.courses);
+      let foundTarget: EnrolledCourse | null = null;
 
-        // Find target course
-        const target = courseIdParam
-          ? data.courses.find((c: EnrolledCourse) => c.id === courseIdParam || c.slug === courseIdParam)
-          : data.courses[0];
+      // 1. Try to fetch from user's enrollments
+      const email = user?.email || (typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('bv_user') || '{}')?.email : null);
+      const tokenVal = token || (typeof window !== 'undefined' ? localStorage.getItem('bv_token') : null);
 
-        if (target) {
-          setActiveCourse(target);
-          // Set initial lesson
-          const firstChapter = target.chapters?.[0];
-          if (firstChapter?.lessons?.[0]) {
-            setCurrentPlayingLesson({
-              chapterIdx: 0,
-              lessonIdx: 0,
-              lesson: firstChapter.lessons[0],
-            });
+      try {
+        const headers: any = { 'Content-Type': 'application/json' };
+        if (tokenVal) headers['Authorization'] = `Bearer ${tokenVal}`;
+
+        const url = email
+          ? `/api/enrollments/my-learning?email=${encodeURIComponent(email)}`
+          : '/api/enrollments/my-learning';
+
+        const res = await fetch(url, { headers });
+        const data = await res.json();
+        if (data.success && Array.isArray(data.courses) && data.courses.length > 0) {
+          setCourses(data.courses);
+          if (courseIdParam) {
+            foundTarget = data.courses.find(
+              (c: EnrolledCourse) =>
+                c.id === courseIdParam ||
+                c.slug === courseIdParam ||
+                (c.id && courseIdParam && c.id.toLowerCase() === courseIdParam.toLowerCase()) ||
+                (c.slug && courseIdParam && c.slug.toLowerCase() === courseIdParam.toLowerCase())
+            ) || null;
+          } else {
+            foundTarget = data.courses[0];
           }
+        }
+      } catch (err) {
+        console.warn('Failed to load from enrollments:', err);
+      }
+
+      // 2. Direct Fallback if not found in enrollments (direct link, admin test, or id match)
+      if (!foundTarget && courseIdParam) {
+        // 2a. Try fetching course by ID or slug from /api/courses/${courseIdParam}
+        try {
+          const courseRes = await fetch(`/api/courses/${courseIdParam}`);
+          if (courseRes.ok) {
+            const courseData = await courseRes.json();
+            if (courseData.success && courseData.course) {
+              const c = courseData.course;
+              const chapters = Array.isArray(c.chapters) ? c.chapters : [];
+              let totalLsn = 0;
+              chapters.forEach((ch: any) => { totalLsn += (ch.lessons?.length || 0); });
+
+              foundTarget = {
+                id: c.id || c._id || courseIdParam,
+                title: c.title,
+                slug: c.slug || courseIdParam,
+                thumbnail: c.thumbnail,
+                type: 'course',
+                category: c.category || 'Courses',
+                instructor: typeof c.instructor === 'string' ? c.instructor : (c.instructor?.name || 'Binary Vidya Faculty'),
+                batchName: 'Active Batch',
+                chapters,
+                totalLessons: totalLsn || 10,
+                completedLessonsCount: 0,
+                progressPercentage: 0,
+                certificateUnlocked: false,
+              };
+            }
+          }
+        } catch (e) {
+          console.warn('Direct course fetch failed:', e);
+        }
+
+        // 2b. Try fetching training-internship if still not found
+        if (!foundTarget) {
+          try {
+            const tRes = await fetch('/api/training-internship');
+            if (tRes.ok) {
+              const tData = await tRes.json();
+              const progs = Array.isArray(tData.programs) ? tData.programs : [tData.program];
+              const match = progs.find((p: any) => p && (p.id === courseIdParam || p.slug === courseIdParam || p._id === courseIdParam)) || progs[0];
+              if (match) {
+                const chapters = Array.isArray(match.sections) && match.sections.length > 0
+                  ? match.sections.map((sec: any, sIdx: number) => ({
+                      id: `sec-${sIdx}`,
+                      title: sec.title || `Section ${sIdx + 1}: ${sec.tagline || 'Industrial Training'}`,
+                      lessons: Array.isArray(sec.modules) && sec.modules.length > 0
+                        ? sec.modules.map((m: any, mIdx: number) => ({
+                            id: `mod-${sIdx}-${mIdx}`,
+                            title: m.title || `Module ${m.moduleNumber || mIdx + 1}`,
+                            videoUrl: m.videoUrl || '',
+                            duration: m.duration || '2 Hours',
+                            thumbnail: match.thumbnail || '',
+                          }))
+                        : [
+                            {
+                              id: `mod-${sIdx}-default`,
+                              title: `${sec.title || 'Curriculum Section'} - Lecture`,
+                              videoUrl: '',
+                              duration: '2 Hours',
+                              thumbnail: match.thumbnail || '',
+                            }
+                          ],
+                    }))
+                  : [];
+
+                let totalLsn = 0;
+                chapters.forEach((ch: any) => { totalLsn += ch.lessons.length; });
+
+                foundTarget = {
+                  id: match.id || courseIdParam,
+                  title: match.title || 'Frontend Developer Training & Internship',
+                  slug: match.slug || 'frontend-developer-training-internship',
+                  thumbnail: match.thumbnail,
+                  type: 'internship',
+                  category: 'Training & Internship',
+                  instructor: 'Binary Vidya Technical Mentors',
+                  batchName: 'Weekend Industrial Cohort 2026',
+                  chapters,
+                  totalLessons: totalLsn || 12,
+                  completedLessonsCount: 0,
+                  progressPercentage: 0,
+                  certificateUnlocked: false,
+                };
+              }
+            }
+          } catch (e) {
+            console.warn('Training internship fallback failed:', e);
+          }
+        }
+      }
+
+      if (foundTarget) {
+        setActiveCourse(foundTarget);
+
+        // Select initial playing lesson
+        const firstCh = foundTarget.chapters?.find((ch: any) => ch.lessons && ch.lessons.length > 0) || foundTarget.chapters?.[0];
+        if (firstCh?.lessons?.[0]) {
+          const chIdx = Math.max(0, foundTarget.chapters?.indexOf(firstCh) ?? 0);
+          setCurrentPlayingLesson({
+            chapterIdx: chIdx,
+            lessonIdx: 0,
+            lesson: firstCh.lessons[0],
+          });
         }
       }
     } catch (err) {
@@ -145,8 +260,8 @@ function WatchContent() {
   };
 
   useEffect(() => {
-    if (!authLoading && token) {
-      fetchEnrolledCourses();
+    if (!authLoading) {
+      loadCourseData();
       fetchLiveSessions();
 
       const timer = setInterval(() => {
@@ -154,7 +269,7 @@ function WatchContent() {
       }, 6000);
       return () => clearInterval(timer);
     }
-  }, [token, authLoading, courseIdParam]);
+  }, [authLoading, user, token, courseIdParam]);
 
   // Load completed lesson keys from localStorage
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { Enrollment, Order, Course, TrainingInternship, Certificate } from '../../../../lib/models';
 
@@ -311,18 +312,29 @@ async function queryMongoDirectly(email: string) {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const email = searchParams.get('email');
+  let email = searchParams.get('email');
+  const authHeader = req.headers.get('authorization');
+
+  if (!email && authHeader && authHeader.startsWith('Bearer ')) {
+    try {
+      const tokenStr = authHeader.split(' ')[1];
+      const decoded: any = jwt.decode(tokenStr);
+      if (decoded?.email) {
+        email = decoded.email;
+      }
+    } catch (e) {}
+  }
 
   try {
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-    const authHeader = req.headers.get('authorization');
     const headers: any = { 'Content-Type': 'application/json' };
     if (authHeader) headers['authorization'] = authHeader;
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-    const res = await fetch(`${backendUrl}/api/enrollments/my-learning?${searchParams.toString()}`, {
+    const queryStr = email ? `email=${encodeURIComponent(email)}` : searchParams.toString();
+    const res = await fetch(`${backendUrl}/api/enrollments/my-learning?${queryStr}`, {
       headers,
       cache: 'no-store',
       signal: controller.signal,
