@@ -18,6 +18,7 @@ import {
   Phone,
   Link as LinkIcon,
   ChevronDown,
+  ChevronUp,
   RefreshCw,
   Calendar,
   GraduationCap,
@@ -36,7 +37,10 @@ import {
   UserPlus,
   Edit3,
   Trash2,
+  LayoutGrid,
+  List,
 } from 'lucide-react';
+import styles from './leads.module.css';
 
 type LeadStatus = 'new' | 'contacted' | 'interested' | 'follow_up' | 'converted' | 'not_interested' | 'no_answer' | 'invalid';
 
@@ -171,6 +175,16 @@ export default function LeadsPage() {
   const [sendLinkLead, setSendLinkLead] = useState<Lead | null>(null);
   const [followUpModalLead, setFollowUpModalLead] = useState<Lead | null>(null);
   const [drawerLeadId, setDrawerLeadId] = useState<string | null>(null);
+
+  // View Switcher & Mobile Filters State
+  const [viewMode, setViewMode] = useState<'cards' | 'table'>('table');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setViewMode('cards');
+    }
+  }, []);
 
   useEffect(() => {
     if (!loading && !crmUser) router.replace('/sales/login');
@@ -562,22 +576,13 @@ export default function LeadsPage() {
   const isSuperAdmin = crmUser.role === 'super_admin' || crmUser.email === 'aryar0779@gmail.com';
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#f1f6fe', fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif" }}>
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{ flex: 1, padding: '28px 32px', overflow: 'auto', minWidth: 0 }}>
+      <main className={styles.mainContent}>
         {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            marginBottom: '20px',
-            flexWrap: 'wrap',
-            gap: '14px',
-          }}
-        >
-          <div>
+        <div className={styles.headerRow}>
+          <div className={styles.headerTitleBox}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                 Leads Calling Queue
@@ -605,7 +610,33 @@ export default function LeadsPage() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className={styles.headerActions}>
+            {/* View Mode Toggle: Cards vs Table */}
+            <div className={styles.viewSwitcher}>
+              <button
+                type="button"
+                onClick={() => setViewMode('cards')}
+                className={`${styles.viewSwitcherBtn} ${
+                  viewMode === 'cards' ? styles.viewSwitcherBtnActive : ''
+                }`}
+                title="Mobile Cards View"
+              >
+                <LayoutGrid size={13} />
+                <span>Cards</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                className={`${styles.viewSwitcherBtn} ${
+                  viewMode === 'table' ? styles.viewSwitcherBtnActive : ''
+                }`}
+                title="Classic Table View"
+              >
+                <List size={13} />
+                <span>Table</span>
+              </button>
+            </div>
+
             {/* Callbacks Due Today Quick Filter Tab */}
             <CallbacksBadgeTab
               count={callbacksCount}
@@ -620,12 +651,12 @@ export default function LeadsPage() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '9px 14px',
+                  padding: '8px 12px',
                   background: '#fef2f2',
                   border: '1px solid #fecaca',
-                  borderRadius: '10px',
+                  borderRadius: '9px',
                   color: '#dc2626',
-                  fontSize: '13px',
+                  fontSize: '12.5px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
@@ -639,20 +670,7 @@ export default function LeadsPage() {
             <button
               onClick={loadLeads}
               disabled={fetching}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '9px 16px',
-                background: '#ffffff',
-                border: '1px solid #bfdbfe',
-                borderRadius: '10px',
-                color: '#2563eb',
-                fontSize: '13px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 2px 6px rgba(37, 99, 235, 0.06)',
-              }}
+              className={styles.refreshBtn}
             >
               <RefreshCw size={14} style={{ animation: fetching ? 'spin 1s linear infinite' : 'none' }} />
               Refresh
@@ -660,20 +678,7 @@ export default function LeadsPage() {
 
             <button
               onClick={handleOpenCreateModal}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '9px 18px',
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                border: 'none',
-                borderRadius: '10px',
-                color: '#ffffff',
-                fontSize: '13px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
-              }}
+              className={styles.addLeadBtn}
             >
               <UserPlus size={15} />
               + Add Lead
@@ -681,44 +686,44 @@ export default function LeadsPage() {
           </div>
         </div>
 
-        {/* Filter Toolbar Card */}
-        <div
-          style={{
-            background: '#ffffff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            padding: '18px 20px',
-            marginBottom: '20px',
-            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-            <Filter size={15} color="#2563eb" />
-            <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>Filter Leads</span>
-            {hasActiveFilters && (
-              <span
-                style={{
-                  background: '#eff6ff',
-                  color: '#2563eb',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  padding: '2px 8px',
-                  borderRadius: '99px',
-                }}
-              >
-                {activeFiltersCount} applied
+        {/* Filter Toolbar Card with Mobile Collapse */}
+        <div className={styles.filterCard}>
+          <div
+            className={styles.filterToggleBar}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Filter size={15} color="#2563eb" />
+              <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>Filter Leads</span>
+              {hasActiveFilters && (
+                <span
+                  style={{
+                    background: '#eff6ff',
+                    color: '#2563eb',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    padding: '2px 8px',
+                    borderRadius: '99px',
+                  }}
+                >
+                  {activeFiltersCount} applied
+                </span>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#64748b' }}>
+                {filtersOpen ? 'Hide' : 'Expand'}
               </span>
-            )}
+              {filtersOpen ? <ChevronUp size={14} color="#64748b" /> : <ChevronDown size={14} color="#64748b" />}
+            </div>
           </div>
 
           {/* Filter Controls Grid */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '12px',
-              alignItems: 'center',
-            }}
+            className={`${styles.filterControlsGrid} ${
+              !filtersOpen ? styles.filterControlsGridCollapsed : ''
+            }`}
           >
             {/* Search Input */}
             <div style={{ position: 'relative' }}>
@@ -1160,255 +1165,97 @@ export default function LeadsPage() {
               )}
             </div>
           )}
-        </div>
-
-        {/* Table Container */}
-        <div
-          style={{
-            background: '#fff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 2px 12px rgba(15, 23, 42, 0.05)',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Table Header */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
-              padding: '14px 18px',
-              background: '#f8fafc',
-              borderBottom: '1px solid #e2e8f0',
-              gap: '12px',
-              alignItems: 'center',
-            }}
-          >
-            {/* Checkbox All */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <input
-                type="checkbox"
-                checked={leads.length > 0 && selectedIds.length === leads.length}
-                onChange={handleToggleSelectAll}
-                style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
-              />
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Student &amp; Temperature
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              College &amp; Year
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Target Course
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Date &amp; Follow-up
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Status &amp; Updated By
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Counselor Assignment
-            </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
-              Actions
-            </div>
+        </div>        {/* Leads Content: Loading / Empty / Cards View / Table View */}
+        {fetching ? (
+          <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b', fontSize: '13px', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#2563eb' }} />
+            Updating leads queue...
           </div>
-
-          {/* Table Body */}
-          {fetching ? (
-            <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
-              <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#2563eb' }} />
-              Updating leads list...
+        ) : leads.length === 0 ? (
+          <div style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+            <div
+              style={{
+                width: '48px',
+                height: '48px',
+                borderRadius: '50%',
+                background: '#eff6ff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 12px',
+              }}
+            >
+              <Search size={22} color="#2563eb" />
             </div>
-          ) : leads.length === 0 ? (
-            <div style={{ padding: '60px 20px', textAlign: 'center' }}>
-              <div
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>No leads found</h3>
+            <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+              {hasActiveFilters
+                ? 'No leads match your current combination of filters. Try changing or resetting the filters.'
+                : 'There are currently no leads in the database.'}
+            </p>
+            {hasActiveFilters && (
+              <button
+                onClick={handleResetFilters}
                 style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  background: '#eff6ff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 12px',
+                  padding: '8px 16px',
+                  background: '#2563eb',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
                 }}
               >
-                <Search size={22} color="#2563eb" />
-              </div>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>No leads found</h3>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
-                {hasActiveFilters
-                  ? 'No leads match your current combination of filters. Try changing or resetting the filters.'
-                  : 'There are currently no leads in the database.'}
-              </p>
-              {hasActiveFilters && (
-                <button
-                  onClick={handleResetFilters}
-                  style={{
-                    padding: '8px 16px',
-                    background: '#2563eb',
-                    color: '#fff',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Reset All Filters
-                </button>
-              )}
-            </div>
-          ) : (
-            leads.map((lead, idx) => {
+                Reset All Filters
+              </button>
+            )}
+          </div>
+        ) : viewMode === 'cards' ? (
+          /* MOBILE CALLING CARDS VIEW */
+          <div className={styles.mobileCardsList}>
+            {leads.map((lead) => {
               const updaterName =
                 lead.statusUpdatedByName ||
                 lead.callNotes?.[lead.callNotes.length - 1]?.agentName ||
                 (lead.source === 'public_form' ? 'Online Form' : '');
-
               const isSelected = selectedIds.includes(lead._id);
 
               return (
                 <div
                   key={lead._id}
+                  className={`${styles.leadCard} ${isSelected ? styles.leadCardSelected : ''}`}
                   onClick={() => setDrawerLeadId(lead._id)}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
-                    padding: '14px 18px',
-                    borderBottom: idx < leads.length - 1 ? '1px solid #f1f5f9' : 'none',
-                    alignItems: 'center',
-                    gap: '12px',
-                    background: isSelected ? '#eff6ff' : '#ffffff',
-                    cursor: 'pointer',
-                    transition: 'background 0.15s ease',
-                  }}
                 >
-                  {/* Row Checkbox */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={(e) => e.stopPropagation()}>
-                    <input
-                      type="checkbox"
-                      checked={isSelected}
-                      onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
-                      style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
-                    />
-                  </div>
-
-                  {/* 1. Student Name & Contact + Temperature */}
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', lineHeight: 1.3 }}>{lead.name}</span>
-                      <TemperatureBadge createdAt={lead.createdAt} />
-                    </div>
-                    <div style={{ marginTop: '2px' }}>
-                      <a
-                        href={`tel:${lead.phone}`}
-                        onClick={(e) => e.stopPropagation()}
-                        style={{
-                          fontSize: '12px',
-                          color: '#2563eb',
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                        }}
-                      >
-                        {lead.phone}
-                      </a>
-                    </div>
-                    {lead.email && (
-                      <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {lead.email}
+                  {/* Card Header: Checkbox + Name + Temp + Status */}
+                  <div className={styles.leadCardHeader}>
+                    <div className={styles.leadCardHeaderLeft}>
+                      <div onClick={(e) => e.stopPropagation()} style={{ paddingTop: '2px' }}>
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
+                          style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#2563eb' }}
+                        />
                       </div>
-                    )}
-                    <div style={{ marginTop: '3px' }}>
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 600,
-                          background: '#f1f5f9',
-                          color: '#475569',
-                          padding: '1px 6px',
-                          borderRadius: '4px',
-                          textTransform: 'capitalize',
-                        }}
-                      >
-                        {lead.source?.replace('_', ' ') || 'Website'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* 2. College & Year */}
-                  <div>
-                    <div
-                      style={{
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        color: '#1e293b',
-                        lineHeight: 1.3,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                      }}
-                    >
-                      <School size={12} color="#64748b" style={{ flexShrink: 0 }} />
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {lead.collegeName || '—'}
-                      </span>
-                    </div>
-                    {lead.year && (
-                      <div style={{ fontSize: '11px', color: '#475569', marginTop: '2px', fontWeight: 500 }}>
-                        {lead.year}
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                          <span className={styles.leadCardStudentName}>{lead.name}</span>
+                          <TemperatureBadge createdAt={lead.createdAt} />
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', flexWrap: 'wrap' }}>
+                          <span className={styles.leadCardSourceBadge}>
+                            {lead.source?.replace('_', ' ') || 'Website'}
+                          </span>
+                          {lead.email && (
+                            <span style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
+                              · {lead.email}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    )}
-                    {lead.branch && (
-                      <div style={{ fontSize: '10px', color: '#64748b', marginTop: '1px' }}>
-                        Branch: {lead.branch}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 3. Course */}
-                  <div>
-                    <div
-                      style={{
-                        fontSize: '12px',
-                        color: '#0f172a',
-                        fontWeight: 600,
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {lead.course || '—'}
                     </div>
-                  </div>
 
-                  {/* 4. Date & Follow-up */}
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#334155', fontWeight: 600 }}>
-                      {formatDate(lead.createdAt)}
-                    </div>
-                    {lead.followUpAt && (
-                      <div
-                        style={{
-                          marginTop: '3px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px',
-                          fontSize: '10px',
-                          color: '#b45309',
-                          fontWeight: 700,
-                        }}
-                        title={`Follow-up callback: ${formatDate(lead.followUpAt)}`}
-                      >
-                        <Clock size={11} color="#d97706" />
-                        <span>Callback: {formatDate(lead.followUpAt)}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 5. Status & Updater */}
-                  <div>
                     <span
                       style={{
                         display: 'inline-block',
@@ -1418,160 +1265,497 @@ export default function LeadsPage() {
                         borderRadius: '99px',
                         background: `${STATUS_COLORS[lead.status] || '#64748b'}18`,
                         color: STATUS_COLORS[lead.status] || '#64748b',
-                        border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}30`,
+                        border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}35`,
                         whiteSpace: 'nowrap',
+                        flexShrink: 0,
                       }}
                     >
                       {STATUS_LABELS[lead.status] || lead.status}
                     </span>
+                  </div>
 
-                    {/* Updater Name */}
-                    {updaterName && (
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px',
-                          marginTop: '4px',
-                          fontSize: '11px',
-                          color: '#475569',
-                          fontWeight: 500,
-                          lineHeight: 1.2,
-                        }}
-                        title={`Status updated by ${updaterName}`}
-                      >
-                        <User size={10} color="#64748b" style={{ flexShrink: 0 }} />
+                  {/* 1-Tap Quick Action Row: Call Now, WhatsApp, Log Call */}
+                  <div className={styles.leadCardActionRow} onClick={(e) => e.stopPropagation()}>
+                    <a
+                      href={`tel:${lead.phone}`}
+                      className={styles.leadCardCallBtn}
+                      title="Direct Phone Call"
+                    >
+                      <Phone size={13} />
+                      <span>Call {lead.phone}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleWhatsAppClick(lead, e)}
+                      className={styles.leadCardWhatsAppBtn}
+                      title="1-Click WhatsApp"
+                    >
+                      <MessageCircle size={13} />
+                      <span>WhatsApp</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setDispositionLead(lead)}
+                      className={styles.leadCardLogCallBtn}
+                      title="Log Outcome"
+                    >
+                      <span>Log Call</span>
+                    </button>
+                  </div>
+
+                  {/* Academic & Target Info Box */}
+                  <div className={styles.leadCardDetailsBox}>
+                    {lead.course && (
+                      <div className={styles.leadCardDetailItem}>
+                        <BookOpen size={13} color="#2563eb" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          <strong style={{ color: '#0f172a', fontWeight: 600 }}>{updaterName}</strong>
+                          Course: <strong style={{ color: '#0f172a' }}>{lead.course}</strong>
                         </span>
                       </div>
                     )}
+
+                    {lead.collegeName && (
+                      <div className={styles.leadCardDetailItem}>
+                        <School size={13} color="#64748b" style={{ flexShrink: 0 }} />
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {lead.collegeName} {lead.year ? `(${lead.year})` : ''} {lead.branch ? `· ${lead.branch}` : ''}
+                        </span>
+                      </div>
+                    )}
+
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                      <div className={styles.leadCardDetailItem}>
+                        <Calendar size={12} color="#94a3b8" style={{ flexShrink: 0 }} />
+                        <span style={{ fontSize: '11px', color: '#64748b' }}>Added: {formatDate(lead.createdAt)}</span>
+                      </div>
+
+                      {lead.followUpAt && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#b45309', fontWeight: 700 }}>
+                          <Clock size={12} color="#d97706" style={{ flexShrink: 0 }} />
+                          <span>Callback: {formatDate(lead.followUpAt)}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* 6. Claim / Reassign Counselor Cell */}
-                  <div onClick={(e) => e.stopPropagation()}>
-                    <ClaimOrReassignCell
-                      leadId={lead._id}
-                      assignedTo={lead.assignedTo}
-                      assignedAgentName={lead.assignedAgentName}
-                      currentUserId={crmUser.id}
-                      isSuperAdmin={isSuperAdmin}
-                      availableAgents={availableAgents}
-                      onClaim={handleClaim}
-                      onReassign={handleReassign}
-                    />
-                  </div>
+                  {/* Footer: Assignment & More Actions */}
+                  <div className={styles.leadCardFooter} onClick={(e) => e.stopPropagation()}>
+                    <div style={{ flex: 1, minWidth: '150px' }}>
+                      <ClaimOrReassignCell
+                        leadId={lead._id}
+                        assignedTo={lead.assignedTo}
+                        assignedAgentName={lead.assignedAgentName}
+                        currentUserId={crmUser.id}
+                        isSuperAdmin={isSuperAdmin}
+                        availableAgents={availableAgents}
+                        onClaim={handleClaim}
+                        onReassign={handleReassign}
+                      />
+                    </div>
 
-                  {/* 7. Actions */}
-                  <div
-                    style={{ display: 'flex', gap: '5px', justifyContent: 'flex-end', alignItems: 'center' }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {/* Call & Disposition */}
-                    <button
-                      title="Log Call Outcome"
-                      onClick={() => setDispositionLead(lead)}
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '7px',
-                        border: '1px solid #bfdbfe',
-                        background: '#eff6ff',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      <Phone size={13} color="#2563eb" />
-                    </button>
+                    <div className={styles.leadCardActionsMini}>
+                      <button
+                        type="button"
+                        title="View Timeline / Activity"
+                        onClick={() => setDrawerLeadId(lead._id)}
+                        className={styles.iconActionBtn}
+                      >
+                        <Eye size={13} color="#2563eb" />
+                      </button>
 
-                    {/* WhatsApp 1-Click */}
-                    <button
-                      title="1-Click WhatsApp Chat"
-                      onClick={(e) => handleWhatsAppClick(lead, e)}
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '7px',
-                        border: '1px solid #bbf7d0',
-                        background: '#f0fdf4',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      <MessageCircle size={13} color="#16a34a" />
-                    </button>
+                      <button
+                        type="button"
+                        title="Send Payment Link"
+                        onClick={() => setSendLinkLead(lead)}
+                        className={styles.iconActionBtn}
+                      >
+                        <LinkIcon size={13} color="#475569" />
+                      </button>
 
-                    {/* Send Payment Link */}
-                    <button
-                      title="Send Payment Link"
-                      onClick={() => setSendLinkLead(lead)}
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '7px',
-                        border: '1px solid #e2e8f0',
-                        background: '#f8fafc',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      <LinkIcon size={13} color="#475569" />
-                    </button>
+                      <button
+                        type="button"
+                        title="Edit Lead"
+                        onClick={(e) => handleOpenEditModal(lead, e)}
+                        className={styles.iconActionBtn}
+                      >
+                        <Edit3 size={13} color="#2563eb" />
+                      </button>
 
-                    {/* Edit Lead */}
-                    <button
-                      title="Edit Lead"
-                      onClick={(e) => handleOpenEditModal(lead, e)}
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '7px',
-                        border: '1px solid #cbd5e1',
-                        background: '#ffffff',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      <Edit3 size={13} color="#2563eb" />
-                    </button>
-
-                    {/* Delete Lead */}
-                    <button
-                      title="Delete Lead"
-                      onClick={(e) => handleDeleteLead(lead._id, lead.name, e)}
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '7px',
-                        border: '1px solid #fecaca',
-                        background: '#fef2f2',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      <Trash2 size={13} color="#dc2626" />
-                    </button>
+                      <button
+                        type="button"
+                        title="Delete Lead"
+                        onClick={(e) => handleDeleteLead(lead._id, lead.name, e)}
+                        className={styles.iconActionBtnDanger}
+                      >
+                        <Trash2 size={13} color="#dc2626" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
-            })
-          )}
-        </div>
+            })}
+          </div>
+        ) : (
+          /* CLASSIC TABLE VIEW (WITH SMOOTH HORIZONTAL SCROLL) */
+          <div className={styles.desktopTableWrapper}>
+            <div className={styles.desktopTableMin}>
+              {/* Table Header */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
+                  padding: '14px 18px',
+                  background: '#f8fafc',
+                  borderBottom: '1px solid #e2e8f0',
+                  gap: '12px',
+                  alignItems: 'center',
+                }}
+              >
+                {/* Checkbox All */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <input
+                    type="checkbox"
+                    checked={leads.length > 0 && selectedIds.length === leads.length}
+                    onChange={handleToggleSelectAll}
+                    style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
+                  />
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Student &amp; Temperature
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  College &amp; Year
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Target Course
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Date &amp; Follow-up
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Status &amp; Updated By
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Counselor Assignment
+                </div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
+                  Actions
+                </div>
+              </div>
+
+              {/* Table Rows */}
+              {leads.map((lead, idx) => {
+                const updaterName =
+                  lead.statusUpdatedByName ||
+                  lead.callNotes?.[lead.callNotes.length - 1]?.agentName ||
+                  (lead.source === 'public_form' ? 'Online Form' : '');
+
+                const isSelected = selectedIds.includes(lead._id);
+
+                return (
+                  <div
+                    key={lead._id}
+                    onClick={() => setDrawerLeadId(lead._id)}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
+                      padding: '14px 18px',
+                      borderBottom: idx < leads.length - 1 ? '1px solid #f1f5f9' : 'none',
+                      alignItems: 'center',
+                      gap: '12px',
+                      background: isSelected ? '#eff6ff' : '#ffffff',
+                      cursor: 'pointer',
+                      transition: 'background 0.15s ease',
+                    }}
+                  >
+                    {/* Row Checkbox */}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
+                        style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
+                      />
+                    </div>
+
+                    {/* 1. Student Name & Contact + Temperature */}
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', lineHeight: 1.3 }}>{lead.name}</span>
+                        <TemperatureBadge createdAt={lead.createdAt} />
+                      </div>
+                      <div style={{ marginTop: '2px' }}>
+                        <a
+                          href={`tel:${lead.phone}`}
+                          onClick={(e) => e.stopPropagation()}
+                          style={{
+                            fontSize: '12px',
+                            color: '#2563eb',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          {lead.phone}
+                        </a>
+                      </div>
+                      {lead.email && (
+                        <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {lead.email}
+                        </div>
+                      )}
+                      <div style={{ marginTop: '3px' }}>
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            background: '#f1f5f9',
+                            color: '#475569',
+                            padding: '1px 6px',
+                            borderRadius: '4px',
+                            textTransform: 'capitalize',
+                          }}
+                        >
+                          {lead.source?.replace('_', ' ') || 'Website'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 2. College & Year */}
+                    <div>
+                      <div
+                        style={{
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          color: '#1e293b',
+                          lineHeight: 1.3,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                        }}
+                      >
+                        <School size={12} color="#64748b" style={{ flexShrink: 0 }} />
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {lead.collegeName || '—'}
+                        </span>
+                      </div>
+                      {lead.year && (
+                        <div style={{ fontSize: '11px', color: '#475569', marginTop: '2px', fontWeight: 500 }}>
+                          {lead.year}
+                        </div>
+                      )}
+                      {lead.branch && (
+                        <div style={{ fontSize: '10px', color: '#64748b', marginTop: '1px' }}>
+                          Branch: {lead.branch}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 3. Course */}
+                    <div>
+                      <div
+                        style={{
+                          fontSize: '12px',
+                          color: '#0f172a',
+                          fontWeight: 600,
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {lead.course || '—'}
+                      </div>
+                    </div>
+
+                    {/* 4. Date & Follow-up */}
+                    <div>
+                      <div style={{ fontSize: '11px', color: '#334155', fontWeight: 600 }}>
+                        {formatDate(lead.createdAt)}
+                      </div>
+                      {lead.followUpAt && (
+                        <div
+                          style={{
+                            marginTop: '3px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                            fontSize: '10px',
+                            color: '#b45309',
+                            fontWeight: 700,
+                          }}
+                          title={`Follow-up callback: ${formatDate(lead.followUpAt)}`}
+                        >
+                          <Clock size={11} color="#d97706" />
+                          <span>Callback: {formatDate(lead.followUpAt)}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 5. Status & Updater */}
+                    <div>
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          padding: '3px 8px',
+                          borderRadius: '99px',
+                          background: `${STATUS_COLORS[lead.status] || '#64748b'}18`,
+                          color: STATUS_COLORS[lead.status] || '#64748b',
+                          border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}30`,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {STATUS_LABELS[lead.status] || lead.status}
+                      </span>
+
+                      {/* Updater Name */}
+                      {updaterName && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                            marginTop: '4px',
+                            fontSize: '11px',
+                            color: '#475569',
+                            fontWeight: 500,
+                            lineHeight: 1.2,
+                          }}
+                          title={`Status updated by ${updaterName}`}
+                        >
+                          <User size={10} color="#64748b" style={{ flexShrink: 0 }} />
+                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <strong style={{ color: '#0f172a', fontWeight: 600 }}>{updaterName}</strong>
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 6. Claim / Reassign Counselor Cell */}
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <ClaimOrReassignCell
+                        leadId={lead._id}
+                        assignedTo={lead.assignedTo}
+                        assignedAgentName={lead.assignedAgentName}
+                        currentUserId={crmUser.id}
+                        isSuperAdmin={isSuperAdmin}
+                        availableAgents={availableAgents}
+                        onClaim={handleClaim}
+                        onReassign={handleReassign}
+                      />
+                    </div>
+
+                    {/* 7. Actions */}
+                    <div
+                      style={{ display: 'flex', gap: '5px', justifyContent: 'flex-end', alignItems: 'center' }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {/* Call & Disposition */}
+                      <button
+                        title="Log Call Outcome"
+                        onClick={() => setDispositionLead(lead)}
+                        style={{
+                          width: '30px',
+                          height: '30px',
+                          borderRadius: '7px',
+                          border: '1px solid #bfdbfe',
+                          background: '#eff6ff',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <Phone size={13} color="#2563eb" />
+                      </button>
+
+                      {/* WhatsApp 1-Click */}
+                      <button
+                        title="1-Click WhatsApp Chat"
+                        onClick={(e) => handleWhatsAppClick(lead, e)}
+                        style={{
+                          width: '30px',
+                          height: '30px',
+                          borderRadius: '7px',
+                          border: '1px solid #bbf7d0',
+                          background: '#f0fdf4',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <MessageCircle size={13} color="#16a34a" />
+                      </button>
+
+                      {/* Send Payment Link */}
+                      <button
+                        title="Send Payment Link"
+                        onClick={() => setSendLinkLead(lead)}
+                        style={{
+                          width: '30px',
+                          height: '30px',
+                          borderRadius: '7px',
+                          border: '1px solid #e2e8f0',
+                          background: '#f8fafc',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <LinkIcon size={13} color="#475569" />
+                      </button>
+
+                      {/* Edit Lead */}
+                      <button
+                        title="Edit Lead"
+                        onClick={(e) => handleOpenEditModal(lead, e)}
+                        style={{
+                          width: '30px',
+                          height: '30px',
+                          borderRadius: '7px',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <Edit3 size={13} color="#2563eb" />
+                      </button>
+
+                      {/* Delete Lead */}
+                      <button
+                        title="Delete Lead"
+                        onClick={(e) => handleDeleteLead(lead._id, lead.name, e)}
+                        style={{
+                          width: '30px',
+                          height: '30px',
+                          borderRadius: '7px',
+                          border: '1px solid #fecaca',
+                          background: '#fef2f2',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <Trash2 size={13} color="#dc2626" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </main>
 
       {/* Bulk Action Bar (Fixed at bottom on multi-selection) */}

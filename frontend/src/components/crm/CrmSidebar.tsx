@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCrm } from '../../context/CrmContext';
+import styles from './CrmSidebar.module.css';
 import {
   LayoutDashboard,
   Phone,
@@ -18,6 +19,8 @@ import {
   ExternalLink,
   Trophy,
   Sparkles,
+  Menu,
+  X,
 } from 'lucide-react';
 
 interface NavItem {
@@ -50,6 +53,12 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   const pathname = usePathname();
   const router = useRouter();
   const { crmUser, logout } = useCrm();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close mobile drawer on route navigation
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname.startsWith(href);
@@ -63,178 +72,164 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
     (item) => !item.adminOnly || crmUser?.role === 'super_admin'
   );
 
-  return (
-    <aside style={{
-      width: '240px',
-      minHeight: '100vh',
-      background: '#ffffff',
-      borderRight: '1px solid #e2e8f0',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '0',
-      flexShrink: 0,
-      fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif",
-      boxShadow: '1px 0 10px rgba(37, 99, 235, 0.03)',
-    }}>
-      {/* Brand Header with Both Logos */}
-      <div style={{
-        padding: '20px 16px 16px',
-        borderBottom: '1px solid #f1f5f9',
-      }}>
-        <Link
-          href="/sales"
-          style={{ textDecoration: 'none', display: 'block' }}
-        >
-          {/* Logo Row: 3D Icon + Wordmark aligned on one line */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-          }}>
-            {/* Logo 1: 3D Icon */}
-            <div style={{
-              width: '36px',
-              height: '36px',
-              position: 'relative',
-              flexShrink: 0,
-              filter: 'drop-shadow(0 2px 5px rgba(37, 99, 235, 0.2))',
-            }}>
-              <Image
-                src="/images/binary-vidya-icon.png"
-                alt="Binary Vidya Icon"
-                width={36}
-                height={36}
-                style={{ width: '36px', height: '36px', objectFit: 'contain' }}
-                priority
-              />
-            </div>
+  const renderSidebarBody = (isDrawer = false) => (
+    <>
+      {/* Brand Header */}
+      <div style={{ padding: '18px 16px 14px', borderBottom: '1px solid #f1f5f9' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Link
+            href="/sales"
+            onClick={() => {
+              if (isDrawer) setMobileOpen(false);
+              if (onClose) onClose();
+            }}
+            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '9px' }}
+          >
+            <Image
+              src="/images/binary-vidya-icon.png"
+              alt="Binary Vidya Icon"
+              width={34}
+              height={34}
+              style={{ width: '34px', height: '34px', objectFit: 'contain' }}
+              priority
+            />
+            <Image
+              src="/images/binary-vidya-wordmark.png"
+              alt="Binary Vidya"
+              width={120}
+              height={24}
+              style={{ height: '20px', width: 'auto', objectFit: 'contain' }}
+              priority
+            />
+          </Link>
 
-            {/* Logo 2: Wordmark */}
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
-              <Image
-                src="/images/binary-vidya-wordmark.png"
-                alt="Binary Vidya"
-                width={130}
-                height={26}
-                style={{ height: '22px', width: 'auto', objectFit: 'contain', display: 'block' }}
-                priority
-              />
-            </div>
-          </div>
+          {isDrawer && (
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close menu"
+              style={{
+                background: '#f1f5f9',
+                border: 'none',
+                borderRadius: '8px',
+                width: '32px',
+                height: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                color: '#64748b',
+              }}
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
 
-          {/* CRM Status Tag */}
-          <div style={{
+        {/* CRM Status Tag */}
+        <div
+          style={{
             marginTop: '10px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             background: '#eff6ff',
             border: '1px solid #bfdbfe',
-            padding: '4px 8px',
+            padding: '3px 8px',
             borderRadius: '6px',
-          }}>
-            <span style={{
-              fontSize: '10px',
-              fontWeight: 800,
-              color: '#1d4ed8',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-            }}>
-              CRM Portal
-            </span>
-            <span style={{
-              fontSize: '9px',
-              fontWeight: 700,
-              color: '#059669',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-            }}>
-              <span style={{
-                width: '5px',
-                height: '5px',
-                borderRadius: '50%',
-                background: '#10b981',
-                display: 'inline-block',
-              }} />
-              Connected
-            </span>
-          </div>
-        </Link>
+          }}
+        >
+          <span style={{ fontSize: '10px', fontWeight: 800, color: '#1d4ed8', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            CRM Portal
+          </span>
+          <span style={{ fontSize: '9px', fontWeight: 700, color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
+            Connected
+          </span>
+        </div>
       </div>
 
-      {/* Agent info */}
+      {/* Agent Info */}
       {crmUser && (
         <div style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
-          <div style={{
-            background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
-            border: '1px solid #dbeafe',
-            borderRadius: '10px',
-            padding: '9px 11px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '9px',
-          }}>
-            <div style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '8px',
-              background: '#2563eb',
-              color: '#ffffff',
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
+              border: '1px solid #dbeafe',
+              borderRadius: '10px',
+              padding: '9px 11px',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
+              gap: '9px',
+            }}
+          >
+            <div
+              style={{
+                width: '30px',
+                height: '30px',
+                borderRadius: '8px',
+                background: '#2563eb',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
               {crmUser.role === 'super_admin' ? <ShieldCheck size={15} /> : <User size={15} />}
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{
-                fontSize: '12px',
-                fontWeight: 700,
-                color: '#0f172a',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}>
+              <div
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {crmUser.name}
               </div>
-              <div style={{
-                fontSize: '10.5px',
-                fontWeight: 700,
-                color: crmUser.role === 'super_admin'
-                  ? '#2563eb'
-                  : (crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM')
-                  ? '#7c3aed'
-                  : (crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation')
-                  ? '#059669'
-                  : '#2563eb',
-              }}>
-                {crmUser.role === 'super_admin' ? (
-                  'Super Admin'
-                ) : (
-                  (crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM')
-                    ? 'CSM (Senior Sales)'
-                    : (crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation')
-                    ? 'Lead Generation'
-                    : 'BDA'
-                )}
+              <div
+                style={{
+                  fontSize: '10.5px',
+                  fontWeight: 700,
+                  color:
+                    crmUser.role === 'super_admin'
+                      ? '#2563eb'
+                      : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
+                      ? '#7c3aed'
+                      : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
+                      ? '#059669'
+                      : '#2563eb',
+                }}
+              >
+                {crmUser.role === 'super_admin'
+                  ? 'Super Admin'
+                  : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
+                  ? 'CSM (Senior Sales)'
+                  : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
+                  ? 'Lead Generation'
+                  : 'BDA'}
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Navigation */}
-      <nav style={{ flex: 1, padding: '12px 10px' }}>
-        <div style={{
-          fontSize: '10px',
-          fontWeight: 700,
-          color: '#94a3b8',
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          padding: '0 8px 8px',
-        }}>
+      {/* Navigation Links */}
+      <nav style={{ flex: 1, padding: '12px 10px', overflowY: 'auto' }}>
+        <div
+          style={{
+            fontSize: '10px',
+            fontWeight: 700,
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            padding: '0 8px 8px',
+          }}
+        >
           Navigation
         </div>
         {filteredItems.map((item) => {
@@ -245,7 +240,10 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
               href={item.href}
               target={item.target}
               rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
-              onClick={onClose}
+              onClick={() => {
+                if (isDrawer) setMobileOpen(false);
+                if (onClose) onClose();
+              }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -267,17 +265,19 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 {item.label}
               </span>
               {item.badge && (
-                <span style={{
-                  fontSize: '9px',
-                  fontWeight: 700,
-                  padding: '1px 6px',
-                  borderRadius: '6px',
-                  background: '#eff6ff',
-                  color: '#2563eb',
-                  border: '1px solid #bfdbfe',
-                  letterSpacing: '0.02em',
-                  textTransform: 'uppercase',
-                }}>
+                <span
+                  style={{
+                    fontSize: '9px',
+                    fontWeight: 700,
+                    padding: '1px 6px',
+                    borderRadius: '6px',
+                    background: '#eff6ff',
+                    color: '#2563eb',
+                    border: '1px solid #bfdbfe',
+                    letterSpacing: '0.02em',
+                    textTransform: 'uppercase',
+                  }}
+                >
                   {item.badge}
                 </span>
               )}
@@ -294,6 +294,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       {/* Logout */}
       <div style={{ padding: '12px 14px', borderTop: '1px solid #f1f5f9' }}>
         <button
+          type="button"
           onClick={handleLogout}
           style={{
             width: '100%',
@@ -316,6 +317,133 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           Sign Out
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* 1. Desktop Persistent Sidebar */}
+      <aside className={styles.desktopSidebar}>
+        {renderSidebarBody(false)}
+      </aside>
+
+      {/* 2. Mobile Sticky Header (< 1024px) */}
+      <header className={styles.mobileTopBar}>
+        <Link href="/sales" className={styles.mobileTopBrand}>
+          <Image
+            src="/images/binary-vidya-icon.png"
+            alt="Binary Vidya"
+            width={30}
+            height={30}
+            style={{ width: '30px', height: '30px', objectFit: 'contain' }}
+            priority
+          />
+          <Image
+            src="/images/binary-vidya-wordmark.png"
+            alt="Binary Vidya"
+            width={105}
+            height={22}
+            style={{ height: '18px', width: 'auto', objectFit: 'contain' }}
+            priority
+          />
+        </Link>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {crmUser && (
+            <span
+              style={{
+                fontSize: '10.5px',
+                fontWeight: 700,
+                padding: '3px 8px',
+                borderRadius: '6px',
+                background: '#eff6ff',
+                color: '#2563eb',
+                border: '1px solid #bfdbfe',
+                maxWidth: '120px',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {crmUser.name.split(' ')[0]}
+            </span>
+          )}
+
+          <button
+            type="button"
+            className={styles.mobileMenuBtn}
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open CRM Menu"
+          >
+            <Menu size={18} />
+          </button>
+        </div>
+      </header>
+
+      {/* 3. Mobile Fixed Bottom Navigation Bar (< 1024px) */}
+      <nav className={styles.mobileBottomNav}>
+        <Link
+          href="/sales"
+          className={`${styles.mobileBottomNavItem} ${
+            isActive('/sales', true) ? styles.mobileBottomNavItemActive : ''
+          }`}
+        >
+          <LayoutDashboard size={18} />
+          <span>Dashboard</span>
+        </Link>
+
+        <Link
+          href="/sales/leads"
+          className={`${styles.mobileBottomNavItem} ${
+            isActive('/sales/leads') ? styles.mobileBottomNavItemActive : ''
+          }`}
+        >
+          <Phone size={18} />
+          <span>Calling</span>
+        </Link>
+
+        <Link
+          href="/sales/generate"
+          className={`${styles.mobileBottomNavItem} ${
+            isActive('/sales/generate') ? styles.mobileBottomNavItemActive : ''
+          }`}
+        >
+          <UserPlus size={18} />
+          <span>+ Lead</span>
+        </Link>
+
+        <Link
+          href="/sales/leaderboard"
+          className={`${styles.mobileBottomNavItem} ${
+            isActive('/sales/leaderboard') ? styles.mobileBottomNavItemActive : ''
+          }`}
+        >
+          <Trophy size={18} />
+          <span>Ranks</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className={`${styles.mobileBottomNavItem}`}
+        >
+          <Menu size={18} />
+          <span>Menu</span>
+        </button>
+      </nav>
+
+      {/* 4. Mobile Drawer Overlay (< 1024px) */}
+      {mobileOpen && (
+        <>
+          <div
+            className={styles.mobileDrawerOverlay}
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className={styles.mobileDrawerContent}>
+            {renderSidebarBody(true)}
+          </aside>
+        </>
+      )}
+    </>
   );
 };

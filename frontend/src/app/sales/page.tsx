@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCrm } from '../../context/CrmContext';
 import { CrmSidebar } from '../../components/crm/CrmSidebar';
 import { DispositionModal } from '../../components/crm/DispositionModal';
+import styles from './sales.module.css';
 import {
   TrendingUp,
   Phone,
@@ -97,18 +98,7 @@ function formatRelativeTime(dateStr: string): string {
 
 function StatCard({ icon, label, value, sub, color, badge }: any) {
   return (
-    <div
-      style={{
-        background: '#ffffff',
-        borderRadius: '16px',
-        padding: '22px 20px',
-        border: '1px solid #dbeafe',
-        boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-      }}
-    >
+    <div className={styles.statCard}>
       <div
         style={{
           position: 'absolute',
@@ -281,28 +271,12 @@ export default function SalesDashboardPage() {
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        minHeight: '100vh',
-        background: '#f1f6fe',
-        fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif",
-      }}
-    >
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{ flex: 1, padding: '28px 32px', overflow: 'auto', minWidth: 0 }}>
+      <main className={styles.mainContent}>
         {/* Header Bar */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            marginBottom: '24px',
-            flexWrap: 'wrap',
-            gap: '14px',
-          }}
-        >
+        <div className={styles.headerRow}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
@@ -395,7 +369,7 @@ export default function SalesDashboardPage() {
           </div>
 
           {/* Controls: Scope Switcher + Refresh + Calling Queue */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div className={styles.headerControls}>
             {/* Scope selector */}
             <div
               style={{
@@ -496,14 +470,7 @@ export default function SalesDashboardPage() {
         </div>
 
         {/* 4 Real-time Stat Cards */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '16px',
-            marginBottom: '26px',
-          }}
-        >
+        <div className={styles.statCardsGrid}>
           <StatCard
             icon={<Users />}
             label={scope === 'all' ? 'Total Organization Leads' : 'My Assigned Leads'}
@@ -537,23 +504,9 @@ export default function SalesDashboardPage() {
         </div>
 
         {/* 2-Column Split: Call Breakdown & Live Recent Activity */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-            gap: '20px',
-          }}
-        >
+        <div className={styles.twoColGrid}>
           {/* Status Breakdown */}
-          <div
-            style={{
-              background: '#ffffff',
-              borderRadius: '16px',
-              padding: '24px',
-              border: '1px solid #dbeafe',
-              boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
-            }}
-          >
+          <div className={styles.panelCard}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div
@@ -642,15 +595,7 @@ export default function SalesDashboardPage() {
           </div>
 
           {/* Live Recent Activity */}
-          <div
-            style={{
-              background: '#ffffff',
-              borderRadius: '16px',
-              padding: '24px',
-              border: '1px solid #dbeafe',
-              boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
-            }}
-          >
+          <div className={styles.panelCard}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div
