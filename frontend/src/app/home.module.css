@@ -2212,10 +2212,14 @@
    Placed at the end of the stylesheet to guarantee cascade precedence.
    ========================================================================== */
 
+/* Tablet & Medium Screens (<= 1024px) */
 @media (max-width: 1024px) {
   .heroContainer {
     grid-template-columns: 1fr !important;
     gap: 36px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   .heroLeft {
     text-align: center !important;
@@ -2231,29 +2235,61 @@
     gap: 12px !important;
     width: 100% !important;
   }
+  .heroRight {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+  }
   .curriculum3Cards {
     grid-template-columns: 1fr !important;
+    gap: 18px !important;
   }
   .credentials4Grid {
     grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
   }
   .whyGrid {
     grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
   }
   .testimonialsGrid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
   }
   .homeProgramsGrid {
     grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+  .coursesGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
   }
   .footerTopGrid {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
   }
   .footerBrandCol {
-    grid-column: span 2 !important;
+    grid-column: span 3 !important;
   }
 }
 
+/* Tablet Portrait & Clean Navigation Switch (<= 960px) */
+@media (max-width: 960px) {
+  .desktopOnly {
+    display: none !important;
+  }
+  .navLinks {
+    display: none !important;
+  }
+  .mobileMenuToggle {
+    display: flex !important;
+  }
+  .navWrapper {
+    padding: 10px 18px !important;
+  }
+}
+
+/* Mobile & Small Tablets (<= 768px) */
 @media (max-width: 768px) {
   /* Container & Global Safety */
   .container {
@@ -2264,15 +2300,6 @@
   }
 
   /* Navbar */
-  .desktopOnly {
-    display: none !important;
-  }
-  .navLinks {
-    display: none !important;
-  }
-  .mobileMenuToggle {
-    display: flex !important;
-  }
   .navWrapper {
     padding: 10px 14px !important;
     width: 100% !important;
@@ -2284,6 +2311,20 @@
   }
   .brandNavWordmark {
     height: 18px !important;
+  }
+
+  /* Section Headers */
+  .sectionHeaderCenter {
+    margin-bottom: 28px !important;
+  }
+  .sectionMainTitle {
+    font-size: clamp(22px, 5.5vw, 28px) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
+  }
+  .sectionDescription {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
   }
 
   /* Hero Section */
@@ -2324,7 +2365,7 @@
     box-sizing: border-box !important;
   }
   .heroTitle {
-    font-size: clamp(21px, 5.8vw, 30px) !important;
+    font-size: clamp(22px, 5.8vw, 32px) !important;
     line-height: 1.2 !important;
     letter-spacing: -0.02em !important;
     word-break: break-word !important;
@@ -2367,7 +2408,7 @@
   .heroMetricsBar {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 6px !important;
+    gap: 8px !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -2375,17 +2416,17 @@
     box-sizing: border-box !important;
   }
   .heroMetricCard {
-    padding: 8px 6px !important;
+    padding: 10px 8px !important;
     min-width: 0 !important;
     width: 100% !important;
     box-sizing: border-box !important;
     text-align: center !important;
   }
   .heroMetricValue {
-    font-size: 15px !important;
+    font-size: 16px !important;
   }
   .heroMetricLabel {
-    font-size: 9.5px !important;
+    font-size: 10px !important;
   }
 
   /* Spotlight Card on Mobile */
@@ -2401,8 +2442,8 @@
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    padding: 14px !important;
-    border-radius: 16px !important;
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
     box-sizing: border-box !important;
     margin: 0 !important;
   }
@@ -2419,8 +2460,8 @@
     display: none !important;
   }
   .spotlightTabBtn {
-    padding: 4px 8px !important;
-    font-size: 10.5px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
     white-space: nowrap !important;
   }
   .spotlightThumbWrap {
@@ -2449,6 +2490,10 @@
     padding: 10px 12px !important;
     margin-bottom: 12px !important;
   }
+  .spotlightPriceRow {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
   .spotlightPriceMain {
     font-size: 20px !important;
   }
@@ -2465,13 +2510,7 @@
     box-sizing: border-box !important;
   }
 
-  /* Other Sections on Mobile */
-  .sectionMainTitle {
-    font-size: 24px !important;
-  }
-  .sectionDescription {
-    font-size: 13.5px !important;
-  }
+  /* Hiring Partners Marquee */
   .partnersSection {
     padding: 24px 0 !important;
     width: 100% !important;
@@ -2483,6 +2522,8 @@
     max-width: 100% !important;
     overflow: hidden !important;
   }
+
+  /* Programs Showcase */
   .homeProgramsSection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2496,10 +2537,21 @@
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
+  .homeProgCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
   .homeProgBtnGroup {
     grid-template-columns: 1fr !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
+  .homeProgPriceBlock {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  /* 3-Tier Curriculum */
   .curriculumSpotlightSection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2511,6 +2563,13 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
+  .currSectionCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Courses Catalog */
   .coursesSection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2520,30 +2579,64 @@
     grid-template-columns: 1fr !important;
     gap: 16px !important;
     width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
+  }
+  .courseCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .courseFooter {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  .courseActions {
+    width: 100% !important;
+    justify-content: flex-end !important;
   }
   .categoryFilterBar {
     width: 100% !important;
     overflow-x: auto !important;
-    padding-bottom: 6px !important;
+    padding-bottom: 8px !important;
+    justify-content: flex-start !important;
     scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
   }
   .categoryFilterBar::-webkit-scrollbar {
     display: none !important;
   }
+
+  /* Credentials Verification */
   .credentialsSection {
     padding: 36px 14px !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
   .instantVerifyCard {
-    padding: 16px 12px !important;
+    padding: 20px 14px !important;
     width: 100% !important;
     box-sizing: border-box !important;
+    margin-bottom: 28px !important;
+  }
+  .instantVerifyHeader {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+  }
+  .instantVerifyTitleWrap {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .instantVerifyTitle {
+    font-size: clamp(18px, 4.5vw, 22px) !important;
   }
   .instantVerifyForm {
     flex-direction: column !important;
     width: 100% !important;
+    gap: 10px !important;
   }
   .instantVerifyInput {
     width: 100% !important;
@@ -2565,6 +2658,13 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
+  .credCardItem {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Why Us */
   .whySection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2576,6 +2676,13 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
+  .whyCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Careers Banner */
   .careersBannerSection {
     padding: 28px 14px !important;
     width: 100% !important;
@@ -2587,11 +2694,16 @@
     gap: 16px !important;
     padding: 20px 14px !important;
   }
+  .careersBannerContent h2 {
+    font-size: clamp(20px, 4.8vw, 26px) !important;
+  }
   .careersBannerBtn {
     width: 100% !important;
     justify-content: center !important;
     box-sizing: border-box !important;
   }
+
+  /* Student Reviews */
   .testimonialsSection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2603,15 +2715,33 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
+  .testimonialCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* FAQ */
   .faqSection {
     padding: 36px 14px !important;
     width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .faqContainer {
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
   }
   .faqQuestion {
     font-size: 13.5px !important;
     padding: 12px 14px !important;
   }
+  .faqAnswer {
+    padding: 0 14px 14px !important;
+    font-size: 13px !important;
+  }
+
+  /* Bottom CTA */
   .bottomCtaSection {
     padding: 36px 14px !important;
     width: 100% !important;
@@ -2621,6 +2751,9 @@
     padding: 24px 14px !important;
     width: 100% !important;
     box-sizing: border-box !important;
+  }
+  .bottomCtaContainer h2 {
+    font-size: clamp(22px, 5vw, 30px) !important;
   }
   .bottomCtaActions {
     flex-direction: column !important;
@@ -2633,6 +2766,8 @@
     justify-content: center !important;
     box-sizing: border-box !important;
   }
+
+  /* Footer */
   .footer {
     padding: 36px 14px 18px !important;
     width: 100% !important;
@@ -2658,4 +2793,40 @@
     gap: 12px !important;
   }
 }
+
+/* Smallest Mobile Devices (<= 380px) */
+@media (max-width: 380px) {
+  .hero {
+    padding: 24px 10px 30px !important;
+  }
+  .homeProgramsSection,
+  .curriculumSpotlightSection,
+  .coursesSection,
+  .credentialsSection,
+  .whySection,
+  .careersBannerSection,
+  .testimonialsSection,
+  .faqSection,
+  .bottomCtaSection,
+  .footer {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .heroTitle {
+    font-size: 21px !important;
+  }
+  .spotlightCard {
+    padding: 12px 10px !important;
+  }
+  .heroMetricCard {
+    padding: 6px 4px !important;
+  }
+  .heroMetricValue {
+    font-size: 14px !important;
+  }
+  .heroMetricLabel {
+    font-size: 9px !important;
+  }
+}
+
 
