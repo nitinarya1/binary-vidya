@@ -7,11 +7,15 @@
   font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   overflow-x: hidden;
   width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
 }
 
 @media (max-width: 1023px) {
   .pageWrapper {
-    flex-direction: column;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100vw !important;
   }
 }
 
@@ -21,12 +25,16 @@
   overflow-x: hidden;
   min-width: 0;
   box-sizing: border-box;
+  width: 100%;
+  max-width: 100vw;
 }
 
 @media (max-width: 1023px) {
   .mainContent {
-    padding: 16px 12px 84px;
-    width: 100%;
+    padding: 16px 12px 84px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
   }
 }
 

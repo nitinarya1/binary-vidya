@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
+import styles from '../sales.module.css';
 import {
   User,
   Mail,
@@ -241,35 +242,20 @@ export default function GenerateLeadPage() {
   }
 
   return (
-    <div style={{
-      display: 'flex',
-      minHeight: '100vh',
-      backgroundColor: '#f1f6fe',
-      color: '#0f172a',
-      fontFamily: "'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif",
-      overflowX: 'hidden',
-      maxWidth: '100vw',
-      width: '100%',
-    }}>
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{
-        flex: 1,
-        padding: '24px 20px 84px',
-        overflowY: 'auto',
-        minWidth: 0,
-        boxSizing: 'border-box',
-        width: '100%',
-      }}>
+      <main className={styles.mainContent}>
         {/* Top Header Bar */}
         <div style={{
           maxWidth: '760px',
-          margin: '0 auto 24px',
+          margin: '0 auto 20px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '14px',
+          gap: '12px',
+          width: '100%',
         }}>
           <div>
             <h1 style={{
@@ -465,16 +451,18 @@ export default function GenerateLeadPage() {
             </div>
           ) : (
             /* Clean, Catchy, Responsive Form Card - Exactly Matching Counselling */
-            <div style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '24px',
-              padding: '32px 24px',
-              boxShadow: '0 20px 45px -10px rgba(37, 99, 235, 0.12), 0 0 0 1px #dbeafe',
-              boxSizing: 'border-box',
-              width: '100%',
-              position: 'relative',
-              overflow: 'hidden',
-            }}>
+            <div
+              className="counsel-card"
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '24px',
+                padding: '32px 24px',
+                boxShadow: '0 20px 45px -10px rgba(37, 99, 235, 0.12), 0 0 0 1px #dbeafe',
+                boxSizing: 'border-box',
+                width: '100%',
+                position: 'relative',
+                overflow: 'hidden',
+              }}>
               {/* Top Accent Gradient Line */}
               <div style={{
                 position: 'absolute',
@@ -1045,6 +1033,12 @@ export default function GenerateLeadPage() {
           border-color: #2563eb !important;
           background-color: #ffffff !important;
           box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+        }
+        @media (max-width: 640px) {
+          .counsel-card {
+            padding: 22px 14px !important;
+            border-radius: 18px !important;
+          }
         }
         @keyframes crmSpin {
           to { transform: rotate(360deg); }

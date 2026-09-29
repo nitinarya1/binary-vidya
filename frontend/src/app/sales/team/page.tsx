@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
+import styles from '../sales.module.css';
 import { UserPlus, Trash2, Shield, User, RefreshCw, AlertCircle, CheckCircle, ShieldCheck, Sparkles } from 'lucide-react';
 
 interface Agent {
@@ -168,15 +169,10 @@ export default function TeamPage() {
   };
 
   return (
-    <div style={{
-      display: 'flex',
-      minHeight: '100vh',
-      background: '#f1f6fe',
-      fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif"
-    }}>
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{ flex: 1, padding: '28px 32px', overflow: 'auto', minWidth: 0 }}>
+      <main className={styles.mainContent}>
         {/* Header */}
         <div style={{
           display: 'flex',

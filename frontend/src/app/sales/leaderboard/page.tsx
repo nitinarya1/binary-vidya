@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
 import { LeaderboardStats } from '../../../components/crm/LeaderboardStats';
-import { Trophy, RefreshCw, Calendar, TrendingUp } from 'lucide-react';
+import styles from '../sales.module.css';
+import { Trophy, RefreshCw } from 'lucide-react';
 
 export default function LeaderboardPage() {
   const { crmUser, loading } = useCrm();
@@ -62,23 +63,14 @@ export default function LeaderboardPage() {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#f1f6fe', fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif" }}>
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{ flex: 1, padding: '28px 32px', overflow: 'auto', minWidth: 0 }}>
+      <main className={styles.mainContent}>
         {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: '24px',
-            flexWrap: 'wrap',
-            gap: '14px',
-          }}
-        >
+        <div className={styles.headerRow}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <Trophy size={24} color="#2563eb" />
               <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                 Sales &amp; Calling Leaderboard
@@ -93,7 +85,7 @@ export default function LeaderboardPage() {
             onClick={loadLeaderboard}
             disabled={fetching}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
               padding: '9px 16px',

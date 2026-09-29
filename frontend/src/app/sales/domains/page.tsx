@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
+import styles from '../sales.module.css';
 import {
   Sparkles,
   Plus,
@@ -206,10 +207,10 @@ export default function CounsellingDomainsManagementPage() {
   );
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+    <div className={styles.pageWrapper}>
       <CrmSidebar />
 
-      <main style={{ flex: 1, padding: '32px 24px 60px', minWidth: 0, overflowX: 'hidden' }}>
+      <main className={styles.mainContent}>
         {/* Top Header */}
         <div style={{
           display: 'flex',

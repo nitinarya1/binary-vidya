@@ -34,9 +34,10 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
           gap: '16px',
           marginBottom: '24px',
+          width: '100%',
         }}
       >
         {/* Top Counselor Card */}
@@ -127,9 +128,9 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
           </div>
 
           {/* Team Breakdown Summary */}
-          <div style={{ display: 'flex', gap: '10px', marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
+          <div style={{ display: 'flex', gap: '10px', marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #f1f5f9', flexWrap: 'wrap' }}>
             {Object.entries(teamBreakdown).map(([teamName, d]) => (
-              <div key={teamName} style={{ flex: 1 }}>
+              <div key={teamName} style={{ flex: 1, minWidth: '70px' }}>
                 <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
                   {teamName}
                 </div>
@@ -149,6 +150,7 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
           border: '1px solid #e2e8f0',
           boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
           overflow: 'hidden',
+          width: '100%',
         }}
       >
         <div
@@ -159,6 +161,8 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
           }}
         >
           <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>
@@ -169,7 +173,9 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
           </span>
         </div>
 
-        <div style={{ padding: '8px 0' }}>
+        {/* Scrollable table container for mobile fit */}
+        <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', width: '100%' }}>
+          <div style={{ minWidth: '540px', padding: '8px 0' }}>
           {rankings.map((agent, index) => {
             const pct = Math.round((agent.callsToday / maxCalls) * 100);
             const isTop3 = index < 3;
@@ -245,6 +251,7 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </div>
