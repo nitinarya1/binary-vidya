@@ -251,7 +251,7 @@ export default function HomePageClient({
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Link href="/lms" className={`${styles.navBtn} ${styles.desktopOnly}`}>
-                  LMS
+                  My Learning
                 </Link>
 
                 {isAdmin && (
@@ -374,7 +374,7 @@ export default function HomePageClient({
                     style={{ width: '100%', justifyContent: 'flex-start' }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    LMS
+                    My Learning
                   </Link>
                   <Link
                     href="/profile"
@@ -1451,7 +1451,7 @@ export default function HomePageClient({
                   <Link href="/login">Student Sign In</Link>
                 </li>
                 <li>
-                  <Link href="/lms">LMS Dashboard</Link>
+                  <Link href="/lms">My Learning Dashboard</Link>
                 </li>
                 <li>
                   <Link href="/profile">Profile &amp; Account Settings</Link>

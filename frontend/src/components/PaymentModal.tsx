@@ -338,7 +338,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   cursor: 'pointer',
                 }}
               >
-                Go to LMS &amp; Start Watching
+                Go to My Learning &amp; Start Watching
               </button>
             </div>
           ) : (

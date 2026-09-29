@@ -525,3 +525,71 @@
   border-color: #94a3b8;
 }
 
+/* Mobile Responsive Optimization (< 960px) */
+@media (max-width: 959px) {
+  .mainLayout {
+    padding: 14px 12px calc(80px + env(safe-area-inset-bottom, 16px));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .checkoutGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Right column (Order Summary & Payment Card) appears first on mobile for fastest checkout */
+  .checkoutGrid > div:nth-child(2) {
+    order: -1;
+  }
+
+  .cardSection {
+    padding: 18px 14px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+  }
+
+  .orderCard {
+    position: static;
+    top: auto;
+    padding: 20px 16px;
+    border-radius: 20px;
+    margin-bottom: 0;
+  }
+
+  .orderTitle {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  .courseSummaryRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .courseMiniThumb {
+    width: 100%;
+    height: 140px;
+  }
+
+  .totalAmount {
+    font-size: 24px !important;
+  }
+
+  .buyNowBtn {
+    padding: 14px 18px;
+    font-size: 15px;
+    min-height: 48px;
+    border-radius: 12px;
+    touch-action: manipulation;
+  }
+
+  .aboutUsGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+

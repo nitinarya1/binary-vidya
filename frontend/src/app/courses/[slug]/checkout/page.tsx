@@ -707,7 +707,7 @@ function CourseCheckoutContent() {
 
                 <div className={styles.receiptActions}>
                   <Link href="/lms" className={styles.startCourseBtn}>
-                    Go to LMS &amp; Start Watching <ArrowRight size={18} />
+                    Go to My Learning &amp; Start Watching <ArrowRight size={18} />
                   </Link>
 
                   <button
@@ -821,9 +821,11 @@ function CourseCheckoutContent() {
                   style={{
                     margin: '14px 0',
                     padding: '12px 14px',
-                    background: '#f8fafc',
-                    borderRadius: '12px',
-                    border: '1px solid #e2e8f0',
+                    background: 'rgba(248, 250, 252, 0.75)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    borderRadius: '14px',
+                    border: '1.5px solid rgba(219, 234, 254, 0.8)',
                   }}
                 >
                   <div
@@ -862,13 +864,14 @@ function CourseCheckoutContent() {
                             flex: 1,
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            border: couponError ? '1.5px solid #ef4444' : '1px solid #cbd5e1',
+                            border: couponError ? '1.5px solid #ef4444' : '1.5px solid rgba(219, 234, 254, 0.85)',
                             fontSize: '12px',
                             fontWeight: 700,
                             letterSpacing: '0.04em',
                             textTransform: 'uppercase',
                             outline: 'none',
-                            backgroundColor: '#ffffff',
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            backdropFilter: 'blur(6px)',
                           }}
                         />
                         <button

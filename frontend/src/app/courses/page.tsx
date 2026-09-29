@@ -141,7 +141,7 @@ export default function CoursesCatalogPage() {
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Link href="/lms" className={styles.signInBtn}>
-                  <BookOpen size={14} /> LMS
+                  <BookOpen size={14} /> My Learning
                 </Link>
                 {isAdmin && (
                   <Link href="/admin/dashboard" className={styles.signInBtn}>

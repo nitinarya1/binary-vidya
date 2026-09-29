@@ -289,7 +289,7 @@ export default function MyLearningDashboardPage() {
               Training &amp; Internships
             </Link>
             <Link href="/lms" className={styles.navBtn}>
-              LMS
+              My Learning
             </Link>
             {user && (
               <Link
@@ -330,9 +330,9 @@ export default function MyLearningDashboardPage() {
               style={{ height: '60px', width: 'auto', objectFit: 'contain' }}
             />
           </div>
-          <h2 className={styles.emptyTitle}>Sign In to Access Your LMS Dashboard</h2>
+          <h2 className={styles.emptyTitle}>Sign In to Access Your Learning Dashboard</h2>
           <p className={styles.emptySubtitle}>
-            Access your personalized LMS portal, ongoing batches, hands-on code projects, and certificates.
+            Access your personalized learning portal, ongoing batches, hands-on code projects, and certificates.
           </p>
           <Link href="/login" className={styles.exploreBtn}>
             Sign In to Account <ArrowRight size={16} />
@@ -343,7 +343,7 @@ export default function MyLearningDashboardPage() {
           {/* Hero Welcome Header */}
           <header className={styles.heroHeader}>
             <div className={styles.heroContent}>
-              <h1 className={styles.heroTitle}>LMS</h1>
+              <h1 className={styles.heroTitle}>My Learning</h1>
 
               {/* Metrics Row */}
               <div className={styles.statsGrid}>

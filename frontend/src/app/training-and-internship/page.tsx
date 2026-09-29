@@ -1242,7 +1242,7 @@ function TrainingAndInternshipContent() {
                 className={styles.enrollBtn}
                 style={{ width: '100%', justifyContent: 'center' }}
               >
-                Go to LMS Dashboard &rarr;
+                Go to My Learning &rarr;
               </button>
 
               <button

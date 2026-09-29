@@ -511,7 +511,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 onClick={() => router.push('/lms')}
                 className={styles.startCourseBtn}
               >
-                Go to LMS Dashboard &rarr;
+                Go to My Learning &rarr;
               </button>
 
               <button
@@ -783,15 +783,16 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                         onClick={() => handleApplyCoupon(couponInput)}
                         disabled={couponLoading || !couponInput.trim()}
                         style={{
-                          background: '#0f172a',
+                          background: couponLoading || !couponInput.trim() ? '#cbd5e1' : '#2563eb',
                           color: '#ffffff',
                           border: 'none',
-                          borderRadius: '8px',
-                          padding: '0 16px',
+                          borderRadius: '10px',
+                          padding: '0 18px',
                           fontWeight: 700,
                           fontSize: '13px',
-                          cursor: 'pointer',
+                          cursor: couponLoading || !couponInput.trim() ? 'not-allowed' : 'pointer',
                           whiteSpace: 'nowrap',
+                          transition: 'all 0.2s ease',
                         }}
                       >
                         {couponLoading ? 'Checking...' : 'Apply'}

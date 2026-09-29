@@ -290,7 +290,7 @@ export default function UserProfilePage() {
               Training &amp; Internships
             </Link>
             <Link href="/lms" className={styles.navBtn}>
-              LMS
+              My Learning
             </Link>
             {user ? (
               <Link

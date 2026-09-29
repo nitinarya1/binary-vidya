@@ -69,7 +69,7 @@ export default function AppBottomNav() {
           <div className={styles.iconWrap}>
             <PlayCircle size={20} strokeWidth={isLMS ? 2.5 : 1.9} />
           </div>
-          <span className={styles.label}>LMS</span>
+          <span className={styles.label}>My Learning</span>
         </Link>
 
         <Link
