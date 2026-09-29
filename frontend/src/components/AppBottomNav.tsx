@@ -3,13 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Award, BookOpen, PlayCircle, ShieldCheck } from 'lucide-react';
+import { Home, Award, BookOpen, PlayCircle, ShieldCheck, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import styles from './AppBottomNav.module.css';
 
 export default function AppBottomNav() {
   const pathname = usePathname();
+  const { user } = useAuth();
 
-  // Do not render on CRM, Admin, or Super Admin portals which have their own navigation
+  // Do not render on CRM or Admin portals which have their own mobile dock
   if (
     !pathname ||
     pathname.startsWith('/sales') ||
@@ -24,6 +26,9 @@ export default function AppBottomNav() {
   const isCourses = pathname.startsWith('/courses');
   const isLMS = pathname.startsWith('/lms') || pathname.startsWith('/my-learning');
   const isVerify = pathname.startsWith('/verify-certificate');
+  const isProfile = pathname.startsWith('/profile') || pathname.startsWith('/login');
+
+  const profileHref = user ? '/profile' : '/login';
 
   return (
     <nav className={styles.bottomNavContainer} aria-label="Mobile Navigation">
@@ -34,7 +39,7 @@ export default function AppBottomNav() {
           id="mobile-nav-home"
         >
           <div className={styles.iconWrap}>
-            <Home size={20} strokeWidth={isHome ? 2.5 : 1.9} />
+            <Home size={19} strokeWidth={isHome ? 2.5 : 1.9} />
           </div>
           <span className={styles.label}>Home</span>
         </Link>
@@ -45,7 +50,7 @@ export default function AppBottomNav() {
           id="mobile-nav-internship"
         >
           <div className={styles.iconWrap}>
-            <Award size={20} strokeWidth={isTraining ? 2.5 : 1.9} />
+            <Award size={19} strokeWidth={isTraining ? 2.5 : 1.9} />
           </div>
           <span className={styles.label}>Programs</span>
         </Link>
@@ -56,7 +61,7 @@ export default function AppBottomNav() {
           id="mobile-nav-courses"
         >
           <div className={styles.iconWrap}>
-            <BookOpen size={20} strokeWidth={isCourses ? 2.5 : 1.9} />
+            <BookOpen size={19} strokeWidth={isCourses ? 2.5 : 1.9} />
           </div>
           <span className={styles.label}>Courses</span>
         </Link>
@@ -67,9 +72,9 @@ export default function AppBottomNav() {
           id="mobile-nav-lms"
         >
           <div className={styles.iconWrap}>
-            <PlayCircle size={20} strokeWidth={isLMS ? 2.5 : 1.9} />
+            <PlayCircle size={19} strokeWidth={isLMS ? 2.5 : 1.9} />
           </div>
-          <span className={styles.label}>My Learning</span>
+          <span className={styles.label}>Learning</span>
         </Link>
 
         <Link
@@ -78,9 +83,34 @@ export default function AppBottomNav() {
           id="mobile-nav-verify"
         >
           <div className={styles.iconWrap}>
-            <ShieldCheck size={20} strokeWidth={isVerify ? 2.5 : 1.9} />
+            <ShieldCheck size={19} strokeWidth={isVerify ? 2.5 : 1.9} />
           </div>
           <span className={styles.label}>Verify</span>
+        </Link>
+
+        <Link
+          href={profileHref}
+          className={`${styles.navItem} ${isProfile ? styles.activeItem : ''}`}
+          id="mobile-nav-profile"
+        >
+          <div className={styles.iconWrap}>
+            {user?.avatar ? (
+              <img
+                src={user.avatar}
+                alt={user.name || 'User'}
+                style={{
+                  width: '20px',
+                  height: '20px',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: isProfile ? '2px solid #2563eb' : '1.5px solid #cbd5e1'
+                }}
+              />
+            ) : (
+              <User size={19} strokeWidth={isProfile ? 2.5 : 1.9} />
+            )}
+          </div>
+          <span className={styles.label}>{user ? 'Profile' : 'Profile'}</span>
         </Link>
       </div>
     </nav>

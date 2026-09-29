@@ -2315,7 +2315,7 @@
     display: none !important;
   }
   .mobileMenuToggle {
-    display: flex !important;
+    display: none !important;
   }
   .navWrapper {
     padding: 10px 18px !important;

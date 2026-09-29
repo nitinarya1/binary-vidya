@@ -1085,146 +1085,24 @@ export default function SuperAdminDashboard() {
               <span>CRM</span>
             </Link>
 
-            {/* User Profile Pill (Desktop) */}
-            <div className={`${styles.userProfilePill} ${styles.desktopOnly}`}>
+            {/* User Profile Pill */}
+            <div className={styles.userProfilePill}>
               <div className={styles.userAvatar}>
                 {user?.name ? user.name[0].toUpperCase() : 'A'}
               </div>
-              <div className={styles.userInfoCol}>
+              <div className={`${styles.userInfoCol} ${styles.desktopOnly}`}>
                 <span className={styles.userName}>{user?.name || 'Administrator'}</span>
                 <span className={styles.userRoleTag}>{isSuper ? 'Super Admin' : user?.department || 'Staff Member'}</span>
               </div>
             </div>
 
-            {/* Sign Out Button (Desktop) */}
-            <button onClick={logout} className={`${styles.logoutBtn} ${styles.desktopOnly}`} title="Sign Out">
+            {/* Sign Out Button */}
+            <button onClick={logout} className={styles.logoutBtn} title="Sign Out">
               <LogOut size={16} />
-            </button>
-
-            {/* Mobile Navigation Toggle Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={styles.mobileNavToggle}
-              title={mobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </header>
-
-      {/* Responsive Mobile Drawer Navigation Menu */}
-      {mobileMenuOpen && (
-        <div className={styles.mobileDrawerOverlay} onClick={() => setMobileMenuOpen(false)}>
-          <aside className={styles.mobileDrawer} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.mobileDrawerHeader}>
-              <div className={styles.mobileDrawerUser}>
-                <div className={styles.userAvatar}>
-                  {user?.name ? user.name[0].toUpperCase() : 'A'}
-                </div>
-                <div>
-                  <h4 className={styles.mobileDrawerName}>{user?.name || 'Administrator'}</h4>
-                  <span className={styles.mobileDrawerRole}>{isSuper ? 'Super Admin' : user?.department || 'Staff Member'}</span>
-                </div>
-              </div>
-              <button
-                className={styles.mobileDrawerCloseBtn}
-                onClick={() => setMobileMenuOpen(false)}
-                title="Close"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className={styles.mobileDrawerActions}>
-              {canManageCourses && (
-                <button
-                  className={styles.mobileActionBtn}
-                  onClick={() => {
-                    setEditingCourse(null);
-                    setCourseModalOpen(true);
-                    setMobileMenuOpen(false);
-                  }}
-                >
-                  <Plus size={15} /> Add Course
-                </button>
-              )}
-              {canManageTraining && (
-                <button
-                  className={styles.mobileActionBtn}
-                  onClick={() => {
-                    setActiveTab('training');
-                    setEditingTraining(null);
-                    setTrainingModalOpen(true);
-                    setMobileMenuOpen(false);
-                  }}
-                >
-                  <Plus size={15} /> Add Internship
-                </button>
-              )}
-            </div>
-
-            <nav className={styles.mobileDrawerNav}>
-              {visibleTabs.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => {
-                      setActiveTab(tab.id as any);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`${styles.mobileDrawerNavItem} ${isActive ? styles.mobileDrawerNavItemActive : ''}`}
-                  >
-                    <div className={styles.mobileDrawerNavLeft}>
-                      <Icon size={18} />
-                      <span>{tab.label}</span>
-                    </div>
-                    <div className={styles.mobileDrawerNavRight}>
-                      {tab.count !== undefined && (
-                        <span className={styles.mobileDrawerBadge}>{tab.count}</span>
-                      )}
-                      <ChevronRight size={14} />
-                    </div>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className={styles.mobileDrawerFooter}>
-              <div className={styles.mobileDrawerLinks}>
-                <Link
-                  href="/"
-                  target="_blank"
-                  className={styles.mobileFooterLink}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <ExternalLink size={14} /> Live Website
-                </Link>
-                <Link
-                  href="/sales/dashboard"
-                  target="_blank"
-                  className={styles.mobileFooterLink}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <Sparkles size={14} /> CRM Portal
-                </Link>
-              </div>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  logout();
-                }}
-                className={styles.mobileDrawerLogout}
-              >
-                <LogOut size={16} /> Sign Out
-              </button>
-            </div>
-          </aside>
-        </div>
-      )}
 
       {/* Main Container */}
       <main className={styles.pageBody}>

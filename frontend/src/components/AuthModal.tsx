@@ -123,10 +123,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: '#ffffff',
-          borderRadius: '20px',
-          border: '1.5px solid #e2e8f0',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+          background: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(24px) saturate(190%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(190%)',
+          borderRadius: '24px',
+          border: '1px solid rgba(255, 255, 255, 0.9)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.6)',
           overflow: 'hidden',
           animation: 'authPop 0.2s ease-out',
         }}

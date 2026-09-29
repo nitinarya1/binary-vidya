@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SIMPLE LIGHT MODE LOGIN PAGE - BLUE SHADES & LOGO
+   GLASS TRANSPARENT MODERN SIGN IN PAGE
    ========================================================================== */
 
 .pageContainer {
@@ -8,8 +8,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
-  background: radial-gradient(circle at 50% 10%, #dbeafe 0%, #f0f7ff 40%, #ffffff 80%);
+  padding: 40px 20px calc(80px + env(safe-area-inset-bottom, 20px));
+  background: radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.65) 0px, transparent 50%),
+              radial-gradient(at 100% 0%, rgba(237, 233, 254, 0.6) 0px, transparent 50%),
+              radial-gradient(at 50% 100%, rgba(240, 253, 250, 0.55) 0px, transparent 50%),
+              #f8fafc;
   position: relative;
   overflow: hidden;
   font-family: inherit;
@@ -31,10 +34,15 @@
 .authCard {
   width: 100%;
   max-width: 460px;
-  background: #ffffff;
-  border: 1.5px solid #bfdbfe;
-  border-radius: 24px;
-  box-shadow: 0 20px 50px -10px rgba(37, 99, 235, 0.12), 0 4px 16px rgba(15, 23, 42, 0.04);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 
+    0 20px 60px -10px rgba(37, 99, 235, 0.12),
+    0 8px 24px -4px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(226, 232, 240, 0.6);
   padding: 40px 36px;
   position: relative;
   z-index: 1;
@@ -94,9 +102,11 @@
 /* Clean Segmented Tab Switcher */
 .tabSwitcher {
   display: flex;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: rgba(241, 245, 249, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 14px;
   padding: 4px;
   margin-bottom: 24px;
 }
@@ -106,7 +116,7 @@
   padding: 9px 12px;
   border: none;
   background: transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   color: #64748b;
@@ -123,9 +133,9 @@
 }
 
 .tabBtnActive {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.95);
   color: #2563eb;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
 }
 
 /* Alert Banners */
@@ -216,9 +226,9 @@
   font-size: 14px;
   font-weight: 600;
   color: #0f172a;
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(203, 213, 225, 0.8);
+  border-radius: 14px;
   outline: none;
   transition: all 0.2s ease;
   font-family: inherit;
@@ -227,7 +237,7 @@
 .input:focus {
   background: #ffffff;
   border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
 }
 
 .inputPassword {
@@ -260,9 +270,9 @@
 
 .countryCodeSelect {
   padding: 12px 10px;
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(203, 213, 225, 0.8);
+  border-radius: 14px;
   font-size: 14px;
   font-weight: 700;
   color: #334155;
@@ -273,6 +283,7 @@
 
 .countryCodeSelect:focus {
   border-color: #2563eb;
+  background: #ffffff;
 }
 
 /* Options Row (Remember Me) */
@@ -418,9 +429,9 @@
 .otpInputBox {
   width: 56px;
   height: 60px;
-  border: 2px solid #cbd5e1;
-  border-radius: 14px;
-  background: #f8fafc;
+  border: 2px solid rgba(203, 213, 225, 0.85);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
   text-align: center;
   font-size: 24px;
   font-weight: 800;

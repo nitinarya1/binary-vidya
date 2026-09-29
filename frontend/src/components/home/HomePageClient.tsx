@@ -282,173 +282,18 @@ export default function HomePageClient({
                 </Link>
               </div>
             ) : (
-              <>
-                <Link href="/login" className={`${styles.navBtn} ${styles.desktopOnly}`}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Link href="/login" className={styles.signInBtn}>
                   Sign In
                 </Link>
-                <Link href="/login" className={`${styles.navBtn} ${styles.desktopOnly}`} style={{ fontWeight: 700, color: '#2563eb' }}>
+                <Link href="/login" className={`${styles.signUpBtn} ${styles.desktopOnly}`}>
                   Get Started
                 </Link>
-              </>
+              </div>
             )}
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={styles.mobileMenuToggle}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
           </div>
         </div>
       </nav>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className={styles.mobileDrawerOverlay} onClick={() => setMobileMenuOpen(false)}>
-          <div className={styles.mobileDrawerCard} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.mobileDrawerHeader}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <img
-                  src="/images/binary-vidya-icon.png"
-                  alt="Binary Vidya"
-                  style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
-                />
-                <img
-                  src="/images/binary-vidya-wordmark.png"
-                  alt="Binary Vidya"
-                  style={{ height: '20px', width: 'auto', objectFit: 'contain' }}
-                />
-              </div>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            <div className={styles.mobileDrawerLinks}>
-              <Link
-                href="/training-and-internship"
-                className={styles.navBtn}
-                style={{ width: '100%', justifyContent: 'flex-start' }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Training &amp; Internships
-              </Link>
-
-              <a
-                href="#courses"
-                className={styles.navBtn}
-                style={{ width: '100%', justifyContent: 'flex-start' }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Courses
-              </a>
-
-              <Link
-                href="/verify-certificate"
-                className={styles.navBtn}
-                style={{ width: '100%', justifyContent: 'flex-start' }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Verify Certificate
-              </Link>
-
-              <Link
-                href="/careers"
-                className={styles.navBtn}
-                style={{ width: '100%', justifyContent: 'flex-start' }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Careers
-              </Link>
-
-              {user && (
-                <>
-                  <Link
-                    href="/lms"
-                    className={styles.navBtn}
-                    style={{ width: '100%', justifyContent: 'flex-start' }}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    My Learning
-                  </Link>
-                  <Link
-                    href="/profile"
-                    className={`${styles.navBtn} ${styles.profileNavBtn}`}
-                    style={{ width: '100%', justifyContent: 'flex-start' }}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <div className={styles.profileNavAvatar}>
-                      {user.avatar ? (
-                        <img
-                          src={user.avatar}
-                          alt={user.name || 'User'}
-                          className={styles.profileNavAvatarImg}
-                        />
-                      ) : user.name ? (
-                        user.name.charAt(0).toUpperCase()
-                      ) : (
-                        'U'
-                      )}
-                    </div>
-                    <span>{user.name || 'Profile'}</span>
-                  </Link>
-                </>
-              )}
-            </div>
-
-            <div style={{ marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid #f1f5f9' }}>
-              {user ? (
-                <button
-                  onClick={() => {
-                    logout();
-                    setMobileMenuOpen(false);
-                  }}
-                  style={{
-                    width: '100%',
-                    padding: '12px',
-                    borderRadius: '10px',
-                    border: '1px solid #fecaca',
-                    background: '#fef2f2',
-                    color: '#dc2626',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <LogOut size={16} /> Sign Out
-                </button>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <Link
-                    href="/login"
-                    className={styles.signInBtn}
-                    style={{ textAlign: 'center' }}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/login"
-                    className={styles.signUpBtn}
-                    style={{ justifyContent: 'center' }}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Get Started <ArrowRight size={15} />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* =====================================================================
           HERO SECTION (Live DB Data Pre-rendered: Zero Flash)

@@ -2041,7 +2041,7 @@
   }
 
   .mobileNavToggle {
-    display: flex !important;
+    display: none !important;
   }
 
   .headerBanner {
