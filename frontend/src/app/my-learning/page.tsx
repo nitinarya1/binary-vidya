@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './my-learning.module.css';
+import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import { VideoPlayer } from '../../components/VideoPlayer';
 import { ConfirmNameModal } from '../../components/ConfirmNameModal';
 import {
@@ -317,8 +318,8 @@ export default function MyLearningDashboardPage() {
 
       {/* Main Content */}
       {authLoading ? (
-        <div style={{ padding: '80px 24px', textAlign: 'center', color: '#64748b' }}>
-          Verifying student profile session...
+        <div style={{ padding: '100px 24px', display: 'flex', justifyContent: 'center' }}>
+          <BinaryLoadingCircle fullscreen={false} size={90} />
         </div>
       ) : !user ? (
         /* Not Logged In State */

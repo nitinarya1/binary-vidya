@@ -137,7 +137,7 @@ export default function CoursesCatalogPage() {
 
           <div className={styles.navActions}>
             {authLoading ? (
-              <div style={{ fontSize: '13px', color: '#94a3b8' }}>Loading...</div>
+              <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(56,189,248,0.2)', borderTopColor: '#38bdf8', animation: 'spin 1s linear infinite' }} />
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Link href="/lms" className={styles.signInBtn}>

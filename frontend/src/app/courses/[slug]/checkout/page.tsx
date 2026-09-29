@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import { useAuth } from '../../../../context/AuthContext';
 import styles from './checkout.module.css';
 import { AuthModal } from '../../../../components/AuthModal';
+import BinaryLoadingCircle from '../../../../components/BinaryLoadingCircle';
 import {
   ShieldCheck,
   Lock,
@@ -401,13 +402,7 @@ function CourseCheckoutContent() {
   };
 
   if (loading) {
-    return (
-      <div className={styles.container}>
-        <div style={{ padding: '80px 24px', textAlign: 'center', color: '#64748b' }}>
-          Loading Checkout Summary...
-        </div>
-      </div>
-    );
+    return <BinaryLoadingCircle fullscreen={true} />;
   }
 
   if (errorMsg || !course) {

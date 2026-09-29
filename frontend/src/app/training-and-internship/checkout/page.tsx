@@ -7,6 +7,7 @@ import { useRouter, useSearchParams, useParams } from 'next/navigation';
 import confetti from 'canvas-confetti';
 import { useAuth } from '../../../context/AuthContext';
 import { AuthModal } from '../../../components/AuthModal';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import styles from './checkout.module.css';
 import {
   ShieldCheck,
@@ -412,16 +413,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
   };
 
   if (loadingProgram) {
-    return (
-      <div className={styles.container}>
-        <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ textAlign: 'center', color: '#64748b' }}>
-            <div style={{ width: 44, height: 44, border: '3px solid #2563eb', borderTopColor: 'transparent', borderRadius: '50%', margin: '0 auto 16px', animation: 'spin 1s linear infinite' }} />
-            <p style={{ fontWeight: 700, fontSize: 16 }}>Loading Internship Program Details...</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <BinaryLoadingCircle fullscreen={true} />;
   }
 
   return (

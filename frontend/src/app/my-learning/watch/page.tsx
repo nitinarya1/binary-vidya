@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import { VideoPlayer } from '../../../components/VideoPlayer';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import styles from './watch.module.css';
 import {
   ChevronLeft,
@@ -681,7 +682,7 @@ function WatchContent() {
 
 export default function WatchPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div>}>
+    <Suspense fallback={<BinaryLoadingCircle fullscreen={true} size={100} />}>
       <WatchContent />
     </Suspense>
   );

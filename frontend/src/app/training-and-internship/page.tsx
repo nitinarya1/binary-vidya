@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import { useAuth } from '../../context/AuthContext';
 import { AuthModal } from '../../components/AuthModal';
 import Footer from '../../components/Footer';
+import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import styles from './training.module.css';
 import {
   ShieldCheck,
@@ -449,9 +450,8 @@ function TrainingAndInternshipContent() {
 
         {/* Program Cards Grid */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
-            <Zap size={32} color="#2563eb" style={{ animation: 'spin 1.5s linear infinite', marginBottom: '12px' }} />
-            <p style={{ fontWeight: 600 }}>Loading programs from database...</p>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 20px' }}>
+            <BinaryLoadingCircle fullscreen={false} size={90} />
           </div>
         ) : filteredPrograms.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', background: '#ffffff', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import styles from './course-detail.module.css';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import {
   Sparkles,
   Star,
@@ -100,15 +101,7 @@ export default function CourseDetailPage() {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className={styles.container}>
-        <div style={{ padding: '80px 24px', textAlign: 'center' }}>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: '#64748b' }}>
-            Loading Course Curriculum &amp; Media...
-          </div>
-        </div>
-      </div>
-    );
+    return <BinaryLoadingCircle fullscreen={true} />;
   }
 
   if (errorMsg || !course) {
