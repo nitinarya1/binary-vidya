@@ -2073,6 +2073,15 @@
     padding-bottom: calc(95px + env(safe-area-inset-bottom, 20px)) !important;
   }
 
+  /* Don't show header hero banner and metrics grid on phone / mobile */
+  .headerBanner {
+    display: none !important;
+  }
+
+  .metricsGrid {
+    display: none !important;
+  }
+
   /* Move all action buttons to the fixed bottom dock on mobile devices */
   .actionToolbarLine {
     display: none !important;
