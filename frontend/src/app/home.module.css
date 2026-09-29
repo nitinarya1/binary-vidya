@@ -1,6 +1,6 @@
 .container {
   min-height: 100vh;
-  background-color: #ffffff;
+  background-color: transparent;
   color: #0f172a;
   display: flex;
   flex-direction: column;
@@ -12,15 +12,17 @@
 }
 
 /* ==========================================================================
-   STICKY NAVIGATION BAR (Modern Light Mode + Blue Shades)
+   STICKY NAVIGATION BAR (Frosted Glass Transparent UI)
    ========================================================================== */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f5f9;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
   transition: all 0.2s ease;
 }
 
@@ -373,19 +375,23 @@
 }
 
 .heroMetricCard {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(219, 234, 254, 0.75);
+  border-radius: 14px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .heroMetricCard:hover {
   transform: translateY(-2px);
-  border-color: #bfdbfe;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
 }
 
 .heroMetricValue {
@@ -415,11 +421,13 @@
 .spotlightCard {
   width: 100%;
   max-width: 460px;
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1.5px solid rgba(191, 219, 254, 0.85);
   border-radius: 24px;
   padding: 22px;
-  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(191, 219, 254, 0.6);
+  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   position: relative;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   box-sizing: border-box;
@@ -428,6 +436,8 @@
 
 .spotlightCard:hover {
   transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(96, 165, 250, 0.9);
   box-shadow: 0 28px 56px -12px rgba(37, 99, 235, 0.22);
 }
 
@@ -807,11 +817,13 @@
 }
 
 .currSectionCard {
-  background: #ffffff;
-  border: 1.5px solid #bfdbfe;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid rgba(191, 219, 254, 0.8);
+  border-radius: 22px;
   padding: 28px;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.07);
   display: flex;
   flex-direction: column;
   transition: all 0.25s ease;
@@ -819,8 +831,9 @@
 
 .currSectionCard:hover {
   transform: translateY(-4px);
-  border-color: #60a5fa;
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #3b82f6;
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.14);
 }
 
 .currCardHeader {
@@ -937,20 +950,23 @@
 }
 
 .courseCard {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.07);
 }
 
 .courseCard:hover {
-  border-color: #93c5fd;
+  border-color: #60a5fa;
+  background: rgba(255, 255, 255, 0.95);
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px -4px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 18px 40px -4px rgba(37, 99, 235, 0.15);
 }
 
 .courseThumbWrap {
@@ -1119,14 +1135,15 @@
   margin: 0 auto;
 }
 
-/* Interactive Certificate Verification Search Box */
 .instantVerifyCard {
-  background: #ffffff;
-  border: 2px solid #bfdbfe;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid rgba(191, 219, 254, 0.85);
   border-radius: 24px;
   padding: 36px 40px;
   margin-bottom: 50px;
-  box-shadow: 0 16px 40px -10px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 16px 40px -10px rgba(37, 99, 235, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   display: flex;
   flex-direction: column;
 }
@@ -1321,18 +1338,21 @@
 }
 
 .whyCard {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(219, 234, 254, 0.75);
+  border-radius: 22px;
   padding: 30px;
   transition: all 0.25s ease;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
 }
 
 .whyCard:hover {
-  background: #ffffff;
-  border-color: #bfdbfe;
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #60a5fa;
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12);
 }
 
 .whyIconWrap {
@@ -1431,13 +1451,23 @@
 }
 
 .testimonialCard {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(219, 234, 254, 0.75);
+  border-radius: 22px;
   padding: 28px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
   display: flex;
   flex-direction: column;
+  transition: all 0.25s ease;
+}
+
+.testimonialCard:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #60a5fa;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.1);
 }
 
 .testimonialRating {
@@ -1992,21 +2022,24 @@
 }
 
 .homeProgCard {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.07);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
 
 .homeProgCard:hover {
   transform: translateY(-5px);
-  border-color: #93c5fd;
-  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #60a5fa;
+  box-shadow: 0 20px 45px -6px rgba(37, 99, 235, 0.16);
 }
 
 .homeProgThumbBox {

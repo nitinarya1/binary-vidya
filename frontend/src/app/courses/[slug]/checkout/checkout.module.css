@@ -1,14 +1,17 @@
 .container {
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: transparent;
   color: #0f172a;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Navbar */
 .navbar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
   padding: 14px 24px;
 }
 
@@ -91,14 +94,15 @@
   }
 }
 
-/* Left Column Cards */
 .cardSection {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border-radius: 20px;
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.06);
 }
 
 .cardHeader {
@@ -232,11 +236,13 @@
 .orderCard {
   position: sticky;
   top: 90px;
-  background: #ffffff;
-  border: 2px solid #2563eb;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1.5px solid rgba(37, 99, 235, 0.6);
+  border-radius: 22px;
   padding: 26px;
-  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 .orderTitle {
@@ -386,11 +392,13 @@
 
 /* Success Receipt Layout */
 .receiptContainer {
-  background: #ffffff;
-  border: 2px solid #10b981;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid rgba(16, 185, 129, 0.5);
+  border-radius: 24px;
   padding: 32px 28px;
-  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   text-align: center;
   animation: fadeInScale 0.3s ease-out;
 }

@@ -1,0 +1,91 @@
+/* AppBottomNav.module.css - Native Mobile App-style Glass Floating Dock */
+
+.bottomNavContainer {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bottomNavContainer {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 8px));
+    pointer-events: none; /* Allows click through outside the pill */
+  }
+
+  .glassBar {
+    pointer-events: auto;
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(191, 219, 254, 0.75);
+    border-radius: 28px;
+    box-shadow: 
+      0 12px 32px -4px rgba(37, 99, 235, 0.15),
+      0 4px 16px rgba(15, 23, 42, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 6px 8px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 10px;
+    border-radius: 16px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .iconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    transition: transform 0.2s ease;
+  }
+
+  .label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1;
+  }
+
+  .activeItem {
+    color: #2563eb;
+    background: rgba(239, 246, 255, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(191, 219, 254, 0.6);
+  }
+
+  .activeItem .iconWrap {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .activeItem .label {
+    font-weight: 700;
+    color: #1e40af;
+  }
+
+  .navItem:active {
+    transform: scale(0.95);
+  }
+}
