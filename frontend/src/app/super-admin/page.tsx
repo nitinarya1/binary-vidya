@@ -2832,6 +2832,109 @@ export default function SuperAdminDashboard() {
         )}
       </main>
 
+      {/* Mobile Sticky Bottom Action Bar */}
+      <nav className={styles.mobileBottomDock} aria-label="Mobile Quick Actions">
+        <button
+          type="button"
+          onClick={() => setScheduleLiveModalOpen(true)}
+          className={`${styles.mobileBottomBtn} ${styles.liveStudioBtn}`}
+          title="Schedule Live Masterclass or Launch WebRTC Studio"
+        >
+          <Radio size={14} />
+          <span>Go Live</span>
+        </button>
+
+        {canManageCourses && (
+          <button
+            type="button"
+            onClick={() => {
+              setEditingCourse(null);
+              setCourseModalOpen(true);
+            }}
+            className={`${styles.mobileBottomBtn} ${styles.courseBtn}`}
+            title="Add New Technical Course"
+          >
+            <Plus size={15} />
+            <span>+ Course</span>
+          </button>
+        )}
+
+        {canManageTraining && (
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('training');
+              setEditingTraining(null);
+              setTrainingModalOpen(true);
+            }}
+            className={`${styles.mobileBottomBtn} ${styles.programBtn}`}
+            title="Add New Training & Internship Program"
+          >
+            <Plus size={15} />
+            <span>+ Program</span>
+          </button>
+        )}
+
+        {canManageCareers && (
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('careers');
+              setEditingCareer(null);
+              setCareerModalOpen(true);
+            }}
+            className={`${styles.mobileBottomBtn} ${styles.careerBtn}`}
+            title="Post Career Opportunity"
+          >
+            <Plus size={15} />
+            <span>+ Career</span>
+          </button>
+        )}
+
+        {canManageTeam && (
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('team');
+              setEditingMember(null);
+              setTeamModalOpen(true);
+            }}
+            className={`${styles.mobileBottomBtn} ${styles.teamBtn}`}
+            title="Add Staff Member"
+          >
+            <UserPlus size={15} />
+            <span>+ Team</span>
+          </button>
+        )}
+
+        {canManageCoupons && (
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('coupons');
+              setEditingCoupon(null);
+              setCouponModalOpen(true);
+            }}
+            className={`${styles.mobileBottomBtn} ${styles.couponBtn}`}
+            title="Create Promo Discount Coupon"
+          >
+            <Tag size={14} />
+            <span>+ Coupon</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={handleRefresh}
+          className={`${styles.mobileBottomBtn} ${styles.refreshBtn}`}
+          title="Refresh Dashboard Data"
+          disabled={isRefreshing}
+        >
+          <RefreshCw size={13} className={isRefreshing ? styles.spinning : ''} />
+          <span>Refresh</span>
+        </button>
+      </nav>
+
       {/* COURSE CREATE/EDIT MODAL */}
       {courseModalOpen && canManageCourses && (
         <CourseFormModal
