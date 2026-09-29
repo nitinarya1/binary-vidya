@@ -325,35 +325,9 @@ export async function GET(req: Request) {
     } catch (e) {}
   }
 
-  try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-    const headers: any = { 'Content-Type': 'application/json' };
-    if (authHeader) headers['authorization'] = authHeader;
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-    const queryStr = email ? `email=${encodeURIComponent(email)}` : searchParams.toString();
-    const res = await fetch(`${backendUrl}/api/enrollments/my-learning?${queryStr}`, {
-      headers,
-      cache: 'no-store',
-      signal: controller.signal,
-    });
-    clearTimeout(timeoutId);
-
-    if (res.ok) {
-      const data = await res.json();
-      if (data.success && Array.isArray(data.courses) && data.courses.length > 0) {
-        return NextResponse.json(data);
-      }
-    }
-  } catch (backendErr) {
-    console.warn('[Next.js My-Learning Proxy fallback to MongoDB direct query]');
-  }
-
-  // Fallback to direct MongoDB query
-  try {
-    if (email) {
+  // Direct high-speed MongoDB execution for fastest LMS experience
+  if (email) {
+    try {
       const directCourses = await queryMongoDirectly(email);
       return NextResponse.json({
         success: true,
@@ -361,18 +335,41 @@ export async function GET(req: Request) {
         userEmail: email,
         courses: directCourses,
       });
+    } catch (directErr: any) {
+      console.error('[Next.js My-Learning Direct Error]:', directErr);
     }
-
-    return NextResponse.json({
-      success: true,
-      count: 0,
-      courses: [],
-    });
-  } catch (error: any) {
-    console.error('[Next.js My-Learning Direct Error]:', error);
-    return NextResponse.json(
-      { success: false, message: error.message || 'Failed to fetch enrolled courses', courses: [] },
-      { status: 500 }
-    );
   }
+
+  // Fallback for edge cases without direct DB match
+  try {
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    if (backendUrl && backendUrl !== 'http://localhost:5000') {
+      const headers: any = { 'Content-Type': 'application/json' };
+      if (authHeader) headers['authorization'] = authHeader;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 1200);
+
+      const queryStr = email ? `email=${encodeURIComponent(email)}` : searchParams.toString();
+      const res = await fetch(`${backendUrl}/api/enrollments/my-learning?${queryStr}`, {
+        headers,
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.courses)) {
+          return NextResponse.json(data);
+        }
+      }
+    }
+  } catch (backendErr) {}
+
+  return NextResponse.json({
+    success: true,
+    count: 0,
+    courses: [],
+  });
 }

@@ -1,24 +1,28 @@
 import { NextResponse } from 'next/server';
+import { connectDB } from '../../../../../lib/db';
+import { Lead } from '../../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
 
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-function buildHeaders(req: Request) {
-  return {
-    'Content-Type': 'application/json',
-    Cookie: req.headers.get('cookie') || '',
-  };
-}
-
-export async function GET(req: Request) {
+export async function GET() {
   try {
-    const res = await fetch(`${BACKEND}/api/crm/leads/callbacks-today`, {
-      headers: buildHeaders(req),
-    });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    await connectDB();
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+    const query = {
+      followUpAt: { $gte: startOfToday, $lte: endOfToday },
+    };
+
+    const [count, leads] = await Promise.all([
+      Lead.countDocuments(query),
+      Lead.find(query).sort({ followUpAt: 1 }).limit(100).lean(),
+    ]);
+
+    return NextResponse.json({ success: true, count, leads });
   } catch (err: any) {
+    console.error('[Callbacks Today Direct DB Error]:', err);
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }
 }

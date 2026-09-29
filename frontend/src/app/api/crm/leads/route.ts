@@ -1,40 +1,149 @@
 import { NextResponse } from 'next/server';
+import { connectDB } from '../../../../lib/db';
+import { Lead } from '../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
 
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-function buildHeaders(req: Request) {
-  return {
-    'Content-Type': 'application/json',
-    Cookie: req.headers.get('cookie') || '',
-  };
-}
-
 export async function GET(req: Request) {
   try {
+    await connectDB();
     const url = new URL(req.url);
-    const qs = url.searchParams.toString();
-    const res = await fetch(`${BACKEND}/api/crm/leads${qs ? '?' + qs : ''}`, {
-      headers: buildHeaders(req),
+    const status = url.searchParams.get('status');
+    const search = url.searchParams.get('search');
+    const course = url.searchParams.get('course');
+    const college = url.searchParams.get('college');
+    const year = url.searchParams.get('year');
+    const startDate = url.searchParams.get('startDate');
+    const endDate = url.searchParams.get('endDate');
+    const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10));
+    const limit = Math.min(200, Math.max(1, parseInt(url.searchParams.get('limit') || '100', 10)));
+    const skip = (page - 1) * limit;
+
+    const query: any = {};
+
+    if (status && status !== 'all') {
+      query.status = status;
+    }
+
+    if (course && course !== 'all') {
+      query.course = { $regex: String(course).trim(), $options: 'i' };
+    }
+
+    if (year && year !== 'all') {
+      query.year = { $regex: String(year).trim(), $options: 'i' };
+    }
+
+    if (college && college !== 'all') {
+      query.collegeName = { $regex: String(college).trim(), $options: 'i' };
+    }
+
+    if (startDate || endDate) {
+      const dateFilter: any = {};
+      if (startDate) {
+        let start: Date;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(startDate.trim())) {
+          const [y, m, d] = startDate.trim().split('-').map(Number);
+          start = new Date(y, m - 1, d, 0, 0, 0, 0);
+        } else {
+          start = new Date(startDate);
+          start.setHours(0, 0, 0, 0);
+        }
+        if (!isNaN(start.getTime())) {
+          dateFilter.$gte = start;
+        }
+      }
+      if (endDate) {
+        let end: Date;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(endDate.trim())) {
+          const [y, m, d] = endDate.trim().split('-').map(Number);
+          end = new Date(y, m - 1, d, 23, 59, 59, 999);
+        } else {
+          end = new Date(endDate);
+          end.setHours(23, 59, 59, 999);
+        }
+        if (!isNaN(end.getTime())) {
+          dateFilter.$lte = end;
+        }
+      }
+      if (Object.keys(dateFilter).length > 0) {
+        query.createdAt = dateFilter;
+      }
+    }
+
+    if (search && search.trim()) {
+      const s = search.trim();
+      query.$or = [
+        { name: { $regex: s, $options: 'i' } },
+        { phone: { $regex: s, $options: 'i' } },
+        { email: { $regex: s, $options: 'i' } },
+        { collegeName: { $regex: s, $options: 'i' } },
+        { course: { $regex: s, $options: 'i' } },
+      ];
+    }
+
+    const [total, leads, distinctColleges, distinctCourses] = await Promise.all([
+      Lead.countDocuments(query),
+      Lead.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      Lead.distinct('collegeName', { collegeName: { $exists: true, $ne: '' } }),
+      Lead.distinct('course', { course: { $exists: true, $ne: '' } }),
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      total,
+      page,
+      limit,
+      leads,
+      availableColleges: (distinctColleges || []).filter(Boolean).slice(0, 100),
+      availableCourses: (distinctCourses || []).filter(Boolean).slice(0, 100),
     });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
   } catch (err: any) {
+    console.error('[CRM Leads Direct Error]:', err);
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }
 }
 
 export async function POST(req: Request) {
   try {
+    await connectDB();
     const body = await req.json();
-    const res = await fetch(`${BACKEND}/api/crm/leads`, {
-      method: 'POST',
-      headers: buildHeaders(req),
-      body: JSON.stringify(body),
+    const {
+      name,
+      phone,
+      email,
+      course,
+      collegeName,
+      year,
+      branch,
+      source,
+      status,
+      temperature,
+      assignedTo,
+      assignedAgentName,
+    } = body;
+
+    if (!phone || !phone.trim()) {
+      return NextResponse.json({ success: false, message: 'Phone number is required.' }, { status: 400 });
+    }
+
+    const cleanPhone = phone.trim().replace(/\D/g, '');
+    const newLead = await Lead.create({
+      name: name?.trim() || 'New Lead',
+      phone: cleanPhone,
+      email: email?.trim()?.toLowerCase() || undefined,
+      course: course || '',
+      collegeName: collegeName || '',
+      year: year || '',
+      branch: branch || '',
+      source: source || 'crm_manual',
+      status: status || 'new',
+      temperature: temperature || 'warm',
+      assignedTo: assignedTo || undefined,
+      assignedAgentName: assignedAgentName || undefined,
+      statusUpdatedAt: new Date(),
     });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+
+    return NextResponse.json({ success: true, lead: newLead, message: 'Lead added successfully.' });
   } catch (err: any) {
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }

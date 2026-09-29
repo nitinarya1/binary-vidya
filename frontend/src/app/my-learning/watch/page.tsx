@@ -682,7 +682,7 @@ function WatchContent() {
 
 export default function WatchPage() {
   return (
-    <Suspense fallback={<BinaryLoadingCircle fullscreen={true} size={100} />}>
+    <Suspense fallback={<div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BinaryLoadingCircle fullscreen={false} size={42} /></div>}>
       <WatchContent />
     </Suspense>
   );

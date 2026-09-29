@@ -7,20 +7,6 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: Request, { params }: { params: { slug: string } }) {
   try {
     const { slug } = params;
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-    try {
-      const res = await fetch(`${backendUrl}/api/courses/${slug}`, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return NextResponse.json(data);
-      }
-    } catch (backendErr) {
-      console.warn('[Next.js Course Slug API] Express backend fetch fallback to direct DB');
-    }
-
     await connectDB();
 
     let course: any = await Course.findOne({ slug }).lean();

@@ -1,25 +1,57 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { connectDB } from '../../../../lib/db';
+import { Certificate, Enrollment } from '../../../../lib/models';
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
+    await connectDB();
     const body = await req.json();
+    const { userEmail, studentName, courseId, courseTitle, courseSlug } = body;
 
-    const authHeader = req.headers.get('authorization');
-    const headers: any = { 'Content-Type': 'application/json' };
-    if (authHeader) headers['Authorization'] = authHeader;
+    if (!userEmail || !studentName || !courseId) {
+      return NextResponse.json(
+        { success: false, message: 'userEmail, studentName, and courseId are required.' },
+        { status: 400 }
+      );
+    }
 
-    const res = await fetch(`${BACKEND_URL}/api/certificates/issue`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(body),
+    const normalizedEmail = userEmail.toLowerCase().trim();
+    const certCode = `BV-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const cert = await Certificate.create({
+      certificateId: certCode,
+      certificateCode: certCode,
+      studentName: studentName.trim(),
+      userEmail: normalizedEmail,
+      courseId,
+      courseTitle: courseTitle || 'Industrial Training & Internship',
+      courseSlug: courseSlug || courseId,
+      issuedAt: new Date(),
+      status: 'verified',
+      grade: 'Grade A+ (Distinction)',
+      verificationUrl: `https://binaryvidya.com/certificates/${certCode}`,
     });
 
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    await Enrollment.findOneAndUpdate(
+      { userEmail: normalizedEmail, courseId },
+      {
+        $set: {
+          certificateId: certCode,
+          certificateRecipientName: studentName.trim(),
+          certificateIssuedAt: new Date(),
+        },
+      }
+    );
+
+    return NextResponse.json({
+      success: true,
+      certificate: cert,
+      message: 'Certificate issued successfully.',
+    });
   } catch (error: any) {
-    console.error('[Cert Proxy Issue Error]:', error);
+    console.error('[Certificate Issue Direct DB Error]:', error);
     return NextResponse.json(
       { success: false, message: error.message || 'Failed to issue certificate' },
       { status: 500 }

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
 import { LeaderboardStats } from '../../../components/crm/LeaderboardStats';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import styles from '../sales.module.css';
 import { Trophy, RefreshCw } from 'lucide-react';
 
@@ -57,7 +58,7 @@ export default function LeaderboardPage() {
   if (loading || !crmUser) {
     return (
       <div style={{ minHeight: '100vh', background: '#f1f6fe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: '#2563eb', fontWeight: 600 }}>Loading Leaderboard...</div>
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
   }

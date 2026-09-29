@@ -19,30 +19,22 @@ export async function GET(req: Request) {
   const cookieStr = forwardCookie(req);
   const token = getCookieValue(cookieStr, 'crm_token');
 
-  // Try fast local JWT verification first if token exists
-  if (token) {
-    try {
-      const jwt = (await import('jsonwebtoken')).default;
-      const decoded: any = jwt.verify(token, JWT_SECRET);
-      if (decoded && decoded.id) {
-        return NextResponse.json({
-          success: true,
-          user: decoded,
-        });
-      }
-    } catch {}
+  if (!token) {
+    return NextResponse.json({ success: false, user: null }, { status: 200 });
   }
 
   try {
-    const res = await fetch(`${BACKEND}/api/crm/auth/me`, {
-      headers: { Cookie: cookieStr },
-      credentials: 'include',
-    });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
-  }
+    const jwt = (await import('jsonwebtoken')).default;
+    const decoded: any = jwt.verify(token, JWT_SECRET);
+    if (decoded && decoded.id) {
+      return NextResponse.json({
+        success: true,
+        user: decoded,
+      });
+    }
+  } catch {}
+
+  return NextResponse.json({ success: false, user: null }, { status: 200 });
 }
 
 export async function POST(req: Request) {

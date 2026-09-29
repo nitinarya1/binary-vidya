@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { isSuperAdminEmail, isRootSuperAdminEmail } from '../../lib/auth-helpers';
 import styles from './super-admin.module.css';
+import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import {
   ShieldCheck,
   GraduationCap,
@@ -840,14 +841,8 @@ export default function SuperAdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className={styles.loadingScreen}>
-        <img
-          src="/images/binary-vidya-logo.png"
-          alt="Binary Vidya"
-          className={styles.accessLogoImg}
-        />
-        <div className={styles.spinner} />
-        <p className={styles.loadingText}>Verifying administrator session...</p>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <BinaryLoadingCircle fullscreen={false} size={44} text="Loading..." />
       </div>
     );
   }

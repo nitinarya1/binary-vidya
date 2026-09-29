@@ -1,26 +1,40 @@
 import { NextResponse } from 'next/server';
+import { connectDB } from '../../../../../lib/db';
+import { Lead } from '../../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
 
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-function buildHeaders(req: Request) {
-  return {
-    'Content-Type': 'application/json',
-    Cookie: req.headers.get('cookie') || '',
-  };
-}
-
 export async function PATCH(req: Request) {
   try {
+    await connectDB();
     const body = await req.json();
-    const res = await fetch(`${BACKEND}/api/crm/leads/bulk-status`, {
-      method: 'PATCH',
-      headers: buildHeaders(req),
-      body: JSON.stringify(body),
-    });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    const { leadIds, status, note, updatedByName } = body;
+
+    if (!Array.isArray(leadIds) || leadIds.length === 0 || !status) {
+      return NextResponse.json({ success: false, message: 'leadIds and status are required.' }, { status: 400 });
+    }
+
+    const noteEntry = {
+      agentId: body.agentId || 'agent',
+      agentName: updatedByName || 'Agent',
+      note: note?.trim() || `Bulk updated status to ${status}`,
+      status,
+      createdAt: new Date(),
+    };
+
+    await Lead.updateMany(
+      { _id: { $in: leadIds } },
+      {
+        $set: {
+          status,
+          statusUpdatedAt: new Date(),
+          lastContactedAt: new Date(),
+        },
+        $push: { callNotes: noteEntry },
+      }
+    );
+
+    return NextResponse.json({ success: true, message: `Successfully updated status to ${status} for ${leadIds.length} leads.` });
   } catch (err: any) {
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }

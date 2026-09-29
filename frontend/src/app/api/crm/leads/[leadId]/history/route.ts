@@ -1,27 +1,30 @@
 import { NextResponse } from 'next/server';
+import { connectDB } from '../../../../../../lib/db';
+import { Lead } from '../../../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
-
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-function buildHeaders(req: Request) {
-  return {
-    'Content-Type': 'application/json',
-    Cookie: req.headers.get('cookie') || '',
-  };
-}
 
 export async function GET(
   req: Request,
   { params }: { params: { leadId?: string; id?: string } }
 ) {
   try {
+    await connectDB();
     const leadId = params.leadId || params.id;
-    const res = await fetch(`${BACKEND}/api/crm/leads/${leadId}/history`, {
-      headers: buildHeaders(req),
+
+    const lead: any = await Lead.findById(leadId)
+      .select('name phone email course status callNotes createdAt updatedAt')
+      .lean();
+
+    if (!lead) {
+      return NextResponse.json({ success: false, message: 'Lead not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      lead,
+      history: lead.callNotes || [],
     });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
   } catch (err: any) {
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }

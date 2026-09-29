@@ -451,7 +451,7 @@ function TrainingAndInternshipContent() {
         {/* Program Cards Grid */}
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 20px' }}>
-            <BinaryLoadingCircle fullscreen={false} size={90} />
+            <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
           </div>
         ) : filteredPrograms.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', background: '#ffffff', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>

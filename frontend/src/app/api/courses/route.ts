@@ -6,24 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
   try {
-    // Attempt to proxy/fetch from Express backend if available
     const { searchParams } = new URL(req.url);
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-    
-    try {
-      const qs = searchParams.toString();
-      const res = await fetch(`${backendUrl}/api/courses${qs ? `?${qs}` : ''}`, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return NextResponse.json(data);
-      }
-    } catch (backendErr) {
-      // Backend unavailable or internal fallback: directly fetch from Mongo Atlas
-      console.warn('[Next.js Courses API] Express backend fetch fallback to direct DB');
-    }
-
     await connectDB();
 
     const category = searchParams.get('category');

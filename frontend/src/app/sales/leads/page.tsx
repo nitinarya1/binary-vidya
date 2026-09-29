@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
 import { DispositionModal } from '../../../components/crm/DispositionModal';
 import { SendLinkModal } from '../../../components/crm/SendLinkModal';
@@ -568,7 +569,7 @@ export default function LeadsPage() {
   if (loading || !crmUser) {
     return (
       <div style={{ minHeight: '100vh', background: '#f1f6fe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: '#64748b', fontSize: '14px', fontWeight: 600 }}>Loading CRM Leads Queue...</div>
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
   }
@@ -1167,9 +1168,8 @@ export default function LeadsPage() {
           )}
         </div>        {/* Leads Content: Loading / Empty / Cards View / Table View */}
         {fetching ? (
-          <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b', fontSize: '13px', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#2563eb' }} />
-            Updating leads queue...
+          <div style={{ padding: '60px 20px', display: 'flex', justifyContent: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+            <BinaryLoadingCircle fullscreen={false} size={40} text="Loading..." />
           </div>
         ) : leads.length === 0 ? (
           <div style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>

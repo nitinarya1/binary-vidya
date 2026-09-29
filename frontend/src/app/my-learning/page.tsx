@@ -318,8 +318,8 @@ export default function MyLearningDashboardPage() {
 
       {/* Main Content */}
       {authLoading ? (
-        <div style={{ padding: '100px 24px', display: 'flex', justifyContent: 'center' }}>
-          <BinaryLoadingCircle fullscreen={false} size={90} />
+        <div style={{ padding: '80px 24px', display: 'flex', justifyContent: 'center' }}>
+          <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
         </div>
       ) : !user ? (
         /* Not Logged In State */

@@ -226,7 +226,6 @@ export default function RootLayout({
         <ClientProviders>
           {children}
           <AppBottomNav />
-          <PageTransitionLoader />
         </ClientProviders>
       </body>
     </html>

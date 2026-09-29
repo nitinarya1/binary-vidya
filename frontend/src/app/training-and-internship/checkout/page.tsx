@@ -413,7 +413,11 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
   };
 
   if (loadingProgram) {
-    return <BinaryLoadingCircle fullscreen={true} />;
+    return (
+      <div className={styles.container} style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
+      </div>
+    );
   }
 
   return (

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
+import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import styles from '../sales.module.css';
 import {
   User,
@@ -236,7 +237,7 @@ export default function GenerateLeadPage() {
         justifyContent: 'center',
         fontFamily: "'Plus Jakarta Sans', sans-serif"
       }}>
-        <div style={{ color: '#2563eb', fontWeight: 600 }}>Loading CRM Session...</div>
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
   }

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCrm } from '../../context/CrmContext';
 import { CrmSidebar } from '../../components/crm/CrmSidebar';
 import { DispositionModal } from '../../components/crm/DispositionModal';
+import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import styles from './sales.module.css';
 import {
   TrendingUp,
@@ -265,7 +266,7 @@ export default function SalesDashboardPage() {
           fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}
       >
-        <div style={{ color: '#2563eb', fontWeight: 600 }}>Connecting to Live CRM...</div>
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
   }

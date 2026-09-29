@@ -15,24 +15,6 @@ export async function GET(
       return NextResponse.json({ success: false, message: 'Certificate ID is required' }, { status: 400 });
     }
 
-    try {
-      const res = await fetch(`${BACKEND_URL}/api/certificates/${encodeURIComponent(id)}`, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        cache: 'no-store',
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.certificate) {
-          return NextResponse.json(data);
-        }
-      }
-    } catch (backendErr) {
-      console.warn('[Cert Proxy GET Error] Fallback to MongoDB direct query');
-    }
-
-    // Direct MongoDB fallback
     await connectDB();
     const cleanId = id.trim();
     let certDoc = await Certificate.findOne({

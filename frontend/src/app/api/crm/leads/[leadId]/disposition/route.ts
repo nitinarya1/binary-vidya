@@ -1,31 +1,55 @@
 import { NextResponse } from 'next/server';
+import { connectDB } from '../../../../../../lib/db';
+import { Lead } from '../../../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
-
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
-
-function buildHeaders(req: Request) {
-  return {
-    'Content-Type': 'application/json',
-    Cookie: req.headers.get('cookie') || '',
-  };
-}
 
 export async function POST(
   req: Request,
   { params }: { params: { leadId?: string; id?: string } }
 ) {
   try {
+    await connectDB();
     const leadId = params.leadId || params.id;
     const body = await req.json();
-    const res = await fetch(`${BACKEND}/api/crm/leads/${leadId}/disposition`, {
-      method: 'POST',
-      headers: buildHeaders(req),
-      body: JSON.stringify(body),
-    });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    const { status, note, followUpAt, temperature } = body;
+
+    const update: any = {
+      statusUpdatedAt: new Date(),
+      lastContactedAt: new Date(),
+    };
+
+    if (status) update.status = status;
+    if (temperature) update.temperature = temperature;
+    if (followUpAt) update.followUpAt = new Date(followUpAt);
+
+    const noteEntry = note && String(note).trim()
+      ? {
+          agentId: body.agentId || 'agent',
+          agentName: body.agentName || 'Agent',
+          note: String(note).trim(),
+          status: status || 'contacted',
+          followUpAt: followUpAt ? new Date(followUpAt) : undefined,
+          createdAt: new Date(),
+        }
+      : null;
+
+    const updated = await Lead.findByIdAndUpdate(
+      leadId,
+      {
+        $set: update,
+        ...(noteEntry ? { $push: { callNotes: noteEntry } } : {}),
+      },
+      { new: true }
+    ).lean();
+
+    if (!updated) {
+      return NextResponse.json({ success: false, message: 'Lead not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, lead: updated, message: 'Disposition recorded successfully' });
   } catch (err: any) {
+    console.error('[Disposition Direct DB Error]:', err);
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });
   }
 }
