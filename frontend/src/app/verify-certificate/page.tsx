@@ -6,13 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ShieldCheck,
   Search,
-  Award,
-  FileCheck2,
-  Briefcase,
-  CheckCircle2,
-  Lock,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import styles from './verify.module.css';
 
@@ -152,87 +146,6 @@ export default function VerifyCertificatePage() {
             </div>
           </div>
         </div>
-
-        {/* 4 Official Credentials Explanation */}
-        <section className={styles.credentialsGridSection}>
-          <h2 className={styles.sectionHeading}>4 Verified Credentials Issued by Binary Vidya</h2>
-          <p className={styles.sectionSubheading}>
-            Every student completing our training and industrial internship earns 4 verifiable credentials backed by our central registry.
-          </p>
-
-          <div className={styles.credentialsGrid}>
-            <div className={styles.credentialCard}>
-              <div className={styles.credIconWrap}>
-                <Award size={26} color="#2563eb" />
-              </div>
-              <div className={styles.credBadge}>Credential 1</div>
-              <h3>Training Completion Certificate</h3>
-              <p>
-                Validates mastery of full curriculum, assignments, algorithmic problem-solving, and weekend live workshop participation.
-              </p>
-            </div>
-
-            <div className={styles.credentialCard}>
-              <div className={styles.credIconWrap}>
-                <Briefcase size={26} color="#0284c7" />
-              </div>
-              <div className={styles.credBadge}>Credential 2</div>
-              <h3>2-Month Internship Experience Letter</h3>
-              <p>
-                Official corporate proof of 2 months hands-on software development, agile workflows, production git contributions, and team code reviews.
-              </p>
-            </div>
-
-            <div className={styles.credentialCard}>
-              <div className={styles.credIconWrap}>
-                <FileCheck2 size={26} color="#059669" />
-              </div>
-              <div className={styles.credBadge}>Credential 3</div>
-              <h3>Letter of Recommendation (LOR)</h3>
-              <p>
-                Personalized letter signed by senior industry mentors highlighting code architecture quality, teamwork, and technical problem-solving ability.
-              </p>
-            </div>
-
-            <div className={styles.credentialCard}>
-              <div className={styles.credIconWrap}>
-                <ShieldCheck size={26} color="#7c3aed" />
-              </div>
-              <div className={styles.credBadge}>Credential 4</div>
-              <h3>Official Course & Project Transcript</h3>
-              <p>
-                Comprehensive transcript detailing minor and major production projects, Git repo metrics, tech stack breakdown, and mentor evaluations.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Security & Authenticity Guarantee */}
-        <section className={styles.securityBox}>
-          <div className={styles.securityHeader}>
-            <Lock size={22} color="#2563eb" />
-            <div>
-              <h4>Cryptographically Verified & QR-Code Enabled</h4>
-              <p>
-                Each certificate issued by Binary Vidya features an immutable digital identifier, dynamic QR code verification, and direct employer verification support.
-              </p>
-            </div>
-          </div>
-          <div className={styles.securityPoints}>
-            <div className={styles.point}>
-              <CheckCircle2 size={16} color="#059669" />
-              <span>Instant Verification for Recruiters</span>
-            </div>
-            <div className={styles.point}>
-              <CheckCircle2 size={16} color="#059669" />
-              <span>Tamper-Proof Cloud Registry</span>
-            </div>
-            <div className={styles.point}>
-              <CheckCircle2 size={16} color="#059669" />
-              <span>Direct LinkedIn 1-Click Credential Share</span>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Footer */}

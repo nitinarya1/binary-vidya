@@ -37,12 +37,6 @@ import {
   MapPin,
   GraduationCap,
   Calendar,
-  Volume2,
-  VolumeX,
-  Play,
-  Pause,
-  Radio,
-  Maximize2,
 } from 'lucide-react';
 
 interface VideoLesson {
@@ -156,7 +150,6 @@ export default function HomePageClient({
 
   // Training & Internship programs initialized from Server Data (eliminates flash of old data)
   const [trainingPrograms, setTrainingPrograms] = useState<any[]>(initialPrograms);
-  const [activeSpotlightIdx, setActiveSpotlightIdx] = useState<number>(0);
 
   // Courses state initialized from Server Data
   const [courses, setCourses] = useState<CourseItem[]>(initialCourses);
@@ -175,29 +168,9 @@ export default function HomePageClient({
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Hero Right 3D Video & Spotlight State
-  const [heroRightTab, setHeroRightTab] = useState<'video' | 'spotlight'>('video');
-  const [isVideoMuted, setIsVideoMuted] = useState<boolean>(true);
-  const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(true);
+  // Hero Video State (Zero-flash ambient fallback + smooth video reveal)
   const [isVideoReady, setIsVideoReady] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const toggleVideoPlay = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsVideoPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsVideoPlaying(false);
-    }
-  };
-
-  const toggleVideoMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !videoRef.current.muted;
-    setIsVideoMuted(videoRef.current.muted);
-  };
 
   // Background refresh to guarantee fresh client updates
   useEffect(() => {
@@ -261,11 +234,6 @@ export default function HomePageClient({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Active spotlight program for hero card (strictly uses live DB program)
-  const activeSpotlight =
-    trainingPrograms[activeSpotlightIdx] ||
-    trainingPrograms[0] ||
-    null;
 
   return (
     <div className={styles.container}>
@@ -387,7 +355,7 @@ export default function HomePageClient({
           className={`${styles.heroVideoBg} ${isVideoReady ? styles.heroVideoReady : ''}`}
           autoPlay
           loop
-          muted={isVideoMuted}
+          muted
           playsInline
           preload="auto"
           onLoadedData={() => setIsVideoReady(true)}
@@ -400,7 +368,7 @@ export default function HomePageClient({
 
         {/* Hero Content Over Video */}
         <div className={styles.heroContainer}>
-          {/* Left Column: Authoritative Messaging, Glass CTAs & Metrics */}
+          {/* Centered Authoritative Messaging, Glass CTAs & Metrics */}
           <div className={styles.heroLeft}>
             <div className={styles.heroTag}>
               <span className={styles.heroPulseDot} />
@@ -448,132 +416,6 @@ export default function HomePageClient({
                 <span className={styles.heroMetricLabel}>Avg Package Placed</span>
               </div>
             </div>
-          </div>
-
-          {/* Right Column: Glass Spotlight Card & Floating Badges */}
-          <div className={styles.heroRight}>
-            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              {activeSpotlight && (
-                <div className={styles.spotlightCard}>
-                  {/* Program Selector Tabs */}
-                  {trainingPrograms.length > 1 && (
-                    <div className={styles.spotlightTabs}>
-                      {trainingPrograms.slice(0, 4).map((p, idx) => (
-                        <button
-                          key={p.id || idx}
-                          type="button"
-                          onClick={() => setActiveSpotlightIdx(idx)}
-                          className={`${styles.spotlightTabBtn} ${activeSpotlightIdx === idx ? styles.spotlightTabBtnActive : ''}`}
-                        >
-                          {p.track || p.title.split(' ')[0]}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className={styles.spotlightHeader}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <img
-                        src="/images/binary-vidya-icon.png"
-                        alt="Binary Vidya"
-                        style={{ height: '24px', width: 'auto', objectFit: 'contain' }}
-                      />
-                      <span className={styles.spotlightBadge}>
-                        {activeSpotlight.track || 'Flagship Cohort'}
-                      </span>
-                    </div>
-                    <span className={styles.spotlightWeekendBadge}>
-                      <Calendar size={12} />
-                      {activeSpotlight.schedule?.badge || 'Weekend Live'}
-                    </span>
-                  </div>
-
-                  <h2 className={styles.spotlightTitle}>{activeSpotlight.title}</h2>
-                  <p className={styles.spotlightSubtitle}>
-                    {activeSpotlight.subtitle ||
-                      'Master modern architectures, build production cloud projects, and complete a 2-month industrial internship with 4 verified credentials.'}
-                  </p>
-
-                  <div className={styles.spotlightPriceBox}>
-                    <div className={styles.spotlightPriceRow}>
-                      <span className={styles.spotlightPriceMain}>
-                        ₹{(activeSpotlight.pricing?.trainingPrice || 2400).toLocaleString('en-IN')}
-                      </span>
-                      {activeSpotlight.pricing?.originalPrice && (
-                        <span className={styles.spotlightPriceOld}>
-                          ₹{activeSpotlight.pricing.originalPrice.toLocaleString('en-IN')}
-                        </span>
-                      )}
-                      <span className={styles.spotlightDiscountPill}>
-                        {activeSpotlight.pricing?.discountPercentage || 70}% OFF
-                      </span>
-                    </div>
-                    <div className={styles.spotlightFreeInternshipTag}>
-                      <CheckCircle2 size={15} color="#10b981" />
-                      <span>2-Month Industrial Internship Included (₹0 Fee)</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.spotlightFeatures}>
-                    <div className={styles.spotlightFeatureItem}>
-                      <Clock size={15} color="#60a5fa" />
-                      <span>Weekend Live Sessions + 24/7 HD Recordings</span>
-                    </div>
-                    <div className={styles.spotlightFeatureItem}>
-                      <Code2 size={15} color="#60a5fa" />
-                      <span>Minor &amp; Major Production Cloud Projects</span>
-                    </div>
-                    <div className={styles.spotlightFeatureItem}>
-                      <Award size={15} color="#60a5fa" />
-                      <span>4 Credentials: Certificate, Experience Letter, LOR &amp; Transcript</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.spotlightActions}>
-                    <Link
-                      href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
-                      className={styles.spotlightEnrollBtn}
-                    >
-                      <Zap size={14} /> Enroll Now
-                    </Link>
-                    <Link
-                      href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
-                      className={styles.spotlightViewBtn}
-                    >
-                      View Syllabus &rarr;
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Floating Glass Interactive Video Controls in Hero */}
-        <div className={styles.heroGlassVideoControls}>
-          <button
-            type="button"
-            onClick={toggleVideoPlay}
-            className={styles.glassControlBtn}
-            title={isVideoPlaying ? 'Pause Video' : 'Play Video'}
-          >
-            {isVideoPlaying ? <Pause size={13} /> : <Play size={13} fill="#ffffff" />}
-            <span>{isVideoPlaying ? 'Pause' : 'Play'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleVideoMute}
-            className={styles.glassControlBtn}
-            title={isVideoMuted ? 'Unmute Audio' : 'Mute Audio'}
-          >
-            {isVideoMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-            <span>{isVideoMuted ? 'Muted' : 'Sound On'}</span>
-          </button>
-
-          <div className={styles.glassLiveTag}>
-            <span className={styles.livePulseDot} />
-            <span>4K TOUR</span>
           </div>
         </div>
       </section>
@@ -1107,99 +949,7 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* =====================================================================
-          WHY CHOOSE BINARY VIDYA (6 Core Pillars)
-          ===================================================================== */}
-      <section className={styles.whySection}>
-        <div className={styles.sectionHeaderCenter}>
-          <div className={styles.sectionBadge}>
-            <Zap size={14} /> The Binary Vidya Advantage
-          </div>
-          <h2 className={styles.sectionMainTitle}>Why Thousands of Engineers Choose Us</h2>
-          <p className={styles.sectionDescription}>
-            We combine rigorous academic foundations with industrial engineering standards.
-          </p>
-        </div>
 
-        <div className={styles.whyGrid}>
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <Clock size={26} color="#2563eb" />
-            </div>
-            <h3>Strictly Weekend Live Batches</h3>
-            <p>
-              Designed for college students and working professionals. Zero conflict with semester exams or weekday jobs, backed by 24/7 session recordings.
-            </p>
-          </div>
-
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <Briefcase size={26} color="#059669" />
-            </div>
-            <h3>100% Free 2-Month Internship</h3>
-            <p>
-              Every student gets bundled access to our 2-month industrial internship at ₹0 additional cost, gaining real corporate project experience.
-            </p>
-          </div>
-
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <ShieldCheck size={26} color="#0284c7" />
-            </div>
-            <h3>QR-Verifiable Credentials</h3>
-            <p>
-              Tamper-proof digital certificates and experience letters easily shareable on LinkedIn and instantly verifiable by hiring recruiters.
-            </p>
-          </div>
-
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <CreditCard size={26} color="#7c3aed" />
-            </div>
-            <h3>Authentic Razorpay Integration</h3>
-            <p>
-              Seamless, secure checkout supporting UPI (GPay, PhonePe, Paytm), Credit/Debit cards, NetBanking, and digital wallets.
-            </p>
-          </div>
-
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <Users size={26} color="#e11d48" />
-            </div>
-            <h3>1-on-1 Mentor Guidance</h3>
-            <p>
-              Live doubt clearance sessions, personalized code audits, and resume/LinkedIn optimization workshops with experienced SDEs.
-            </p>
-          </div>
-
-          <div className={styles.whyCard}>
-            <div className={styles.whyIconWrap}>
-              <Cloud size={26} color="#0891b2" />
-            </div>
-            <h3>Production Cloud Deployments</h3>
-            <p>
-              Deploy full-stack applications to AWS and Vercel with CI/CD automation, custom domain routing, and cloud database indexing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          CAREERS / WE'RE HIRING BANNER
-          ===================================================================== */}
-      <section className={styles.careersBannerSection}>
-        <div className={styles.careersBannerWrapper}>
-          <div className={styles.careersBannerContent}>
-            <h2>Join the Binary Vidya Team • We Are Hiring!</h2>
-            <p>
-              Are you passionate about developer education, mentoring aspiring engineers, or building scalable learning platforms? Explore open full-time, part-time, and mentor roles.
-            </p>
-          </div>
-          <Link href="/careers" className={styles.careersBannerBtn}>
-            <Briefcase size={16} /> Explore Open Positions <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
 
       {/* =====================================================================
           STUDENT TESTIMONIALS
@@ -1311,25 +1061,7 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* =====================================================================
-          BOTTOM CTA SECTION
-          ===================================================================== */}
-      <section className={styles.bottomCtaSection}>
-        <div className={styles.bottomCtaContainer}>
-          <h2>Ready to Launch Your Software Engineering Career?</h2>
-          <p>
-            Join thousands of ambitious learners who have accelerated their skills with Binary Vidya. Limited seats available for the upcoming weekend batch!
-          </p>
-          <div className={styles.bottomCtaActions}>
-            <Link href="/training-and-internship" className={styles.bottomCtaPrimary}>
-              <Sparkles size={16} /> Enroll in Training &amp; Internship
-            </Link>
-            <Link href="/verify-certificate" className={styles.bottomCtaSecondary}>
-              <ShieldCheck size={16} /> Verify Credentials
-            </Link>
-          </div>
-        </div>
-      </section>
+
 
       {/* =====================================================================
           COMPREHENSIVE RICH FOOTER
