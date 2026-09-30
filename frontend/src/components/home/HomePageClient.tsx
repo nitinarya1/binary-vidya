@@ -37,6 +37,9 @@ import {
   MapPin,
   GraduationCap,
   Calendar,
+  Home,
+  PlayCircle,
+  User,
 } from 'lucide-react';
 
 interface VideoLesson {
@@ -256,28 +259,36 @@ export default function HomePageClient({
             />
           </Link>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links Styled as Floating Glass Pill Tabs */}
           <div className={styles.navLinks}>
-            <a href="#programs" className={styles.navBtn}>
-              Training &amp; Internships
-            </a>
-            <a href="#courses" className={styles.navBtn}>
-              Courses
-            </a>
-            <Link href="/verify-certificate" className={styles.navBtn}>
-              Verify Certificate
+            <Link href="/" className={`${styles.pillNavItem} ${styles.activePillNavItem}`} id="nav-item-home">
+              <Home size={15} strokeWidth={2.4} />
+              <span>Home</span>
             </Link>
-            <Link href="/careers" className={styles.navBtn}>
-              Careers
+            <a href="#programs" className={styles.pillNavItem} id="nav-item-programs">
+              <Award size={15} strokeWidth={2.1} />
+              <span>Programs</span>
+            </a>
+            <a href="#courses" className={styles.pillNavItem} id="nav-item-courses">
+              <BookOpen size={15} strokeWidth={2.1} />
+              <span>Courses</span>
+            </a>
+            <Link href="/lms" className={styles.pillNavItem} id="nav-item-lms">
+              <PlayCircle size={15} strokeWidth={2.1} />
+              <span>Learning</span>
+            </Link>
+            <Link href="/verify-certificate" className={styles.pillNavItem} id="nav-item-verify">
+              <ShieldCheck size={15} strokeWidth={2.1} />
+              <span>Verify</span>
             </Link>
           </div>
 
           {/* User Actions / Auth Controls */}
           <div className={styles.navActions}>
-            {/* Top Verify Button (Visible on mobile & desktop in glass UI) */}
+            {/* Top Verify Button (Visible on mobile) */}
             <Link
               href="/verify-certificate"
-              className={styles.topVerifyGlassBtn}
+              className={`${styles.topVerifyGlassBtn} ${styles.mobileOnlyBtn}`}
               title="Verify Credentials"
               id="top-nav-verify"
             >
