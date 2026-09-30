@@ -498,15 +498,6 @@ function TrainingAndInternshipContent() {
                         </span>
                       </div>
                     )}
-
-                    <div className={styles.progThumbBadges}>
-                      <span className={styles.progTrackBadge}>
-                        {prog.track || prog.domain || 'Software Track'}
-                      </span>
-                      <span className={styles.progTypeBadge}>
-                        {prog.type || 'Internship'}
-                      </span>
-                    </div>
                   </div>
 
                   {/* Card Content */}

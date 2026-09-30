@@ -317,15 +317,6 @@ export default function CoursesCatalogPage() {
                 {course.thumbnail ? (
                   <div className={styles.thumbnailWrapper}>
                     <img src={course.thumbnail} alt={course.title} className={styles.thumbnailImg} />
-                    <div className={styles.thumbnailOverlay}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span className={styles.levelBadge}>{course.level || 'All Levels'}</span>
-                        <span style={{ fontSize: '11px', color: '#ffffff', fontWeight: 700, background: 'rgba(0,0,0,0.65)', padding: '2px 8px', borderRadius: '4px' }}>
-                          {course.duration}
-                        </span>
-                      </div>
-                      <div className={styles.categoryTrackBadge}>{course.category}</div>
-                    </div>
                   </div>
                 ) : (
                   <div className={styles.courseBanner}>

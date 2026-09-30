@@ -705,7 +705,7 @@ export default function LoginPage() {
               </div>
 
               <button type="submit" disabled={loading} className={styles.submitBtn}>
-                {loading ? 'Verifying...' : 'Verify & Enter Console'} <ArrowRight size={16} />
+                {loading ? 'Verifying...' : 'Verify & Sign In'} <ArrowRight size={16} />
               </button>
 
               <div>

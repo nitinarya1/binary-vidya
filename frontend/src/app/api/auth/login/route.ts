@@ -100,71 +100,60 @@ export async function POST(req: Request) {
       );
     }
 
-    // Two-Factor Authentication (2FA) for both Super Administrator and Team Members
-    if (isSuperAdmin || isTeamMember) {
-      const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
-      const normalizedEmail = (user.email || '').toLowerCase().trim();
-      const targetEmail = normalizedEmail;
-      const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : 'ADMIN_LOGIN';
-
-      const emailSubject = isSuperAdmin
-        ? 'Super Admin Login Verification Code'
-        : 'Team Member Login Verification Code';
-
-      // 1. Fast atomic DB upsert (<20ms)
-      await Otp.findOneAndUpdate(
-        { email: normalizedEmail, purpose: otpPurpose },
-        {
-          email: normalizedEmail,
-          otp: otpCode,
-          purpose: otpPurpose,
-          expiresAt: new Date(Date.now() + 10 * 60 * 1000),
-        },
-        { upsert: true, new: true }
+    // Two-Factor Authentication (2FA) for All Users (Students, Staff, Admins)
+    // Whether the student entered email or mobile number during login, OTP is always dispatched to their registered email!
+    const normalizedEmail = (user.email || '').toLowerCase().trim();
+    if (!normalizedEmail) {
+      return NextResponse.json(
+        { success: false, message: 'No registered email found for this account. Please contact support.' },
+        { status: 400 }
       );
-
-      // 2. Extend serverless lifecycle so email sends in background without stalling HTTP response (<100ms total)
-      waitUntil(
-        sendOtpEmail(targetEmail, otpCode, emailSubject).catch((err: any) => {
-          console.error('[Send Login OTP Background Error]:', err?.message || err);
-        })
-      );
-
-      const emailParts = targetEmail.split('@');
-      const localPart = emailParts[0];
-      const maskedEmail = `${localPart[0]}***${localPart[localPart.length - 1]}@${emailParts[1]}`;
-
-      return NextResponse.json({
-        success: true,
-        requireOtp: true,
-        email: normalizedEmail,
-        maskedEmail: maskedEmail,
-        isSuperAdmin: isSuperAdmin,
-        isTeamMember: isTeamMember,
-        message: isSuperAdmin
-          ? `Super Admin Verification: A 4-digit OTP has been sent to ${targetEmail}!`
-          : `Team Verification: A 4-digit OTP has been sent to ${maskedEmail}!`,
-      });
     }
 
-    const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, { expiresIn: '7d' });
+    const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+    const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : isTeamMember ? 'ADMIN_LOGIN' : 'STUDENT_LOGIN';
+
+    const emailSubject = isSuperAdmin
+      ? 'Super Admin Login Verification Code'
+      : isTeamMember
+      ? 'Team Member Login Verification Code'
+      : 'Binary Vidya Student Login Verification Code';
+
+    // 1. Fast atomic DB upsert (<20ms)
+    await Otp.findOneAndUpdate(
+      { email: normalizedEmail, purpose: otpPurpose },
+      {
+        email: normalizedEmail,
+        otp: otpCode,
+        purpose: otpPurpose,
+        expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+      },
+      { upsert: true, new: true }
+    );
+
+    // 2. Extend serverless lifecycle so email sends in background without stalling HTTP response (<100ms total)
+    waitUntil(
+      sendOtpEmail(normalizedEmail, otpCode, emailSubject).catch((err: any) => {
+        console.error('[Send Login OTP Background Error]:', err?.message || err);
+      })
+    );
+
+    const emailParts = normalizedEmail.split('@');
+    const localPart = emailParts[0];
+    const maskedEmail = localPart.length > 2
+      ? `${localPart[0]}***${localPart[localPart.length - 1]}@${emailParts[1]}`
+      : `${localPart[0]}***@${emailParts[1]}`;
 
     return NextResponse.json({
       success: true,
-      message: 'Logged in successfully',
-      token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        role: user.role,
-        avatar: user.avatar,
-        isTeamMember: user.isTeamMember || false,
-        department: user.department || '',
-        permissions: user.permissions || {},
-        teamStatus: user.teamStatus || 'active',
-      },
+      requireOtp: true,
+      email: normalizedEmail,
+      maskedEmail: maskedEmail,
+      isSuperAdmin: isSuperAdmin,
+      isTeamMember: isTeamMember,
+      message: isSuperAdmin
+        ? `Super Admin Verification: A 4-digit OTP has been sent to ${normalizedEmail}!`
+        : `A 4-digit verification code has been sent to your registered email (${maskedEmail})!`,
     });
   } catch (error: any) {
     console.error('[API Login Error]:', error);

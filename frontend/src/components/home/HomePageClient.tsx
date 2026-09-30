@@ -506,14 +506,6 @@ export default function HomePageClient({
                           if (parent) parent.style.display = 'none';
                         }}
                       />
-                      <div className={styles.homeProgThumbBadges}>
-                        <span className={styles.homeProgTrackBadge}>
-                          {prog.track || prog.domain || 'Engineering'}
-                        </span>
-                        <span className={styles.homeProgTypeBadge}>
-                          {prog.type || 'Internship'}
-                        </span>
-                      </div>
                     </div>
                   ) : null}
 
@@ -755,10 +747,10 @@ export default function HomePageClient({
                         style={{ height: '44px', width: 'auto', objectFit: 'contain', marginBottom: '4px' }}
                       />
                       <span style={{ fontSize: '12px', fontWeight: 700 }}>Binary Vidya Academy</span>
+                      <span className={styles.courseCategoryPill}>{course.category}</span>
+                      <span className={styles.courseLevelPill}>{course.level}</span>
                     </div>
                   )}
-                  <span className={styles.courseCategoryPill}>{course.category}</span>
-                  <span className={styles.courseLevelPill}>{course.level}</span>
                 </div>
 
                 <div className={styles.courseBody}>

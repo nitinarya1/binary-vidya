@@ -28,24 +28,20 @@ export async function POST(req: Request) {
       Otp.findOne({
         email: normalizedEmail,
         otp: cleanOtp,
-        purpose: { $in: ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN'] },
+        purpose: { $in: ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN', 'STUDENT_LOGIN'] },
       }).lean() as Promise<any>,
     ]);
 
     if (!user) {
       return NextResponse.json(
-        { success: false, message: 'Administrator account record not found' },
+        { success: false, message: 'Account record not found' },
         { status: 404 }
       );
     }
 
-    const isAdminUser = user.role === 'admin' || user.isTeamMember || isDefaultAdminEmail(normalizedEmail) || isSuperAdminEmail(normalizedEmail);
-    if (!isAdminUser) {
-      return NextResponse.json(
-        { success: false, message: 'Unauthorized: Admin access only' },
-        { status: 403 }
-      );
-    }
+    const isSuper = isSuperAdminEmail(normalizedEmail);
+    const isDefaultAdmin = isDefaultAdminEmail(normalizedEmail);
+    const isAdminUser = Boolean(user.role === 'admin' || user.isTeamMember || isDefaultAdmin || isSuper);
 
     if (user.teamStatus === 'suspended') {
       return NextResponse.json(
@@ -73,30 +69,32 @@ export async function POST(req: Request) {
     Otp.deleteOne({ _id: otpRecord._id }).exec().catch(() => {});
 
     // Only update role if genuinely needed (fire-and-forget)
-    if (user.role !== 'admin' && (user.isTeamMember || isDefaultAdminEmail(normalizedEmail) || isSuperAdminEmail(normalizedEmail))) {
+    if (user.role !== 'admin' && (user.isTeamMember || isDefaultAdmin || isSuper)) {
       User.findByIdAndUpdate(user._id, { role: 'admin', isTeamMember: true }).exec().catch(() => {});
     }
 
     const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, { expiresIn: '7d' });
-    const isSuper = isSuperAdminEmail(normalizedEmail);
     const mustChangePassword = Boolean(user.mustChangePassword);
 
     return NextResponse.json({
       success: true,
       message: isSuper
         ? 'Super Admin 2FA verified successfully! Redirecting to Super Admin Console...'
-        : mustChangePassword
-        ? 'Verification successful! Please choose a new permanent password.'
-        : 'Admin 2FA verified successfully! Redirecting to Admin Console...',
+        : isAdminUser
+        ? mustChangePassword
+          ? 'Verification successful! Please choose a new permanent password.'
+          : 'Admin 2FA verified successfully! Redirecting to Admin Console...'
+        : 'Verification successful! Logging you in...',
       token,
       isSuperAdmin: isSuper,
+      isAdmin: isAdminUser,
       mustChangePassword,
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
         phone: user.phone,
-        role: user.role === 'admin' ? 'admin' : 'admin',
+        role: isAdminUser ? 'admin' : (user.role || 'student'),
         avatar: user.avatar,
         isTeamMember: user.isTeamMember || false,
         department: user.department || '',
