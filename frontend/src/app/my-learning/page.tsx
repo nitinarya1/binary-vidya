@@ -282,7 +282,7 @@ export default function MyLearningDashboardPage() {
             />
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className={styles.navActions}>
             <Link href="/#courses" className={styles.navBtn}>
               Courses
             </Link>
