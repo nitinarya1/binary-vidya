@@ -74,6 +74,36 @@ interface CourseItem {
   enrolledCount?: number;
 }
 
+const COMPANY_LOGOS_ROW1 = [
+  { name: 'Google', logo: '/companies/google.webp' },
+  { name: 'Amazon', logo: '/companies/amzon.webp' },
+  { name: 'NVIDIA', logo: '/companies/nvidia.webp' },
+  { name: 'Adobe', logo: '/companies/adobe.webp' },
+  { name: 'Atlassian', logo: '/companies/atlassian.webp' },
+  { name: 'Goldman Sachs', logo: '/companies/goldman.webp' },
+  { name: 'Uber', logo: '/companies/uber.webp' },
+  { name: 'Samsung', logo: '/companies/samsung.webp' },
+  { name: 'Walmart', logo: '/companies/walmart.webp' },
+  { name: 'PayPal', logo: '/companies/paypal.webp' },
+  { name: 'Nutanix', logo: '/companies/nutanix.webp' },
+  { name: 'Intuit', logo: '/companies/intuit.webp' },
+];
+
+const COMPANY_LOGOS_ROW2 = [
+  { name: 'Flipkart', logo: '/companies/flipkart.webp' },
+  { name: 'Paytm', logo: '/companies/paytm.webp' },
+  { name: 'Myntra', logo: '/companies/myntra.webp' },
+  { name: 'Ola', logo: '/companies/ola.webp' },
+  { name: 'ClearTax', logo: '/companies/cleartax.webp' },
+  { name: 'Mindtickle', logo: '/companies/mindtickle.webp' },
+  { name: 'Capillary', logo: '/companies/capillary.webp' },
+  { name: 'Media.net', logo: '/companies/media.webp' },
+  { name: 'Zeta', logo: '/companies/zeta.webp' },
+  { name: 'Dgraph', logo: '/companies/dgraph.webp' },
+  { name: 'Wakefit', logo: '/companies/wakefit.webp' },
+  { name: 'Pazcare', logo: '/companies/64895ffa7442a2bef79ee408_pazcare-logo-text.svg' },
+];
+
 const SAMPLE_CERT_IDS = [
   'BV-CERT-FRONTEND-2026',
   'BV-CERT-FULLSTACK-9842',
@@ -460,6 +490,81 @@ export default function HomePageClient({
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          OUR INTERNS HIRED BY TOP COMPANIES - GLASS UI ANIMATED MARQUEE
+          ===================================================================== */}
+      <section className={styles.hiredSection}>
+        <div className={styles.hiredGlowOrb} />
+
+        <div className={styles.hiredContainer}>
+          <div className={styles.hiredHeader}>
+            <div className={styles.hiredBadge}>
+              <Building2 size={14} /> Proven Hiring &amp; Internship Network
+            </div>
+            <h2 className={styles.hiredTitle}>
+              Our Interns Are Hired by <span className={styles.hiredTitleGradient}>Top Global Tech Leaders</span>
+            </h2>
+            <p className={styles.hiredSubtitle}>
+              From Fortune 500 engineering enterprises to high-growth unicorns, our graduates prove their production capabilities in high-impact technical roles.
+            </p>
+
+            <div className={styles.hiredStatsRow}>
+              <div className={styles.hiredStatPill}>
+                <span className={styles.hiredStatDot} />
+                <span>24+ Global Tech Partners</span>
+              </div>
+              <div className={styles.hiredStatPill}>
+                <span className={styles.hiredStatDot} style={{ background: '#2563eb' }} />
+                <span>₹12.5 LPA Average Package</span>
+              </div>
+              <div className={styles.hiredStatPill}>
+                <span className={styles.hiredStatDot} style={{ background: '#f59e0b' }} />
+                <span>89% First-Round Offer Rate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Dual-Track Counter-Scrolling Glass Marquee */}
+        <div className={styles.marqueeWrapper}>
+          {/* Row 1: Scrolling Left */}
+          <div className={`${styles.marqueeRow} ${styles.marqueeRowLeft}`}>
+            {[...COMPANY_LOGOS_ROW1, ...COMPANY_LOGOS_ROW1].map((company, index) => (
+              <div
+                key={`r1-${company.name}-${index}`}
+                className={styles.glassLogoCard}
+                title={`Interns Hired at ${company.name}`}
+              >
+                <img
+                  src={company.logo}
+                  alt={company.name}
+                  className={styles.companyLogoImg}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2: Scrolling Right */}
+          <div className={`${styles.marqueeRow} ${styles.marqueeRowRight}`}>
+            {[...COMPANY_LOGOS_ROW2, ...COMPANY_LOGOS_ROW2].map((company, index) => (
+              <div
+                key={`r2-${company.name}-${index}`}
+                className={styles.glassLogoCard}
+                title={`Interns Hired at ${company.name}`}
+              >
+                <img
+                  src={company.logo}
+                  alt={company.name}
+                  className={styles.companyLogoImg}
+                  loading="lazy"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
