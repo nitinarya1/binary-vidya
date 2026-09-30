@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
@@ -37,6 +37,12 @@ import {
   MapPin,
   GraduationCap,
   Calendar,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
+  Radio,
+  Maximize2,
 } from 'lucide-react';
 
 interface VideoLesson {
@@ -168,6 +174,29 @@ export default function HomePageClient({
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  // Hero Right 3D Video & Spotlight State
+  const [heroRightTab, setHeroRightTab] = useState<'video' | 'spotlight'>('video');
+  const [isVideoMuted, setIsVideoMuted] = useState<boolean>(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleVideoPlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsVideoPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsVideoPlaying(false);
+    }
+  };
+
+  const toggleVideoMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsVideoMuted(videoRef.current.muted);
+  };
 
   // Background refresh to guarantee fresh client updates
   useEffect(() => {
@@ -381,115 +410,220 @@ export default function HomePageClient({
             </div>
           </div>
 
-          {/* Right Column: Interactive Flagship Hero Spotlight Card */}
+          {/* Right Column: 3D Video Device & Flagship Hero Spotlight */}
           <div className={styles.heroRight}>
-            {activeSpotlight && (
-              <div className={styles.spotlightCard}>
-                {/* Program Selector Tabs without ugly scrollbars */}
-                {trainingPrograms.length > 1 && (
-                  <div className={styles.spotlightTabs}>
-                    {trainingPrograms.slice(0, 4).map((p, idx) => (
-                      <button
-                        key={p.id || idx}
-                        type="button"
-                        onClick={() => setActiveSpotlightIdx(idx)}
-                        className={`${styles.spotlightTabBtn} ${activeSpotlightIdx === idx ? styles.spotlightTabBtnActive : ''}`}
-                      >
-                        {p.track || p.title.split(' ')[0]}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {/* Spotlight Thumbnail Image (Only when an actual image URL is provided) */}
-                {activeSpotlight.thumbnail && activeSpotlight.thumbnail.trim() ? (
-                  <div className={styles.spotlightThumbWrap}>
-                    <img
-                      src={activeSpotlight.thumbnail}
-                      alt={activeSpotlight.title}
-                      className={styles.spotlightThumbImg}
-                      onError={(e) => {
-                        const parent = (e.currentTarget as HTMLElement).parentElement;
-                        if (parent) parent.style.display = 'none';
-                      }}
-                    />
-                  </div>
-                ) : null}
-
-                <div className={styles.spotlightHeader}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <img
-                      src="/images/binary-vidya-icon.png"
-                      alt="Binary Vidya"
-                      style={{ height: '24px', width: 'auto', objectFit: 'contain' }}
-                    />
-                    <span className={styles.spotlightBadge}>
-                      {activeSpotlight.track || 'Flagship Cohort'}
-                    </span>
-                  </div>
-                  <span className={styles.spotlightWeekendBadge}>
-                    <Calendar size={12} />
-                    {activeSpotlight.schedule?.badge || 'Weekend Live'}
-                  </span>
-                </div>
-
-                <h2 className={styles.spotlightTitle}>{activeSpotlight.title}</h2>
-                <p className={styles.spotlightSubtitle}>
-                  {activeSpotlight.subtitle ||
-                    'Master modern architectures, build production cloud projects, and complete a 2-month industrial internship with 4 verified credentials.'}
-                </p>
-
-                <div className={styles.spotlightPriceBox}>
-                  <div className={styles.spotlightPriceRow}>
-                    <span className={styles.spotlightPriceMain}>
-                      ₹{(activeSpotlight.pricing?.trainingPrice || 2400).toLocaleString('en-IN')}
-                    </span>
-                    {activeSpotlight.pricing?.originalPrice && (
-                      <span className={styles.spotlightPriceOld}>
-                        ₹{activeSpotlight.pricing.originalPrice.toLocaleString('en-IN')}
-                      </span>
-                    )}
-                    <span className={styles.spotlightDiscountPill}>
-                      {activeSpotlight.pricing?.discountPercentage || 70}% OFF
-                    </span>
-                  </div>
-                  <div className={styles.spotlightFreeInternshipTag}>
-                    <CheckCircle2 size={15} color="#059669" />
-                    <span>2-Month Industrial Internship Included (₹0 Fee)</span>
-                  </div>
-                </div>
-
-                <div className={styles.spotlightFeatures}>
-                  <div className={styles.spotlightFeatureItem}>
-                    <Clock size={15} color="#2563eb" />
-                    <span>Weekend Live Sessions + 24/7 HD Recordings</span>
-                  </div>
-                  <div className={styles.spotlightFeatureItem}>
-                    <Code2 size={15} color="#2563eb" />
-                    <span>Minor &amp; Major Production Cloud Projects</span>
-                  </div>
-                  <div className={styles.spotlightFeatureItem}>
-                    <Award size={15} color="#2563eb" />
-                    <span>4 Credentials: Certificate, Experience Letter, LOR &amp; Transcript</span>
-                  </div>
-                </div>
-
-                <div className={styles.spotlightActions}>
-                  <Link
-                    href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
-                    className={styles.spotlightEnrollBtn}
-                  >
-                    <Zap size={14} /> Enroll Now
-                  </Link>
-                  <Link
-                    href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
-                    className={styles.spotlightViewBtn}
-                  >
-                    View Syllabus &rarr;
-                  </Link>
-                </div>
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              {/* Switcher Tab */}
+              <div className={styles.heroViewModeSwitcher}>
+                <button
+                  type="button"
+                  onClick={() => setHeroRightTab('video')}
+                  className={`${styles.heroViewModeBtn} ${heroRightTab === 'video' ? styles.heroViewModeBtnActive : ''}`}
+                >
+                  <Film size={13} /> 3D Platform Tour
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroRightTab('spotlight')}
+                  className={`${styles.heroViewModeBtn} ${heroRightTab === 'spotlight' ? styles.heroViewModeBtnActive : ''}`}
+                >
+                  <Zap size={13} /> Cohort Spotlight
+                </button>
               </div>
-            )}
+
+              {heroRightTab === 'video' ? (
+                <div className={styles.heroVideo3DStage}>
+                  {/* Ambient 3D Neon Backglow */}
+                  <div className={styles.heroVideo3DGlow} />
+
+                  {/* Floating 3D Depth Chips */}
+                  <div className={styles.floating3DChipLeft}>
+                    <Sparkles size={14} color="#38bdf8" />
+                    <span>2-Month Free Internship Included</span>
+                  </div>
+
+                  <div className={styles.floating3DChipRight}>
+                    <Award size={14} color="#10b981" />
+                    <span>4 Verified Credentials (ISO 9001)</span>
+                  </div>
+
+                  {/* 3D Glass Device Container */}
+                  <div className={styles.heroVideo3DDevice}>
+                    {/* Top Device Bar */}
+                    <div className={styles.deviceTopBar}>
+                      <div className={styles.deviceDots}>
+                        <div className={styles.deviceDot} style={{ background: '#ef4444' }} />
+                        <div className={styles.deviceDot} style={{ background: '#f59e0b' }} />
+                        <div className={styles.deviceDot} style={{ background: '#10b981' }} />
+                      </div>
+                      <div className={styles.deviceUrlBar}>
+                        <Lock size={10} color="#64748b" />
+                        <span>binaryvidya.com/masterclass/tour</span>
+                      </div>
+                      <div className={styles.deviceLiveTag}>
+                        <span className={styles.livePulseDot} />
+                        <span>LIVE 4K</span>
+                      </div>
+                    </div>
+
+                    {/* Video Viewport Stage */}
+                    <div className={styles.deviceScreenWrap}>
+                      <video
+                        ref={videoRef}
+                        src="/homepage-video.mp4"
+                        className={styles.deviceVideo}
+                        autoPlay
+                        loop
+                        muted={isVideoMuted}
+                        playsInline
+                        preload="auto"
+                      />
+
+                      {/* Glass Overlay Controls */}
+                      <div className={styles.videoGlassOverlay}>
+                        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 800, color: '#ffffff', background: 'rgba(15,23,42,0.68)', backdropFilter: 'blur(8px)', padding: '3px 8px', borderRadius: '6px' }}>
+                            Interactive HD Tour
+                          </span>
+                        </div>
+
+                        <div className={styles.videoGlassControls}>
+                          <button
+                            type="button"
+                            onClick={toggleVideoPlay}
+                            className={styles.videoControlBtn}
+                            title={isVideoPlaying ? 'Pause Video' : 'Play Video'}
+                          >
+                            {isVideoPlaying ? <Pause size={16} /> : <Play size={16} fill="#ffffff" />}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={toggleVideoMute}
+                            className={styles.videoControlBtn}
+                            title={isVideoMuted ? 'Unmute Audio' : 'Mute Audio'}
+                          >
+                            {isVideoMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom Info Bar inside 3D Device */}
+                    <div className={styles.deviceBottomBar}>
+                      <div className={styles.deviceCourseInfo}>
+                        <h4 className={styles.deviceCourseTitle}>
+                          {activeSpotlight?.title || 'Full Stack Web Engineering Flagship'}
+                        </h4>
+                        <span className={styles.deviceCourseMeta}>
+                          Weekend Live Batches • 15,000+ Enrolled Engineers
+                        </span>
+                      </div>
+                      <Link
+                        href={`/training-and-internship?program=${activeSpotlight?.slug || activeSpotlight?.id || 'frontend-developer'}`}
+                        className={styles.deviceActionBtn}
+                      >
+                        Enroll Now &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* Spotlight Card when toggled */
+                activeSpotlight && (
+                  <div className={styles.spotlightCard}>
+                    {/* Program Selector Tabs without ugly scrollbars */}
+                    {trainingPrograms.length > 1 && (
+                      <div className={styles.spotlightTabs}>
+                        {trainingPrograms.slice(0, 4).map((p, idx) => (
+                          <button
+                            key={p.id || idx}
+                            type="button"
+                            onClick={() => setActiveSpotlightIdx(idx)}
+                            className={`${styles.spotlightTabBtn} ${activeSpotlightIdx === idx ? styles.spotlightTabBtnActive : ''}`}
+                          >
+                            {p.track || p.title.split(' ')[0]}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className={styles.spotlightHeader}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <img
+                          src="/images/binary-vidya-icon.png"
+                          alt="Binary Vidya"
+                          style={{ height: '24px', width: 'auto', objectFit: 'contain' }}
+                        />
+                        <span className={styles.spotlightBadge}>
+                          {activeSpotlight.track || 'Flagship Cohort'}
+                        </span>
+                      </div>
+                      <span className={styles.spotlightWeekendBadge}>
+                        <Calendar size={12} />
+                        {activeSpotlight.schedule?.badge || 'Weekend Live'}
+                      </span>
+                    </div>
+
+                    <h2 className={styles.spotlightTitle}>{activeSpotlight.title}</h2>
+                    <p className={styles.spotlightSubtitle}>
+                      {activeSpotlight.subtitle ||
+                        'Master modern architectures, build production cloud projects, and complete a 2-month industrial internship with 4 verified credentials.'}
+                    </p>
+
+                    <div className={styles.spotlightPriceBox}>
+                      <div className={styles.spotlightPriceRow}>
+                        <span className={styles.spotlightPriceMain}>
+                          ₹{(activeSpotlight.pricing?.trainingPrice || 2400).toLocaleString('en-IN')}
+                        </span>
+                        {activeSpotlight.pricing?.originalPrice && (
+                          <span className={styles.spotlightPriceOld}>
+                            ₹{activeSpotlight.pricing.originalPrice.toLocaleString('en-IN')}
+                          </span>
+                        )}
+                        <span className={styles.spotlightDiscountPill}>
+                          {activeSpotlight.pricing?.discountPercentage || 70}% OFF
+                        </span>
+                      </div>
+                      <div className={styles.spotlightFreeInternshipTag}>
+                        <CheckCircle2 size={15} color="#059669" />
+                        <span>2-Month Industrial Internship Included (₹0 Fee)</span>
+                      </div>
+                    </div>
+
+                    <div className={styles.spotlightFeatures}>
+                      <div className={styles.spotlightFeatureItem}>
+                        <Clock size={15} color="#2563eb" />
+                        <span>Weekend Live Sessions + 24/7 HD Recordings</span>
+                      </div>
+                      <div className={styles.spotlightFeatureItem}>
+                        <Code2 size={15} color="#2563eb" />
+                        <span>Minor &amp; Major Production Cloud Projects</span>
+                      </div>
+                      <div className={styles.spotlightFeatureItem}>
+                        <Award size={15} color="#2563eb" />
+                        <span>4 Credentials: Certificate, Experience Letter, LOR &amp; Transcript</span>
+                      </div>
+                    </div>
+
+                    <div className={styles.spotlightActions}>
+                      <Link
+                        href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
+                        className={styles.spotlightEnrollBtn}
+                      >
+                        <Zap size={14} /> Enroll Now
+                      </Link>
+                      <Link
+                        href={`/training-and-internship?program=${activeSpotlight.slug || activeSpotlight.id}`}
+                        className={styles.spotlightViewBtn}
+                      >
+                        View Syllabus &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
           </div>
         </div>
       </section>
