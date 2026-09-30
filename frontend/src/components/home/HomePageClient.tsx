@@ -381,14 +381,9 @@ export default function HomePageClient({
         <div className={styles.heroContainer}>
           {/* Centered Authoritative Messaging, Glass CTAs & Metrics */}
           <div className={styles.heroLeft}>
-            <div className={styles.heroTag}>
-              <span className={styles.heroPulseDot} />
-              <Sparkles size={13} color="#38bdf8" style={{ flexShrink: 0 }} />
-              <span>Enrollment Open • Weekend Batches 2026</span>
-            </div>
-
             <h1 className={styles.heroTitle}>
-              Accelerate Your Software Career with{' '}
+              Accelerate Your Software Career with
+              <br />
               <span className={styles.heroGradientText}>Binary Vidya</span>
             </h1>
 
