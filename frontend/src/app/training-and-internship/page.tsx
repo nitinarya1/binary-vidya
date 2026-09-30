@@ -326,8 +326,23 @@ function TrainingAndInternshipContent() {
             <Link href="/training-and-internship" className={`${styles.navBadge} ${styles.desktopNavOnly}`}>
               Training &amp; Internships
             </Link>
-            <Link href="/verify-certificate" className={`${styles.navBtn} ${styles.desktopNavOnly}`}>
-              Verify Certificate
+            <Link
+              href="/verify-certificate"
+              className={styles.navBtn}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontWeight: 700,
+                color: '#0284c7',
+                background: 'rgba(2, 132, 199, 0.08)',
+                border: '1px solid rgba(2, 132, 199, 0.3)',
+                padding: '6px 12px',
+                borderRadius: '9999px',
+                fontSize: '12.5px',
+              }}
+            >
+              Verify
             </Link>
             <Link href="/careers" className={`${styles.navBtn} ${styles.desktopNavOnly}`}>
               Careers

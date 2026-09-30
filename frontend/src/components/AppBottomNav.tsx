@@ -25,7 +25,6 @@ export default function AppBottomNav() {
   const isTraining = pathname.startsWith('/training-and-internship');
   const isCourses = pathname.startsWith('/courses');
   const isLMS = pathname.startsWith('/lms') || pathname.startsWith('/my-learning');
-  const isVerify = pathname.startsWith('/verify-certificate');
   const isProfile = pathname.startsWith('/profile') || pathname.startsWith('/login');
 
   const profileHref = user ? '/profile' : '/login';
@@ -75,17 +74,6 @@ export default function AppBottomNav() {
             <PlayCircle size={19} strokeWidth={isLMS ? 2.5 : 1.9} />
           </div>
           <span className={styles.label}>Learning</span>
-        </Link>
-
-        <Link
-          href="/verify-certificate"
-          className={`${styles.navItem} ${isVerify ? styles.activeItem : ''}`}
-          id="mobile-nav-verify"
-        >
-          <div className={styles.iconWrap}>
-            <ShieldCheck size={19} strokeWidth={isVerify ? 2.5 : 1.9} />
-          </div>
-          <span className={styles.label}>Verify</span>
         </Link>
 
         <Link

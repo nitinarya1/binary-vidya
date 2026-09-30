@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowLeft,
+  X,
 } from 'lucide-react';
 
 type AuthMode = 'signin' | 'register' | 'superadmin-otp' | 'first-login-change-password';
@@ -338,6 +339,11 @@ export default function LoginPage() {
       <div className={styles.glowOrbTop} />
 
       <div className={styles.authCard}>
+        {/* Floating Glass Close / Back Button */}
+        <Link href="/" className={styles.glassCloseBtn} title="Back to Home">
+          <X size={18} />
+        </Link>
+
         {/* Brand Header with Official Company Logo */}
         <div className={styles.brandHeader}>
           <Link href="/" className={styles.logoLink} title="Binary Vidya Home">

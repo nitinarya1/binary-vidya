@@ -18,11 +18,11 @@
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
   transition: all 0.2s ease;
 }
 
@@ -74,11 +74,11 @@
   transform: scale(1.04);
 }
 
-/* Navigation Links & Action Buttons: Clean text-link style */
+/* Navigation Links & Action Buttons: Transparent Glass Style */
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
   justify-content: flex-end;
 }
@@ -86,9 +86,36 @@
 .navActions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   flex-shrink: 0;
   margin-left: 8px;
+}
+
+.topVerifyGlassBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0284c7 !important;
+  background: rgba(2, 132, 199, 0.1) !important;
+  border: 1px solid rgba(2, 132, 199, 0.35) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.topVerifyGlassBtn:hover {
+  background: rgba(2, 132, 199, 0.2) !important;
+  border-color: rgba(2, 132, 199, 0.6) !important;
+  color: #0369a1 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
 }
 
 .navBtn,
@@ -98,25 +125,25 @@
 .navCareersBtn,
 .myLearningBtn,
 .adminBtn,
-.userPill,
-.signInBtn,
-.signUpBtn {
+.userPill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 13.5px;
   font-weight: 600;
-  color: #1a1a1a;
-  background: transparent;
-  border: none;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   padding: 7px 12px;
-  border-radius: 8px;
+  border-radius: 9999px;
   text-decoration: none;
   white-space: nowrap;
   box-sizing: border-box;
   transition: all 0.15s ease;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .navBtn:hover,
@@ -126,13 +153,64 @@
 .navCareersBtn:hover,
 .myLearningBtn:hover,
 .adminBtn:hover,
-.userPill:hover,
-.signInBtn:hover,
+.userPill:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(147, 197, 253, 0.8);
+  color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.signInBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  padding: 7px 16px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.signInBtn:hover {
+  background: #ffffff;
+  border-color: #3b82f6;
+  color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.signUpBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  padding: 7px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
 .signUpBtn:hover {
-  background: #f4f4f5;
-  color: #000000;
-  transform: none;
-  box-shadow: none;
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
 }
 
 .profileNavBtn {
@@ -186,39 +264,116 @@
 }
 
 /* ==========================================================================
-   HERO SECTION (Elite Modern SaaS / EdTech Design)
+   HERO SECTION (Fullscreen Laptop Video + Texts Over Video + Gradient Blur)
    ========================================================================== */
 .hero {
   position: relative;
-  background: radial-gradient(circle at 50% 0%, #f0f7ff 0%, #ffffff 75%);
-  padding: 56px 24px 64px;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090d16;
+  padding: 64px 24px 72px;
   overflow: hidden;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.heroGlowOrb {
+.heroFallbackBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.35) 0%, transparent 55%),
+              radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.25) 0%, transparent 55%),
+              radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+              linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroGlowOrb1 {
   position: absolute;
   top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 480px;
+  left: 8%;
+  width: 550px;
+  height: 550px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, transparent 70%);
+  filter: blur(60px);
   pointer-events: none;
-  filter: blur(40px);
+  animation: heroPulseOrb 6s ease-in-out infinite alternate;
+}
+
+.heroGlowOrb2 {
+  position: absolute;
+  bottom: -100px;
+  right: 8%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, transparent 70%);
+  filter: blur(65px);
+  pointer-events: none;
+  animation: heroPulseOrb 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes heroPulseOrb {
+  0% { transform: scale(0.92) translate(0, 0); opacity: 0.8; }
+  100% { transform: scale(1.08) translate(15px, -15px); opacity: 1; }
+}
+
+.heroGridMesh {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  pointer-events: none;
+}
+
+.heroVideoBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.heroVideoReady {
+  opacity: 1 !important;
+}
+
+.heroGlassBlurOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  background: linear-gradient(
+    135deg,
+    rgba(9, 13, 22, 0.82) 0%,
+    rgba(15, 23, 42, 0.60) 45%,
+    rgba(30, 58, 138, 0.72) 100%
+  );
+  pointer-events: none;
 }
 
 .heroContainer {
-  max-width: 1240px;
+  max-width: 1260px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  gap: 52px;
+  gap: 48px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   box-sizing: border-box;
 }
 
@@ -236,61 +391,65 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #1d4ed8;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 6px 14px;
   border-radius: 9999px;
   width: fit-content;
   margin-bottom: 18px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
 }
 
 .heroPulseDot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #059669;
-  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: heroPulse 2s infinite;
 }
 
 @keyframes heroPulse {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(5, 150, 105, 0);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
 
 .heroTitle {
   font-size: 52px;
   font-weight: 900;
-  color: #0f172a;
-  line-height: 1.1;
+  color: #ffffff;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   margin: 0 0 18px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
 
 .heroGradientText {
-  background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #0284c7 100%);
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #93c5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .heroSubtitle {
   font-size: 16.5px;
-  color: #475569;
+  color: #e2e8f0;
   line-height: 1.6;
   margin: 0 0 28px;
   max-width: 580px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .heroCtaGroup {
@@ -301,7 +460,6 @@
   margin-bottom: 32px;
 }
 
-/* Radiant Modern Royal Blue Primary Button */
 .heroPrimaryBtn {
   display: inline-flex;
   align-items: center;
@@ -311,104 +469,113 @@
   font-size: 14.5px;
   font-weight: 800;
   color: #ffffff;
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  background: rgba(37, 99, 235, 0.85);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(191, 219, 254, 0.6);
   text-decoration: none;
-  box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .heroPrimaryBtn:hover {
+  background: rgba(29, 78, 216, 0.96);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.55);
-  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+  box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
-/* Crisp Clean Secondary Button */
 .heroSecondaryBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 13px 20px;
+  padding: 13px 22px;
   border-radius: 12px;
   font-size: 14.5px;
   font-weight: 700;
-  color: #1e293b;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3);
   transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .heroSecondaryBtn:hover {
-  background: #f8fafc;
-  color: #0f172a;
-  border-color: #94a3b8;
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .heroVerifyLink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #2563eb;
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 11px 18px;
+  border-radius: 12px;
   text-decoration: none;
-  padding: 8px 12px;
   transition: all 0.2s ease;
 }
 
 .heroVerifyLink:hover {
-  color: #1d4ed8;
-  text-decoration: underline;
+  background: rgba(14, 165, 233, 0.25);
+  color: #7dd3fc;
+  transform: translateY(-1px);
 }
 
-/* 4 Metrics as Clean Micro Cards */
+/* 4 Metrics as Clean Frosted Glass Cards */
 .heroMetricsBar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
   padding-top: 22px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .heroMetricCard {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid rgba(219, 234, 254, 0.75);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .heroMetricCard:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.94);
-  border-color: #93c5fd;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(147, 197, 253, 0.6);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .heroMetricValue {
   font-size: 20px;
   font-weight: 900;
-  color: #0f172a;
+  color: #ffffff;
   line-height: 1.2;
 }
 
 .heroMetricLabel {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #cbd5e1;
   margin-top: 3px;
 }
 
-/* Hero Right: Spotlight Card */
+/* Hero Right: Spotlight Card & Floating Badges */
 .heroRight {
   display: flex;
   justify-content: center;
@@ -421,13 +588,13 @@
 .spotlightCard {
   width: 100%;
   max-width: 460px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border: 1.5px solid rgba(191, 219, 254, 0.85);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
   border-radius: 24px;
-  padding: 22px;
-  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  padding: 24px;
+  box-shadow: 0 24px 60px -8px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(37, 99, 235, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.95);
   position: relative;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   box-sizing: border-box;
@@ -436,9 +603,66 @@
 
 .spotlightCard:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   border-color: rgba(96, 165, 250, 0.9);
-  box-shadow: 0 28px 56px -12px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 30px 65px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating Glass Video Controls in Hero */
+.heroGlassVideoControls {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.glassControlBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.glassControlBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.glassLiveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+  padding-left: 4px;
+}
+
+.livePulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
 }
 
 /* Tabs without ugly scrollbar */
@@ -3431,28 +3655,67 @@
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
 }
 
+@media (max-width: 1024px) {
+  .heroContainer {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+  .heroLeft {
+    align-items: center;
+  }
+  .heroSubtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .heroCtaGroup {
+    justify-content: center;
+  }
+  .heroMetricsBar {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+  .heroGlassVideoControls {
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
 @media (max-width: 768px) {
-  .heroVideo3DStage {
-    perspective: none !important;
-    max-width: 100% !important;
+  .hero {
+    min-height: auto;
+    padding: 36px 16px 48px;
   }
-  .heroVideo3DDevice {
-    transform: none !important;
-    animation: none !important;
-    padding: 8px !important;
-    border-radius: 18px !important;
+  .heroTitle {
+    font-size: 32px;
+    line-height: 1.18;
   }
-  .heroVideo3DDevice:hover {
-    transform: none !important;
+  .heroSubtitle {
+    font-size: 14.5px;
   }
-  .floating3DChipLeft,
-  .floating3DChipRight {
-    display: none !important;
+  .heroCtaGroup {
+    flex-direction: column;
+    width: 100%;
   }
-  .heroViewModeSwitcher {
+  .heroPrimaryBtn,
+  .heroSecondaryBtn,
+  .heroVerifyLink {
     width: 100%;
     justify-content: center;
   }
+  .heroMetricsBar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .heroGlassVideoControls {
+    position: static;
+    margin: 18px auto 0;
+    width: fit-content;
+  }
+  .navLinks {
+    display: none !important;
+  }
 }
+
 
 

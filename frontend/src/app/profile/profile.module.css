@@ -909,3 +909,14 @@
     transform: scale(1);
   }
 }
+
+/* Hide top navbar on mobile viewports for student profile */
+@media (max-width: 768px) {
+  .navbar {
+    display: none !important;
+  }
+  .container {
+    padding-top: 12px;
+  }
+}
+

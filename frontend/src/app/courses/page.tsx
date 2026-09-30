@@ -136,6 +136,25 @@ export default function CoursesCatalogPage() {
           </div>
 
           <div className={styles.navActions}>
+            <Link
+              href="/verify-certificate"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontWeight: 700,
+                color: '#0284c7',
+                background: 'rgba(2, 132, 199, 0.08)',
+                border: '1px solid rgba(2, 132, 199, 0.3)',
+                padding: '6px 12px',
+                borderRadius: '9999px',
+                fontSize: '12.5px',
+                textDecoration: 'none',
+              }}
+            >
+              Verify
+            </Link>
+
             {authLoading ? (
               <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(56,189,248,0.2)', borderTopColor: '#38bdf8', animation: 'spin 1s linear infinite' }} />
             ) : user ? (
