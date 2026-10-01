@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '../../context/AuthContext';
+import Navbar from '../../components/Navbar';
 import styles from './courses.module.css';
 import {
   Search,
@@ -105,98 +106,7 @@ export default function CoursesCatalogPage() {
   return (
     <div className={styles.pageContainer}>
       {/* Navigation Bar */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink}>
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <div className={styles.navLinks}>
-            <Link href="/courses" className={`${styles.navLink} ${styles.navLinkActive}`}>
-              Courses
-            </Link>
-            <Link href="/training-and-internship" className={styles.navLink}>
-              Training &amp; Internships
-            </Link>
-            <Link href="/verify-certificate" className={styles.navLink}>
-              Verify Certificate
-            </Link>
-            <Link href="/careers" className={styles.navLink}>
-              Careers
-            </Link>
-          </div>
-
-          <div className={styles.navActions}>
-            <Link
-              href="/verify-certificate"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontWeight: 700,
-                color: '#0284c7',
-                background: 'rgba(2, 132, 199, 0.08)',
-                border: '1px solid rgba(2, 132, 199, 0.3)',
-                padding: '6px 12px',
-                borderRadius: '9999px',
-                fontSize: '12.5px',
-                textDecoration: 'none',
-              }}
-            >
-              Verify
-            </Link>
-
-            {authLoading ? (
-              <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(56,189,248,0.2)', borderTopColor: '#38bdf8', animation: 'spin 1s linear infinite' }} />
-            ) : user ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link href="/lms" className={styles.signInBtn}>
-                  <BookOpen size={14} /> My Learning
-                </Link>
-                {isAdmin && (
-                  <Link href="/admin/dashboard" className={styles.signInBtn}>
-                    Admin
-                  </Link>
-                )}
-                <div className={styles.userPill}>
-                  <Link
-                    href="/profile"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'inherit' }}
-                    title="View & Edit Profile"
-                  >
-                    <div className={styles.userAvatar}>
-                      {user.avatar ? (
-                        <img src={user.avatar} alt={user.name || 'User'} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
-                      ) : (
-                        user.name ? user.name.charAt(0).toUpperCase() : 'U'
-                      )}
-                    </div>
-                    <div className={styles.userName}>{user.name}</div>
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <>
-                <Link href="/login" className={styles.signInBtn}>
-                  Sign In
-                </Link>
-                <Link href="/login" className={styles.signUpBtn}>
-                  Get Started
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Catalog Hero Banner */}
       <header className={styles.heroSection}>

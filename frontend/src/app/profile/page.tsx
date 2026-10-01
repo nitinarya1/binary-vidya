@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './profile.module.css';
+import Navbar from '../../components/Navbar';
 import { compressAvatar, formatBytes } from '../../lib/imageCompressor';
 import {
   User as UserIcon,
@@ -267,58 +268,7 @@ export default function UserProfilePage() {
   return (
     <div className={styles.container}>
       {/* Navbar */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink} title="Binary Vidya">
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <div className={styles.navLinks}>
-            <Link href="/#courses" className={styles.navBtn}>
-              Courses
-            </Link>
-            <Link href="/training-and-internship" className={styles.navBtn}>
-              Training &amp; Internships
-            </Link>
-            <Link href="/lms" className={styles.navBtn}>
-              My Learning
-            </Link>
-            {user ? (
-              <Link
-                href="/profile"
-                className={`${styles.navBtn} ${styles.profileNavBtn} ${styles.navLinkActive}`}
-                title="Profile Settings"
-              >
-                <div className={styles.profileNavAvatar}>
-                  {user.avatar ? (
-                    <img
-                      src={user.avatar}
-                      alt={user.name || 'User'}
-                      className={styles.profileNavAvatarImg}
-                    />
-                  ) : (
-                    user.name ? user.name.charAt(0).toUpperCase() : 'U'
-                  )}
-                </div>
-                <span>{user.name || 'Profile'}</span>
-              </Link>
-            ) : (
-              <Link href="/profile" className={`${styles.navBtn} ${styles.navLinkActive}`}>
-                Profile
-              </Link>
-            )}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Header */}
       <header className={styles.heroSection}>

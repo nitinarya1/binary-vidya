@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import styles from './course-detail.module.css';
+import Navbar from '../../../components/Navbar';
 import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import {
   Sparkles,
@@ -134,42 +135,7 @@ export default function CourseDetailPage() {
   return (
     <div className={styles.container}>
       {/* Navbar */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink}>
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <Link href="/courses" style={{ textDecoration: 'none', fontSize: '13px', fontWeight: 700, color: '#2563eb' }}>
-              &larr; All Courses
-            </Link>
-            {user && (
-              <div className={styles.userPill}>
-                <Link href="/profile" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'inherit' }} title="View & Edit Profile">
-                  <div className={styles.userAvatar}>
-                    {user.avatar ? (
-                      <img src={user.avatar} alt={user.name || 'User'} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
-                    ) : (
-                      user.name ? user.name.charAt(0).toUpperCase() : 'U'
-                    )}
-                  </div>
-                  <div className={styles.userName}>{user.name}</div>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Breadcrumbs */}
       <div className={styles.breadcrumbBar}>

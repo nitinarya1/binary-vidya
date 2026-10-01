@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import styles from './verify.module.css';
+import Navbar from '../../components/Navbar';
 
 const SAMPLE_CERT_IDS = [
   'BV-CERT-FRONTEND-2026',
@@ -45,46 +46,7 @@ export default function VerifyCertificatePage() {
   return (
     <div className={styles.container}>
       {/* Top Navigation */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink} title="Binary Vidya">
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <div className={styles.navLinks}>
-            <Link href="/" className={styles.navLink}>
-              Home
-            </Link>
-            <Link href="/#courses" className={styles.navLink}>
-              Courses
-            </Link>
-            <Link href="/training-and-internship" className={styles.navLinkHighlight}>
-              Training &amp; Internships
-            </Link>
-            <Link href="/careers" className={styles.navLink}>
-              Careers
-            </Link>
-          </div>
-
-          <div className={styles.navActions}>
-            <Link href="/login" className={styles.loginBtn}>
-              Sign In
-            </Link>
-            <Link href="/training-and-internship" className={styles.primaryBtn}>
-              Enroll Now
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Main Verification Card */}
       <main className={styles.main}>

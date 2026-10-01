@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from '../../app/home.module.css';
+import Navbar from '../Navbar';
 import {
   Sparkles,
   ArrowRight,
@@ -240,110 +241,8 @@ export default function HomePageClient({
 
   return (
     <div className={styles.container}>
-      {/* =====================================================================
-          STICKY NAVBAR (Light Mode, Blue Shades UI, Action Buttons)
-          ===================================================================== */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          {/* Brand Logo Lockup */}
-          <Link href="/" className={styles.brandLink} title="Binary Vidya Academy">
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          {/* Desktop Navigation Links Styled as Floating Glass Pill Tabs */}
-          <div className={styles.navLinks}>
-            <Link href="/" className={`${styles.pillNavItem} ${styles.activePillNavItem}`} id="nav-item-home">
-              <Home size={15} strokeWidth={2.4} />
-              <span>Home</span>
-            </Link>
-            <a href="#programs" className={styles.pillNavItem} id="nav-item-programs">
-              <Award size={15} strokeWidth={2.1} />
-              <span>Programs</span>
-            </a>
-            <a href="#courses" className={styles.pillNavItem} id="nav-item-courses">
-              <BookOpen size={15} strokeWidth={2.1} />
-              <span>Courses</span>
-            </a>
-            <Link href="/lms" className={styles.pillNavItem} id="nav-item-lms">
-              <PlayCircle size={15} strokeWidth={2.1} />
-              <span>Learning</span>
-            </Link>
-            <Link href="/verify-certificate" className={styles.pillNavItem} id="nav-item-verify">
-              <ShieldCheck size={15} strokeWidth={2.1} />
-              <span>Verify</span>
-            </Link>
-          </div>
-
-          {/* User Actions / Auth Controls */}
-          <div className={styles.navActions}>
-            {/* Top Verify Button (Visible on mobile) */}
-            <Link
-              href="/verify-certificate"
-              className={`${styles.topVerifyGlassBtn} ${styles.mobileOnlyBtn}`}
-              title="Verify Credentials"
-              id="top-nav-verify"
-            >
-              <ShieldCheck size={14} className={styles.topVerifyIcon} />
-              <span>Verify</span>
-            </Link>
-
-            {isLoading ? (
-              <div style={{ fontSize: '13px', color: '#94a3b8' }}>Loading...</div>
-            ) : user ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link href="/lms" className={`${styles.navBtn} ${styles.desktopOnly}`}>
-                  My Learning
-                </Link>
-
-                {isAdmin && (
-                  <Link href="/super-admin" className={`${styles.navBtn} ${styles.desktopOnly}`}>
-                    Admin
-                  </Link>
-                )}
-
-                <Link
-                  href="/profile"
-                  className={`${styles.navBtn} ${styles.profileNavBtn}`}
-                  title="Profile Settings"
-                >
-                  <div className={styles.profileNavAvatar}>
-                    {user.avatar ? (
-                      <img
-                        src={user.avatar}
-                        alt={user.name || 'User'}
-                        className={styles.profileNavAvatarImg}
-                      />
-                    ) : user.name ? (
-                      user.name.charAt(0).toUpperCase()
-                    ) : (
-                      'U'
-                    )}
-                  </div>
-                  <span className={styles.desktopOnly}>{user.name || 'Profile'}</span>
-                </Link>
-              </div>
-            ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link href="/login" className={styles.signInBtn}>
-                  Sign In
-                </Link>
-                <Link href="/login" className={`${styles.signUpBtn} ${styles.desktopOnly}`}>
-                  Get Started
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </nav>
+      {/* STICKY NAVBAR */}
+      <Navbar />
 
       {/* =====================================================================
           HERO SECTION (Live DB Data Pre-rendered: Zero Flash)

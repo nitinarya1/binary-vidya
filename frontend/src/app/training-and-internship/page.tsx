@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import { useAuth } from '../../context/AuthContext';
 import { AuthModal } from '../../components/AuthModal';
 import Footer from '../../components/Footer';
+import Navbar from '../../components/Navbar';
 import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import styles from './training.module.css';
 import {
@@ -304,62 +305,27 @@ function TrainingAndInternshipContent() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       {/* TOP NAVIGATION */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink} title="Binary Vidya">
-            <img
-              src="/images/binary-vidya-icon.png"
-              alt="Binary Vidya"
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png"
-              alt="Binary Vidya"
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <div className={styles.navRight}>
-            <Link href="/courses" className={`${styles.navBtn} ${styles.desktopNavOnly}`}>
-              Courses
-            </Link>
-            <Link href="/training-and-internship" className={`${styles.navBadge} ${styles.desktopNavOnly}`}>
-              Training &amp; Internships
-            </Link>
-            <Link
-              href="/verify-certificate"
-              className={styles.navBtn}
+      <Navbar
+        currentTrackAction={
+          currentProg ? (
+            <button
+              onClick={() => handleEnrollClick(currentProg)}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
                 fontWeight: 700,
-                color: '#0284c7',
-                background: 'rgba(2, 132, 199, 0.08)',
-                border: '1px solid rgba(2, 132, 199, 0.3)',
-                padding: '6px 12px',
+                color: '#1d4ed8',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                padding: '6px 14px',
                 borderRadius: '9999px',
+                cursor: 'pointer',
                 fontSize: '12.5px',
               }}
             >
-              Verify
-            </Link>
-            <Link href="/careers" className={`${styles.navBtn} ${styles.desktopNavOnly}`}>
-              Careers
-            </Link>
-
-            {currentProg && (
-              <button
-                onClick={() => handleEnrollClick(currentProg)}
-                className={`${styles.navBtn} ${styles.navEnrollMobileBtn}`}
-                style={{ fontWeight: 800, color: '#2563eb', background: '#eff6ff', border: '1px solid #bfdbfe' }}
-              >
-                Enroll Now
-              </button>
-            )}
-          </div>
-        </div>
-      </nav>
+              Enroll Now
+            </button>
+          ) : undefined
+        }
+      />
 
       {/* HERO SECTION */}
       <header className={styles.hero}>

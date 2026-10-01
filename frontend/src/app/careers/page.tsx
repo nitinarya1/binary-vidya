@@ -16,6 +16,7 @@ import {
   Send,
 } from 'lucide-react';
 import styles from './careers.module.css';
+import Navbar from '../../components/Navbar';
 
 interface JobOpening {
   id: string;
@@ -84,41 +85,7 @@ export default function CareersPage() {
   return (
     <div className={styles.container}>
       {/* Top Navbar */}
-      <nav className={styles.navbar}>
-        <div className={styles.navWrapper}>
-          <Link href="/" className={styles.brandLink}>
-            <img
-              src="/images/binary-vidya-logo.png"
-              alt="Binary Vidya"
-              className={styles.brandLogoImg}
-            />
-          </Link>
-
-          <div className={styles.navLinks}>
-            <Link href="/courses" className={styles.navLink}>
-              Courses
-            </Link>
-            <Link href="/training-and-internship" className={styles.navLinkHighlight}>
-              Training &amp; Internships
-            </Link>
-            <Link href="/verify-certificate" className={styles.navLink}>
-              Verify Certificate
-            </Link>
-            <Link href="/careers" className={styles.navLink} style={{ fontWeight: 700, color: '#000' }}>
-              Careers
-            </Link>
-          </div>
-
-          <div className={styles.navActions}>
-            <Link href="/login" className={styles.loginBtn}>
-              Sign In
-            </Link>
-            <Link href="/login" className={styles.primaryBtn}>
-              Get Started
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Section */}
       <section className={styles.heroSection}>
