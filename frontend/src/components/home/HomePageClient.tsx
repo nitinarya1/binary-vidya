@@ -276,18 +276,23 @@ export default function HomePageClient({
         {/* Gradient Transparent Blur Overlay */}
         <div className={styles.heroGlassBlurOverlay} />
 
+        {/* Curved Gradient Transition in Bottom 20% Area */}
+        <div className={styles.heroCurvedBottom} />
+        <div className={styles.heroCurvedDivider}>
+          <svg viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" className={styles.heroCurveSvg}>
+            <path d="M0,0 C360,90 1080,90 1440,0 L1440,90 L0,90 Z" fill="#f8fafc" />
+          </svg>
+        </div>
+
         {/* Hero Content Over Video */}
         <div className={styles.heroContainer}>
-          {/* Centered Authoritative Messaging, Glass CTAs & Metrics */}
           <div className={styles.heroLeft}>
             <h1 className={styles.heroTitle}>
-              Accelerate Your Software Career with
-              <br />
               <span className={styles.heroGradientText}>Binary Vidya</span>
             </h1>
 
             <p className={styles.heroSubtitle}>
-              India&apos;s premier modern technical academy. Master modern full-stack web engineering, cloud architectures, and applied AI with live weekend masterclasses, 2-month industrial internships, and 4 verified credentials.
+              Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
             </p>
 
             <div className={styles.heroCtaGroup}>
@@ -300,26 +305,6 @@ export default function HomePageClient({
               <Link href="/verify-certificate" className={styles.heroVerifyLink}>
                 <ShieldCheck size={16} /> Verify Credentials &rarr;
               </Link>
-            </div>
-
-            {/* Metrics Bar as 4 Clean Frosted Glass Cards */}
-            <div className={styles.heroMetricsBar}>
-              <div className={styles.heroMetricCard}>
-                <span className={styles.heroMetricValue}>15,000+</span>
-                <span className={styles.heroMetricLabel}>Enrolled Engineers</span>
-              </div>
-              <div className={styles.heroMetricCard}>
-                <span className={styles.heroMetricValue} style={{ color: '#34d399' }}>100% Free</span>
-                <span className={styles.heroMetricLabel}>2-Month Internship</span>
-              </div>
-              <div className={styles.heroMetricCard}>
-                <span className={styles.heroMetricValue} style={{ color: '#60a5fa' }}>4 Verified</span>
-                <span className={styles.heroMetricLabel}>Career Credentials</span>
-              </div>
-              <div className={styles.heroMetricCard}>
-                <span className={styles.heroMetricValue} style={{ color: '#fbbf24' }}>₹12.5 LPA</span>
-                <span className={styles.heroMetricLabel}>Avg Package Placed</span>
-              </div>
             </div>
           </div>
         </div>

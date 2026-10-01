@@ -317,13 +317,13 @@
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 94vh;
+  min-height: 88vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* Text and gradient placed in bottom */
+  justify-content: center;
   align-items: center;
-  background: #f8fafc; /* Light transparent glass UI, not dark */
-  padding: 130px 24px 48px;
+  background: #f8fafc;
+  padding: 130px 24px 70px;
   overflow: hidden;
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
@@ -404,19 +404,49 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.45) 52%, black 85%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.45) 52%, black 85%);
+  backdrop-filter: blur(4px) saturate(130%);
+  -webkit-backdrop-filter: blur(4px) saturate(130%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.35) 60%, black 90%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.35) 60%, black 90%);
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(248, 250, 252, 0.60) 52%,
-    rgba(248, 250, 252, 0.90) 78%,
+    rgba(255, 255, 255, 0.04) 30%,
+    rgba(248, 250, 252, 0.45) 60%,
+    rgba(248, 250, 252, 0.85) 85%,
     #f8fafc 100%
   );
   pointer-events: none;
+}
+
+/* Curved gradient at bottom 20% area of video for premium smooth look */
+.heroCurvedBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 115% 100% at 50% 100%, #f8fafc 40%, rgba(248, 250, 252, 0.80) 70%, rgba(248, 250, 252, 0) 100%);
+}
+
+.heroCurvedDivider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 65px;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heroCurveSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .heroContainer {
@@ -3771,19 +3801,19 @@
     display: inline-flex !important;
   }
   .hero {
-    min-height: 84vh;
-    padding: 85px 16px 36px;
-    justify-content: flex-end;
+    min-height: 75vh;
+    padding: 110px 16px 50px;
+    justify-content: center;
   }
   .heroTitle {
-    font-size: 30px;
-    line-height: 1.18;
+    font-size: 38px;
+    line-height: 1.15;
     margin-bottom: 12px;
   }
   .heroSubtitle {
-    font-size: 14.5px;
-    line-height: 1.5;
-    margin-bottom: 22px;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 24px;
   }
   .heroCtaGroup {
     flex-direction: column;
