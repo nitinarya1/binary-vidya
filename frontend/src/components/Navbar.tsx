@@ -67,11 +67,17 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             <img
               src="/images/binary-vidya-icon.png"
               alt="Binary Vidya"
+              width={32}
+              height={32}
+              style={{ height: '32px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
               className={styles.brandNavIcon}
             />
             <img
               src="/images/binary-vidya-wordmark.png"
               alt="Binary Vidya"
+              width={130}
+              height={18}
+              style={{ height: '18px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
               className={styles.brandNavWordmark}
             />
           </Link>
@@ -184,8 +190,22 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       >
         <div className={styles.drawerHeader}>
           <Link href="/" className={styles.brandLink} onClick={() => setMobileOpen(false)}>
-            <img src="/images/binary-vidya-icon.png" alt="Binary Vidya" className={styles.brandNavIcon} />
-            <img src="/images/binary-vidya-wordmark.png" alt="Binary Vidya" className={styles.brandNavWordmark} />
+            <img
+              src="/images/binary-vidya-icon.png"
+              alt="Binary Vidya"
+              width={32}
+              height={32}
+              style={{ height: '32px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
+              className={styles.brandNavIcon}
+            />
+            <img
+              src="/images/binary-vidya-wordmark.png"
+              alt="Binary Vidya"
+              width={130}
+              height={18}
+              style={{ height: '18px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
+              className={styles.brandNavWordmark}
+            />
           </Link>
 
           <button
