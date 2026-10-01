@@ -4,13 +4,18 @@ import path from 'path';
 
 const EMAIL_USER = process.env.EMAIL_USER || 'binaryvidyaadmin@gmail.com';
 const EMAIL_PASS = (process.env.EMAIL_PASS || '').replace(/\s+/g, '');
+const EMAIL_HOST = process.env.EMAIL_HOST || (EMAIL_USER.includes('@gmail.com') ? 'smtp.gmail.com' : 'smtp-relay.brevo.com');
+const EMAIL_PORT = Number(process.env.EMAIL_PORT) || (EMAIL_HOST === 'smtp.gmail.com' ? 465 : 587);
+const EMAIL_SECURE = process.env.EMAIL_SECURE ? process.env.EMAIL_SECURE === 'true' : EMAIL_PORT === 465;
 
 let transporterInstance: any = null;
 
 function getTransporter() {
   if (!transporterInstance) {
     transporterInstance = nodemailer.createTransport({
-      service: 'gmail',
+      host: EMAIL_HOST,
+      port: EMAIL_PORT,
+      secure: EMAIL_SECURE,
       auth: {
         user: EMAIL_USER,
         pass: EMAIL_PASS,
@@ -18,9 +23,9 @@ function getTransporter() {
       pool: true,
       maxConnections: 3,
       maxMessages: 100,
-      connectionTimeout: 4000,
-      greetingTimeout: 4000,
-      socketTimeout: 6000,
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000,
     });
   }
   return transporterInstance;
@@ -60,10 +65,13 @@ export const sendOtpEmail = async (
     const mailClient = getTransporter();
     const digitCount = otpCode.length;
 
+    const fromAddress = process.env.EMAIL_FROM || `"Binary Vidya" <${EMAIL_USER}>`;
+    const replyToAddress = process.env.EMAIL_REPLY_TO || (fromAddress.includes('<') ? fromAddress.match(/<([^>]+)>/)?.[1] : EMAIL_USER) || EMAIL_USER;
+
     const mailOptions = {
-      from: `"Binary Vidya" <${EMAIL_USER}>`,
+      from: fromAddress,
       to: recipientEmail,
-      replyTo: EMAIL_USER,
+      replyTo: replyToAddress,
       subject: `${otpCode} is your Binary Vidya verification code`,
       headers: {
         'X-Priority': '1',

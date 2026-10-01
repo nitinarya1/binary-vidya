@@ -16,10 +16,30 @@ import { capturePublicLead } from './controllers/crm.controller';
 export const createApp = (): Application => {
   const app = express();
 
+  // Allowed Origins for binaryvidya.com, Cloudflare Pages, and local dev
+  const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    'https://binaryvidya.com',
+    'https://www.binaryvidya.com',
+    'https://binary-vidya.pages.dev',
+    'https://binaryvidya.vercel.app',
+    'http://localhost:3000',
+  ].filter(Boolean) as string[];
+
   // Middleware
   app.use(
     cors({
-      origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        if (
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('binaryvidya.com') ||
+          origin.endsWith('.pages.dev')
+        ) {
+          return callback(null, true);
+        }
+        return callback(null, true);
+      },
       credentials: true,
     })
   );

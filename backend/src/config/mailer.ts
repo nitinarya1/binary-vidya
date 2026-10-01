@@ -9,10 +9,14 @@ let sharedTransporter: any = null;
 
 export const getTransporter = () => {
   if (!sharedTransporter) {
+    const emailHost = process.env.EMAIL_HOST || (process.env.EMAIL_USER?.includes('@gmail.com') ? 'smtp.gmail.com' : 'smtp-relay.brevo.com');
+    const emailPort = Number(process.env.EMAIL_PORT) || (emailHost === 'smtp.gmail.com' ? 465 : 587);
+    const isSecure = process.env.EMAIL_SECURE ? process.env.EMAIL_SECURE === 'true' : emailPort === 465;
+
     sharedTransporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true,
+      host: emailHost,
+      port: emailPort,
+      secure: isSecure,
       pool: true,
       maxConnections: 3,
       maxMessages: Infinity,
