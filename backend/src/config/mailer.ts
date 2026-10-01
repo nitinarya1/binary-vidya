@@ -200,7 +200,7 @@ export const sendWelcomeEmail = async (
     const transport = getTransporter();
     const fromAddress = process.env.EMAIL_USER || 'binaryvidyaadmin@gmail.com';
     const displayName = user.name?.trim() || 'Learner';
-    const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.vercel.app').replace(/\/+$/, '');
+    const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
     const coursesUrl = `${portalUrl}/courses`;
     const attachments = getLogoAttachment();
 
@@ -349,7 +349,7 @@ You received this email because an account was created on Binary Vidya for ${use
         <div style="margin-bottom: 12px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.vercel.app/images/binary-vidya-logo.png" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png" 
               alt="Binary Vidya" 
               width="65" 
               style="display: block; width: 65px; max-width: 65px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none; text-decoration: none;" 
@@ -442,8 +442,8 @@ export const sendTeamCredentialsEmail = async (
       roleExplanation = `You have been granted administrative staff access to the Binary Vidya platform in the ${teamName} department.`;
     }
 
-    const portalBase = (process.env.FRONTEND_URL || 'https://binaryvidya.vercel.app').replace(/\/+$/, '');
-    const salesLoginUrl = 'https://binaryvidya.vercel.app/sales/login';
+    const portalBase = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
+    const salesLoginUrl = 'https://binaryvidya.com/sales/login';
     const defaultUrl = isSales ? salesLoginUrl : `${portalBase}/login`;
     const portalUrl = data.loginUrl || defaultUrl;
 
@@ -593,7 +593,7 @@ ${portalBase}`;
         <div style="margin-bottom: 10px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.vercel.app/images/binary-vidya-logo.png" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png" 
               alt="Binary Vidya" 
               width="65" 
               style="display: block; width: 65px; max-width: 65px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none;" 

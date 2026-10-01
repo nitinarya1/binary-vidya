@@ -92,7 +92,7 @@ export async function POST(req: Request) {
     }
 
     // Dispatch professional welcome email with login email, temporary password, and direct sales portal login URL
-    const salesLoginUrl = 'https://binaryvidya.vercel.app/sales/login';
+    const salesLoginUrl = `${(process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com').replace(/\/+$/, '')}/sales/login`;
 
     try {
       const emailResult = await sendTeamCredentialsEmail({

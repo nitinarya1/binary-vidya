@@ -3,7 +3,7 @@ import { connectDB } from '../lib/db';
 import { Course } from '../lib/models';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://binaryvidya.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com';
   const currentDate = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

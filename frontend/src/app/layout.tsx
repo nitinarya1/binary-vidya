@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://binaryvidya.vercel.app'),
+  metadataBase: new URL('https://binaryvidya.com'),
   applicationName: 'Binary Vidya',
   title: {
     default: 'Binary Vidya | Premier Learning, Courses & Training',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     'frontend development',
   ],
   alternates: {
-    canonical: 'https://binaryvidya.vercel.app',
+    canonical: 'https://binaryvidya.com',
   },
   icons: {
     icon: [
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Binary Vidya | Premier Learning, Courses & Training',
     description: 'Learn and advance your technical craft with certified courses, 2-month internships, and live mentorship.',
-    url: 'https://binaryvidya.vercel.app',
+    url: 'https://binaryvidya.com',
     siteName: 'Binary Vidya',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: 'https://binaryvidya.vercel.app/images/binary-vidya-logo.png',
+        url: 'https://binaryvidya.com/images/binary-vidya-logo.png',
         width: 1200,
         height: 630,
         alt: 'Binary Vidya Academy',
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Binary Vidya | Premier Learning, Courses & Training',
     description: 'Master full-stack development, AI, and software engineering with certified courses and mentorship.',
-    images: ['https://binaryvidya.vercel.app/images/binary-vidya-logo.png'],
+    images: ['https://binaryvidya.com/images/binary-vidya-logo.png'],
   },
   robots: {
     index: true,
@@ -102,7 +102,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="96x96" href="/images/binary-vidya-icon.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/images/binary-vidya-icon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/images/binary-vidya-icon.png" />
-        <meta property="og:logo" content="https://binaryvidya.vercel.app/images/binary-vidya-icon.png" />
+        <meta property="og:logo" content="https://binaryvidya.com/images/binary-vidya-icon.png" />
         <meta name="apple-mobile-web-app-title" content="Binary Vidya" />
 
         {/* Official Razorpay Checkout SDK */}
@@ -121,12 +121,12 @@ export default function RootLayout({
                 'Binary Vidya Academy',
                 'Binary Vidya Technologies',
               ],
-              url: 'https://binaryvidya.vercel.app',
+              url: 'https://binaryvidya.com',
               potentialAction: {
                 '@type': 'SearchAction',
                 target: {
                   '@type': 'EntryPoint',
-                  urlTemplate: 'https://binaryvidya.vercel.app/courses?search={search_term_string}',
+                  urlTemplate: 'https://binaryvidya.com/courses?search={search_term_string}',
                 },
                 'query-input': 'required name=search_term_string',
               },
@@ -148,42 +148,42 @@ export default function RootLayout({
                   position: 1,
                   name: 'Courses & Masterclasses',
                   description: 'Browse certified courses in full-stack web development, cloud computing, and system architecture.',
-                  url: 'https://binaryvidya.vercel.app/courses',
+                  url: 'https://binaryvidya.com/courses',
                 },
                 {
                   '@type': 'SiteNavigationElement',
                   position: 2,
                   name: 'Training & Internship',
                   description: 'Join weekend live cohorts with 2-month guaranteed industrial internships, enterprise capstone projects, and 4 credentials.',
-                  url: 'https://binaryvidya.vercel.app/training-and-internship',
+                  url: 'https://binaryvidya.com/training-and-internship',
                 },
                 {
                   '@type': 'SiteNavigationElement',
                   position: 3,
                   name: 'Verify Certificate',
                   description: 'Instantly verify student training completion certificates and 2-month industrial internship letters.',
-                  url: 'https://binaryvidya.vercel.app/verify-certificate',
+                  url: 'https://binaryvidya.com/verify-certificate',
                 },
                 {
                   '@type': 'SiteNavigationElement',
                   position: 4,
                   name: 'Careers at Binary Vidya',
                   description: 'Explore hiring opportunities for mentors, software developers, course authors, and campus ambassadors.',
-                  url: 'https://binaryvidya.vercel.app/careers',
+                  url: 'https://binaryvidya.com/careers',
                 },
                 {
                   '@type': 'SiteNavigationElement',
                   position: 5,
                   name: 'Get Free Counselling',
                   description: 'Schedule a free 1-on-1 personalized technical career roadmap consultation with industry engineers.',
-                  url: 'https://binaryvidya.vercel.app/get-counselling',
+                  url: 'https://binaryvidya.com/get-counselling',
                 },
                 {
                   '@type': 'SiteNavigationElement',
                   position: 6,
                   name: 'Student Learning Workspace',
                   description: 'Sign in to access enrolled batches, video classrooms, progress tracking, and credential claims.',
-                  url: 'https://binaryvidya.vercel.app/login',
+                  url: 'https://binaryvidya.com/login',
                 },
               ],
             }),
@@ -199,9 +199,9 @@ export default function RootLayout({
               '@type': 'EducationalOrganization',
               name: 'Binary Vidya',
               legalName: 'Binary Vidya Technologies Pvt. Ltd.',
-              url: 'https://binaryvidya.vercel.app',
-              logo: 'https://binaryvidya.vercel.app/images/binary-vidya-icon.png',
-              image: 'https://binaryvidya.vercel.app/images/binary-vidya-logo.png',
+              url: 'https://binaryvidya.com',
+              logo: 'https://binaryvidya.com/images/binary-vidya-icon.png',
+              image: 'https://binaryvidya.com/images/binary-vidya-logo.png',
               description: 'India\'s premier modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.',
               address: {
                 '@type': 'PostalAddress',

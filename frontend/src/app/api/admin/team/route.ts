@@ -263,9 +263,10 @@ export async function POST(req: Request) {
       const isSalesRole = ['CSM', 'BDA', 'Lead Generation', 'Sales', 'Counselor', 'Agent'].some((r) =>
         (memberDepartment || '').toLowerCase().includes(r.toLowerCase())
       );
+      const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
       const targetLoginUrl = isSalesRole
-        ? 'https://binaryvidya.vercel.app/sales/login'
-        : 'https://binaryvidya.vercel.app/login';
+        ? `${baseUrl}/sales/login`
+        : `${baseUrl}/login`;
 
       await sendTeamCredentialsEmail({
         name: newMember.name,

@@ -816,7 +816,7 @@ export const addAgent = async (req: Request, res: Response) => {
       await User.findByIdAndUpdate(existing._id, { $set: updateData });
 
       try {
-        const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.vercel.app').replace(/\/+$/, '');
+        const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
         await sendTeamCredentialsEmail({
           name: existing.name || name.trim(),
           email: existing.email,
@@ -850,7 +850,7 @@ export const addAgent = async (req: Request, res: Response) => {
     });
 
     try {
-      const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.vercel.app').replace(/\/+$/, '');
+      const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
       await sendTeamCredentialsEmail({
         name: agent.name,
         email: agent.email,

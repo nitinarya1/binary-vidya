@@ -80,7 +80,7 @@ export const sendOtpEmail = async (
         'Auto-Submitted': 'auto-generated',
         'X-Auto-Response-Suppress': 'OOF, AutoReply',
       },
-      text: `Your Binary Vidya verification code is: ${otpCode}\n\nThis verification code was requested for: ${purpose}.\nThis code will expire in 10 minutes.\nEnter this ${digitCount}-digit code on your verification screen to proceed.\n\nDo not share this code with anyone. Binary Vidya security staff will never ask for your verification code.\n\nIf you did not request this code, you can safely ignore this email.\n\nBinary Vidya Security Team\nBengaluru, Karnataka, India - 560001\nhttps://binaryvidya.vercel.app`,
+      text: `Your Binary Vidya verification code is: ${otpCode}\n\nThis verification code was requested for: ${purpose}.\nThis code will expire in 10 minutes.\nEnter this ${digitCount}-digit code on your verification screen to proceed.\n\nDo not share this code with anyone. Binary Vidya security staff will never ask for your verification code.\n\nIf you did not request this code, you can safely ignore this email.\n\nBinary Vidya Security Team\nBengaluru, Karnataka, India - 560001\nhttps://binaryvidya.com`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -158,7 +158,7 @@ export const sendOtpEmail = async (
             <tr>
               <td style="background-color: #f8fafc; padding: 16px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.5;">
                 Sent securely by <strong>Binary Vidya</strong> &bull; Bengaluru, Karnataka, India - 560001<br />
-                You received this transactional security code for verification on <a href="https://binaryvidya.vercel.app" style="color: #2563eb; text-decoration: underline;">Binary Vidya</a>.<br />
+                You received this transactional security code for verification on <a href="https://binaryvidya.com" style="color: #2563eb; text-decoration: underline;">Binary Vidya</a>.<br />
                 &copy; ${new Date().getFullYear()} Binary Vidya. All rights reserved.
               </td>
             </tr>
@@ -189,7 +189,7 @@ export const sendWelcomeEmail = async (user: WelcomeUserData): Promise<{ success
   try {
     const mailClient = getTransporter();
     const displayName = user.name?.trim() || 'Learner';
-    const portalUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.vercel.app';
+    const portalUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com';
     const coursesUrl = `${portalUrl}/courses`;
     const attachments = getLogoAttachment();
 
@@ -338,7 +338,7 @@ You received this email because an account was created on Binary Vidya for ${use
         <div style="margin-bottom: 12px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.vercel.app/images/binary-vidya-logo.png" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png" 
               alt="Binary Vidya" 
               width="70" 
               style="display: block; width: 70px; max-width: 70px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none; text-decoration: none;" 
@@ -436,8 +436,8 @@ export const sendTeamCredentialsEmail = async (
       roleExplanation = `You have been granted administrative staff access to the Binary Vidya platform in the ${teamName} department.`;
     }
 
-    const portalBase = (process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.vercel.app').replace(/\/+$/, '');
-    const salesLoginUrl = 'https://binaryvidya.vercel.app/sales/login';
+    const portalBase = (process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
+    const salesLoginUrl = 'https://binaryvidya.com/sales/login';
     const defaultUrl = isSales ? salesLoginUrl : `${portalBase}/login`;
     const portalUrl = data.loginUrl || defaultUrl;
 
@@ -587,7 +587,7 @@ ${portalBase}`;
         <div style="margin-bottom: 10px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.vercel.app/images/binary-vidya-logo.png" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png" 
               alt="Binary Vidya" 
               width="65" 
               style="display: block; width: 65px; max-width: 65px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none;" 

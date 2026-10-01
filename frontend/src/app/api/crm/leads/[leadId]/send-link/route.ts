@@ -22,7 +22,7 @@ export async function POST(
     const targetSlug = courseSlug || 'frontend-developer-training-internship';
     const isTraining = targetSlug.includes('training') || targetSlug.includes('internship');
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.vercel.app';
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com';
     const checkoutPath = isTraining
       ? '/training-and-internship/checkout'
       : `/courses/${targetSlug}/checkout`;
