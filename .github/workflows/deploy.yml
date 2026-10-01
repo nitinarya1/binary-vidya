@@ -1,0 +1,38 @@
+name: Deploy to Oracle Cloud VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Auto Deploy to Production Server
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH and Update Production Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            echo "🚀 Updating code from GitHub..."
+            cd /home/ubuntu/binary-vidya
+            git pull origin main
+
+            echo "📦 Building & Reloading Backend..."
+            cd /home/ubuntu/binary-vidya/backend
+            npm install
+            npm run build
+            pm2 restart binary-backend
+
+            echo "🌐 Building & Reloading Frontend..."
+            cd /home/ubuntu/binary-vidya/frontend
+            npm install
+            npm run build
+            pm2 restart binary-frontend
+
+            pm2 save
+            echo "✅ Binary Vidya deployment complete and live!"
