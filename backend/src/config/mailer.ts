@@ -4,6 +4,8 @@ import path from 'path';
 
 // Clean the app password (remove spaces if user copied with spaces)
 const getEmailPass = () => (process.env.EMAIL_PASS || '').replace(/\s+/g, '');
+const getEmailSender = () => process.env.EMAIL_FROM || 'Binary Vidya <support@binaryvidya.com>';
+const getReplyTo = () => 'support@binaryvidya.com';
 
 let sharedTransporter: any = null;
 
@@ -39,7 +41,8 @@ export const getTransporter = () => {
 
 export const sendOtpEmail = async (to: string, otp: string, purpose: string = 'Password Reset'): Promise<boolean> => {
   try {
-    const fromAddress = process.env.EMAIL_USER || 'binaryvidyaadmin@gmail.com';
+    const sender = getEmailSender();
+    const replyTo = getReplyTo();
 
     // 1. Plain Text Version (No Links)
     const textContent = `Your Binary Vidya verification code is: ${otp}
@@ -53,7 +56,7 @@ If you did not make this request, you can safely ignore this message. Do not sha
 
 Best regards,
 Binary Vidya Security Team
-${fromAddress}`;
+${replyTo}`;
 
     // 2. Modern White & Royal Blue Deliverability-Optimized HTML Template (Zero Links)
     const htmlContent = `
@@ -145,9 +148,9 @@ ${fromAddress}`;
     const subject = `${otp} is your Binary Vidya verification code`;
 
     const info = await transport.sendMail({
-      from: `"Binary Vidya" <${fromAddress}>`,
+      from: sender,
       to,
-      replyTo: fromAddress,
+      replyTo,
       subject,
       text: textContent,
       html: htmlContent,
@@ -198,7 +201,8 @@ export const sendWelcomeEmail = async (
 ): Promise<{ success: boolean; messageId?: string; error?: string }> => {
   try {
     const transport = getTransporter();
-    const fromAddress = process.env.EMAIL_USER || 'binaryvidyaadmin@gmail.com';
+    const sender = getEmailSender();
+    const replyTo = getReplyTo();
     const displayName = user.name?.trim() || 'Learner';
     const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
     const coursesUrl = `${portalUrl}/courses`;
@@ -220,7 +224,7 @@ Here is what you can look forward to:
 Ready to begin?
 Visit our course catalog: ${coursesUrl}
 
-If you have any questions or need any assistance, reply directly to this email or contact us at ${fromAddress}.
+If you have any questions or need any assistance, reply directly to this email or contact us at ${replyTo}.
 
 Wishing you a rewarding and inspiring learning journey ahead!
 
@@ -333,7 +337,7 @@ You received this email because an account was created on Binary Vidya for ${use
         </table>
 
         <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0 0 12px 0;">
-          Have questions or need guidance getting started? Feel free to reply directly to this email or reach out to our team at <a href="mailto:${fromAddress}" style="color: #2563eb; text-decoration: underline;">${fromAddress}</a>.
+          Have questions or need guidance getting started? Feel free to reply directly to this email or reach out to our team at <a href="mailto:${replyTo}" style="color: #2563eb; text-decoration: underline;">${replyTo}</a>.
         </p>
 
         <p style="font-size: 14px; line-height: 1.6; color: #334155; margin: 20px 0 0 0;">
@@ -367,9 +371,9 @@ You received this email because an account was created on Binary Vidya for ${use
     `;
 
     const mailOptions = {
-      from: `"Binary Vidya" <${fromAddress}>`,
+      from: sender,
       to: user.email,
-      replyTo: fromAddress,
+      replyTo,
       subject: `Welcome to Binary Vidya, ${displayName}`,
       text: plainText,
       html: htmlContent,
@@ -399,7 +403,8 @@ export const sendTeamCredentialsEmail = async (
 ): Promise<{ success: boolean; messageId?: string; error?: string }> => {
   try {
     const transport = getTransporter();
-    const fromAddress = process.env.EMAIL_USER || 'binaryvidyaadmin@gmail.com';
+    const sender = getEmailSender();
+    const replyTo = getReplyTo();
     const displayName = data.name?.trim() || 'Team Member';
 
     // Extract exact team selected by admin (BDA, Lead Generation, or CSM)
@@ -610,9 +615,9 @@ ${portalBase}`;
 </html>`;
 
     const mailOptions = {
-      from: `"Binary Vidya" <${fromAddress}>`,
+      from: sender,
       to: data.email,
-      replyTo: fromAddress,
+      replyTo,
       subject,
       text: plainText,
       html: htmlContent,
