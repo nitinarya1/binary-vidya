@@ -83,9 +83,9 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
   const [loadingProgram, setLoadingProgram] = useState(true);
 
   // Guest details state
-  const [studentName, setStudentName] = useState(user?.name || '');
-  const [studentEmail, setStudentEmail] = useState(user?.email || '');
-  const [studentPhone, setStudentPhone] = useState(user?.phone || '');
+  const [studentName, setStudentName] = useState(user?.name || searchParams?.get('name') || '');
+  const [studentEmail, setStudentEmail] = useState(user?.email || searchParams?.get('email') || '');
+  const [studentPhone, setStudentPhone] = useState(user?.phone || searchParams?.get('phone') || '');
 
   // Payment states
   const [selectedMethod, setSelectedMethod] = useState<'upi' | 'cards' | 'netbanking'>('upi');
@@ -107,14 +107,21 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
   const [couponError, setCouponError] = useState<string | null>(null);
   const [couponSuccess, setCouponSuccess] = useState<string | null>(null);
 
-  // Sync user state to inputs if available
+  // Sync user state or query params to inputs
   useEffect(() => {
     if (user) {
       if (!studentName && user.name) setStudentName(user.name);
       if (!studentEmail && user.email) setStudentEmail(user.email);
       if (!studentPhone && user.phone) setStudentPhone(user.phone);
+    } else if (searchParams) {
+      const qName = searchParams.get('name');
+      const qEmail = searchParams.get('email');
+      const qPhone = searchParams.get('phone');
+      if (qName) setStudentName((prev) => prev || qName);
+      if (qEmail) setStudentEmail((prev) => prev || qEmail);
+      if (qPhone) setStudentPhone((prev) => prev || qPhone);
     }
-  }, [user]);
+  }, [user, searchParams]);
 
   // Load Program from database
   useEffect(() => {

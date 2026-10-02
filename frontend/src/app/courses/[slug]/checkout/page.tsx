@@ -385,9 +385,39 @@ function CourseCheckoutContent() {
     [course, appliedCoupon, selectedMethod]
   );
 
-  // Handle CTA Click
+  // Pre-filled guest details for direct link checkout
+  const [guestEmail, setGuestEmail] = useState(user?.email || searchParams?.get('email') || '');
+  const [guestName, setGuestName] = useState(user?.name || searchParams?.get('name') || '');
+  const [guestPhone, setGuestPhone] = useState(user?.phone || searchParams?.get('phone') || '');
+
+  useEffect(() => {
+    if (user) {
+      if (user.email) setGuestEmail(user.email);
+      if (user.name) setGuestName(user.name);
+      if (user.phone) setGuestPhone(user.phone);
+    } else if (searchParams) {
+      const qEmail = searchParams.get('email');
+      const qName = searchParams.get('name');
+      const qPhone = searchParams.get('phone');
+      if (qEmail) setGuestEmail((prev) => prev || qEmail);
+      if (qName) setGuestName((prev) => prev || qName);
+      if (qPhone) setGuestPhone((prev) => prev || qPhone);
+    }
+  }, [user, searchParams]);
+
+  // Handle CTA Click (supports instant 1-click direct link checkout)
   const handleProceedToPayment = () => {
     if (!user) {
+      const emailToUse = guestEmail || searchParams?.get('email');
+      if (emailToUse && emailToUse.includes('@')) {
+        const guestUser = {
+          email: emailToUse,
+          name: guestName || searchParams?.get('name') || 'Student',
+          phone: guestPhone || searchParams?.get('phone') || '9999999999',
+        };
+        triggerRazorpayPayment(guestUser);
+        return;
+      }
       // Prompt quick in-page sign-in / sign-up modal
       setShowAuthModal(true);
     } else {
