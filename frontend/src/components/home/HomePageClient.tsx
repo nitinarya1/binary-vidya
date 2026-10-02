@@ -282,10 +282,17 @@ export default function HomePageClient({
           </svg>
         </div>
 
-        {/* Hero Content Over Video */}
+        {/* iPhone-Style Transparent Frosted Glass Hero Card */}
         <div className={styles.heroContainer}>
-          <div className={styles.heroLeft}>
-            <h1 className={styles.heroTitle} style={{ margin: '0 0 10px 0' }}>
+          <div className={styles.heroIphoneCard}>
+            {/* Top iOS Dynamic Pill Badge */}
+            <div className={styles.iphonePillBadge}>
+              <span className={styles.iphonePulseDot} />
+              <span>Industry-Grade Tech Education &bull; 2-Month Industrial Internship</span>
+            </div>
+
+            {/* Official Brand Wordmark Logo */}
+            <h1 className={styles.heroTitle}>
               <img
                 src="/images/binary-vidya-hero-logo.png"
                 alt="Binary Vidya"
@@ -295,10 +302,12 @@ export default function HomePageClient({
               />
             </h1>
 
+            {/* One-Liner Value Proposition */}
             <p className={styles.heroSubtitle}>
               Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
             </p>
 
+            {/* iOS Action Buttons */}
             <div className={styles.heroCtaGroup}>
               <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
                 <Sparkles size={16} /> Explore Flagship Programs
@@ -309,6 +318,29 @@ export default function HomePageClient({
               <Link href="/verify-certificate" className={styles.heroVerifyLink}>
                 <ShieldCheck size={16} /> Verify Credentials &rarr;
               </Link>
+            </div>
+
+            {/* iOS Bottom Status Highlights */}
+            <div className={styles.iphoneCardHighlights}>
+              <div className={styles.iphoneHighlightItem}>
+                <span className={styles.iphoneHighlightIcon}>⚡</span>
+                <span>100% Practical Cohorts</span>
+              </div>
+              <div className={styles.iphoneHighlightDivider} />
+              <div className={styles.iphoneHighlightItem}>
+                <span className={styles.iphoneHighlightIcon}>🎓</span>
+                <span>ISO 9001:2015 Certified</span>
+              </div>
+              <div className={styles.iphoneHighlightDivider} />
+              <div className={styles.iphoneHighlightItem}>
+                <span className={styles.iphoneHighlightIcon}>💼</span>
+                <span>Experience Letter</span>
+              </div>
+              <div className={styles.iphoneHighlightDivider} />
+              <div className={styles.iphoneHighlightItem}>
+                <span className={styles.iphoneHighlightIcon}>⭐</span>
+                <span>4.9/5 Rating</span>
+              </div>
             </div>
           </div>
         </div>

@@ -70,8 +70,8 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
 
   return (
     <>
-      <nav className={styles.navbar} id="site-global-navbar" aria-label="Main Navigation">
-        <div className={styles.navWrapper}>
+      <header className={styles.header} id="site-global-header" aria-label="Main Navigation">
+        <nav className={styles.navWrapper} id="site-global-navbar">
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
             <img
@@ -183,8 +183,11 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               {mobileOpen ? <X size={20} className={styles.hamburgerIcon} /> : <Menu size={20} className={styles.hamburgerIcon} />}
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
+
+      {/* Stable spacer so all page layouts sit perfectly below the fixed white header */}
+      <div className={styles.headerSpacer} />
 
       {/* Mobile Drawer Backdrop */}
       <div

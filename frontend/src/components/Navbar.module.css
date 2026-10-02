@@ -1,33 +1,35 @@
-.navbar {
+.header {
   position: fixed;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 9999;
-  margin: 0;
-  width: calc(100% - 32px);
-  max-width: 1220px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid rgba(191, 219, 254, 0.85);
-  border-radius: 9999px;
-  box-shadow: 
-    0 10px 30px -4px rgba(37, 99, 235, 0.10),
-    0 4px 12px rgba(15, 23, 42, 0.05),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+}
+
+.headerSpacer {
+  width: 100%;
+  height: 60px;
+}
+
+.navbar {
+  width: 100%;
 }
 
 .navWrapper {
-  max-width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 6px 14px 6px 18px;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   box-sizing: border-box;
+  height: 60px;
 }
 
 .brandLink {
@@ -417,14 +419,13 @@
 }
 
 @media (max-width: 640px) {
-  .navbar {
-    top: 6px;
-    width: calc(100% - 16px);
-    border-radius: 9999px;
+  .headerSpacer {
+    height: 54px;
   }
 
   .navWrapper {
-    padding: 6px 12px;
+    height: 54px;
+    padding: 8px 16px;
   }
 
   .brandNavIcon {
