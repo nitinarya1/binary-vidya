@@ -282,65 +282,60 @@ export default function HomePageClient({
           </svg>
         </div>
 
-        {/* iPhone-Style Transparent Frosted Glass Hero Card */}
+        {/* Open Light Mode Hero Layout with 20% Bottom Curved Gradient */}
         <div className={styles.heroContainer}>
-          <div className={styles.heroIphoneCard}>
-            {/* Top iOS Dynamic Pill Badge */}
-            <div className={styles.iphonePillBadge}>
-              <span className={styles.iphonePulseDot} />
-              <span>Industry-Grade Tech Education &bull; 2-Month Industrial Internship</span>
+          {/* Top Pill Badge */}
+          <div className={styles.heroLightBadge}>
+            <span className={styles.heroPulseDot} />
+            <span>Industry-Grade Tech Education &bull; 2-Month Industrial Internship</span>
+          </div>
+
+          {/* Official Brand Wordmark Logo */}
+          <h1 className={styles.heroTitle}>
+            <img
+              src="/images/binary-vidya-hero-logo.png"
+              alt="Binary Vidya"
+              className={styles.heroBrandWordmark}
+              width={390}
+              height={62}
+            />
+          </h1>
+
+          {/* One-Liner Value Proposition */}
+          <p className={styles.heroSubtitle}>
+            Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
+          </p>
+
+          {/* Action Buttons */}
+          <div className={styles.heroCtaGroup}>
+            <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
+              <Sparkles size={16} /> Explore Flagship Programs
+            </Link>
+            <a href="#courses" className={styles.heroSecondaryBtn}>
+              <BookOpen size={16} /> Browse All Courses
+            </a>
+            <Link href="/verify-certificate" className={styles.heroVerifyLink}>
+              <ShieldCheck size={16} /> Verify Credentials &rarr;
+            </Link>
+          </div>
+
+          {/* Bottom Status Highlights Chips */}
+          <div className={styles.heroHighlightsChips}>
+            <div className={styles.heroChipItem}>
+              <span className={styles.heroChipIcon}>⚡</span>
+              <span>100% Practical Cohorts</span>
             </div>
-
-            {/* Official Brand Wordmark Logo */}
-            <h1 className={styles.heroTitle}>
-              <img
-                src="/images/binary-vidya-hero-logo.png"
-                alt="Binary Vidya"
-                className={styles.heroBrandWordmark}
-                width={360}
-                height={58}
-              />
-            </h1>
-
-            {/* One-Liner Value Proposition */}
-            <p className={styles.heroSubtitle}>
-              Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
-            </p>
-
-            {/* iOS Action Buttons */}
-            <div className={styles.heroCtaGroup}>
-              <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
-                <Sparkles size={16} /> Explore Flagship Programs
-              </Link>
-              <a href="#courses" className={styles.heroSecondaryBtn}>
-                <BookOpen size={16} /> Browse All Courses
-              </a>
-              <Link href="/verify-certificate" className={styles.heroVerifyLink}>
-                <ShieldCheck size={16} /> Verify Credentials &rarr;
-              </Link>
+            <div className={styles.heroChipItem}>
+              <span className={styles.heroChipIcon}>🎓</span>
+              <span>ISO 9001:2015 Certified</span>
             </div>
-
-            {/* iOS Bottom Status Highlights */}
-            <div className={styles.iphoneCardHighlights}>
-              <div className={styles.iphoneHighlightItem}>
-                <span className={styles.iphoneHighlightIcon}>⚡</span>
-                <span>100% Practical Cohorts</span>
-              </div>
-              <div className={styles.iphoneHighlightDivider} />
-              <div className={styles.iphoneHighlightItem}>
-                <span className={styles.iphoneHighlightIcon}>🎓</span>
-                <span>ISO 9001:2015 Certified</span>
-              </div>
-              <div className={styles.iphoneHighlightDivider} />
-              <div className={styles.iphoneHighlightItem}>
-                <span className={styles.iphoneHighlightIcon}>💼</span>
-                <span>Experience Letter</span>
-              </div>
-              <div className={styles.iphoneHighlightDivider} />
-              <div className={styles.iphoneHighlightItem}>
-                <span className={styles.iphoneHighlightIcon}>⭐</span>
-                <span>4.9/5 Rating</span>
-              </div>
+            <div className={styles.heroChipItem}>
+              <span className={styles.heroChipIcon}>💼</span>
+              <span>Experience Letter</span>
+            </div>
+            <div className={styles.heroChipItem}>
+              <span className={styles.heroChipIcon}>⭐</span>
+              <span>4.9/5 Rating</span>
             </div>
           </div>
         </div>
@@ -505,14 +500,22 @@ export default function HomePageClient({
                     </div>
 
                     <div className={styles.homeProgBtnGroup}>
-                      <Link
-                        href={`/training-and-internship?program=${prog.slug || prog.id}`}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (prog.brochureUrl) {
+                            window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
+                          } else {
+                            window.location.href = `/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`;
+                          }
+                        }}
                         className={styles.homeProgViewBtn}
+                        title={prog.brochureUrl ? 'View Official Program Brochure' : 'View Curriculum'}
                       >
-                        <BookOpen size={13} /> Syllabus
-                      </Link>
+                        <BookOpen size={13} /> Brochure
+                      </button>
                       <Link
-                        href={`/training-and-internship?program=${prog.slug || prog.id}`}
+                        href={`/training-and-internship/checkout?slug=${prog.slug || prog.id}`}
                         className={styles.homeProgEnrollBtn}
                       >
                         <Zap size={13} /> Enroll Now
@@ -621,7 +624,7 @@ export default function HomePageClient({
             <ul className={styles.currModulesList}>
               <li className={styles.currModuleItem}>
                 <Check size={16} color="#2563eb" />
-                <span>Authentic Razorpay Payment Gateway Integration</span>
+                <span>Production Payment Gateway Integration</span>
               </li>
               <li className={styles.currModuleItem}>
                 <Check size={16} color="#2563eb" />
@@ -1135,7 +1138,7 @@ export default function HomePageClient({
                   <Link href="/login">Student Sign In</Link>
                 </li>
                 <li>
-                  <Link href="/lms">My Learning Dashboard</Link>
+                  <Link href="/my-learning">My Learning Dashboard</Link>
                 </li>
                 <li>
                   <Link href="/profile">Profile &amp; Account Settings</Link>
@@ -1161,7 +1164,7 @@ export default function HomePageClient({
             </div>
             <div className={styles.trustBadgeItem}>
               <CreditCard size={18} color="#059669" />
-              <span>100% Authentic Razorpay 256-Bit Encrypted Payments</span>
+              <span>Instant &amp; Verified Secure Payments</span>
             </div>
             <div className={styles.trustBadgeItem}>
               <Lock size={18} color="#0284c7" />

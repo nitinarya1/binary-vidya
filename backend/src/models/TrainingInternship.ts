@@ -5,6 +5,8 @@ export interface ITrainingInternship extends Document {
   description?: string;
   subtitle?: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   slug: string;
   domain: string;
   track?: string;
@@ -43,6 +45,8 @@ const trainingInternshipSchema = new Schema<ITrainingInternship>(
     description: { type: String, default: '' },
     subtitle: { type: String, default: '' },
     thumbnail: { type: String, default: '' },
+    brochureUrl: { type: String, default: '' },
+    brochureName: { type: String, default: '' },
     slug: { type: String, unique: true, lowercase: true, trim: true },
     domain: { type: String, required: true, trim: true },
     track: { type: String, default: 'Frontend Developer' },

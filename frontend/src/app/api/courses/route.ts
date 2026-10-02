@@ -56,6 +56,8 @@ export async function GET(req: Request) {
         price: c.price,
         instructor: c.instructor,
         thumbnail: c.thumbnail || '',
+        brochureUrl: c.brochureUrl || '',
+        brochureName: c.brochureName || '',
         tags: c.tags || [],
         chapters: chapters,
         chaptersCount: chapters.length,

@@ -488,7 +488,7 @@ function CourseCheckoutContent() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div className={styles.secureBadge}>
-              <ShieldCheck size={16} /> 256-Bit SSL Encrypted Checkout
+              <ShieldCheck size={16} /> Verified Secure Checkout
             </div>
             <Link
               href={`/courses/${course.slug || course.id}`}
@@ -571,11 +571,11 @@ function CourseCheckoutContent() {
             <section className={styles.cardSection}>
               <div className={styles.cardHeader}>
                 <ShieldCheck size={20} color="#0284c7" />
-                <h2 className={styles.cardTitle}>Official Razorpay Payment Gateway</h2>
+                <h2 className={styles.cardTitle}>Verified Secure Payment Gateway</h2>
               </div>
 
               <p style={{ fontSize: '13px', color: '#475569', margin: '0 0 14px 0', lineHeight: 1.5 }}>
-                Your payment is processed directly through the official Razorpay platform with bank-grade 256-bit encryption. Binary Vidya never stores your card, UPI PIN, or banking passwords.
+                Your payment is processed securely through end-to-end encryption. Binary Vidya never stores your card, UPI PIN, or banking passwords.
               </p>
 
               <div className={styles.validityGrid}>

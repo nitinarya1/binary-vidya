@@ -188,13 +188,16 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
       ? Math.round(((originalPrice - basePrice) / originalPrice) * 100)
       : 70;
 
-  const payableAmount = appliedCoupon ? appliedCoupon.finalAmount : basePrice;
+  const payableAmount = appliedCoupon
+    ? Math.max(0, basePrice - appliedCoupon.discountAmount)
+    : basePrice;
   const programTitle = programData?.title || 'Training & Internship Program';
 
   // Apply Coupon
-  const handleApplyCoupon = async (codeToApply: string) => {
-    if (!codeToApply.trim()) return;
+  const handleApplyCoupon = async (codeToApply: string, explicitAmount?: number) => {
+    if (!codeToApply || !codeToApply.trim()) return;
     const cleanCode = codeToApply.trim().toUpperCase();
+    const amountToValidate = explicitAmount !== undefined ? explicitAmount : basePrice;
 
     try {
       setCouponLoading(true);
@@ -206,7 +209,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           code: cleanCode,
-          amount: basePrice,
+          amount: amountToValidate,
           itemType: 'training',
         }),
       });
@@ -219,7 +222,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
       setAppliedCoupon({
         code: data.coupon.code,
         discountAmount: data.discountAmount,
-        finalAmount: data.finalAmount,
+        finalAmount: Math.max(0, amountToValidate - data.discountAmount),
         description: data.coupon.description,
       });
       setCouponInput(data.coupon.code);
@@ -238,11 +241,21 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
     setCouponSuccess(null);
   };
 
+  // When program data finishes loading, apply initial coupon with true resolved price
   useEffect(() => {
-    if (initialCoupon && !appliedCoupon) {
-      handleApplyCoupon(initialCoupon);
+    if (!loadingProgram && programData && initialCoupon) {
+      const realPrice =
+        programData?.trainingPrice !== undefined
+          ? Number(programData.trainingPrice)
+          : programData?.pricing?.trainingPrice !== undefined
+          ? Number(programData.pricing.trainingPrice)
+          : programData?.price !== undefined
+          ? Number(programData.price)
+          : 2400;
+
+      handleApplyCoupon(initialCoupon, realPrice);
     }
-  }, [initialCoupon]);
+  }, [loadingProgram, programData, initialCoupon]);
 
   // Razorpay Payment Handler
   const triggerRazorpayPayment = useCallback(
@@ -448,7 +461,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
           </Link>
           <div className={styles.secureBadge}>
             <Lock size={14} />
-            <span>256-Bit SSL Encrypted Razorpay Checkout</span>
+            <span>Secure Checkout</span>
           </div>
         </div>
       </nav>
@@ -710,18 +723,34 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
 
                 {/* Itemized Pricing */}
                 <div style={{ marginTop: '16px' }}>
-                  <div className={styles.summaryRow}>
-                    <span>{programTitle} Tuition:</span>
-                    <span style={{ fontWeight: 700, color: '#0f172a' }}>
-                      ₹{basePrice.toLocaleString('en-IN')}
-                    </span>
-                  </div>
+                  {originalPrice > basePrice ? (
+                    <>
+                      <div className={styles.summaryRow}>
+                        <span>{programTitle} Regular Tuition:</span>
+                        <span style={{ fontWeight: 600, color: '#64748b', textDecoration: 'line-through' }}>
+                          ₹{originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      </div>
 
-                  {originalPrice > basePrice && (
-                    <div className={styles.summaryRow} style={{ color: '#059669' }}>
-                      <span>Early Bird Scholarship ({discountPercentage}% OFF):</span>
-                      <span style={{ fontWeight: 700 }}>
-                        -₹{(originalPrice - basePrice).toLocaleString('en-IN')}
+                      <div className={styles.summaryRow} style={{ color: '#059669' }}>
+                        <span>Early Bird Scholarship ({discountPercentage}% OFF):</span>
+                        <span style={{ fontWeight: 700 }}>
+                          -₹{(originalPrice - basePrice).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+
+                      <div className={styles.summaryRow}>
+                        <span>Discounted Program Fee:</span>
+                        <span style={{ fontWeight: 700, color: '#0f172a' }}>
+                          ₹{basePrice.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={styles.summaryRow}>
+                      <span>{programTitle} Tuition:</span>
+                      <span style={{ fontWeight: 700, color: '#0f172a' }}>
+                        ₹{basePrice.toLocaleString('en-IN')}
                       </span>
                     </div>
                   )}

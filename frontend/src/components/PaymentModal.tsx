@@ -413,7 +413,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
               <div style={{ marginTop: '16px', fontSize: '11px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 <ShieldCheck size={14} color="#059669" />
-                <span>256-Bit SSL Encrypted • Powered by Razorpay</span>
+                <span>Verified 100% Secure Checkout</span>
               </div>
             </div>
           )}

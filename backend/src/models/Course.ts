@@ -26,6 +26,8 @@ export interface ICourse extends Document {
   price: number;
   instructor: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   tags: string[];
   chapters: IChapter[];
   modules: { title: string; lecturesCount: number; duration: string }[];
@@ -51,6 +53,8 @@ const courseSchema = new Schema<ICourse>(
     price: { type: Number, default: 0 },
     instructor: { type: String, required: true, default: 'Binary Vidya Faculty' },
     thumbnail: { type: String, default: '' },
+    brochureUrl: { type: String, default: '' },
+    brochureName: { type: String, default: '' },
     tags: [{ type: String }],
     chapters: [
       {

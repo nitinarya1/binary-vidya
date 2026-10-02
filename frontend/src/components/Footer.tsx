@@ -192,7 +192,7 @@ export default function Footer() {
           </div>
           <div className={styles.trustBadgeItem}>
             <CreditCard size={18} color="#059669" />
-            <span>100% Authentic Razorpay 256-Bit Encrypted Payments</span>
+            <span>Instant &amp; Verified Secure Payments</span>
           </div>
           <div className={styles.trustBadgeItem}>
             <Lock size={18} color="#0284c7" />

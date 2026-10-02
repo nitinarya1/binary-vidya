@@ -298,38 +298,9 @@ export default function MyLearningDashboardPage() {
             <div className={styles.heroContent}>
               <h1 className={styles.heroTitle}>My Learning</h1>
 
-              {/* Metrics Row */}
-              <div className={styles.statsGrid}>
-                <div className={styles.statCard}>
-                  <div className={styles.statIconBox} style={{ background: '#eff6ff', color: '#2563eb' }}>
-                    <BookOpen size={22} />
-                  </div>
-                  <div>
-                    <div className={styles.statValue}>{courses.length}</div>
-                    <div className={styles.statLabel}>Enrolled Batches</div>
-                  </div>
-                </div>
-
-                <div className={styles.statCard}>
-                  <div className={styles.statIconBox} style={{ background: '#faf5ff', color: '#7c3aed' }}>
-                    <Video size={22} />
-                  </div>
-                  <div>
-                    <div className={styles.statValue}>{totalLessonsAvailable}</div>
-                    <div className={styles.statLabel}>Total Video Lectures</div>
-                  </div>
-                </div>
-
-                <div className={styles.statCard}>
-                  <div className={styles.statIconBox} style={{ background: '#ecfdf5', color: '#059669' }}>
-                    <Award size={22} />
-                  </div>
-                  <div>
-                    <div className={styles.statValue}>{certificatesEarned}</div>
-                    <div className={styles.statLabel}>Certificates Unlocked</div>
-                  </div>
-                </div>
-              </div>
+              <p style={{ color: '#64748b', fontSize: '14px', marginTop: '6px' }}>
+                Access all your active enrolled batches, recorded video masterclasses, curriculum materials, and verifiable certificates.
+              </p>
             </div>
           </header>
 

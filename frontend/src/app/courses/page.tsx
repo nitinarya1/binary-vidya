@@ -295,7 +295,7 @@ export default function CoursesCatalogPage() {
                         {course.price && course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free Access'}
                       </div>
                     </div>
-                    <Link href={`/courses/${course.slug || course.id}`} className={styles.enrollBtn}>
+                    <Link href={`/courses/${course.slug || course.id}/checkout`} className={styles.enrollBtn}>
                       Enroll Now
                     </Link>
                   </div>

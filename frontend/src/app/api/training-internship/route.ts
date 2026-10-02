@@ -17,6 +17,8 @@ function formatSingleProgram(p: any, defaultSlug?: string) {
     title: p.title || FRONTEND_INTERNSHIP_PROGRAM.title,
     subtitle: p.subtitle || FRONTEND_INTERNSHIP_PROGRAM.subtitle,
     thumbnail: p.thumbnail || '',
+    brochureUrl: p.brochureUrl || '',
+    brochureName: p.brochureName || '',
     track: p.track || p.domain || 'Software Engineer',
     domain: p.domain || p.track || 'Engineering',
     type: p.type || 'internship',

@@ -30,124 +30,15 @@ export interface SelectableItem {
   badge?: string;
 }
 
-// Comprehensive initial list ensuring 100% immediate availability even prior to network fetch
-const DEFAULT_PROGRAMS: SelectableItem[] = [
-  // 1. Training & Industrial Internships
-  {
-    id: 'frontend-developer-training-internship',
-    slug: 'frontend-developer-training-internship',
-    title: 'Frontend Developer Training & 2-Month Industrial Internship',
-    price: 2400,
-    type: 'training',
-    duration: '2 Months (4 Wks Live + 8 Wks Internship)',
-    badge: 'Popular',
-  },
-  {
-    id: 'full-stack-web-development-internship',
-    slug: 'full-stack-web-development-internship',
-    title: 'Full Stack Web Engineering & 2-Month Industrial Internship',
-    price: 3400,
-    type: 'training',
-    duration: '2 Months Hands-on Internship',
-    badge: 'Flagship',
-  },
-  {
-    id: 'python-ai-data-science-internship',
-    slug: 'python-ai-data-science-internship',
-    title: 'Python, AI & Data Science 2-Month Industrial Internship',
-    price: 2800,
-    type: 'training',
-    duration: '2 Months Live + Capstone Project',
-    badge: 'High Demand',
-  },
-  {
-    id: 'cloud-devops-kubernetes-internship',
-    slug: 'cloud-devops-kubernetes-internship',
-    title: 'Cloud & DevOps Infrastructure 2-Month Industrial Internship',
-    price: 3200,
-    type: 'training',
-    duration: '2 Months AWS/Docker/K8s Lab',
-    badge: 'Industry Standard',
-  },
-  {
-    id: 'cybersecurity-ethical-hacking-internship',
-    slug: 'cybersecurity-ethical-hacking-internship',
-    title: 'Cybersecurity & Ethical Defense 2-Month Industrial Internship',
-    price: 2999,
-    type: 'training',
-    duration: '2 Months Red/Blue Team Labs',
-    badge: 'Certified',
-  },
-  {
-    id: 'mobile-app-react-native-internship',
-    slug: 'mobile-app-react-native-internship',
-    title: 'Mobile App Engineering (React Native) 2-Month Internship',
-    price: 2800,
-    type: 'training',
-    duration: '2 Months Android & iOS Delivery',
-  },
-
-  // 2. Certified Masterclasses & Courses
-  {
-    id: 'full-stack-mern-nextjs-15-mastery',
-    slug: 'full-stack-mern-nextjs-15-mastery',
-    title: 'Full Stack MERN & Next.js 15 Mastery',
-    price: 4999,
-    type: 'course',
-    duration: '14 Weeks Masterclass',
-    badge: 'Best Seller',
-  },
-  {
-    id: 'cloud-devops-docker-kubernetes-engineering',
-    slug: 'cloud-devops-docker-kubernetes-engineering',
-    title: 'Cloud DevOps, Docker & Kubernetes Engineering',
-    price: 3999,
-    type: 'course',
-    duration: '10 Weeks Masterclass',
-  },
-  {
-    id: 'generative-ai-llm-systems-engineering',
-    slug: 'generative-ai-llm-systems-engineering',
-    title: 'Generative AI & LLM Systems Engineering',
-    price: 6499,
-    type: 'course',
-    duration: '12 Weeks Masterclass',
-    badge: 'Trending',
-  },
-  {
-    id: 'data-structures-algorithms-mastery',
-    slug: 'data-structures-algorithms-mastery',
-    title: 'Data Structures & Algorithms in Java / C++ (DSA)',
-    price: 2999,
-    type: 'course',
-    duration: '8 Weeks Intensive',
-  },
-  {
-    id: 'system-design-microservices-masterclass',
-    slug: 'system-design-microservices-masterclass',
-    title: 'System Design & Distributed Microservices Masterclass',
-    price: 5499,
-    type: 'course',
-    duration: '10 Weeks Architecture Lab',
-  },
-  {
-    id: 'advanced-react-19-typescript',
-    slug: 'advanced-react-19-typescript',
-    title: 'Advanced React 19, TypeScript & Microfrontends',
-    price: 3499,
-    type: 'course',
-    duration: '6 Weeks Masterclass',
-  },
-];
-
 export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) => {
-  const [items, setItems] = useState<SelectableItem[]>(DEFAULT_PROGRAMS);
+  const [items, setItems] = useState<SelectableItem[]>([]);
   const [filterType, setFilterType] = useState<'all' | 'training' | 'course'>('all');
-  const [selectedSlug, setSelectedSlug] = useState('frontend-developer-training-internship');
+  const [selectedSlug, setSelectedSlug] = useState('');
   const [linkMode, setLinkMode] = useState<'direct' | 'checkout'>('direct');
   const [couponCode, setCouponCode] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [loadingCatalog, setLoadingCatalog] = useState(true);
   const [generatedUrl, setGeneratedUrl] = useState('');
   const [whatsappUrl, setWhatsappUrl] = useState('');
   const [copied, setCopied] = useState(false);
@@ -159,6 +50,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
 
     async function loadCatalog() {
       try {
+        setLoadingCatalog(true);
         const [trainingRes, coursesRes] = await Promise.allSettled([
           fetch('/api/training-internship').then((r) => r.json()),
           fetch('/api/courses').then((r) => r.json()),
@@ -166,26 +58,27 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
 
         const merged: SelectableItem[] = [];
 
-        // 1. Process Training & Internships
+        // 1. Process Training & Internships (Only real ones from database)
         if (trainingRes.status === 'fulfilled' && trainingRes.value?.success && Array.isArray(trainingRes.value.programs)) {
           trainingRes.value.programs.forEach((p: any) => {
-            merged.push({
-              id: p.id || p._id || p.slug,
-              slug: p.slug,
-              title: p.title,
-              price: p.pricing?.trainingPrice !== undefined ? Number(p.pricing.trainingPrice) : 2400,
-              type: 'training',
-              duration: p.rawDuration || p.duration?.total || '2 Months',
-              badge: p.track || 'Internship',
-            });
+            if (p.status !== 'closed') {
+              merged.push({
+                id: p.id || p._id || p.slug,
+                slug: p.slug,
+                title: p.title,
+                price: p.pricing?.trainingPrice !== undefined ? Number(p.pricing.trainingPrice) : 2400,
+                type: 'training',
+                duration: p.rawDuration || p.duration?.total || '2 Months',
+                badge: p.track || 'Internship',
+              });
+            }
           });
         }
 
-        // 2. Process Courses
+        // 2. Process Courses (Only real ones from database)
         if (coursesRes.status === 'fulfilled' && coursesRes.value?.success && Array.isArray(coursesRes.value.courses)) {
           coursesRes.value.courses.forEach((c: any) => {
-            // Avoid duplicate slugs
-            if (!merged.some((m) => m.slug === c.slug)) {
+            if (c.status === 'active' && !merged.some((m) => m.slug === c.slug)) {
               merged.push({
                 id: c.id || c._id || c.slug,
                 slug: c.slug,
@@ -199,17 +92,16 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
           });
         }
 
-        if (isMounted && merged.length > 0) {
-          // Merge with defaults to ensure complete catalog
-          const map = new Map<string, SelectableItem>();
-          merged.forEach((item) => map.set(item.slug, item));
-          DEFAULT_PROGRAMS.forEach((def) => {
-            if (!map.has(def.slug)) map.set(def.slug, def);
-          });
-          setItems(Array.from(map.values()));
+        if (isMounted) {
+          setItems(merged);
+          if (merged.length > 0) {
+            setSelectedSlug((prev) => prev && merged.some((m) => m.slug === prev) ? prev : merged[0].slug);
+          }
         }
       } catch (err) {
-        console.warn('Could not load live catalog in SendLinkModal, using defaults:', err);
+        console.warn('Could not load live catalog in SendLinkModal:', err);
+      } finally {
+        if (isMounted) setLoadingCatalog(false);
       }
     }
 
@@ -479,52 +371,72 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
 
           {/* Program Select Dropdown */}
           <div style={{ marginBottom: '16px' }}>
-            <select
-              value={selectedSlug}
-              onChange={(e) => setSelectedSlug(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '11px 14px',
-                borderRadius: '10px',
-                border: '1.5px solid #cbd5e1',
-                fontSize: '13.5px',
-                fontWeight: 600,
-                color: '#0f172a',
-                background: '#ffffff',
-                cursor: 'pointer',
-                outline: 'none',
-                boxSizing: 'border-box',
-              }}
-            >
-              {filterType === 'all' ? (
-                <>
-                  <optgroup label="💼 Industrial Training & Internships (4-8 Wks + Letter)">
-                    {items
-                      .filter((i) => i.type === 'training')
-                      .map((p) => (
-                        <option key={p.slug} value={p.slug}>
-                          {p.title} — ₹{p.price.toLocaleString('en-IN')}
-                        </option>
-                      ))}
-                  </optgroup>
-                  <optgroup label="📚 Certified Tech Courses & Masterclasses">
-                    {items
-                      .filter((i) => i.type === 'course')
-                      .map((c) => (
-                        <option key={c.slug} value={c.slug}>
-                          {c.title} — ₹{c.price.toLocaleString('en-IN')}
-                        </option>
-                      ))}
-                  </optgroup>
-                </>
-              ) : (
-                displayedItems.map((item) => (
-                  <option key={item.slug} value={item.slug}>
-                    {item.title} — ₹{item.price.toLocaleString('en-IN')}
-                  </option>
-                ))
-              )}
-            </select>
+            {items.length === 0 ? (
+              <div
+                style={{
+                  padding: '14px',
+                  background: '#f8fafc',
+                  border: '1.5px dashed #cbd5e1',
+                  borderRadius: '10px',
+                  fontSize: '13px',
+                  color: '#64748b',
+                  textAlign: 'center',
+                }}
+              >
+                {loadingCatalog ? 'Loading active catalog from database...' : 'No active programs or courses found in database.'}
+              </div>
+            ) : (
+              <select
+                value={selectedSlug}
+                onChange={(e) => setSelectedSlug(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '11px 14px',
+                  borderRadius: '10px',
+                  border: '1.5px solid #cbd5e1',
+                  fontSize: '13.5px',
+                  fontWeight: 600,
+                  color: '#0f172a',
+                  background: '#ffffff',
+                  cursor: 'pointer',
+                  outline: 'none',
+                  boxSizing: 'border-box',
+                }}
+              >
+                {filterType === 'all' ? (
+                  <>
+                    {items.some((i) => i.type === 'training') && (
+                      <optgroup label="💼 Industrial Training & Internships (4-8 Wks + Letter)">
+                        {items
+                          .filter((i) => i.type === 'training')
+                          .map((p) => (
+                            <option key={p.slug} value={p.slug}>
+                              {p.title} — ₹{p.price.toLocaleString('en-IN')}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                    {items.some((i) => i.type === 'course') && (
+                      <optgroup label="📚 Certified Tech Courses & Masterclasses">
+                        {items
+                          .filter((i) => i.type === 'course')
+                          .map((c) => (
+                            <option key={c.slug} value={c.slug}>
+                              {c.title} — ₹{c.price.toLocaleString('en-IN')}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                  </>
+                ) : (
+                  displayedItems.map((item) => (
+                    <option key={item.slug} value={item.slug}>
+                      {item.title} — ₹{item.price.toLocaleString('en-IN')}
+                    </option>
+                  ))
+                )}
+              </select>
+            )}
 
             {/* Selected item live price summary pill */}
             {selectedItem && (

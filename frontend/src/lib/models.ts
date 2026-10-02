@@ -208,6 +208,8 @@ export interface ICourse extends Document {
   originalPrice?: number;
   instructor?: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   tags?: string[];
   chapters?: IChapter[];
   modules?: { title: string; lecturesCount: number; duration: string }[];
@@ -234,6 +236,8 @@ const courseSchema = new Schema<ICourse>(
     originalPrice: { type: Number, default: 0 },
     instructor: { type: String, default: 'Binary Vidya Faculty' },
     thumbnail: { type: String, default: '' },
+    brochureUrl: { type: String, default: '' },
+    brochureName: { type: String, default: '' },
     tags: [{ type: String }],
     chapters: [
       {
@@ -286,6 +290,8 @@ export interface ITrainingInternship extends Document {
   description?: string;
   subtitle?: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   slug: string;
   domain: string;
   track?: string;
@@ -324,6 +330,8 @@ const trainingInternshipSchema = new Schema<ITrainingInternship>(
     description: { type: String, default: '' },
     subtitle: { type: String, default: '' },
     thumbnail: { type: String, default: '' },
+    brochureUrl: { type: String, default: '' },
+    brochureName: { type: String, default: '' },
     slug: { type: String, unique: true, lowercase: true, trim: true },
     domain: { type: String, required: true, trim: true },
     track: { type: String, default: 'Frontend Developer' },

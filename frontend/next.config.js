@@ -6,11 +6,11 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/((?!api|_next/static|_next/image|favicon.ico|images|sitemap.xml|robots.txt).*)',
+        source: '/((?!api|_next|favicon.ico|images|sitemap.xml|robots.txt).*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'no-cache, no-store, must-revalidate',
+            value: 'no-cache, must-revalidate',
           },
         ],
       },

@@ -419,20 +419,20 @@
   pointer-events: none;
 }
 
-/* Curved gradient at bottom area of video for crystal clear readability */
+/* Curved gradient at bottom 20% area of hero for crystal clear light mode transition */
 .heroCurvedBottom {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 52%;
+  height: 22%;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     rgba(248, 250, 252, 0) 0%,
-    rgba(248, 250, 252, 0.40) 22%,
-    rgba(248, 250, 252, 0.85) 55%,
+    rgba(248, 250, 252, 0.45) 35%,
+    rgba(248, 250, 252, 0.9) 75%,
     #f8fafc 100%
   );
 }
@@ -443,7 +443,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 75px;
+  height: 60px;
   z-index: 3;
   pointer-events: none;
   overflow: hidden;
@@ -456,7 +456,7 @@
 }
 
 .heroContainer {
-  max-width: 880px;
+  max-width: 920px;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -466,54 +466,29 @@
   position: relative;
   z-index: 5;
   box-sizing: border-box;
+  padding: 30px 16px 20px;
 }
 
-.heroIphoneCard {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-radius: 28px;
-  box-shadow: 
-    0 24px 60px -12px rgba(15, 23, 42, 0.16),
-    0 10px 24px -6px rgba(37, 99, 235, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 1);
-  padding: 28px 34px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-sizing: border-box;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.heroIphoneCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 32px 70px -12px rgba(15, 23, 42, 0.20),
-    0 14px 30px -6px rgba(37, 99, 235, 0.12),
-    inset 0 1px 2px rgba(255, 255, 255, 1);
-}
-
-.iphonePillBadge {
+.heroLightBadge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #1e40af;
-  background: rgba(239, 246, 255, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(191, 219, 254, 0.9);
-  padding: 5px 14px;
+  padding: 6px 18px;
   border-radius: 9999px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
 }
 
-.iphonePulseDot {
-  width: 7px;
-  height: 7px;
+.heroPulseDot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
@@ -536,7 +511,7 @@
 }
 
 .heroTitle {
-  margin: 0 0 10px;
+  margin: 0 0 16px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -544,22 +519,23 @@
 }
 
 .heroBrandWordmark {
-  height: 52px;
+  height: 60px;
   width: auto;
-  max-width: 360px;
+  max-width: 420px;
   object-fit: contain;
   display: block;
   margin: 0 auto;
-  filter: drop-shadow(0 4px 14px rgba(37, 99, 235, 0.14));
+  filter: drop-shadow(0 6px 20px rgba(37, 99, 235, 0.16));
 }
 
 .heroSubtitle {
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 600;
-  color: #334155;
+  color: #1e293b;
   line-height: 1.6;
-  margin: 0 auto 20px;
-  max-width: 680px;
+  margin: 0 auto 24px;
+  max-width: 720px;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
 }
 
 .heroCtaGroup {
@@ -568,22 +544,22 @@
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 .heroPrimaryBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 13px 28px;
   border-radius: 9999px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #ffffff;
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   border: 1px solid rgba(255, 255, 255, 0.3);
   text-decoration: none;
-  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -597,13 +573,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border-radius: 9999px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #0f172a;
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(203, 213, 225, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.95);
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   transition: all 0.2s ease;
@@ -621,12 +597,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #0284c7;
-  background: rgba(240, 249, 255, 0.9);
-  border: 1px solid rgba(186, 230, 253, 0.9);
-  padding: 11px 18px;
+  background: rgba(240, 249, 255, 0.92);
+  border: 1px solid rgba(186, 230, 253, 0.95);
+  padding: 12px 20px;
   border-radius: 9999px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -638,35 +614,39 @@
   transform: translateY(-1px);
 }
 
-.iphoneCardHighlights {
+.heroHighlightsChips {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding-top: 16px;
-  border-top: 1px solid rgba(226, 232, 240, 0.8);
   width: 100%;
 }
 
-.iphoneHighlightItem {
+.heroChipItem {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #475569;
-}
-
-.iphoneHighlightIcon {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 9999px;
   font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease;
 }
 
-.iphoneHighlightDivider {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #cbd5e1;
+.heroChipItem:hover {
+  transform: translateY(-1px);
+  border-color: #93c5fd;
+}
+
+.heroChipIcon {
+  font-size: 14px;
 }
 
 @media (max-width: 768px) {

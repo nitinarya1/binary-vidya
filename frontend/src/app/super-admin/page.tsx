@@ -93,6 +93,8 @@ interface CourseItem {
   originalPrice?: number;
   instructor: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   tags: string[];
   chapters?: ChapterItem[];
   modules: { title: string; lecturesCount: number; duration: string }[];
@@ -107,6 +109,8 @@ interface TrainingItem {
   subtitle?: string;
   description?: string;
   thumbnail?: string;
+  brochureUrl?: string;
+  brochureName?: string;
   slug: string;
   track?: string;
   domain: string;
@@ -2981,6 +2985,26 @@ function CourseFormModal({
   const [thumbnailStats, setThumbnailStats] = useState<{ orig: string; comp: string; saved: number } | null>(null);
   const [isCompressingMain, setIsCompressingMain] = useState(false);
 
+  // Brochure state
+  const [brochureUrl, setBrochureUrl] = useState(course?.brochureUrl || '');
+  const [brochureName, setBrochureName] = useState(course?.brochureName || '');
+  const [uploadingBrochure, setUploadingBrochure] = useState(false);
+
+  const handleUploadBrochure = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingBrochure(true);
+      const uploaded = await uploadAdminMedia(file, token);
+      setBrochureUrl(uploaded.url);
+      setBrochureName(uploaded.originalFilename || file.name);
+    } catch (err: any) {
+      alert(err.message || 'Brochure upload failed');
+    } finally {
+      setUploadingBrochure(false);
+    }
+  };
+
   // Videos & Related PPTs state
   const [videos, setVideos] = useState<VideoPptItem[]>(() => {
     if (course?.chapters && course.chapters.length > 0) {
@@ -3124,6 +3148,8 @@ function CourseFormModal({
       price: numFinal,
       description: description.trim(),
       thumbnail,
+      brochureUrl: brochureUrl.trim(),
+      brochureName: brochureName.trim(),
       chapters: [
         {
           title: 'Course Curriculum',
@@ -3337,6 +3363,93 @@ function CourseFormModal({
                     />
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* 4b. OFFICIAL COURSE BROCHURE (PDF / PPT / DOCUMENT) */}
+            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <BookOpen size={16} color="#059669" /> Course Brochure (PDF / PPT / Document)
+                </span>
+                {brochureUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBrochureUrl('');
+                      setBrochureName('');
+                    }}
+                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                  >
+                    Remove Brochure
+                  </button>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    background: '#059669',
+                    color: '#ffffff',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    cursor: uploadingBrochure ? 'not-allowed' : 'pointer',
+                    boxShadow: '0 2px 8px rgba(5, 150, 105, 0.25)',
+                  }}
+                >
+                  <Upload size={14} />
+                  {uploadingBrochure ? 'Uploading Document...' : 'Upload Brochure (PDF/PPT)'}
+                  <input
+                    type="file"
+                    accept=".pdf,.ppt,.pptx,.doc,.docx"
+                    onChange={handleUploadBrochure}
+                    style={{ display: 'none' }}
+                    disabled={uploadingBrochure}
+                  />
+                </label>
+
+                {brochureUrl && (
+                  <a
+                    href={brochureUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '7px 12px',
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: '#065f46',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <CheckCircle2 size={14} color="#059669" />
+                    <span>{brochureName || 'Brochure Attached'} &bull; View PDF/PPT &rarr;</span>
+                  </a>
+                )}
+              </div>
+
+              <div style={{ marginTop: '10px' }}>
+                <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                  Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
+                </span>
+                <input
+                  type="url"
+                  className={styles.formInput}
+                  value={brochureUrl}
+                  onChange={(e) => setBrochureUrl(e.target.value)}
+                  placeholder="https://.../course-brochure.pdf"
+                  style={{ padding: '7px 10px', fontSize: '12px' }}
+                />
               </div>
             </div>
 
@@ -3581,6 +3694,26 @@ function TrainingFormModal({
   const [thumbnail, setThumbnail] = useState(program?.thumbnail || '');
   const [thumbnailStats, setThumbnailStats] = useState<{ orig: string; comp: string; saved: number } | null>(null);
   const [isCompressingThumb, setIsCompressingThumb] = useState(false);
+
+  // Brochure state
+  const [brochureUrl, setBrochureUrl] = useState(program?.brochureUrl || '');
+  const [brochureName, setBrochureName] = useState(program?.brochureName || '');
+  const [uploadingBrochure, setUploadingBrochure] = useState(false);
+
+  const handleUploadBrochure = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingBrochure(true);
+      const uploaded = await uploadAdminMedia(file, token);
+      setBrochureUrl(uploaded.url);
+      setBrochureName(uploaded.originalFilename || file.name);
+    } catch (err: any) {
+      alert(err.message || 'Brochure upload failed');
+    } finally {
+      setUploadingBrochure(false);
+    }
+  };
 
   // Training Fees (Original & After Discount)
   const [originalPrice, setOriginalPrice] = useState<number | string>(
@@ -3853,6 +3986,8 @@ function TrainingFormModal({
       description: description.trim(),
       subtitle: description.trim(),
       thumbnail,
+      brochureUrl: brochureUrl.trim(),
+      brochureName: brochureName.trim(),
       domain: program?.domain || title.trim(),
       track: program?.track || title.trim(),
       type: program?.type || 'internship',
@@ -4260,6 +4395,93 @@ function TrainingFormModal({
                     />
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* 3b. OFFICIAL INTERNSHIP & TRAINING BROCHURE (PDF / PPT / DOCUMENT) */}
+            <div style={{ marginBottom: '22px', padding: '18px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <BookOpen size={16} color="#059669" /> Official Program Brochure (PDF / PPT / Document)
+                </span>
+                {brochureUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBrochureUrl('');
+                      setBrochureName('');
+                    }}
+                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                  >
+                    Remove Brochure
+                  </button>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    background: '#059669',
+                    color: '#ffffff',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    cursor: uploadingBrochure ? 'not-allowed' : 'pointer',
+                    boxShadow: '0 2px 8px rgba(5, 150, 105, 0.25)',
+                  }}
+                >
+                  <Upload size={14} />
+                  {uploadingBrochure ? 'Uploading Document...' : 'Upload Program Brochure (PDF/PPT)'}
+                  <input
+                    type="file"
+                    accept=".pdf,.ppt,.pptx,.doc,.docx"
+                    onChange={handleUploadBrochure}
+                    style={{ display: 'none' }}
+                    disabled={uploadingBrochure}
+                  />
+                </label>
+
+                {brochureUrl && (
+                  <a
+                    href={brochureUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '7px 12px',
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: '#065f46',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <CheckCircle2 size={14} color="#059669" />
+                    <span>{brochureName || 'Brochure Attached'} &bull; View PDF/PPT &rarr;</span>
+                  </a>
+                )}
+              </div>
+
+              <div style={{ marginTop: '10px' }}>
+                <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                  Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
+                </span>
+                <input
+                  type="url"
+                  className={styles.formInput}
+                  value={brochureUrl}
+                  onChange={(e) => setBrochureUrl(e.target.value)}
+                  placeholder="https://.../internship-brochure.pdf"
+                  style={{ padding: '7px 10px', fontSize: '12px' }}
+                />
               </div>
             </div>
 

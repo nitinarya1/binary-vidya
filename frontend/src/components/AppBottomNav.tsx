@@ -66,14 +66,14 @@ export default function AppBottomNav() {
         </Link>
 
         <Link
-          href="/lms"
+          href="/my-learning"
           className={`${styles.navItem} ${isLMS ? styles.activeItem : ''}`}
-          id="mobile-nav-lms"
+          id="mobile-nav-mylearning"
         >
           <div className={styles.iconWrap}>
             <PlayCircle size={19} strokeWidth={isLMS ? 2.5 : 1.9} />
           </div>
-          <span className={styles.label}>Learning</span>
+          <span className={styles.label}>My Learning</span>
         </Link>
 
         <Link

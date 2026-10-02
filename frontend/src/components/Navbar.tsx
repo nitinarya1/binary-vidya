@@ -58,7 +58,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
     { href: '/', label: 'Home', icon: Home, exact: true },
     { href: '/training-and-internship', label: 'Programs', icon: Award },
     { href: '/courses', label: 'Courses', icon: BookOpen },
-    { href: '/lms', label: 'Learning', icon: PlayCircle },
+    { href: '/my-learning', label: 'My Learning', icon: PlayCircle },
     { href: '/verify-certificate', label: 'Verify', icon: ShieldCheck },
     { href: '/careers', label: 'Careers', icon: Briefcase },
   ];
@@ -130,7 +130,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(59,130,246,0.2)', borderTopColor: '#2563eb', animation: 'spin 1s linear infinite' }} />
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link href="/lms" className={`${styles.myLearningBtn} ${styles.desktopOnly}`}>
+                <Link href="/my-learning" className={`${styles.myLearningBtn} ${styles.desktopOnly}`}>
                   <PlayCircle size={14} />
                   <span>My Learning</span>
                 </Link>
@@ -253,7 +253,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
           {user && (
             <>
               <Link
-                href="/lms"
+                href="/my-learning"
                 className={styles.drawerItem}
                 onClick={() => setMobileOpen(false)}
               >
@@ -285,11 +285,11 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
         <div className={styles.drawerFooter}>
           {user ? (
             <Link
-              href="/lms"
+              href="/my-learning"
               className={`${styles.drawerAuthBtn} ${styles.drawerPrimaryBtn}`}
               onClick={() => setMobileOpen(false)}
             >
-              Go to Learning Dashboard
+              Go to My Learning
             </Link>
           ) : (
             <>

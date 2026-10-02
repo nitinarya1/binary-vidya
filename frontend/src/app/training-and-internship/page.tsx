@@ -495,11 +495,18 @@ function TrainingAndInternshipContent() {
                     <div className={styles.progCardBtnGroup}>
                       <button
                         type="button"
-                        onClick={() => scrollToCurriculum(prog)}
+                        onClick={() => {
+                          if (prog.brochureUrl) {
+                            window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
+                          } else {
+                            scrollToCurriculum(prog);
+                          }
+                        }}
                         className={styles.progCardViewBtn}
+                        title={prog.brochureUrl ? 'View Official Program Brochure' : 'View Program Curriculum'}
                       >
                         <BookOpen size={13} />
-                        <span>View Syllabus</span>
+                        <span>Brochure</span>
                       </button>
                       <button
                         type="button"
@@ -587,16 +594,21 @@ function TrainingAndInternshipContent() {
               >
                 <Zap size={18} />
                 <span>
-                  Enroll Now &bull; View Details &amp; Apply Coupon &rarr;
+                  Enroll Now (Instant Payment &amp; Checkout) &rarr;
                 </span>
               </button>
 
-              <Link
-                href={`/training-and-internship/checkout?slug=${encodeURIComponent(currentProg.slug || currentProg.id || 'frontend-developer-training-internship')}`}
-                className={styles.viewInvoiceLink}
-              >
-                Or view detailed invoice &amp; payment options &rarr;
-              </Link>
+              {currentProg.brochureUrl ? (
+                <a
+                  href={currentProg.brochureUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.viewInvoiceLink}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#2563eb' }}
+                >
+                  <BookOpen size={15} /> Open Official Brochure (PDF/PPT) &rarr;
+                </a>
+              ) : null}
             </div>
           </div>
 
