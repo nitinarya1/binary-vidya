@@ -105,8 +105,6 @@ export default function CoursesCatalogPage() {
 
   return (
     <div className={styles.pageContainer}>
-      {/* Navigation Bar */}
-      <Navbar />
 
       {/* Catalog Hero Banner */}
       <header className={styles.heroSection}>

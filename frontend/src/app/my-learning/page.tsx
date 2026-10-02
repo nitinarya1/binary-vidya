@@ -267,8 +267,6 @@ export default function MyLearningDashboardPage() {
 
   return (
     <div className={styles.container}>
-      {/* Navbar */}
-      <Navbar />
 
       {/* Main Content */}
       {authLoading ? (

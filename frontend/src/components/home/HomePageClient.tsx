@@ -241,8 +241,6 @@ export default function HomePageClient({
 
   return (
     <div className={styles.container}>
-      {/* STICKY NAVBAR */}
-      <Navbar />
 
       {/* =====================================================================
           HERO SECTION (Live DB Data Pre-rendered: Zero Flash)

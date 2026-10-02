@@ -87,6 +87,7 @@ export const metadata: Metadata = {
 
 import AppBottomNav from '../components/AppBottomNav';
 import PageTransitionLoader from '../components/PageTransitionLoader';
+import Navbar from '../components/Navbar';
 
 export default function RootLayout({
   children,
@@ -224,6 +225,7 @@ export default function RootLayout({
       </head>
       <body>
         <ClientProviders>
+          <Navbar />
           {children}
           <AppBottomNav />
         </ClientProviders>

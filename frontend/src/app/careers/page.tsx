@@ -84,8 +84,6 @@ export default function CareersPage() {
 
   return (
     <div className={styles.container}>
-      {/* Top Navbar */}
-      <Navbar />
 
       {/* Hero Section */}
       <section className={styles.heroSection}>

@@ -23,9 +23,19 @@ interface NavbarProps {
 }
 
 export default function Navbar({ currentTrackAction }: NavbarProps) {
-  const pathname = usePathname();
+  const pathname = usePathname() || '';
   const { user, isLoading, isAdmin } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Do not render public Navbar on specialized admin/sales/crm or fullscreen LMS player pages
+  const isExcluded =
+    pathname.startsWith('/super-admin') ||
+    pathname.startsWith('/sales') ||
+    pathname.startsWith('/crm') ||
+    pathname.startsWith('/live') ||
+    pathname.startsWith('/my-learning/watch');
+
+  if (isExcluded) return null;
 
   // Close mobile drawer on route change
   useEffect(() => {

@@ -267,8 +267,6 @@ export default function UserProfilePage() {
 
   return (
     <div className={styles.container}>
-      {/* Navbar */}
-      <Navbar />
 
       {/* Hero Header */}
       <header className={styles.heroSection}>

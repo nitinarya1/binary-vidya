@@ -304,29 +304,6 @@ function TrainingAndInternshipContent() {
     <div className={styles.container}>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      {/* TOP NAVIGATION */}
-      <Navbar
-        currentTrackAction={
-          currentProg ? (
-            <button
-              onClick={() => handleEnrollClick(currentProg)}
-              style={{
-                fontWeight: 700,
-                color: '#1d4ed8',
-                background: '#eff6ff',
-                border: '1px solid #bfdbfe',
-                padding: '6px 14px',
-                borderRadius: '9999px',
-                cursor: 'pointer',
-                fontSize: '12.5px',
-              }}
-            >
-              Enroll Now
-            </button>
-          ) : undefined
-        }
-      />
-
       {/* HERO SECTION */}
       <header className={styles.hero}>
         <div className={styles.heroContent}>

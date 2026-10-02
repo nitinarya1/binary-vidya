@@ -134,8 +134,6 @@ export default function CourseDetailPage() {
 
   return (
     <div className={styles.container}>
-      {/* Navbar */}
-      <Navbar />
 
       {/* Breadcrumbs */}
       <div className={styles.breadcrumbBar}>

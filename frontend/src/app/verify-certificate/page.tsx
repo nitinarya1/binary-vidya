@@ -45,8 +45,6 @@ export default function VerifyCertificatePage() {
 
   return (
     <div className={styles.container}>
-      {/* Top Navigation */}
-      <Navbar />
 
       {/* Main Verification Card */}
       <main className={styles.main}>
