@@ -61,7 +61,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   }, [pathname]);
 
   const isActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname.startsWith(href);
+    exact ? pathname === href : Boolean(pathname?.startsWith(href));
 
   const handleLogout = async () => {
     await logout();
