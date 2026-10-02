@@ -76,7 +76,7 @@ interface LiveSession {
 function WatchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const courseIdParam = searchParams.get('courseId');
+  const courseIdParam = searchParams?.get('courseId');
 
   const { user, token, isLoading: authLoading } = useAuth();
 
