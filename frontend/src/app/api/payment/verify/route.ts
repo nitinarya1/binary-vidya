@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { connectDB } from '../../../../lib/db';
 import { Order, Enrollment, Course, TrainingInternship } from '../../../../lib/models';
+import { sendEnrollmentSuccessEmail } from '../../../../lib/serverMailer';
 
 export const dynamic = 'force-dynamic';
 
@@ -119,6 +120,20 @@ export async function POST(req: Request) {
         },
         { upsert: true, new: true }
       );
+
+      // Send official enrollment confirmation email asynchronously
+      sendEnrollmentSuccessEmail({
+        userName,
+        userEmail,
+        courseTitle,
+        amountPaid,
+        orderId: razorpayOrderId,
+        paymentId: razorpayPaymentId,
+        batchName,
+        isInternship,
+      }).catch((emailErr) => {
+        console.warn('[Enrollment Email Trigger Error]:', emailErr);
+      });
     }
 
     return NextResponse.json({

@@ -631,3 +631,176 @@ ${portalBase}`;
     return { success: false, error: error?.message || 'Unknown error' };
   }
 };
+
+export interface EnrollmentSuccessEmailData {
+  userName: string;
+  userEmail: string;
+  courseTitle: string;
+  amountPaid: number;
+  orderId: string;
+  paymentId: string;
+  batchName?: string;
+  isInternship?: boolean;
+}
+
+export const sendEnrollmentSuccessEmail = async (
+  data: EnrollmentSuccessEmailData
+): Promise<{ success: boolean; messageId?: string; error?: string }> => {
+  try {
+    const transport = getTransporter();
+    const sender = getEmailSender();
+    const replyTo = getReplyTo();
+    const displayName = data.userName?.trim() || 'Learner';
+    const portalUrl = (process.env.FRONTEND_URL || 'https://binaryvidya.com').replace(/\/+$/, '');
+    const myLearningUrl = `${portalUrl}/my-learning`;
+
+    const plainText = `Hello ${displayName},
+
+Congratulations! Your enrollment in ${data.courseTitle} has been confirmed.
+
+Order Summary:
+- Program: ${data.courseTitle}
+- Batch: ${data.batchName || 'Cohort 2026'}
+- Amount Paid: ₹${data.amountPaid?.toLocaleString('en-IN') || 0}
+- Payment ID: ${data.paymentId}
+- Order ID: ${data.orderId}
+
+Access Your Portal:
+You can now access your course materials, video lectures, and live cohort dashboard directly from My Learning:
+${myLearningUrl}
+
+If you need any assistance, feel free to reply directly to this email or reach us at ${replyTo}.
+
+Best regards,
+Binary Vidya Team
+${portalUrl}`;
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enrollment Confirmed: ${data.courseTitle}</title>
+</head>
+<body style="margin: 0; padding: 28px 12px; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #0f172a;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);">
+    
+    <!-- Header -->
+    <tr>
+      <td style="padding: 24px 28px 20px; border-bottom: 1px solid #f1f5f9; background-color: #ffffff;">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td>
+              <div style="font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.4px; text-transform: uppercase;">
+                Binary <span style="color: #2563eb;">Vidya</span>
+              </div>
+            </td>
+            <td align="right">
+              <span style="display: inline-block; background-color: #f0fdf4; color: #16a34a; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; border: 1px solid #bbf7d0;">
+                ✓ Payment Verified
+              </span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Body Content -->
+    <tr>
+      <td style="padding: 30px 28px 24px;">
+        <div style="font-size: 12px; font-weight: 800; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;">
+          Official Enrollment Confirmation
+        </div>
+        
+        <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">
+          Welcome to the Cohort, ${displayName}!
+        </h1>
+
+        <p style="font-size: 14.5px; line-height: 1.6; color: #475569; margin: 0 0 22px 0;">
+          Your seat has been reserved. You now have access to your live interactive masterclasses, industry project codebases, and verified certificates.
+        </p>
+
+        <!-- Order & Enrollment Details Card -->
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 24px;">
+          <tr>
+            <td style="padding: 20px 22px;">
+              <div style="font-size: 11px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px;">
+                Enrollment Receipt
+              </div>
+              
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13.5px;">
+                <tr>
+                  <td style="padding: 7px 0; color: #64748b; width: 130px;">Program:</td>
+                  <td style="padding: 7px 0; font-weight: 800; color: #0f172a;">
+                    ${data.courseTitle}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Batch:</td>
+                  <td style="padding: 7px 0; font-weight: 700; color: #2563eb; border-top: 1px solid #f1f5f9;">
+                    ${data.batchName || 'Weekend Industrial Cohort 2026'}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Amount Paid:</td>
+                  <td style="padding: 7px 0; font-weight: 800; color: #059669; border-top: 1px solid #f1f5f9;">
+                    ₹${data.amountPaid?.toLocaleString('en-IN') || 0}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Payment ID:</td>
+                  <td style="padding: 7px 0; font-family: monospace; font-size: 12px; color: #475569; border-top: 1px solid #f1f5f9;">
+                    ${data.paymentId}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- CTA Button -->
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 24px;">
+          <tr>
+            <td align="center">
+              <a href="${myLearningUrl}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; padding: 13px 32px; border-radius: 99px; font-size: 14.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(37,99,235,0.25);">
+                Access My Learning Dashboard &rarr;
+              </a>
+            </td>
+          </tr>
+        </table>
+
+        <p style="font-size: 13px; line-height: 1.5; color: #64748b; margin: 0;">
+          Need help? Reply directly to this email or reach us anytime at <a href="mailto:${replyTo}" style="color: #2563eb; text-decoration: underline;">${replyTo}</a>.
+        </p>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td align="center" style="background-color: #f8fafc; padding: 18px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6;">
+        Sent securely by <strong>Binary Vidya</strong> &bull; Bengaluru, Karnataka, India - 560001<br />
+        You received this email because you enrolled in <strong>${data.courseTitle}</strong> on <a href="${portalUrl}" style="color: #2563eb; text-decoration: underline;">Binary Vidya</a>.<br />
+        &copy; ${new Date().getFullYear()} Binary Vidya. All rights reserved.
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+    const info = await transport.sendMail({
+      from: sender,
+      to: data.userEmail,
+      replyTo,
+      subject: `Enrollment Confirmed: Welcome to ${data.courseTitle}!`,
+      text: plainText,
+      html: htmlContent,
+    });
+
+    console.log(`[Enrollment Email Sent] To: ${data.userEmail} | MessageId: ${info.messageId}`);
+    return { success: true, messageId: info.messageId };
+  } catch (error: any) {
+    console.error(`[Enrollment Email Error] To: ${data.userEmail}:`, error?.message || error);
+    return { success: false, error: error?.message || 'Unknown error' };
+  }
+};

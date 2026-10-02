@@ -284,21 +284,11 @@ export default function HomePageClient({
 
         {/* Open Light Mode Hero Layout with 20% Bottom Curved Gradient */}
         <div className={styles.heroContainer}>
-          {/* Top Pill Badge */}
-          <div className={styles.heroLightBadge}>
-            <span className={styles.heroPulseDot} />
-            <span>Industry-Grade Tech Education &bull; 2-Month Industrial Internship</span>
-          </div>
-
-          {/* Official Brand Wordmark Logo */}
+          {/* Brand Name Typography */}
           <h1 className={styles.heroTitle}>
-            <img
-              src="/images/binary-vidya-hero-logo.png"
-              alt="Binary Vidya"
-              className={styles.heroBrandWordmark}
-              width={390}
-              height={62}
-            />
+            <span className={styles.heroBrandText}>
+              Binary <span className={styles.heroBrandTextGrad}>Vidya</span>
+            </span>
           </h1>
 
           {/* One-Liner Value Proposition */}
@@ -309,14 +299,11 @@ export default function HomePageClient({
           {/* Action Buttons */}
           <div className={styles.heroCtaGroup}>
             <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
-              <Sparkles size={16} /> Explore Flagship Programs
+              <Sparkles size={16} /> Internships
             </Link>
             <a href="#courses" className={styles.heroSecondaryBtn}>
               <BookOpen size={16} /> Browse All Courses
             </a>
-            <Link href="/verify-certificate" className={styles.heroVerifyLink}>
-              <ShieldCheck size={16} /> Verify Credentials &rarr;
-            </Link>
           </div>
 
           {/* Bottom Status Highlights Chips */}
@@ -445,7 +432,14 @@ export default function HomePageClient({
                 70;
 
               return (
-                <div key={prog.id || prog.slug} className={styles.homeProgCard}>
+                <div
+                  key={prog.id || prog.slug}
+                  className={styles.homeProgCard}
+                  onClick={() => {
+                    window.location.href = `/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`;
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
                   {/* Thumbnail Image or Gradient Cover */}
                   {prog.thumbnail && prog.thumbnail.trim() ? (
                     <div className={styles.homeProgThumbBox}>
@@ -499,10 +493,11 @@ export default function HomePageClient({
                       <span className={styles.homeProgDiscountPill}>{discountPct}% Off</span>
                     </div>
 
-                    <div className={styles.homeProgBtnGroup}>
+                    <div className={styles.homeProgBtnGroup} onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           if (prog.brochureUrl) {
                             window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
                           } else {
@@ -517,6 +512,7 @@ export default function HomePageClient({
                       <Link
                         href={`/training-and-internship/checkout?slug=${prog.slug || prog.id}`}
                         className={styles.homeProgEnrollBtn}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         <Zap size={13} /> Enroll Now
                       </Link>
@@ -691,7 +687,14 @@ export default function HomePageClient({
         ) : (
           <div className={styles.coursesGrid}>
             {courses.map((course) => (
-              <div key={course.id} className={styles.courseCard}>
+              <div
+                key={course.id}
+                className={styles.courseCard}
+                onClick={() => {
+                  window.location.href = `/courses/${course.slug || course.id}`;
+                }}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className={styles.courseThumbWrap}>
                   {course.thumbnail ? (
                     <img
@@ -720,11 +723,7 @@ export default function HomePageClient({
                   <div className={styles.courseMetaRow}>
                     <div className={styles.courseMetaItem}>
                       <Clock size={13} color="#2563eb" />
-                      <span>{course.duration || '12+ Hours'}</span>
-                    </div>
-                    <div className={styles.courseMetaItem}>
-                      <Layers size={13} color="#0284c7" />
-                      <span>{course.chapters?.length || 4} Modules</span>
+                      <span>{course.duration || 'Flexible Track'}</span>
                     </div>
                     <div className={styles.courseMetaItem}>
                       <Star size={13} color="#f59e0b" fill="#f59e0b" />
@@ -734,16 +733,18 @@ export default function HomePageClient({
 
                   <div className={styles.courseFooter}>
                     <div className={styles.coursePrice}>₹{course.price}</div>
-                    <div className={styles.courseActions}>
+                    <div className={styles.courseActions} onClick={(e) => e.stopPropagation()}>
                       <Link
                         href={`/courses/${course.slug || course.id}`}
                         className={styles.syllabusBtn}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         Details
                       </Link>
                       <Link
                         href={`/courses/${course.slug || course.id}`}
                         className={styles.enrollBtn}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         Enroll <ArrowRight size={13} />
                       </Link>

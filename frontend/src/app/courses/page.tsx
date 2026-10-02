@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import Navbar from '../../components/Navbar';
 import styles from './courses.module.css';
@@ -62,6 +63,7 @@ interface CourseItem {
 import Footer from '../../components/Footer';
 
 export default function CoursesCatalogPage() {
+  const router = useRouter();
   const { user, logout, isLoading: authLoading, isAdmin } = useAuth();
 
   const [courses, setCourses] = useState<CourseItem[]>([]);
@@ -239,7 +241,12 @@ export default function CoursesCatalogPage() {
         ) : (
           <div className={styles.coursesGrid}>
             {courses.map((course) => (
-              <div key={course.id} className={styles.courseCard}>
+              <div
+                key={course.id}
+                className={styles.courseCard}
+                onClick={() => router.push(`/courses/${course.slug || course.id}`)}
+                style={{ cursor: 'pointer' }}
+              >
                 {/* Course Thumbnail */}
                 {course.thumbnail ? (
                   <div className={styles.thumbnailWrapper}>
@@ -252,7 +259,7 @@ export default function CoursesCatalogPage() {
                       <span className={styles.levelBadge}>{course.level || 'All Levels'}</span>
                     </div>
                     <div style={{ fontSize: '12px', color: '#dbeafe', fontWeight: 600 }}>
-                      {course.duration} • Guided Projects
+                      Guided Projects &amp; Certificate
                     </div>
                   </div>
                 )}
@@ -274,16 +281,16 @@ export default function CoursesCatalogPage() {
                     By <strong>{course.instructor || 'Binary Vidya Faculty'}</strong>
                   </div>
 
-                  {/* Modules Metadata */}
+                  {/* Clean Track Metadata - Zero Module/Lecture counts */}
                   <div className={styles.metaRow}>
                     <span className={styles.metaItem}>
-                      <Layers size={14} color="#2563eb" />
-                      <strong>{course.chaptersCount || course.chapters?.length || 1}</strong> Modules
+                      <Clock size={14} color="#2563eb" />
+                      <strong>{course.duration && !course.duration.includes('Lecture') ? course.duration : 'Flexible Track'}</strong>
                     </span>
                     <span>•</span>
                     <span className={styles.metaItem}>
-                      <Clock size={14} color="#2563eb" />
-                      <strong>{course.duration || 'Flexible Track'}</strong>
+                      <BookOpen size={14} color="#2563eb" />
+                      <strong>Verified Certificate</strong>
                     </span>
                   </div>
 
@@ -295,7 +302,11 @@ export default function CoursesCatalogPage() {
                         {course.price && course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free Access'}
                       </div>
                     </div>
-                    <Link href={`/courses/${course.slug || course.id}/checkout`} className={styles.enrollBtn}>
+                    <Link
+                      href={`/courses/${course.slug || course.id}/checkout`}
+                      className={styles.enrollBtn}
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       Enroll Now
                     </Link>
                   </div>

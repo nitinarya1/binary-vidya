@@ -548,15 +548,11 @@ function CourseCheckoutContent() {
 
                   <div className={styles.metaPillsRow}>
                     <span className={styles.metaPill}>
-                      <Clock size={13} color="#2563eb" /> {course.duration}
+                      <Clock size={13} color="#2563eb" /> {course.duration && !course.duration.includes('Lecture') ? course.duration : 'Flexible Self-Paced Track'}
                     </span>
                     <span>•</span>
                     <span className={styles.metaPill}>
-                      <Layers size={13} color="#2563eb" /> {course.chaptersCount || course.chapters?.length || 1} Modules
-                    </span>
-                    <span>•</span>
-                    <span className={styles.metaPill}>
-                      <Award size={13} color="#059669" /> Certificate Included
+                      <Award size={13} color="#059669" /> Verified Certificate Included
                     </span>
                   </div>
                 </div>

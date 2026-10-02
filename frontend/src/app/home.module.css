@@ -518,14 +518,27 @@
   width: 100%;
 }
 
-.heroBrandWordmark {
-  height: 60px;
-  width: auto;
-  max-width: 420px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-  filter: drop-shadow(0 6px 20px rgba(37, 99, 235, 0.16));
+.heroBrandText {
+  font-family: var(--font-outfit), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: #0f172a;
+  display: inline-block;
+  line-height: 1.1;
+  text-shadow: 0 2px 24px rgba(37, 99, 235, 0.14);
+}
+
+.heroBrandTextGrad {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .heroBrandText {
+    font-size: 38px;
+  }
 }
 
 .heroSubtitle {

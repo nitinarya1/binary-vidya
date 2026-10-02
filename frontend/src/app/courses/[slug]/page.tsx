@@ -237,8 +237,8 @@ export default function CourseDetailPage() {
                 <span>{course.duration} comprehensive duration</span>
               </div>
               <div className={styles.highlightItem}>
-                <Layers size={16} color="#2563eb" />
-                <span>{totalChapters} structured modules</span>
+                <BookOpen size={16} color="#2563eb" />
+                <span>Industry-aligned hands-on curriculum</span>
               </div>
               <div className={styles.highlightItem}>
                 <Code2 size={16} color="#2563eb" />

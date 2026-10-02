@@ -127,7 +127,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   };
 
   const youtubeId = getYouTubeId(src);
-  const activeVideoSrc = !youtubeId ? (src && src.trim().startsWith('http') ? src : DEFAULT_FALLBACK_VIDEO) : null;
+  const activeVideoSrc = !youtubeId ? (src && src.trim().startsWith('http') ? src : '') : null;
 
   // Format time (mm:ss)
   const formatTime = (seconds: number) => {

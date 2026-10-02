@@ -108,12 +108,12 @@ function TrainingAndInternshipContent() {
           const list = data.programs || [];
           setPrograms(list);
 
-          // Select matching slug if provided in URL or default to first program
+          // Select matching slug only if provided in URL
           if (requestedSlug) {
             const found = list.find((p: any) => p.slug === requestedSlug || p.id === requestedSlug);
-            setSelectedProgram(found || data.program || list[0] || null);
+            setSelectedProgram(found || null);
           } else {
-            setSelectedProgram(data.program || list[0] || null);
+            setSelectedProgram(null);
           }
         }
       } catch (err) {
@@ -292,13 +292,18 @@ function TrainingAndInternshipContent() {
 
   const scrollToCurriculum = (prog: any) => {
     setSelectedProgram(prog);
-    const element = document.getElementById('curriculum-deepdive');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (prog) {
+      setSelectedProgram(prog);
     }
+    setTimeout(() => {
+      const element = document.getElementById('curriculum-deepdive');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
   };
 
-  const currentProg = selectedProgram || programs[0];
+  const currentProg = selectedProgram;
 
   return (
     <div className={styles.container}>
@@ -431,6 +436,11 @@ function TrainingAndInternshipContent() {
                 <div
                   key={prog.id || prog.slug}
                   className={`${styles.progCard} ${isSelected ? styles.progCardSelected : ''}`}
+                  onClick={() => {
+                    setSelectedProgram(prog);
+                    router.push(`/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`);
+                  }}
+                  style={{ cursor: 'pointer' }}
                 >
                   {isSelected && (
                     <div className={styles.progActiveIndicator}>
@@ -492,10 +502,11 @@ function TrainingAndInternshipContent() {
                     </div>
 
                     {/* Actions */}
-                    <div className={styles.progCardBtnGroup}>
+                    <div className={styles.progCardBtnGroup} onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           if (prog.brochureUrl) {
                             window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
                           } else {
@@ -510,7 +521,10 @@ function TrainingAndInternshipContent() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleEnrollClick(prog)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleEnrollClick(prog);
+                        }}
                         className={styles.progCardEnrollBtn}
                       >
                         <Zap size={13} />
@@ -1057,53 +1071,6 @@ function TrainingAndInternshipContent() {
               >
                 Enroll for Weekend Batch • ₹{(currentProg.pricing?.trainingPrice !== undefined ? currentProg.pricing.trainingPrice : 2400).toLocaleString('en-IN')}
               </button>
-            </div>
-          </div>
-
-          {/* ================= BOTTOM PRICING SUMMARY ================= */}
-          <div style={{ marginTop: '64px', textAlign: 'center' }}>
-            <div className={styles.pricingHeroCard} style={{ margin: '0 auto' }}>
-              <div className={styles.priceDisplay}>
-                <div className={styles.priceLabel}>Limited Seats Available for 2026 Weekend Cohort</div>
-                <div className={styles.priceValueWrap}>
-                  <span className={styles.priceCurrent}>
-                    ₹{(currentProg.pricing?.trainingPrice !== undefined ? currentProg.pricing.trainingPrice : 2400).toLocaleString('en-IN')}
-                  </span>
-                  {currentProg.pricing?.originalPrice && (
-                    <span className={styles.priceOriginal}>
-                      ₹{currentProg.pricing.originalPrice.toLocaleString('en-IN')}
-                    </span>
-                  )}
-                  <span className={styles.priceDiscountBadge}>
-                    Save ₹{((currentProg.pricing?.originalPrice || 7999) - (currentProg.pricing?.trainingPrice || 2400)).toLocaleString('en-IN')}
-                  </span>
-                </div>
-                <div className={styles.priceInternshipTag}>
-                  <CheckCircle2 size={16} color="#0284c7" />
-                  <span>
-                    Training: ₹{(currentProg.pricing?.trainingPrice || 2400).toLocaleString('en-IN')} | 2-Month Internship: <strong>₹0 (FREE)</strong> | 4 Certificates Included
-                  </span>
-                </div>
-              </div>
-
-              <div className={styles.ctaActionWrap}>
-                <button
-                  type="button"
-                  onClick={() => handleEnrollClick(currentProg)}
-                  className={styles.enrollBtn}
-                >
-                  <Zap size={18} />
-                  <span>
-                    Enroll Now &bull; View Details &amp; Apply Coupon &rarr;
-                  </span>
-                </button>
-                <Link
-                  href={`/training-and-internship/checkout?slug=${encodeURIComponent(currentProg.slug || currentProg.id || 'frontend-developer-training-internship')}`}
-                  className={styles.viewInvoiceLink}
-                >
-                  View Checkout Invoice &rarr;
-                </Link>
-              </div>
             </div>
           </div>
         </main>
