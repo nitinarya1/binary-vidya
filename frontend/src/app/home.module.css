@@ -317,13 +317,13 @@
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 88vh;
+  min-height: 94vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end; /* Places title, subtitle and CTAs in the bottom clear space */
   align-items: center;
   background: #f8fafc;
-  padding: 130px 24px 70px;
+  padding: 120px 20px 42px;
   overflow: hidden;
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
@@ -419,16 +419,22 @@
   pointer-events: none;
 }
 
-/* Curved gradient at bottom 20% area of video for premium smooth look */
+/* Curved gradient at bottom area of video for crystal clear readability */
 .heroCurvedBottom {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 24%;
+  height: 52%;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(ellipse 115% 100% at 50% 100%, #f8fafc 40%, rgba(248, 250, 252, 0.80) 70%, rgba(248, 250, 252, 0) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 250, 252, 0) 0%,
+    rgba(248, 250, 252, 0.40) 22%,
+    rgba(248, 250, 252, 0.85) 55%,
+    #f8fafc 100%
+  );
 }
 
 .heroCurvedDivider {
@@ -437,7 +443,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 65px;
+  height: 75px;
   z-index: 3;
   pointer-events: none;
   overflow: hidden;
@@ -450,7 +456,7 @@
 }
 
 .heroContainer {
-  max-width: 1040px;
+  max-width: 960px;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -458,7 +464,7 @@
   align-items: center;
   text-align: center;
   position: relative;
-  z-index: 3;
+  z-index: 5;
   box-sizing: border-box;
 }
 
@@ -515,13 +521,20 @@
 }
 
 .heroTitle {
-  font-size: 50px;
-  font-weight: 900;
-  color: #0f172a;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 0 16px;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroBrandWordmark {
+  height: 56px;
+  width: auto;
+  max-width: 380px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 20px rgba(37, 99, 235, 0.16));
 }
 
 .heroGradientText {
@@ -533,13 +546,13 @@
 }
 
 .heroSubtitle {
-  font-size: 16.5px;
-  font-weight: 500;
-  color: #334155;
-  line-height: 1.6;
-  margin: 0 auto 28px;
-  max-width: 740px;
-  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.55;
+  margin: 0 auto 24px;
+  max-width: 720px;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.98);
 }
 
 .heroCtaGroup {
@@ -3801,19 +3814,24 @@
     display: inline-flex !important;
   }
   .hero {
-    min-height: 75vh;
-    padding: 110px 16px 50px;
-    justify-content: center;
+    min-height: 84vh;
+    padding: 85px 16px 32px;
+    justify-content: flex-end;
   }
-  .heroTitle {
-    font-size: 38px;
-    line-height: 1.15;
-    margin-bottom: 12px;
+  .heroCurvedBottom {
+    height: 56%;
+  }
+  .heroBrandWordmark {
+    height: 40px;
+    max-width: 260px;
+    margin-bottom: 8px;
   }
   .heroSubtitle {
-    font-size: 15px;
-    line-height: 1.55;
-    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+    color: #0f172a;
+    font-weight: 600;
   }
   .heroCtaGroup {
     flex-direction: column;

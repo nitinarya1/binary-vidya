@@ -287,8 +287,14 @@ export default function HomePageClient({
         {/* Hero Content Over Video */}
         <div className={styles.heroContainer}>
           <div className={styles.heroLeft}>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.heroGradientText}>Binary Vidya</span>
+            <h1 className={styles.heroTitle} style={{ margin: '0 0 10px 0' }}>
+              <img
+                src="/images/binary-vidya-hero-logo.png"
+                alt="Binary Vidya"
+                className={styles.heroBrandWordmark}
+                width={360}
+                height={58}
+              />
             </h1>
 
             <p className={styles.heroSubtitle}>
