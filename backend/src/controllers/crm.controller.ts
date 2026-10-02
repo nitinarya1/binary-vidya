@@ -648,7 +648,7 @@ export const sendPaymentLink = async (req: Request, res: Response) => {
     const { leadId } = req.params;
     const { couponCode, courseSlug, message } = req.body;
 
-    const lead = await Lead.findById(leadId).lean();
+    const lead: any = await Lead.findById(leadId).lean();
     if (!lead) {
       return res.status(404).json({ success: false, message: 'Lead not found.' });
     }
