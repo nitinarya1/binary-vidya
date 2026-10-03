@@ -104,7 +104,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Multi-layered ambient light-blue mesh background for glass transparency depth */
+/* Multi-layered ambient light-blue mesh background for glass transparency depth (GPU-accelerated) */
 body::before {
   content: '';
   position: fixed;
@@ -116,6 +116,10 @@ body::before {
   pointer-events: none;
   z-index: 0;
   filter: blur(80px);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 body::after {
@@ -129,6 +133,10 @@ body::after {
   pointer-events: none;
   z-index: 0;
   filter: blur(80px);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -147,9 +155,6 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 input {

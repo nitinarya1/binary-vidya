@@ -539,18 +539,28 @@
   word-break: break-all;
 }
 
-/* RESPONSIVE MINI BUTTONS FOR MOBILE & TABLET — IPHONE FLOATING NAVBARS */
+/* RESPONSIVE MINI BUTTONS FOR MOBILE & TABLET — IPHONE FLOATING NAVBARS (SINGLE LINE) */
 @media (max-width: 768px) {
   .pageContainer {
     padding: 12px 10px 60px;
   }
 
   .topActionsBar {
-    border-radius: 20px;
+    border-radius: 9999px;
     padding: 6px 10px;
     gap: 6px;
     margin-bottom: 8px;
     top: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .topActionsBar::-webkit-scrollbar {
+    display: none;
   }
 
   .backLink {
@@ -559,10 +569,16 @@
     font-size: 11px;
     gap: 5px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .actionsGroup {
+    display: flex;
+    align-items: center;
     gap: 5px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
 
   .shareBtn {
@@ -571,6 +587,8 @@
     font-size: 11px;
     gap: 5px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .printBtn {
@@ -579,13 +597,23 @@
     font-size: 11px;
     gap: 5px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .typeTabsContainer {
-    border-radius: 20px;
+    border-radius: 9999px;
     padding: 4px 6px;
     gap: 4px;
     margin-bottom: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .typeTabsContainer::-webkit-scrollbar {
+    display: none;
   }
 
   .typeTabBtn {
@@ -594,6 +622,8 @@
     font-size: 11px;
     gap: 5px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 
@@ -603,11 +633,20 @@
   }
 
   .topActionsBar {
-    border-radius: 16px;
-    padding: 5px 8px;
+    border-radius: 9999px;
+    padding: 4px 8px;
     gap: 5px;
     margin-bottom: 6px;
     top: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+
+  .topActionsBar::-webkit-scrollbar {
+    display: none;
   }
 
   .backLink {
@@ -616,10 +655,14 @@
     font-size: 10px;
     gap: 4px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .actionsGroup {
     gap: 4px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
 
   .shareBtn {
@@ -628,6 +671,8 @@
     font-size: 10px;
     gap: 4px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .printBtn {
@@ -636,13 +681,23 @@
     font-size: 10px;
     gap: 4px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .typeTabsContainer {
-    border-radius: 14px;
+    border-radius: 9999px;
     padding: 3px 5px;
     gap: 3px;
     margin-bottom: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .typeTabsContainer::-webkit-scrollbar {
+    display: none;
   }
 
   .typeTabBtn {
@@ -651,6 +706,8 @@
     font-size: 10px;
     gap: 4px;
     border-radius: 9999px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 

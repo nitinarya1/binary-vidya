@@ -444,7 +444,7 @@ export default function CertificateDetailPage() {
             {/* Right: Signature & Title */}
             <div className={styles.signatureSection}>
               <img
-                src="/images/cert-signature.png"
+                src="/images/cert-signature.png?v=20261003b"
                 alt="Co-Founder & Academic Director Signature"
                 className={styles.signatureImage}
               />

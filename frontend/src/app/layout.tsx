@@ -9,6 +9,7 @@ const outfit = Outfit({
   weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-heading',
   display: 'swap',
+  preload: true,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -16,6 +17,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
   variable: '--font-body',
   display: 'swap',
+  preload: true,
 });
 
 export const viewport: Viewport = {

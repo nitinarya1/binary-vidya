@@ -310,56 +310,69 @@
 .controlsBar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-  gap: 16px;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 22px;
+  width: 100%;
 }
 
 .tabButtonsRow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 6px;
+  width: 100%;
+}
+
+.tabButtonsRow::-webkit-scrollbar {
+  display: none;
 }
 
 .tabBtn {
-  padding: 10px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  background: rgba(255, 255, 255, 0.65);
+  padding: 6px 14px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(14px) saturate(180%);
   -webkit-backdrop-filter: blur(14px) saturate(180%);
   color: #475569;
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tabBtn:hover {
-  background: rgba(255, 255, 255, 0.95);
+  background: #ffffff;
   border-color: rgba(147, 197, 253, 0.9);
   color: #0f172a;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
 }
 
 .tabBtnActive {
-  background: rgba(37, 99, 235, 0.88);
-  backdrop-filter: blur(16px) saturate(190%);
-  -webkit-backdrop-filter: blur(16px) saturate(190%);
-  border-color: rgba(147, 197, 253, 0.8);
+  background: #2563eb;
+  border-color: #3b82f6;
   color: #ffffff;
-  box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.35);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
 }
 
 .tabBtnActive:hover {
-  background: rgba(29, 78, 216, 0.95);
+  background: #1d4ed8;
   color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px -2px rgba(37, 99, 235, 0.42);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
 }
 
 /* Enrolled Cards Grid */
@@ -1353,6 +1366,24 @@
   align-items: center;
   gap: 6px;
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .controlsBar {
+    margin-bottom: 16px;
+  }
+
+  .tabButtonsRow {
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .tabBtn {
+    padding: 4px 10px;
+    height: 28px;
+    font-size: 11px;
+    gap: 4px;
+  }
 }
 
 
