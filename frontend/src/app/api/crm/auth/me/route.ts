@@ -40,6 +40,9 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const response = NextResponse.json({ success: true, message: 'Logged out.' });
   response.cookies.delete('crm_token');
+  if (process.env.NODE_ENV === 'production') {
+    response.cookies.set('crm_token', '', { maxAge: 0, path: '/', domain: '.binaryvidya.com' });
+  }
 
   // Also call backend logout
   try {

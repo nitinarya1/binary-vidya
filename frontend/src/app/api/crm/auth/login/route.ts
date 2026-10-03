@@ -155,6 +155,7 @@ export async function POST(req: Request) {
       sameSite: 'lax',
       maxAge: 12 * 60 * 60,
       path: '/',
+      domain: process.env.NODE_ENV === 'production' ? '.binaryvidya.com' : undefined,
     });
 
     return response;

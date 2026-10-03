@@ -27,13 +27,14 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   const { user, isLoading, isAdmin } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Do not render public Navbar on specialized admin/sales/crm or fullscreen LMS player pages
+  // Do not render public Navbar on specialized admin/sales/crm, get-counselling, or fullscreen LMS player pages
   const isExcluded =
     pathname.startsWith('/super-admin') ||
     pathname.startsWith('/sales') ||
     pathname.startsWith('/crm') ||
     pathname.startsWith('/live') ||
-    pathname.startsWith('/my-learning/watch');
+    pathname.startsWith('/my-learning/watch') ||
+    pathname.startsWith('/get-counselling');
 
   if (isExcluded) return null;
 

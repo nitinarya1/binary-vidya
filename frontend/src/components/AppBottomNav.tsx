@@ -11,12 +11,13 @@ export default function AppBottomNav() {
   const pathname = usePathname();
   const { user } = useAuth();
 
-  // Do not render on CRM or Admin portals which have their own mobile dock
+  // Do not render on CRM, Admin portals, or dedicated standalone forms which have no navigation
   if (
     !pathname ||
     pathname.startsWith('/sales') ||
     pathname.startsWith('/super-admin') ||
-    pathname.startsWith('/admin')
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/get-counselling')
   ) {
     return null;
   }
