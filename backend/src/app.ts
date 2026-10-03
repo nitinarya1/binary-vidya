@@ -22,7 +22,6 @@ export const createApp = (): Application => {
     'https://binaryvidya.com',
     'https://www.binaryvidya.com',
     'https://binary-vidya.pages.dev',
-    'https://binaryvidya.vercel.app',
     'http://localhost:3000',
   ].filter(Boolean) as string[];
 

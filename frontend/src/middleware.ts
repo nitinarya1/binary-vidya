@@ -5,6 +5,15 @@ export function middleware(request: NextRequest) {
   const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
   const hostname = rawHost.toLowerCase().split(':')[0]; // strip port if present
 
+  // =========================================================================
+  // 0. Remove from Vercel: permanently redirect any *.vercel.app traffic to https://binaryvidya.com
+  // =========================================================================
+  if (hostname.endsWith('.vercel.app')) {
+    const redirectUrl = new URL(url.pathname, 'https://binaryvidya.com');
+    redirectUrl.search = url.search;
+    return NextResponse.redirect(redirectUrl, { status: 308 });
+  }
+
   const isSalesSubdomain =
     hostname === 'sales.binaryvidya.com' ||
     hostname.startsWith('sales.');
