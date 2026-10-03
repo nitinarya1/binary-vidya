@@ -257,6 +257,7 @@ export default function HomePageClient({
         </div>
 
         {/* Fullscreen Background Video (Smooth fade-in on load, no loading flicker) */}
+        {/* @ts-ignore - fetchpriority is a valid HTML attribute */}
         <video
           ref={videoRef}
           src="/homepage-video.mp4"
@@ -266,6 +267,8 @@ export default function HomePageClient({
           muted
           playsInline
           preload="auto"
+          // @ts-ignore
+          fetchpriority="high"
           onLoadedData={() => setIsVideoReady(true)}
           onCanPlay={() => setIsVideoReady(true)}
           onPlaying={() => setIsVideoReady(true)}

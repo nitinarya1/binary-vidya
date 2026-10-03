@@ -97,6 +97,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        {/* Preload hero video for faster playback */}
+        <link rel="preload" href="/homepage-video.mp4" as="video" type="video/mp4" />
+
         {/* Google Fonts (Preconnect and Stylesheet hoisted safely by React 18) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
