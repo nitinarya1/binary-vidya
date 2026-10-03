@@ -35,15 +35,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/images/binary-vidya-icon-48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-96.png', sizes: '96x96', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/images/binary-vidya-icon.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/images/binary-vidya-icon-48.png?v=2', sizes: '48x48', type: 'image/png' },
+      { url: '/images/binary-vidya-icon-96.png?v=2', sizes: '96x96', type: 'image/png' },
+      { url: '/images/binary-vidya-icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { url: '/images/binary-vidya-icon.png?v=2', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/favicon.ico?v=2',
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' },
     ],
   },
   manifest: '/site.webmanifest',
