@@ -51,7 +51,7 @@ export default function AppBottomNav() {
           <div className={styles.iconWrap}>
             <Award size={19} strokeWidth={isTraining ? 2.5 : 1.9} />
           </div>
-          <span className={styles.label}>Programs</span>
+          <span className={styles.label}>Internships</span>
         </Link>
 
         <Link

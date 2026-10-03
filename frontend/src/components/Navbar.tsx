@@ -56,7 +56,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
 
   const navLinks = [
     { href: '/', label: 'Home', icon: Home, exact: true },
-    { href: '/training-and-internship', label: 'Programs', icon: Award },
+    { href: '/training-and-internship', label: 'Internships', icon: Award },
     { href: '/courses', label: 'Courses', icon: BookOpen },
     { href: '/my-learning', label: 'My Learning', icon: PlayCircle },
     { href: '/verify-certificate', label: 'Verify', icon: ShieldCheck },
