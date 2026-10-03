@@ -23,32 +23,30 @@ export function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // If path is already prefixed with /sales, allow it directly
-    if (url.pathname.startsWith('/sales')) {
-      return NextResponse.next();
+    // If accessing root "/" on sales subdomain, redirect to /sales (or /sales/login if unauthenticated)
+    if (url.pathname === '/') {
+      const redirectUrl = new URL('/sales', request.url);
+      return NextResponse.redirect(redirectUrl, { status: 307 });
     }
 
-    // Rewrite clean subdomain paths to the internal /sales route group
-    // e.g. https://sales.binaryvidya.com/           -> /sales
-    // e.g. https://sales.binaryvidya.com/login      -> /sales/login
-    // e.g. https://sales.binaryvidya.com/leads      -> /sales/leads
-    // e.g. https://sales.binaryvidya.com/generate   -> /sales/generate
-    // e.g. https://sales.binaryvidya.com/domains    -> /sales/domains
-    // e.g. https://sales.binaryvidya.com/team       -> /sales/team
-    // e.g. https://sales.binaryvidya.com/leaderboard-> /sales/leaderboard
-    url.pathname = `/sales${url.pathname === '/' ? '' : url.pathname}`;
-    return NextResponse.rewrite(url);
+    // If accessing clean paths without /sales prefix like /login, /leads, etc., redirect to /sales/login, /sales/leads
+    if (!url.pathname.startsWith('/sales')) {
+      const redirectUrl = new URL(`/sales${url.pathname}`, request.url);
+      redirectUrl.search = url.search;
+      return NextResponse.redirect(redirectUrl, { status: 307 });
+    }
+
+    return NextResponse.next();
   }
 
   // =========================================================================
   // 2. If user accesses https://binaryvidya.com/sales on the main domain:
-  //    Redirect them permanently (308) to https://sales.binaryvidya.com
+  //    Redirect them permanently (308) to https://sales.binaryvidya.com/sales
   // =========================================================================
   if (url.pathname === '/sales' || url.pathname.startsWith('/sales/')) {
     const isLocalhost = hostname.includes('localhost') || hostname.includes('127.0.0.1');
     if (!isLocalhost && !isSalesSubdomain) {
-      const targetSubPath = url.pathname.replace(/^\/sales/, '') || '/';
-      const redirectUrl = new URL(targetSubPath, 'https://sales.binaryvidya.com');
+      const redirectUrl = new URL(url.pathname, 'https://sales.binaryvidya.com');
       redirectUrl.search = url.search;
       return NextResponse.redirect(redirectUrl, { status: 308 });
     }
