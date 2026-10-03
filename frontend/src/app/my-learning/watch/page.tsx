@@ -409,7 +409,7 @@ function WatchContent() {
         <div className={styles.headerLeft}>
           <Link href="/my-learning" className={styles.backBtn} title="Back to Enrolled Programs">
             <ChevronLeft size={16} />
-            <span>Back to LMS</span>
+            <span>Back to My Learning</span>
           </Link>
 
           <div className={styles.headerMeta}>

@@ -250,18 +250,18 @@ export default function CertificateDetailPage() {
     <div className={styles.pageContainer}>
       {/* Top Action Bar */}
       <div className={styles.topActionsBar}>
-        <Link href="/lms" className={styles.backLink}>
-          <ArrowLeft size={15} /> Back to LMS
+        <Link href="/my-learning" className={styles.backLink}>
+          <ArrowLeft size={13} /> Back to My Learning
         </Link>
 
         <div className={styles.actionsGroup}>
           <button type="button" onClick={handleCopyLink} className={styles.shareBtn} title="Copy Verification Link">
-            {copied ? <Check size={15} color="#10b981" /> : <Share2 size={15} />}
+            {copied ? <Check size={13} color="#10b981" /> : <Share2 size={13} />}
             {copied ? 'Link Copied!' : 'Copy Link'}
           </button>
 
           <button type="button" onClick={handleShareLinkedIn} className={styles.shareBtn} title="Add to LinkedIn Profile">
-            <ExternalLink size={15} /> Add to LinkedIn
+            <ExternalLink size={13} /> Add to LinkedIn
           </button>
 
           {scaleFactor < 1 && (
@@ -271,13 +271,13 @@ export default function CertificateDetailPage() {
               className={styles.shareBtn}
               title={scaleMode === 'fit' ? 'Zoom to 100% view' : 'Fit certificate to screen'}
             >
-              {scaleMode === 'fit' ? <Maximize2 size={15} /> : <Minimize2 size={15} />}
+              {scaleMode === 'fit' ? <Maximize2 size={13} /> : <Minimize2 size={13} />}
               <span>{scaleMode === 'fit' ? '100% Zoom' : 'Fit Screen'}</span>
             </button>
           )}
 
           <button type="button" onClick={handlePrint} className={styles.printBtn} id="download-certificate-btn">
-            <Download size={16} /> Download PDF / Print
+            <Download size={13} /> Download PDF / Print
           </button>
         </div>
       </div>
@@ -289,7 +289,7 @@ export default function CertificateDetailPage() {
           onClick={() => setCredentialType('internship')}
           className={`${styles.typeTabBtn} ${credentialType === 'internship' ? styles.typeTabBtnActive : ''}`}
         >
-          <GraduationCap size={15} />
+          <GraduationCap size={13} />
           <span>Internship Certificate</span>
         </button>
 
@@ -298,7 +298,7 @@ export default function CertificateDetailPage() {
           onClick={() => setCredentialType('training')}
           className={`${styles.typeTabBtn} ${credentialType === 'training' ? styles.typeTabBtnActive : ''}`}
         >
-          <FileCheck2 size={15} />
+          <FileCheck2 size={13} />
           <span>Training Certificate</span>
         </button>
 
@@ -307,7 +307,7 @@ export default function CertificateDetailPage() {
           onClick={() => setCredentialType('lor')}
           className={`${styles.typeTabBtn} ${credentialType === 'lor' ? styles.typeTabBtnActive : ''}`}
         >
-          <Scroll size={15} />
+          <Scroll size={13} />
           <span>Letter of Recommendation (LOR)</span>
         </button>
 
@@ -316,7 +316,7 @@ export default function CertificateDetailPage() {
           onClick={() => setCredentialType('excellence')}
           className={`${styles.typeTabBtn} ${credentialType === 'excellence' ? styles.typeTabBtnActive : ''}`}
         >
-          <Award size={15} />
+          <Award size={13} />
           <span>Certificate of Excellence</span>
         </button>
       </div>
@@ -445,10 +445,10 @@ export default function CertificateDetailPage() {
             <div className={styles.signatureSection}>
               <img
                 src="/images/cert-signature.png"
-                alt="Founder & Academic Director Signature"
+                alt="Co-Founder & Academic Director Signature"
                 className={styles.signatureImage}
               />
-              <div className={styles.signatureTitle}>Founder &amp; Academic Director</div>
+              <div className={styles.signatureTitle}>Co-Founder &amp; Academic Director</div>
               <div className={styles.signatureOrg}>Binary Vidya</div>
             </div>
           </div>
