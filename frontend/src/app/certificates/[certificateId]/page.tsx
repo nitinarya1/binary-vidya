@@ -208,12 +208,12 @@ export default function CertificateDetailPage() {
   if (loading) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#ffffff' }}>
+        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#0f172a' }}>
           <div
             style={{
               width: '44px',
               height: '44px',
-              border: '3px solid #3b82f6',
+              border: '3px solid #0071e3',
               borderTopColor: 'transparent',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite',
@@ -221,7 +221,7 @@ export default function CertificateDetailPage() {
             }}
           />
           <h3 style={{ fontSize: '18px', fontWeight: 800 }}>Loading Official Credential...</h3>
-          <p style={{ fontSize: '13px', color: '#94a3b8' }}>Verifying Certificate ID: {certificateId}</p>
+          <p style={{ fontSize: '13px', color: '#64748b' }}>Verifying Certificate ID: {certificateId}</p>
         </div>
       </div>
     );
@@ -230,14 +230,14 @@ export default function CertificateDetailPage() {
   if (errorMsg || !cert) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#1e293b', borderRadius: '16px', color: '#ffffff' }}>
+        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#ffffff', borderRadius: '20px', color: '#0f172a', border: '1px solid rgba(15, 23, 42, 0.08)', boxShadow: '0 20px 40px -10px rgba(15, 23, 42, 0.1)' }}>
           <ShieldCheck size={44} color="#ef4444" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>Certificate Not Found</h2>
-          <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.6, margin: '0 0 24px' }}>
+          <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: '0 0 24px' }}>
             {errorMsg || 'The requested certificate could not be located in our verified credential registry.'}
           </p>
-          <Link href="/lms" className={styles.printBtn}>
-            <ArrowLeft size={16} /> Return to LMS
+          <Link href="/my-learning" className={styles.printBtn}>
+            <ArrowLeft size={14} /> Return to My Learning
           </Link>
         </div>
       </div>
