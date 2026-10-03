@@ -96,25 +96,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        {/* Google Fonts */}
+      <body>
+        {/* Google Fonts (Preconnect and Stylesheet hoisted safely by React 18) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-
-        {/* Favicon & Web App Icons */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="48x48" href="/images/binary-vidya-icon-48.png" />
-        <link rel="icon" type="image/png" sizes="96x96" href="/images/binary-vidya-icon-96.png" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/images/binary-vidya-icon-192.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <meta property="og:image" content="https://binaryvidya.com/images/binary-vidya-icon.png" />
-        <meta property="og:logo" content="https://binaryvidya.com/images/binary-vidya-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="Binary Vidya" />
 
         {/* Official Razorpay Checkout SDK */}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
@@ -232,8 +221,7 @@ export default function RootLayout({
             }),
           }}
         />
-      </head>
-      <body>
+
         <ClientProviders>
           <Navbar />
           {children}
