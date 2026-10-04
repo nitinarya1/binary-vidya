@@ -18,6 +18,15 @@ export interface CouponDiscountResult {
 
 export const DEFAULT_COUPONS = [
   {
+    code: 'NAVRATRI100',
+    discountType: 'fixed' as const,
+    discountValue: 2500,
+    minOrderAmount: 0,
+    applicableTo: 'all' as const,
+    isActive: true,
+    description: 'Navratri Special Offer: Flat ₹2,500 OFF on all Courses & Industrial Training programs.',
+  },
+  {
     code: 'WELCOME10',
     discountType: 'percentage' as const,
     discountValue: 10,
@@ -74,6 +83,11 @@ export async function ensureSeedCoupons() {
       const exists = await Coupon.findOne({ code: def.code });
       if (!exists) {
         await Coupon.create(def);
+      } else if (def.code === 'NAVRATRI100') {
+        await Coupon.updateOne(
+          { code: 'NAVRATRI100' },
+          { $set: { discountValue: 2500, discountType: 'fixed', isActive: true, description: def.description } }
+        );
       }
     }
   } catch (err) {

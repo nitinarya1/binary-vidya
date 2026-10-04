@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from '../../app/home.module.css';
 import Navbar from '../Navbar';
+import NavratriHeroSpotlight from '../navratri/NavratriHeroSpotlight';
 import {
   Sparkles,
   ArrowRight,
@@ -298,6 +299,9 @@ export default function HomePageClient({
           <p className={styles.heroSubtitle}>
             Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
           </p>
+
+          {/* Navratri Special Offer Spotlight Card with Garba Lights */}
+          <NavratriHeroSpotlight />
 
           {/* Action Buttons */}
           <div className={styles.heroCtaGroup}>

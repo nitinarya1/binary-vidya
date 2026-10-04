@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import NavratriTopBanner from './navratri/NavratriTopBanner';
 import styles from './Navbar.module.css';
 
 interface NavbarProps {
@@ -26,6 +27,24 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   const pathname = usePathname() || '';
   const { user, isLoading, isAdmin } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const dismissed = sessionStorage.getItem('navratri_banner_dismissed') === 'true';
+      if (dismissed) {
+        setBannerVisible(false);
+      }
+    }
+  }, []);
+
+  const handleDismissBanner = () => {
+    setBannerVisible(false);
+    sessionStorage.setItem('navratri_banner_dismissed', 'true');
+  };
+
+  const isHomePage = pathname === '/';
+  const showBanner = isHomePage && bannerVisible;
 
   // Do not render public Navbar on specialized admin/sales/crm, get-counselling, or fullscreen LMS player pages
   const isExcluded =
@@ -72,6 +91,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   return (
     <>
       <header className={styles.header} id="site-global-header" aria-label="Main Navigation">
+        {showBanner && <NavratriTopBanner onDismiss={handleDismissBanner} />}
         <nav className={styles.navWrapper} id="site-global-navbar">
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
@@ -188,7 +208,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       </header>
 
       {/* Stable spacer so all page layouts sit perfectly below the fixed white header */}
-      <div className={styles.headerSpacer} />
+      <div className={showBanner ? styles.headerSpacerWithBanner : styles.headerSpacer} />
 
       {/* Mobile Drawer Backdrop */}
       <div
