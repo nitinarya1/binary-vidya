@@ -29,18 +29,44 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(true);
 
+  // Close mobile drawer on route change (unconditional hook)
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll when mobile menu is open (unconditional hook)
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  // Check Navratri banner dismissed state (unconditional hook)
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const dismissed = sessionStorage.getItem('navratri_banner_dismissed') === 'true';
-      if (dismissed) {
-        setBannerVisible(false);
+      try {
+        const dismissed = sessionStorage.getItem('navratri_banner_dismissed') === 'true';
+        if (dismissed) {
+          setBannerVisible(false);
+        }
+      } catch (e) {
+        // Ignore sessionStorage restrictions in incognito mode
       }
     }
   }, []);
 
   const handleDismissBanner = () => {
     setBannerVisible(false);
-    sessionStorage.setItem('navratri_banner_dismissed', 'true');
+    try {
+      sessionStorage.setItem('navratri_banner_dismissed', 'true');
+    } catch (e) {
+      // Ignore sessionStorage restrictions
+    }
   };
 
   const isHomePage = pathname === '/';
@@ -55,24 +81,8 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
     pathname.startsWith('/my-learning/watch') ||
     pathname.startsWith('/get-counselling');
 
+  // SAFE: All hooks have already executed before this early return!
   if (isExcluded) return null;
-
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
 
   const navLinks = [
     { href: '/', label: 'Home', icon: Home, exact: true },

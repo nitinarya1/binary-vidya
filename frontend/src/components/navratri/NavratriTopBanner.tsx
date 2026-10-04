@@ -27,23 +27,44 @@ export default function NavratriTopBanner({ onDismiss }: NavratriTopBannerProps)
 
   useEffect(() => {
     // Check if dismissed in this session
-    const isDismissed = sessionStorage.getItem('navratri_banner_dismissed');
-    if (isDismissed === 'true') {
-      setDismissed(true);
+    try {
+      const isDismissed = sessionStorage.getItem('navratri_banner_dismissed');
+      if (isDismissed === 'true') {
+        setDismissed(true);
+      }
+    } catch (e) {
+      // Ignore sessionStorage restrictions
     }
   }, []);
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText('NAVRATRI100');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText('NAVRATRI100');
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = 'NAVRATRI100';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch (err) {
+      console.warn('Clipboard write failed:', err);
+    }
   };
 
   const handleDismiss = (e: React.MouseEvent) => {
     e.stopPropagation();
     setDismissed(true);
-    sessionStorage.setItem('navratri_banner_dismissed', 'true');
+    try {
+      sessionStorage.setItem('navratri_banner_dismissed', 'true');
+    } catch (e) {
+      // Ignore sessionStorage restrictions
+    }
     if (onDismiss) onDismiss();
   };
 

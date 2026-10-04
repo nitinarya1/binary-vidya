@@ -21,9 +21,22 @@ export default function NavratriHeroSpotlight() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText('NAVRATRI100');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText('NAVRATRI100');
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = 'NAVRATRI100';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch (err) {
+      console.warn('Clipboard write failed:', err);
+    }
   };
 
   return (

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './my-learning.module.css';
-import Navbar from '../../components/Navbar';
 import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import { VideoPlayer } from '../../components/VideoPlayer';
 import { ConfirmNameModal } from '../../components/ConfirmNameModal';
@@ -247,23 +246,29 @@ export default function MyLearningDashboardPage() {
 
   // Helper to check if a live session is for ANY of the student's purchased/enrolled courses
   const isSessionForPurchasedCourse = (session: any) => {
+    if (!Array.isArray(courses)) return false;
     return courses.some((c) => isSessionForSpecificCourse(session, c));
   };
 
   // Filter live sessions strictly to those scheduled or active for courses/internships the student has purchased
-  const purchasedLiveSessions = liveSessions.filter(isSessionForPurchasedCourse);
-  const activeLiveSession = purchasedLiveSessions.find((s) => s.status === 'live');
-  const upcomingScheduledSessions = purchasedLiveSessions.filter((s) => s.status === 'scheduled');
+  const purchasedLiveSessions = Array.isArray(liveSessions)
+    ? liveSessions.filter(isSessionForPurchasedCourse)
+    : [];
+  const activeLiveSession = purchasedLiveSessions.find((s) => s?.status === 'live');
+  const upcomingScheduledSessions = purchasedLiveSessions.filter((s) => s?.status === 'scheduled');
+
+  const safeCourses = Array.isArray(courses) ? courses.filter(Boolean) : [];
 
   // Filtered courses based on active tab
-  const filteredCourses = courses.filter((c) => {
+  const filteredCourses = safeCourses.filter((c) => {
+    if (!c) return false;
     if (filterType === 'all') return true;
     return c.type === filterType;
   });
 
-  // Calculate high-level metrics
-  const totalLessonsAvailable = courses.reduce((acc, c) => acc + (c.totalLessons || 0), 0);
-  const certificatesEarned = courses.filter((c) => c.certificateUnlocked).length;
+  // Calculate high-level metrics safely
+  const totalLessonsAvailable = safeCourses.reduce((acc, c) => acc + (c?.totalLessons || 0), 0);
+  const certificatesEarned = safeCourses.filter((c) => Boolean(c?.certificateUnlocked)).length;
 
   return (
     <div className={styles.container}>
@@ -315,19 +320,19 @@ export default function MyLearningDashboardPage() {
                   onClick={() => setFilterType('all')}
                   className={`${styles.tabBtn} ${filterType === 'all' ? styles.tabBtnActive : ''}`}
                 >
-                  All Enrolled Programs ({courses.length})
+                  All Enrolled Programs ({safeCourses.length})
                 </button>
                 <button
                   onClick={() => setFilterType('course')}
                   className={`${styles.tabBtn} ${filterType === 'course' ? styles.tabBtnActive : ''}`}
                 >
-                  Technical Courses ({courses.filter((c) => c.type === 'course').length})
+                  Technical Courses ({safeCourses.filter((c) => c?.type === 'course').length})
                 </button>
                 <button
                   onClick={() => setFilterType('internship')}
                   className={`${styles.tabBtn} ${filterType === 'internship' ? styles.tabBtnActive : ''}`}
                 >
-                  Training &amp; Internships ({courses.filter((c) => c.type === 'internship').length})
+                  Training &amp; Internships ({safeCourses.filter((c) => c?.type === 'internship').length})
                 </button>
               </div>
             </div>

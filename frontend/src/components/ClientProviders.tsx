@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { AuthProvider } from '../context/AuthContext';
+import { ErrorBoundary } from './ErrorBoundary';
 
 export const ClientProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [clientId, setClientId] = useState<string>(
@@ -45,7 +46,9 @@ export const ClientProviders: React.FC<{ children: React.ReactNode }> = ({ child
 
   return (
     <GoogleOAuthProvider clientId={clientId}>
-      <AuthProvider>{children}</AuthProvider>
+      <AuthProvider>
+        <ErrorBoundary>{children}</ErrorBoundary>
+      </AuthProvider>
     </GoogleOAuthProvider>
   );
 };
