@@ -87,11 +87,11 @@ export default function CertificateDetailPage() {
             setCredentialType('internship');
           }
         } else {
-          setErrorMsg(data.message || 'Certificate not found');
+          setErrorMsg(data.message || 'Certificate not found.');
         }
       } catch (err: any) {
         console.error('Failed to fetch certificate:', err);
-        setErrorMsg('Failed to load certificate. Please verify the Certificate ID.');
+        setErrorMsg('We couldn’t load this certificate. Check the ID and try again.');
       } finally {
         setLoading(false);
       }
@@ -220,8 +220,8 @@ export default function CertificateDetailPage() {
               margin: '0 auto 16px',
             }}
           />
-          <h3 style={{ fontSize: '18px', fontWeight: 800 }}>Loading Official Credential...</h3>
-          <p style={{ fontSize: '13px', color: '#78716c' }}>Verifying Certificate ID: {certificateId}</p>
+          <h3 style={{ fontSize: '18px', fontWeight: 800 }}>Loading certificate…</h3>
+          <p style={{ fontSize: '13px', color: '#78716c' }}>Verifying ID {certificateId}</p>
         </div>
       </div>
     );
@@ -232,12 +232,12 @@ export default function CertificateDetailPage() {
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#ffffff', borderRadius: '20px', color: '#1c1917', border: '1px solid rgba(28, 25, 23, 0.08)', boxShadow: '0 20px 40px -10px rgba(28, 25, 23, 0.1)' }}>
           <ShieldCheck size={44} color="#ef4444" style={{ margin: '0 auto 16px' }} />
-          <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>Certificate Not Found</h2>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>Certificate not found</h2>
           <p style={{ fontSize: '14px', color: '#78716c', lineHeight: 1.6, margin: '0 0 24px' }}>
-            {errorMsg || 'The requested certificate could not be located in our verified credential registry.'}
+            {errorMsg || 'We couldn’t find this certificate in our registry.'}
           </p>
           <Link href="/my-learning" className={styles.printBtn}>
-            <ArrowLeft size={14} /> Return to My Learning
+            <ArrowLeft size={14} /> Back to My Learning
           </Link>
         </div>
       </div>
@@ -255,12 +255,12 @@ export default function CertificateDetailPage() {
         </Link>
 
         <div className={styles.actionsGroup}>
-          <button type="button" onClick={handleCopyLink} className={styles.shareBtn} title="Copy Verification Link">
+          <button type="button" onClick={handleCopyLink} className={styles.shareBtn} title="Copy verification link">
             {copied ? <Check size={13} color="#10b981" /> : <Share2 size={13} />}
-            {copied ? 'Link Copied!' : 'Copy Link'}
+            {copied ? 'Copied' : 'Copy link'}
           </button>
 
-          <button type="button" onClick={handleShareLinkedIn} className={styles.shareBtn} title="Add to LinkedIn Profile">
+          <button type="button" onClick={handleShareLinkedIn} className={styles.shareBtn} title="Add to your LinkedIn profile">
             <ExternalLink size={13} /> Add to LinkedIn
           </button>
 
@@ -269,15 +269,15 @@ export default function CertificateDetailPage() {
               type="button"
               onClick={() => setScaleMode(scaleMode === 'fit' ? 'full' : 'fit')}
               className={styles.shareBtn}
-              title={scaleMode === 'fit' ? 'Zoom to 100% view' : 'Fit certificate to screen'}
+              title={scaleMode === 'fit' ? 'View at 100%' : 'Fit to screen'}
             >
               {scaleMode === 'fit' ? <Maximize2 size={13} /> : <Minimize2 size={13} />}
-              <span>{scaleMode === 'fit' ? '100% Zoom' : 'Fit Screen'}</span>
+              <span>{scaleMode === 'fit' ? 'Actual size' : 'Fit to screen'}</span>
             </button>
           )}
 
           <button type="button" onClick={handlePrint} className={styles.printBtn} id="download-certificate-btn">
-            <Download size={13} /> Download PDF / Print
+            <Download size={13} /> Download PDF
           </button>
         </div>
       </div>
@@ -290,7 +290,7 @@ export default function CertificateDetailPage() {
           className={`${styles.typeTabBtn} ${credentialType === 'internship' ? styles.typeTabBtnActive : ''}`}
         >
           <GraduationCap size={13} />
-          <span>Internship Certificate</span>
+          <span>Internship certificate</span>
         </button>
 
         <button
@@ -299,7 +299,7 @@ export default function CertificateDetailPage() {
           className={`${styles.typeTabBtn} ${credentialType === 'training' ? styles.typeTabBtnActive : ''}`}
         >
           <FileCheck2 size={13} />
-          <span>Training Certificate</span>
+          <span>Training certificate</span>
         </button>
 
         <button

@@ -8,6 +8,7 @@ import path from 'path';
 import { OAuth2Client } from 'google-auth-library';
 import { User } from '../models/User';
 import { Otp } from '../models/Otp';
+import { generateOtp, checkOtp } from '../utils/otp';
 import { sendOtpEmail, sendWelcomeEmail } from '../config/mailer';
 import { formatPhoneNumber } from '../utils/phone';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
@@ -229,7 +230,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
     // 2FA OTP for both Super Admin and Team Members
     if (isSuperAdmin || isTeamMember) {
-      const otpCode = crypto.randomInt(1000, 10000).toString();
+      const otpCode = generateOtp();
       const targetEmail = isSuperAdmin ? 'aryar0779@gmail.com' : normalizedEmail;
       const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : 'ADMIN_LOGIN';
 
@@ -238,6 +239,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         {
           email: normalizedEmail,
           otp: otpCode,
+          attempts: 0,
           purpose: otpPurpose,
           expiresAt: new Date(Date.now() + 10 * 60 * 1000),
         },
@@ -264,8 +266,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         isSuperAdmin: isSuperAdmin,
         isTeamMember: isTeamMember,
         message: isSuperAdmin
-          ? `Super Admin Verification: A 4-digit OTP has been sent to ${targetEmail}!`
-          : `Team Verification: A 4-digit OTP has been sent to ${maskedEmail}!`,
+          ? `Super Admin Verification: A 6-digit OTP has been sent to ${targetEmail}!`
+          : `Team Verification: A 6-digit OTP has been sent to ${maskedEmail}!`,
       });
       return;
     }
@@ -300,7 +302,7 @@ export const verifyLoginOtp = async (req: Request, res: Response): Promise<void>
   try {
     const { email, otp } = req.body;
     if (!email || !otp) {
-      res.status(400).json({ success: false, message: 'Email and 4-digit OTP code are required' });
+      res.status(400).json({ success: false, message: 'Email and 6-digit OTP code are required' });
       return;
     }
 
@@ -344,24 +346,13 @@ export const verifyLoginOtp = async (req: Request, res: Response): Promise<void>
       return;
     }
 
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: { $in: ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN'] },
-    });
-
-    if (!otpRecord) {
-      res.status(400).json({ success: false, message: 'Invalid or incorrect OTP code. Please try again.' });
+    // Wrong guesses are counted (max 5) and expired codes rejected; the code is consumed on success.
+    const check = await checkOtp(normalizedEmail, ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN'], cleanOtp);
+    if (!check.ok) {
+      res.status(check.status).json({ success: false, message: check.message });
       return;
     }
-
-    if (new Date() > otpRecord.expiresAt) {
-      await Otp.deleteOne({ _id: otpRecord._id });
-      res.status(400).json({ success: false, message: 'OTP has expired. Please request a new code.' });
-      return;
-    }
-
-    await Otp.deleteOne({ _id: otpRecord._id });
+    await Otp.deleteOne({ _id: check.record._id });
 
     if (user.role !== 'admin' && (isSuper || isTeamMember)) {
       user.role = 'admin';
@@ -581,8 +572,8 @@ export const sendForgotPasswordOtp = async (req: Request, res: Response): Promis
 
     const normalizedEmail = user.email.toLowerCase().trim();
 
-    // Generate cryptographically secure 4-digit numeric OTP
-    const otpCode = crypto.randomInt(1000, 10000).toString();
+    // Generate cryptographically secure 6-digit numeric OTP
+    const otpCode = generateOtp();
 
     // Fast atomic upsert in DB with 10-minute expiry
     await Otp.findOneAndUpdate(
@@ -590,6 +581,7 @@ export const sendForgotPasswordOtp = async (req: Request, res: Response): Promis
       {
         email: normalizedEmail,
         otp: otpCode,
+        attempts: 0,
         purpose: 'FORGOT_PASSWORD',
         expiresAt: new Date(Date.now() + 10 * 60 * 1000),
       },
@@ -611,7 +603,7 @@ export const sendForgotPasswordOtp = async (req: Request, res: Response): Promis
 
     res.json({
       success: true,
-      message: `A 4-digit OTP verification code has been sent to your email (${maskedEmail})!`,
+      message: `A 6-digit OTP verification code has been sent to your email (${maskedEmail})!`,
       email: normalizedEmail,
       maskedEmail,
     });
@@ -637,20 +629,10 @@ export const verifyForgotPasswordOtp = async (req: Request, res: Response): Prom
     const normalizedEmail = email.toLowerCase().trim();
     const cleanOtp = otp.toString().trim();
 
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: 'FORGOT_PASSWORD',
-    });
-
-    if (!otpRecord) {
-      res.status(400).json({ success: false, message: 'Invalid or expired OTP code' });
-      return;
-    }
-
-    if (new Date() > otpRecord.expiresAt) {
-      await Otp.deleteOne({ _id: otpRecord._id });
-      res.status(400).json({ success: false, message: 'OTP has expired. Please request a new one.' });
+    // Counts wrong guesses and rejects expired codes; the code stays valid for the reset step.
+    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', cleanOtp);
+    if (!check.ok) {
+      res.status(check.status).json({ success: false, message: check.message });
       return;
     }
 
@@ -682,14 +664,10 @@ export const resetPassword = async (req: Request, res: Response): Promise<void> 
     const normalizedEmail = email.toLowerCase().trim();
     const cleanOtp = otp.toString().trim();
 
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: 'FORGOT_PASSWORD',
-    });
-
-    if (!otpRecord) {
-      res.status(400).json({ success: false, message: 'Invalid or expired OTP. Please restart verification.' });
+    // Re-check the code here (expiry + attempt limit) so the reset can't skip verification.
+    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', cleanOtp);
+    if (!check.ok) {
+      res.status(check.status).json({ success: false, message: check.message });
       return;
     }
 

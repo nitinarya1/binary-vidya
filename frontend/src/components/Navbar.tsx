@@ -72,7 +72,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
 
   return (
     <>
-      <header className={styles.header} id="site-global-header" aria-label="Main Navigation">
+      <header className={styles.header} id="site-global-header" aria-label="Main navigation">
         <nav className={styles.navWrapper} id="site-global-navbar">
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
@@ -121,7 +121,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             <Link
               href="/verify-certificate"
               className={styles.verifyBtn}
-              title="Verify Student Credentials"
+              title="Verify a certificate"
               id="top-nav-verify"
             >
               <ShieldCheck size={14} />
@@ -147,7 +147,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 <Link
                   href="/profile"
                   className={styles.profileBtn}
-                  title="Profile Settings"
+                  title="Your profile"
                   id="top-nav-profile"
                 >
                   <div className={styles.avatar}>
@@ -165,10 +165,10 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Link href="/login" className={styles.signInBtn}>
-                  Sign In
+                  Sign in
                 </Link>
                 <Link href="/login" className={`${styles.signUpBtn} ${styles.desktopOnly}`}>
-                  Get Started
+                  Get started
                 </Link>
               </div>
             )}
@@ -178,7 +178,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               type="button"
               className={`${styles.hamburgerBtn} ${mobileOpen ? styles.hamburgerActive : ''}`}
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Close Menu' : 'Open Navigation Menu'}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               id="mobile-hamburger-btn"
             >
@@ -201,7 +201,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       {/* Animated Mobile Drawer Panel */}
       <aside
         className={`${styles.mobileDrawer} ${mobileOpen ? styles.mobileDrawerOpen : ''}`}
-        aria-label="Mobile Navigation Menu"
+        aria-label="Menu"
       >
         <div className={styles.drawerHeader}>
           <Link href="/" className={styles.brandLink} onClick={() => setMobileOpen(false)}>
@@ -260,7 +260,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
               >
                 <PlayCircle size={18} color="#ea580c" />
-                <span>My Learning Workspace</span>
+                <span>My Learning</span>
               </Link>
               <Link
                 href="/profile"
@@ -268,7 +268,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
               >
                 <UserIcon size={18} color="#78716c" />
-                <span>Account Profile</span>
+                <span>Profile</span>
               </Link>
               {isAdmin && (
                 <Link
@@ -277,7 +277,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                   onClick={() => setMobileOpen(false)}
                 >
                   <Sparkles size={18} color="#dc2626" />
-                  <span>Admin Console</span>
+                  <span>Admin</span>
                 </Link>
               )}
             </>
@@ -300,14 +300,14 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 className={`${styles.drawerAuthBtn} ${styles.drawerPrimaryBtn}`}
                 onClick={() => setMobileOpen(false)}
               >
-                Get Started
+                Get started
               </Link>
               <Link
                 href="/login"
                 className={`${styles.drawerAuthBtn} ${styles.drawerSecondaryBtn}`}
                 onClick={() => setMobileOpen(false)}
               >
-                Sign In
+                Sign in
               </Link>
             </>
           )}

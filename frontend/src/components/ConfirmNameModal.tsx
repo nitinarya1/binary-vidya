@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Award, ShieldCheck, CheckCircle2, X, ArrowRight, Loader2, Sparkles } from 'lucide-react';
+import ui from '../styles/ui.module.css';
 
 interface ConfirmNameModalProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Please enter your full legal name');
+      setError('Enter your full legal name.');
       return;
     }
     setError(null);
@@ -41,7 +42,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        background: 'rgba(28, 25, 23, 0.75)',
+        background: 'rgba(28, 25, 23, 0.32)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
         display: 'flex',
@@ -55,10 +56,12 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '520px',
-          background: '#ffffff',
-          borderRadius: '24px',
+          background: 'rgba(255, 255, 255, 0.86)',
+          backdropFilter: 'blur(30px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(30px) saturate(180%)',
+          borderRadius: '28px',
           overflow: 'hidden',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.35)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08), 0 30px 60px -24px rgba(28, 25, 23, 0.35)',
           border: '1px solid #e7e5e4',
           animation: 'confirmScale 0.2s ease-out',
         }}
@@ -95,12 +98,12 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  Verified Credential Issuance
+                  Your certificate
                 </span>
                 <Sparkles size={13} color="#fbbf24" />
               </div>
               <h3 style={{ margin: '2px 0 0', fontSize: '18px', fontWeight: 800, color: '#ffffff' }}>
-                Confirm Your Legal Name
+                Confirm your name
               </h3>
             </div>
           </div>
@@ -140,13 +143,13 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
             }}
           >
             <span style={{ color: '#1c1917', fontWeight: 700, display: 'block', marginBottom: '2px' }}>
-              Course Specialization:
+              Course
             </span>
             <span style={{ color: '#ea580c', fontWeight: 800 }}>{courseTitle}</span>
           </div>
 
           <p style={{ margin: '0 0 16px', fontSize: '13.5px', color: '#78716c', lineHeight: 1.6 }}>
-            Please confirm your full legal name exactly as you would like it to appear on your official, shareable, and verifiable Binary Vidya certificate.
+            Enter your full legal name exactly as it should appear on your verifiable Binary Vidya certificate.
           </p>
 
           <div style={{ marginBottom: '20px' }}>
@@ -160,7 +163,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
                 marginBottom: '6px',
               }}
             >
-              Full Legal Name (For Certificate)
+              Full legal name
             </label>
             <input
               id="student-cert-name"
@@ -191,54 +194,33 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
               </span>
             )}
             <span style={{ fontSize: '11px', color: '#a8a29e', display: 'block', marginTop: '6px' }}>
-              ℹ️ Pre-filled from your profile. You can edit spelling or format now.
+              Filled in from your profile. Edit it if anything looks off.
             </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'flex-end', paddingTop: '10px', borderTop: '1px solid #f5f5f4' }}>
             <button
+            className={`${ui.btn} ${ui.glass}`}
               type="button"
               onClick={onClose}
-              style={{
-                padding: '10px 18px',
-                borderRadius: '10px',
-                border: '1px solid #d6d3d1',
-                background: '#ffffff',
-                color: '#57534e',
-                fontSize: '13px',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+              
             >
               Cancel
             </button>
 
             <button
+            className={`${ui.btn} ${ui.primary}`}
               type="submit"
               disabled={loading}
-              style={{
-                padding: '10px 22px',
-                borderRadius: '10px',
-                border: 'none',
-                background: '#ea580c',
-                color: '#ffffff',
-                fontSize: '13px',
-                fontWeight: 800,
-                cursor: loading ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
-                opacity: loading ? 0.7 : 1,
-              }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', opacity: loading ? 0.7 : 1 }}
             >
               {loading ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" /> Generating...
+                  <Loader2 size={16} className="animate-spin" /> Generating…
                 </>
               ) : (
                 <>
-                  Confirm &amp; Generate Certificate <ArrowRight size={15} />
+                  Get certificate <ArrowRight size={15} />
                 </>
               )}
             </button>

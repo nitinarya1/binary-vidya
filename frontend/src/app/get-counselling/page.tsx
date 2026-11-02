@@ -113,44 +113,44 @@ export default function GetCounsellingPage() {
     e.preventDefault();
 
     if (!formData.name.trim()) {
-      setError('Please enter your full name.');
+      setError('Enter your full name.');
       return;
     }
 
     const cleanPhone = formData.phone.trim().replace(/\D/g, '');
     if (!cleanPhone || cleanPhone.length < 10) {
-      setError('Please provide a valid 10-digit mobile number.');
+      setError('Enter a valid 10-digit mobile number.');
       return;
     }
 
     const trimmedEmail = formData.email.trim();
     if (trimmedEmail && (!trimmedEmail.includes('@') || !trimmedEmail.includes('.'))) {
-      setError('Please provide a valid email address or leave it empty.');
+      setError('Enter a valid email, or leave it blank.');
       return;
     }
 
     if (!formData.collegeName.trim()) {
-      setError('Please enter your college name or university.');
+      setError('Enter your college or university.');
       return;
     }
 
     if (!formData.education) {
-      setError('Please select your education qualification.');
+      setError('Choose your qualification.');
       return;
     }
 
     if (!formData.branch.trim()) {
-      setError('Please enter your branch or specialization.');
+      setError('Enter your branch or specialization.');
       return;
     }
 
     if (!formData.year) {
-      setError('Please select your current year of study / status.');
+      setError('Choose your current year or status.');
       return;
     }
 
     if (!formData.preferredDomain) {
-      setError('Please select your preferred internship domain.');
+      setError('Choose an internship domain.');
       return;
     }
 
@@ -160,7 +160,7 @@ export default function GetCounsellingPage() {
         : formData.preferredDomain;
 
     if (formData.preferredDomain === 'Other' && !finalDomain) {
-      setError('Please specify your domain in the text box provided.');
+      setError('Type the domain you\'re interested in.');
       return;
     }
 
@@ -189,10 +189,10 @@ export default function GetCounsellingPage() {
       if (data.success) {
         setSubmitted(true);
       } else {
-        setError(data.message || 'Submission failed. Please try again.');
+        setError(data.message || 'We couldn\'t submit your application. Try again.');
       }
     } catch {
-      setError('Network connection error. Please try again in a moment.');
+      setError('We couldn\'t connect. Check your internet and try again.');
     } finally {
       setLoading(false);
     }
@@ -259,7 +259,7 @@ export default function GetCounsellingPage() {
                 marginBottom: '10px',
                 letterSpacing: '-0.02em',
               }}>
-                Internship Application Submitted!
+                Application received
               </h2>
 
               <p style={{
@@ -269,7 +269,7 @@ export default function GetCounsellingPage() {
                 maxWidth: '520px',
                 margin: '0 auto 24px',
               }}>
-                Hi <strong>{formData.name}</strong>, your application for the <strong>{formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</strong> AICTE, MSME &amp; ISO 9001:2015 verified internship has been registered. Our program coordinator will review your profile and connect via Call/WhatsApp within <strong>24 hours</strong>.
+                Hi <strong>{formData.name}</strong>, your application for the <strong>{formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</strong> AICTE, MSME &amp; ISO 9001:2015 verified internship is in. Our program coordinator will review it and reach out by call or WhatsApp within <strong>24 hours</strong>.
               </p>
 
               <div style={{
@@ -286,12 +286,12 @@ export default function GetCounsellingPage() {
                 flexDirection: 'column',
                 gap: '8px',
               }}>
-                <div><strong>📱 Contact:</strong> +91 {formData.phone}</div>
-                {formData.email.trim() && <div><strong>📧 Email:</strong> {formData.email.trim()}</div>}
-                <div><strong>🎓 Qualification:</strong> {formData.education} ({formData.branch})</div>
-                <div><strong>🏛️ College:</strong> {formData.collegeName}</div>
-                <div><strong>🎯 Internship Domain:</strong> {formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</div>
-                <div><strong>📜 Certifications:</strong> AICTE Compliant • MSME Registered • ISO 9001:2015</div>
+                <div><strong>Phone:</strong> +91 {formData.phone}</div>
+                {formData.email.trim() && <div><strong>Email:</strong> {formData.email.trim()}</div>}
+                <div><strong>Qualification:</strong> {formData.education} ({formData.branch})</div>
+                <div><strong>College:</strong> {formData.collegeName}</div>
+                <div><strong>Domain:</strong> {formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</div>
+                <div><strong>Certifications:</strong> AICTE Compliant • MSME Registered • ISO 9001:2015</div>
               </div>
 
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -311,7 +311,7 @@ export default function GetCounsellingPage() {
                     boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
                   }}
                 >
-                  Explore All Programs
+                  Explore programs
                   <ArrowRight size={16} />
                 </Link>
 
@@ -340,7 +340,7 @@ export default function GetCounsellingPage() {
                     cursor: 'pointer',
                   }}
                 >
-                  Submit Another Application
+                  Apply again
                 </button>
               </div>
             </div>
@@ -370,7 +370,7 @@ export default function GetCounsellingPage() {
                   marginBottom: '12px',
                 }}>
                   <Sparkles size={13} color="#ea580c" />
-                  AICTE • MSME • ISO 9001:2015 Verified Internship
+                  AICTE • MSME • ISO 9001:2015 verified
                 </div>
 
                 <h1 style={{
@@ -382,7 +382,7 @@ export default function GetCounsellingPage() {
                   marginBottom: '8px',
                   wordBreak: 'break-word',
                 }}>
-                  Apply for Verified Internship Program
+                  Apply for a verified internship
                 </h1>
 
                 <p style={{
@@ -392,7 +392,7 @@ export default function GetCounsellingPage() {
                   maxWidth: '540px',
                   margin: '0 auto 16px',
                 }}>
-                  Work on real-world industrial capstone projects, gain live mentor guidance, and earn globally verifiable AICTE-compliant &amp; ISO 9001:2015 certified credentials.
+                  Build real-world capstone projects with live mentor guidance, and earn a verifiable AICTE-compliant, ISO 9001:2015 certified credential.
                 </p>
 
                 {/* Trust Badges Strip */}
@@ -415,7 +415,7 @@ export default function GetCounsellingPage() {
                     padding: '4px 10px',
                     borderRadius: '8px',
                   }}>
-                    <Award size={13} color="#ea580c" /> AICTE Compliant
+                    <Award size={13} color="#ea580c" /> AICTE compliant
                   </span>
                   <span style={{
                     display: 'inline-flex',
@@ -429,7 +429,7 @@ export default function GetCounsellingPage() {
                     padding: '4px 10px',
                     borderRadius: '8px',
                   }}>
-                    <CheckCircle size={13} color="#059669" /> MSME Registered
+                    <CheckCircle size={13} color="#059669" /> MSME registered
                   </span>
                   <span style={{
                     display: 'inline-flex',
@@ -457,7 +457,7 @@ export default function GetCounsellingPage() {
                     padding: '4px 10px',
                     borderRadius: '8px',
                   }}>
-                    <Sparkles size={13} color="#7c3aed" /> Capstone Project
+                    <Sparkles size={13} color="#7c3aed" /> Capstone project
                   </span>
                 </div>
               </div>
@@ -495,7 +495,7 @@ export default function GetCounsellingPage() {
                   {/* Full Name */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Full Name <span style={{ color: '#ef4444' }}>*</span>
+                      Full name <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <User size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -527,7 +527,7 @@ export default function GetCounsellingPage() {
                   {/* Email Address (Optional) */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Email Address <span style={{ color: '#78716c', fontSize: '11px', fontWeight: 500 }}>(Optional)</span>
+                      Email <span style={{ color: '#78716c', fontSize: '11px', fontWeight: 500 }}>(optional)</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Mail size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -536,7 +536,7 @@ export default function GetCounsellingPage() {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="rahul@example.com (optional)"
+                        placeholder="rahul@example.com"
                         style={{
                           width: '100%',
                           padding: '12px 14px 12px 40px',
@@ -566,7 +566,7 @@ export default function GetCounsellingPage() {
                   {/* Phone */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Mobile / WhatsApp Number <span style={{ color: '#ef4444' }}>*</span>
+                      Mobile or WhatsApp number <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <div style={{
@@ -614,7 +614,7 @@ export default function GetCounsellingPage() {
                   {/* College Name */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      College / University Name <span style={{ color: '#ef4444' }}>*</span>
+                      College or university <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Building2 size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -654,7 +654,7 @@ export default function GetCounsellingPage() {
                   {/* Education */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Education Qualification <span style={{ color: '#ef4444' }}>*</span>
+                      Qualification <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <GraduationCap size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -678,7 +678,7 @@ export default function GetCounsellingPage() {
                         onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
                         onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
-                        <option value="">Select Education...</option>
+                        <option value="">Select qualification</option>
                         {EDUCATION_OPTIONS.map((opt) => (
                           <option key={opt} value={opt} style={{ color: '#1c1917' }}>{opt}</option>
                         ))}
@@ -689,7 +689,7 @@ export default function GetCounsellingPage() {
                   {/* Branch / Specialization */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Branch / Specialization <span style={{ color: '#ef4444' }}>*</span>
+                      Branch or specialization <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Compass size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -698,7 +698,7 @@ export default function GetCounsellingPage() {
                         name="branch"
                         value={formData.branch}
                         onChange={handleChange}
-                        placeholder="e.g. Computer Science, AI, ECE..."
+                        placeholder="e.g. Computer Science, AI, ECE"
                         required
                         style={{
                           width: '100%',
@@ -729,7 +729,7 @@ export default function GetCounsellingPage() {
                   {/* Current Year */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Current Year / Status <span style={{ color: '#ef4444' }}>*</span>
+                      Current year or status <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Calendar size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -753,7 +753,7 @@ export default function GetCounsellingPage() {
                         onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
                         onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
-                        <option value="">Select Year...</option>
+                        <option value="">Select year</option>
                         {CURRENT_YEAR_OPTIONS.map((yr) => (
                           <option key={yr} value={yr} style={{ color: '#1c1917' }}>{yr}</option>
                         ))}
@@ -764,7 +764,7 @@ export default function GetCounsellingPage() {
                   {/* Preferred Internship Domain (Dynamically loaded & Managed) */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Preferred Internship Domain <span style={{ color: '#ef4444' }}>*</span>
+                      Internship domain <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
                       <Sparkles size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -795,7 +795,7 @@ export default function GetCounsellingPage() {
                         onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
                         <option value="">
-                          {domainsLoading ? 'Loading verified domains...' : 'Select Internship Domain...'}
+                          {domainsLoading ? 'Loading domains…' : 'Select a domain'}
                         </option>
                         {domains
                           .filter((dom) => !dom.name.toLowerCase().startsWith('other'))
@@ -805,7 +805,7 @@ export default function GetCounsellingPage() {
                             </option>
                           ))}
                         <option value="Other" style={{ color: '#ea580c', fontWeight: 700 }}>
-                          Other / Write Domain...
+                          Other (type your own)
                         </option>
                       </select>
                     </div>
@@ -814,7 +814,7 @@ export default function GetCounsellingPage() {
                     {formData.preferredDomain === 'Other' && (
                       <div style={{ marginTop: '10px' }}>
                         <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#ea580c', marginBottom: '6px' }}>
-                          Write / Specify Your Domain <span style={{ color: '#ef4444' }}>*</span>
+                          Your domain <span style={{ color: '#ef4444' }}>*</span>
                         </label>
                         <div style={{ position: 'relative' }}>
                           <Compass size={16} color="#ea580c" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
@@ -826,7 +826,7 @@ export default function GetCounsellingPage() {
                               setCustomDomain(e.target.value);
                               if (error) setError('');
                             }}
-                            placeholder="e.g. Embedded Systems, Blockchain, UI/UX, VLSI..."
+                            placeholder="e.g. Embedded Systems, Blockchain, UI/UX, VLSI"
                             required
                             autoFocus
                             style={{
@@ -885,11 +885,11 @@ export default function GetCounsellingPage() {
                         borderRadius: '50%',
                         animation: 'spin 0.8s linear infinite',
                       }} />
-                      Submitting Your Application...
+                      Submitting…
                     </>
                   ) : (
                     <>
-                      Apply for Verified Internship Now
+                      Submit application
                       <ArrowRight size={18} />
                     </>
                   )}
@@ -907,10 +907,10 @@ export default function GetCounsellingPage() {
                   flexWrap: 'wrap',
                 }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <ShieldCheck size={14} color="#059669" /> AICTE Compliant &amp; MSME Registered
+                    <ShieldCheck size={14} color="#059669" /> AICTE compliant &amp; MSME registered
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <Clock size={14} color="#ea580c" /> Application Review within 24 Hours
+                    <Clock size={14} color="#ea580c" /> Reviewed within 24 hours
                   </span>
                 </div>
               </form>

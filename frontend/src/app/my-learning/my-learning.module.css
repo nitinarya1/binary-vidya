@@ -76,39 +76,20 @@
 }
 
 .navBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #292524;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  border: 1px solid rgba(231, 229, 228, 0.85);
-  padding: 8px 16px;
-  border-radius: 12px;
   text-decoration: none;
   white-space: nowrap;
   box-sizing: border-box;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-}
-
-.navBtn:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(253, 186, 116, 0.9);
-  color: #ea580c;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.12);
 }
 
 .profileNavBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px 5px 6px !important;
 }
 
 .profileNavAvatar {
@@ -191,16 +172,8 @@
 }
 
 .logoutBtn {
-  background: none;
-  border: none;
-  color: #a8a29e;
-  cursor: pointer;
-  padding: 2px;
+  composes: btn destructive sm from '../../styles/ui.module.css';
   display: flex;
-}
-
-.logoutBtn:hover {
-  color: #ef4444;
 }
 
 /* Hero Section */
@@ -332,47 +305,16 @@
 }
 
 .tabBtn {
-  padding: 6px 14px;
-  height: 32px;
-  border-radius: 9999px;
-  border: 1px solid rgba(231, 229, 228, 0.9);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  color: #57534e;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
+  composes: tab from '../../styles/ui.module.css';
   white-space: nowrap;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tabBtn:hover {
-  background: #ffffff;
-  border-color: rgba(253, 186, 116, 0.9);
-  color: #1c1917;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.1);
 }
 
 .tabBtnActive {
-  background: #ea580c;
-  border-color: #f97316;
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
-}
-
-.tabBtnActive:hover {
-  background: #c2410c;
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+  composes: tabActive from '../../styles/ui.module.css';
 }
 
 /* Enrolled Cards Grid */
@@ -527,27 +469,13 @@
 }
 
 .startLearningBtn {
+  composes: btn primary from '../../styles/ui.module.css';
   flex: 1;
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: #ea580c;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  border: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
-  transition: all 0.2s;
   text-decoration: none;
-}
-
-.startLearningBtn:hover {
-  background: #c2410c;
-  transform: translateY(-1px);
 }
 
 /* Empty State */
@@ -576,27 +504,11 @@
 }
 
 .exploreBtn {
+  composes: btn primary from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 28px;
-  border-radius: 14px;
-  background: rgba(234, 88, 12, 0.88);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  border: 1px solid rgba(253, 186, 116, 0.6);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.28);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.exploreBtn:hover {
-  background: rgba(194, 65, 12, 0.95);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(234, 88, 12, 0.38);
 }
 
 /* Curriculum Lecture Viewer Modal */
@@ -652,16 +564,10 @@
 }
 
 .closeBtn {
-  background: #f5f5f4;
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  composes: btn icon from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #78716c;
-  cursor: pointer;
 }
 
 .chapterBox {
@@ -872,26 +778,12 @@
 }
 
 .liveJoinBtn {
+  composes: btn primary sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  color: #ffffff;
-  padding: 12px 22px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 14px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
-  transition: all 0.2s ease;
   white-space: nowrap;
-}
-
-.liveJoinBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
-  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
-  color: #ffffff;
 }
 
 .liveFeatureTags {
@@ -1066,106 +958,33 @@
 }
 
 .scheduledJoinBtn {
+  composes: btn primary sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #fff7ed;
-  color: #ea580c;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
   text-decoration: none;
-  transition: all 0.15s ease;
 }
 
-.scheduledJoinBtn:hover {
-  background: #ea580c;
-  color: #ffffff;
-}
-
-/* Glass UI Action Buttons for Laptop & Mobile */
 .minimalStartBtn {
-  background: rgba(234, 88, 12, 0.08);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(234, 88, 12, 0.28);
-  color: #ea580c;
-  font-size: 13.5px;
-  font-weight: 800;
+  composes: btn primary sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
-  padding: 10px 20px;
-  border-radius: 12px;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.06);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
-}
-
-.minimalStartBtn:hover {
-  background: rgba(234, 88, 12, 0.16);
-  border-color: rgba(234, 88, 12, 0.6);
-  color: #c2410c;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.18);
-  gap: 10px;
 }
 
 .minimalCertBtn {
-  background: rgba(16, 185, 129, 0.08);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  color: #059669;
-  font-size: 13px;
-  font-weight: 800;
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  cursor: pointer;
-  padding: 10px 18px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.06);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
-}
-
-.minimalCertBtn:hover {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.6);
-  color: #047857;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
 }
 
 .minimalClaimBtn {
-  background: rgba(245, 158, 11, 0.08);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(245, 158, 11, 0.28);
-  color: #d97706;
-  font-size: 13px;
-  font-weight: 800;
+  composes: btn tinted sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  cursor: pointer;
-  padding: 10px 18px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.06);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
-}
-
-.minimalClaimBtn:hover {
-  background: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.6);
-  color: #b45309;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
 }
 
 .minimalLockedText {
@@ -1260,28 +1079,12 @@
 }
 
 .enterClassroomBtn {
-  background: rgba(220, 38, 38, 0.88);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(254, 202, 202, 0.6);
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 800;
+  composes: btn primary from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28);
-  transition: all 0.2s ease;
   white-space: nowrap;
-}
-
-.enterClassroomBtn:hover {
-  background: rgba(185, 28, 28, 0.95);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(220, 38, 38, 0.38);
 }
 
 /* Inside-Batch Scheduled Live Banner */
@@ -1385,6 +1188,4 @@
     gap: 4px;
   }
 }
-
-
 

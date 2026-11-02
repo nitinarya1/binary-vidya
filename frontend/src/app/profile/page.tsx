@@ -160,7 +160,7 @@ export default function UserProfilePage() {
         ratio: result.reductionPercentage,
       });
     } catch (err: any) {
-      setErrorMessage(err.message || 'Failed to process image');
+      setErrorMessage(err.message || 'We couldn\'t use that image. Try another one.');
     }
   };
 
@@ -194,7 +194,7 @@ export default function UserProfilePage() {
   const handleSaveChanges = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setErrorMessage('Full Legal Name cannot be empty.');
+      setErrorMessage('Enter your full legal name.');
       return;
     }
 
@@ -240,13 +240,13 @@ export default function UserProfilePage() {
           phone: data.user.phone,
         });
 
-        setSuccessMessage('Profile updated successfully! Your updated name will appear on all your certificates.');
+        setSuccessMessage('Profile saved. Your name will appear on all your certificates.');
         setTimeout(() => setSuccessMessage(null), 5000);
       } else {
-        setErrorMessage(data.message || 'Failed to update profile.');
+        setErrorMessage(data.message || 'We couldn\'t save your profile. Try again.');
       }
     } catch (err: any) {
-      setErrorMessage(err.message || 'An error occurred while saving profile.');
+      setErrorMessage(err.message || 'Something went wrong while saving. Try again.');
     } finally {
       setSaveLoading(false);
     }
@@ -272,11 +272,11 @@ export default function UserProfilePage() {
       <header className={styles.heroSection}>
         <div className={styles.heroContent}>
           <div className={styles.badge}>
-            <Sparkles size={13} /> Account &amp; Student Credentials
+            <Sparkles size={13} /> Your account
           </div>
-          <h1 className={styles.heroTitle}>Student Profile &amp; Identity</h1>
+          <h1 className={styles.heroTitle}>Your profile</h1>
           <p className={styles.heroSubtitle}>
-            Manage your personal profile, full legal name, date of birth, gender, and avatar. This information is directly linked to your official course completion certificates and academic transcripts.
+            Update your name, photo and personal details. Your name appears on your course certificates.
           </p>
         </div>
       </header>
@@ -284,14 +284,14 @@ export default function UserProfilePage() {
       {/* Main Content Body */}
       {authLoading || pageLoading ? (
         <div style={{ padding: '80px 24px', textAlign: 'center', color: '#78716c' }}>
-          Loading your student profile details...
+          Loading your profile…
         </div>
       ) : !user ? (
         <div style={{ maxWidth: '600px', margin: '60px auto', textAlign: 'center', padding: '40px 24px' }}>
           <UserIcon size={54} color="#a8a29e" style={{ marginBottom: '16px' }} />
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917' }}>Sign In to View Your Profile</h2>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917' }}>Sign in to see your profile</h2>
           <p style={{ color: '#78716c', fontSize: '14px', marginBottom: '24px' }}>
-            Please log in to your Binary Vidya account to manage your profile photo, legal name, date of birth, and credentials.
+            Sign in to your Binary Vidya account to manage your photo, name and personal details.
           </p>
           <Link
             href="/login"
@@ -307,7 +307,7 @@ export default function UserProfilePage() {
               fontWeight: 700,
             }}
           >
-            Go to Login <ArrowRight size={16} />
+            Sign in <ArrowRight size={16} />
           </Link>
         </div>
       ) : (
@@ -317,7 +317,7 @@ export default function UserProfilePage() {
             <aside className={styles.sidebarCard}>
               <div className={styles.largeAvatarContainer}>
                 {avatar ? (
-                  <img src={avatar} alt={name || 'User'} className={styles.largeAvatar} />
+                  <img src={avatar} alt={name || 'Profile photo'} className={styles.largeAvatar} />
                 ) : (
                   <div className={styles.largeAvatar}>
                     {name ? name.charAt(0).toUpperCase() : 'U'}
@@ -346,13 +346,13 @@ export default function UserProfilePage() {
                   alt="BV"
                   style={{ width: '16px', height: '16px', objectFit: 'contain' }}
                 />
-                {user.role === 'admin' ? 'Super Admin' : 'Verified Student'}
+                {user.role === 'admin' ? 'Super admin' : 'Verified student'}
               </div>
 
               <div className={styles.statsRow}>
                 <div className={styles.statItem}>
                   <div className={styles.statNum}>{stats.enrolledCount}</div>
-                  <div className={styles.statLabel}>Enrolled Courses</div>
+                  <div className={styles.statLabel}>Courses</div>
                 </div>
                 <div className={styles.statItem}>
                   <div className={styles.statNum}>{stats.certificatesCount}</div>
@@ -363,7 +363,7 @@ export default function UserProfilePage() {
               <div className={styles.infoBox}>
                 <Award size={18} color="#ea580c" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <strong>Official Transcripts Note:</strong> The legal name and details saved here will automatically appear on all your downloadable graduation certificates.
+                  <strong>Good to know:</strong> The name you save here appears on all your downloadable certificates.
                 </div>
               </div>
 
@@ -373,7 +373,7 @@ export default function UserProfilePage() {
                 className={styles.profileLogoutBtn}
                 id="profile-logout-btn"
               >
-                <LogOut size={16} /> Sign Out of Account
+                <LogOut size={16} /> Sign out
               </button>
             </aside>
 
@@ -398,12 +398,12 @@ export default function UserProfilePage() {
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
                     <Camera size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Profile Photo</h3>
+                    <h3 className={styles.sectionTitle}>Profile photo</h3>
                   </div>
 
                   <div className={styles.avatarControlRow}>
                     {avatar ? (
-                      <img src={avatar} alt="Avatar Preview" className={styles.previewThumb} />
+                      <img src={avatar} alt="Profile photo preview" className={styles.previewThumb} />
                     ) : (
                       <div
                         className={styles.previewThumb}
@@ -435,7 +435,7 @@ export default function UserProfilePage() {
                         onClick={() => fileInputRef.current?.click()}
                         className={styles.uploadPhotoBtn}
                       >
-                        <Upload size={14} /> Upload Custom Photo
+                        <Upload size={14} /> Upload photo
                       </button>
 
                       {avatar && (
@@ -443,7 +443,7 @@ export default function UserProfilePage() {
                           type="button"
                           onClick={handleRemovePhoto}
                           className={styles.removePhotoBtn}
-                          title="Remove custom photo"
+                          title="Remove photo"
                         >
                           <Trash2 size={14} /> Remove
                         </button>
@@ -451,23 +451,23 @@ export default function UserProfilePage() {
 
                       {compressionInfo && (
                         <div className={styles.compressionBadge}>
-                          ⚡ Auto-Compressed: {compressionInfo.originalSize} → {compressionInfo.compressedSize} ({compressionInfo.ratio}% smaller)
+                          Compressed: {compressionInfo.originalSize} → {compressionInfo.compressedSize} ({compressionInfo.ratio}% smaller)
                         </div>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <div className={styles.presetGalleryTitle}>Or Select a Developer Avatar</div>
+                    <div className={styles.presetGalleryTitle}>Or pick an avatar</div>
                     <div className={styles.presetGrid}>
                       {PRESET_AVATARS.map((url, idx) => (
                         <div
                           key={idx}
                           onClick={() => handleSelectPresetAvatar(url)}
                           className={`${styles.presetItem} ${avatar === url ? styles.presetItemActive : ''}`}
-                          title={`Developer Avatar ${idx + 1}`}
+                          title={`Avatar ${idx + 1}`}
                         >
-                          <img src={url} alt={`Preset ${idx + 1}`} />
+                          <img src={url} alt={`Avatar ${idx + 1}`} />
                         </div>
                       ))}
                     </div>
@@ -478,12 +478,12 @@ export default function UserProfilePage() {
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
                     <UserIcon size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Personal Details</h3>
+                    <h3 className={styles.sectionTitle}>Personal details</h3>
                   </div>
 
                   {/* Legal Name */}
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Full Legal Name *</label>
+                    <label className={styles.formLabel}>Full legal name *</label>
                     <div className={styles.inputWrapper}>
                       <UserIcon size={16} className={styles.inputIcon} />
                       <input
@@ -496,13 +496,13 @@ export default function UserProfilePage() {
                       />
                     </div>
                     <div className={styles.fieldHelper}>
-                      Please enter your name accurately as you would like it to appear on your graduation certificates.
+                      Enter your name exactly as it should appear on your certificates.
                     </div>
                   </div>
 
                   {/* Date of Birth */}
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Date of Birth</label>
+                    <label className={styles.formLabel}>Date of birth</label>
                     <div className={styles.inputWrapper}>
                       <Calendar size={16} className={styles.inputIcon} />
                       <input
@@ -527,7 +527,7 @@ export default function UserProfilePage() {
                       {[
                         { id: 'male', label: 'Male', emoji: '👨' },
                         { id: 'female', label: 'Female', emoji: '👩' },
-                        { id: 'other', label: 'Non-Binary / Other', emoji: '⚧️' },
+                        { id: 'other', label: 'Non-binary or other', emoji: '⚧️' },
                         { id: 'prefer-not-to-say', label: 'Prefer not to say', emoji: '🔒' },
                       ].map((item) => {
                         const isSelected = gender === item.id;
@@ -553,12 +553,12 @@ export default function UserProfilePage() {
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
                     <ShieldCheck size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Account Credentials</h3>
+                    <h3 className={styles.sectionTitle}>Account</h3>
                   </div>
 
                   {/* Email */}
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Email Address</label>
+                    <label className={styles.formLabel}>Email</label>
                     <div className={styles.inputWrapper}>
                       <Mail size={16} className={styles.inputIcon} />
                       <input
@@ -569,13 +569,13 @@ export default function UserProfilePage() {
                       />
                     </div>
                     <div className={styles.fieldHelper}>
-                      Your primary login email is verified and permanently linked to your account.
+                      This is your sign-in email. It&apos;s verified and can&apos;t be changed.
                     </div>
                   </div>
 
                   {/* Phone */}
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Mobile Number (Optional)</label>
+                    <label className={styles.formLabel}>Mobile number (optional)</label>
                     <div className={styles.inputWrapper}>
                       <Phone size={16} className={styles.inputIcon} />
                       <input
@@ -587,7 +587,7 @@ export default function UserProfilePage() {
                       />
                     </div>
                     <div className={styles.fieldHelper}>
-                      Used for critical account security alerts and OTP verification.
+                      Used for security alerts and verification codes.
                     </div>
                   </div>
                 </div>
@@ -610,10 +610,10 @@ export default function UserProfilePage() {
                     disabled={saveLoading}
                   >
                     {saveLoading ? (
-                      'Saving Changes...'
+                      'Saving…'
                     ) : (
                       <>
-                        <Save size={16} /> Save Changes
+                        <Save size={16} /> Save changes
                       </>
                     )}
                   </button>
@@ -631,9 +631,9 @@ export default function UserProfilePage() {
             <div className={styles.modalIconBox}>
               <LogOut size={30} color="#ef4444" />
             </div>
-            <h3 className={styles.modalTitle}>Are you sure you want to log out?</h3>
+            <h3 className={styles.modalTitle}>Sign out?</h3>
             <p className={styles.modalSubtitle}>
-              You are about to sign out of your account (<strong>{user?.email}</strong>) on this device. You will need to sign back in with your credentials to access your courses and certificates.
+              You&apos;ll be signed out of <strong>{user?.email}</strong> on this device. Sign in again anytime to get back to your courses and certificates.
             </p>
             <div className={styles.modalActions}>
               <button
@@ -653,7 +653,7 @@ export default function UserProfilePage() {
                 className={styles.modalConfirmBtn}
                 id="confirm-logout-btn"
               >
-                Yes, Sign Out
+                Sign out
               </button>
             </div>
           </div>

@@ -28,7 +28,7 @@ export default function VerifyCertificatePage() {
     if (e) e.preventDefault();
     const cleanId = certId.trim();
     if (!cleanId) {
-      setErrorMsg('Please enter a valid Certificate ID');
+      setErrorMsg('Enter a certificate ID to continue.');
       return;
     }
     setErrorMsg('');
@@ -52,18 +52,18 @@ export default function VerifyCertificatePage() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img
               src="/images/binary-vidya-icon-192.png?v=4"
-              alt="Binary Vidya Official Seal"
+              alt="Binary Vidya seal"
               style={{ height: '64px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(234, 88, 12, 0.2))' }}
             />
           </div>
           <div className={styles.badge}>
-            <ShieldCheck size={16} /> Official Credential Verification System
+            <ShieldCheck size={16} /> Credential verification
           </div>
           <h1 className={styles.title}>
-            Verify Binary Vidya <span className={styles.titleGradient}>Official Credentials</span>
+            Verify a <span className={styles.titleGradient}>Binary Vidya credential</span>
           </h1>
           <p className={styles.subtitle}>
-            Authenticate tamper-proof certificates, 2-month industrial internship experience letters, and letters of recommendation issued by Binary Vidya.
+            Check any certificate, 2-month internship experience letter or letter of recommendation issued by Binary Vidya. Each one is tamper-proof.
           </p>
 
           <div className={styles.searchCard}>
@@ -77,20 +77,20 @@ export default function VerifyCertificatePage() {
                     setCertId(e.target.value);
                     if (errorMsg) setErrorMsg('');
                   }}
-                  placeholder="Enter Certificate ID (e.g. BV-CERT-FRONTEND-2026)"
+                  placeholder="Certificate ID, e.g. BV-CERT-FRONTEND-2026"
                   className={styles.searchInput}
                   autoFocus
                 />
               </div>
               <button type="submit" disabled={isVerifying} className={styles.verifyBtn}>
-                {isVerifying ? 'Verifying...' : 'Verify Now'} <ArrowRight size={16} />
+                {isVerifying ? 'Verifying…' : 'Verify'} <ArrowRight size={16} />
               </button>
             </form>
 
             {errorMsg && <div className={styles.errorMessage}>{errorMsg}</div>}
 
             <div className={styles.samplesWrapper}>
-              <span className={styles.sampleLabel}>Try sample IDs:</span>
+              <span className={styles.sampleLabel}>Try a sample:</span>
               <div className={styles.sampleBadges}>
                 {SAMPLE_CERT_IDS.map((id) => (
                   <button
@@ -118,7 +118,7 @@ export default function VerifyCertificatePage() {
               className={styles.footerLogoImg}
             />
             <p>
-              Binary Vidya Technical Academy • Providing verifiable software engineering credentials and 2-month industrial internships.
+              Binary Vidya Technical Academy • Verifiable software engineering credentials and 2-month industrial internships.
             </p>
           </div>
           <div className={styles.footerLinks}>
@@ -126,12 +126,12 @@ export default function VerifyCertificatePage() {
             <Link href="/#courses">Courses</Link>
             <Link href="/training-and-internship">Training &amp; Internships</Link>
             <Link href="/careers">Careers</Link>
-            <Link href="/login">Sign In</Link>
+            <Link href="/login">Sign in</Link>
           </div>
         </div>
         <div className={styles.footerBottom}>
           <div>&copy; {new Date().getFullYear()} Binary Vidya Inc. All rights reserved.</div>
-          <div>Authorized Credential Registry Portal</div>
+          <div>Official credential registry</div>
         </div>
       </footer>
     </div>

@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { Lead } from '../models/Lead';
 import { User } from '../models/User';
 import { Otp } from '../models/Otp';
+import { generateOtp, checkOtp } from '../utils/otp';
 import { sendOtpEmail, sendTeamCredentialsEmail } from '../config/mailer';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
@@ -50,7 +51,7 @@ export const crmSendOtp = async (req: Request, res: Response) => {
     }
 
     // 3. Generate 6-digit OTP
-    const otpCode = crypto.randomInt(100000, 1000000).toString();
+    const otpCode = generateOtp();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
     // 4. Save/update OTP in collection
@@ -59,6 +60,7 @@ export const crmSendOtp = async (req: Request, res: Response) => {
       {
         email: normalizedEmail,
         otp: otpCode,
+        attempts: 0,
         purpose: 'CRM_AGENT_LOGIN',
         expiresAt,
       },
@@ -97,24 +99,12 @@ export const crmVerifyOtp = async (req: Request, res: Response) => {
     const normalizedEmail = email.toLowerCase().trim();
     const cleanOtp = otp.toString().trim();
 
-    // 1. Verify OTP record
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: 'CRM_AGENT_LOGIN',
-    });
-
-    if (!otpRecord) {
-      return res.status(400).json({ success: false, message: 'Invalid or incorrect verification code. Please check and try again.' });
+    // 1. Verify the code (wrong guesses counted, max 5; expired codes rejected), then consume it.
+    const check = await checkOtp(normalizedEmail, 'CRM_AGENT_LOGIN', cleanOtp);
+    if (!check.ok) {
+      return res.status(check.status).json({ success: false, message: check.message });
     }
-
-    if (new Date() > otpRecord.expiresAt) {
-      await Otp.deleteOne({ _id: otpRecord._id });
-      return res.status(400).json({ success: false, message: 'Verification code has expired. Please request a new code.' });
-    }
-
-    // Delete used OTP
-    await Otp.deleteOne({ _id: otpRecord._id });
+    await Otp.deleteOne({ _id: check.record._id });
 
     // 2. Fetch User and issue session
     const user = await User.findOne({ email: normalizedEmail });

@@ -102,12 +102,12 @@ export default function LoginPage() {
 
     const loginId = email.trim();
     if (!loginId) {
-      setErrorMsg('Please enter your email address or mobile number.');
+      setErrorMsg('Enter your email or mobile number.');
       return;
     }
 
     if (!password) {
-      setErrorMsg('Please enter your password.');
+      setErrorMsg('Enter your password.');
       return;
     }
 
@@ -119,7 +119,7 @@ export default function LoginPage() {
       if (result.requireOtp) {
         if (result.email) setEmail(result.email);
         if (result.maskedEmail) setMaskedEmail(result.maskedEmail);
-        setSuccessMsg(result.message || 'A 6-digit verification code has been sent to your registered email!');
+        setSuccessMsg(result.message || 'We sent a 6-digit code to your email.');
         setMode('superadmin-otp');
         setOtpDigits(['', '', '', '', '', '']);
         setResendCooldown(20);
@@ -139,15 +139,15 @@ export default function LoginPage() {
           result.user.permissions?.viewAnalytics
         );
         if (isStaffOrAdmin) {
-          setSuccessMsg('Welcome to Administration Console! Opening Dashboard...');
+          setSuccessMsg('Welcome back. Opening the admin console…');
           setTimeout(() => router.push('/super-admin'), 250);
         } else {
-          setSuccessMsg('Welcome back! Logging you in...');
+          setSuccessMsg('Welcome back. Signing you in…');
           setTimeout(() => router.push('/'), 250);
         }
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Invalid email or password. Please check your credentials.');
+      setErrorMsg(err.message || 'That email or password didn\'t match. Try again.');
     } finally {
       setLoading(false);
     }
@@ -162,23 +162,23 @@ export default function LoginPage() {
     setSuccessMsg(null);
 
     if (!name.trim()) {
-      setErrorMsg('Please enter your full name.');
+      setErrorMsg('Enter your full name.');
       return;
     }
 
     const rawPhone = phone.replace(/\D/g, '');
     if (!rawPhone || rawPhone.length < 10) {
-      setErrorMsg('Please enter a valid 10-digit mobile number.');
+      setErrorMsg('Enter a valid 10-digit mobile number.');
       return;
     }
 
     if (!email.trim() || !password) {
-      setErrorMsg('Please enter a valid email address and password.');
+      setErrorMsg('Enter a valid email and password.');
       return;
     }
 
     if (password.length < 6) {
-      setErrorMsg('Password must be at least 6 characters long.');
+      setErrorMsg('Use at least 6 characters for your password.');
       return;
     }
 
@@ -188,14 +188,14 @@ export default function LoginPage() {
       const newUser = await registerUser(name.trim(), email.trim(), password, fullPhone);
 
       if (isSuperAdminEmail(newUser?.email)) {
-        setSuccessMsg('Super Admin account created! Opening Super Admin Console...');
+        setSuccessMsg('Admin account created. Opening the console…');
         setTimeout(() => router.push('/super-admin'), 250);
       } else {
-        setSuccessMsg('Account created successfully! Welcome to Binary Vidya...');
+        setSuccessMsg('You\'re all set. Welcome to Binary Vidya.');
         setTimeout(() => router.push('/'), 250);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Registration failed. An account may already exist with this email/phone.');
+      setErrorMsg(err.message || 'We couldn\'t create your account. This email or phone may already be registered.');
     } finally {
       setLoading(false);
     }
@@ -239,7 +239,7 @@ export default function LoginPage() {
 
     const fullOtp = otpDigits.join('');
     if (fullOtp.length < 6) {
-      setErrorMsg('Please enter the complete 6-digit verification code.');
+      setErrorMsg('Enter all 6 digits of your code.');
       return;
     }
 
@@ -248,7 +248,7 @@ export default function LoginPage() {
       const verified = await verifySuperAdminOtp(email, fullOtp);
       if (verified) {
         if (verified.mustChangePassword) {
-          setSuccessMsg('2FA Verified! For your security, please choose a new permanent password.');
+          setSuccessMsg('Verified. Now choose a new password.');
           setMode('first-login-change-password');
           setNewPassword('');
           setConfirmPassword('');
@@ -266,15 +266,15 @@ export default function LoginPage() {
           verified.permissions?.viewAnalytics
         );
         if (isStaffOrAdmin) {
-          setSuccessMsg('2FA Verified! Opening Administration Console...');
+          setSuccessMsg('Verified. Opening the admin console…');
           setTimeout(() => router.push('/super-admin'), 250);
         } else {
-          setSuccessMsg('2FA Verified! Logging you in...');
+          setSuccessMsg('Verified. Signing you in…');
           setTimeout(() => router.push('/'), 250);
         }
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Invalid or expired OTP code. Please try again.');
+      setErrorMsg(err.message || 'That code is invalid or expired. Try again.');
     } finally {
       setLoading(false);
     }
@@ -289,12 +289,12 @@ export default function LoginPage() {
     setSuccessMsg(null);
 
     if (!newPassword || newPassword.length < 6) {
-      setErrorMsg('New password must be at least 6 characters long.');
+      setErrorMsg('Use at least 6 characters for your new password.');
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setErrorMsg('Passwords do not match. Please re-enter your password.');
+      setErrorMsg('Passwords don\'t match. Try again.');
       return;
     }
 
@@ -302,13 +302,13 @@ export default function LoginPage() {
       setLoading(true);
       const success = await changeFirstPassword(newPassword);
       if (success) {
-        setSuccessMsg('Permanent password saved successfully! Loading your dashboard...');
+        setSuccessMsg('Password saved. Opening your dashboard…');
         setTimeout(() => router.push('/super-admin'), 400);
       } else {
-        setErrorMsg('Failed to update permanent password. Please try again.');
+        setErrorMsg('We couldn\'t save your password. Try again.');
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Error updating password. Please try again.');
+      setErrorMsg(err.message || 'Something went wrong. Try again.');
     } finally {
       setLoading(false);
     }
@@ -322,13 +322,13 @@ export default function LoginPage() {
       setLoading(true);
       const res = await login(email, password);
       if (res.requireOtp) {
-        setSuccessMsg('A new 6-digit OTP has been sent to your email.');
+        setSuccessMsg('We sent a new 6-digit code to your email.');
         setResendCooldown(20);
         setOtpDigits(['', '', '', '', '', '']);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to resend OTP.');
+      setErrorMsg(err.message || 'We couldn\'t resend the code. Try again.');
     } finally {
       setLoading(false);
     }
@@ -340,13 +340,13 @@ export default function LoginPage() {
 
       <div className={styles.authCard}>
         {/* Floating Glass Close / Back Button */}
-        <Link href="/" className={styles.glassCloseBtn} title="Back to Home">
+        <Link href="/" className={styles.glassCloseBtn} title="Back to home">
           <X size={18} />
         </Link>
 
         {/* Brand Header with Official Company Logo */}
         <div className={styles.brandHeader}>
-          <Link href="/" className={styles.logoLink} title="Binary Vidya Home">
+          <Link href="/" className={styles.logoLink} title="Binary Vidya home">
             <img
               src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
@@ -357,12 +357,12 @@ export default function LoginPage() {
           {mode !== 'superadmin-otp' && (
             <>
               <h1 className={styles.cardTitle}>
-                {mode === 'signin' ? 'Welcome Back' : 'Create Your Account'}
+                {mode === 'signin' ? 'Welcome back' : 'Create your account'}
               </h1>
               <p className={styles.cardSubtitle}>
                 {mode === 'signin'
-                  ? 'Sign in to access your courses, internship, and credentials.'
-                  : 'Start your software engineering journey with Binary Vidya.'}
+                  ? 'Sign in to your courses, internships and certificates.'
+                  : 'Start your software engineering journey.'}
               </p>
             </>
           )}
@@ -380,7 +380,7 @@ export default function LoginPage() {
               }}
               className={`${styles.tabBtn} ${mode === 'signin' ? styles.tabBtnActive : ''}`}
             >
-              Sign In
+              Sign in
             </button>
             <button
               type="button"
@@ -391,7 +391,7 @@ export default function LoginPage() {
               }}
               className={`${styles.tabBtn} ${mode === 'register' ? styles.tabBtnActive : ''}`}
             >
-              Create Account
+              Create account
             </button>
           </div>
         )}
@@ -418,7 +418,7 @@ export default function LoginPage() {
           <form onSubmit={handleSignIn} className={styles.form}>
             {/* Email / Identifier */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Email Address or Mobile</label>
+              <label className={styles.label}>Email or mobile number</label>
               <div className={styles.inputWrapper}>
                 <Mail size={18} className={styles.inputIcon} />
                 <input
@@ -443,7 +443,7 @@ export default function LoginPage() {
                   onClick={() => setIsForgotModalOpen(true)}
                   className={styles.forgotBtn}
                 >
-                  Forgot Password?
+                  Forgot password?
                 </button>
               </div>
               <div className={styles.inputWrapper}>
@@ -478,19 +478,19 @@ export default function LoginPage() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className={styles.checkbox}
                 />
-                <span>Remember me on this device</span>
+                <span>Keep me signed in</span>
               </label>
             </div>
 
             {/* Submit Button */}
             <button type="submit" disabled={loading} className={styles.submitBtn}>
-              {loading ? 'Signing In...' : 'Sign In'} <ArrowRight size={16} />
+              {loading ? 'Signing in…' : 'Sign in'} <ArrowRight size={16} />
             </button>
 
             {/* Social Divider */}
             <div className={styles.divider}>
               <div className={styles.dividerLine} />
-              <span className={styles.dividerText}>or continue with</span>
+              <span className={styles.dividerText}>or</span>
               <div className={styles.dividerLine} />
             </div>
 
@@ -529,7 +529,7 @@ export default function LoginPage() {
                 }}
                 className={styles.switchBtn}
               >
-                Create Account
+                Create account
               </button>
             </div>
           </form>
@@ -542,7 +542,7 @@ export default function LoginPage() {
           <form onSubmit={handleRegister} className={styles.form}>
             {/* Full Name */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Full Name</label>
+              <label className={styles.label}>Full name</label>
               <div className={styles.inputWrapper}>
                 <UserIcon size={18} className={styles.inputIcon} />
                 <input
@@ -559,7 +559,7 @@ export default function LoginPage() {
 
             {/* Email Address */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Email Address</label>
+              <label className={styles.label}>Email</label>
               <div className={styles.inputWrapper}>
                 <Mail size={18} className={styles.inputIcon} />
                 <input
@@ -576,7 +576,7 @@ export default function LoginPage() {
 
             {/* Mobile Number */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Mobile Number (WhatsApp updates)</label>
+              <label className={styles.label}>Mobile number (for WhatsApp updates)</label>
               <div className={styles.phoneRow}>
                 <select
                   value={countryCode}
@@ -605,7 +605,7 @@ export default function LoginPage() {
 
             {/* Password */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Create Password</label>
+              <label className={styles.label}>Password</label>
               <div className={styles.inputWrapper}>
                 <Lock size={18} className={styles.inputIcon} />
                 <input
@@ -630,13 +630,13 @@ export default function LoginPage() {
 
             {/* Submit Button */}
             <button type="submit" disabled={loading} className={styles.submitBtn}>
-              {loading ? 'Creating Account...' : 'Create Free Account'} <ArrowRight size={16} />
+              {loading ? 'Creating account…' : 'Create account'} <ArrowRight size={16} />
             </button>
 
             {/* Social Divider */}
             <div className={styles.divider}>
               <div className={styles.dividerLine} />
-              <span className={styles.dividerText}>or sign up with</span>
+              <span className={styles.dividerText}>or</span>
               <div className={styles.dividerLine} />
             </div>
 
@@ -657,7 +657,7 @@ export default function LoginPage() {
                 }}
                 className={styles.switchBtn}
               >
-                Sign In
+                Sign in
               </button>
             </div>
           </form>
@@ -672,9 +672,9 @@ export default function LoginPage() {
               <ShieldCheck size={32} color="#ea580c" />
             </div>
 
-            <h2 className={styles.otpTitle}>Two-Factor Authentication</h2>
+            <h2 className={styles.otpTitle}>Verify it&apos;s you</h2>
             <p className={styles.otpSubtitle}>
-              Please enter the 6-digit authorization code sent to{' '}
+              Enter the 6-digit code we sent to{' '}
               <strong style={{ color: '#1c1917' }}>{maskedEmail || email}</strong>
             </p>
 
@@ -706,12 +706,12 @@ export default function LoginPage() {
                   onClick={handleResendSuperAdminOtp}
                   className={styles.resendBtn}
                 >
-                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
+                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
                 </button>
               </div>
 
               <button type="submit" disabled={loading} className={styles.submitBtn}>
-                {loading ? 'Verifying...' : 'Verify & Sign In'} <ArrowRight size={16} />
+                {loading ? 'Verifying…' : 'Verify code'} <ArrowRight size={16} />
               </button>
 
               <div>
@@ -724,7 +724,7 @@ export default function LoginPage() {
                   }}
                   className={styles.backToSignInBtn}
                 >
-                  <ArrowLeft size={14} /> Back to Sign In
+                  <ArrowLeft size={14} /> Back to sign in
                 </button>
               </div>
             </form>
@@ -740,14 +740,14 @@ export default function LoginPage() {
               <Lock size={30} color="#d97706" />
             </div>
 
-            <h2 className={styles.otpTitle}>Create Permanent Password</h2>
+            <h2 className={styles.otpTitle}>Set your password</h2>
             <p className={styles.otpSubtitle}>
-              Welcome to the team! Because this is your first time logging in with your temporary credentials, please choose a secure new permanent password for your staff account.
+              Welcome to the team. You signed in with a temporary password, so choose a new one for your staff account.
             </p>
 
             <form onSubmit={handleChangeFirstPassword} className={styles.form} style={{ marginTop: '20px' }}>
               <div className={styles.formGroup}>
-                <label className={styles.label}>New Permanent Password</label>
+                <label className={styles.label}>New password</label>
                 <div className={styles.inputWrapper}>
                   <Lock size={18} className={styles.inputIcon} />
                   <input
@@ -771,7 +771,7 @@ export default function LoginPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>Confirm New Password</label>
+                <label className={styles.label}>Confirm password</label>
                 <div className={styles.inputWrapper}>
                   <Lock size={18} className={styles.inputIcon} />
                   <input
@@ -786,7 +786,7 @@ export default function LoginPage() {
               </div>
 
               <button type="submit" disabled={loading} className={styles.submitBtn}>
-                {loading ? 'Saving Permanent Password...' : 'Save Password & Enter Console'} <ArrowRight size={16} />
+                {loading ? 'Saving…' : 'Save password'} <ArrowRight size={16} />
               </button>
             </form>
           </div>
@@ -796,15 +796,15 @@ export default function LoginPage() {
       {/* Page Footer Navigation */}
       <div className={styles.pageFooter}>
         <Link href="/" className={styles.footerLink}>
-          &larr; Back to Home
+          &larr; Back to home
         </Link>
         <span>•</span>
         <Link href="/verify-certificate" className={styles.footerLink}>
-          Verify Certificate
+          Verify certificate
         </Link>
         <span>•</span>
         <Link href="/training-and-internship" className={styles.footerLink}>
-          Training &amp; Internships
+          Training &amp; internships
         </Link>
       </div>
 

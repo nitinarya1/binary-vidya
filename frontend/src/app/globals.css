@@ -253,10 +253,11 @@ input {
 }
 
 
-/* Phones: glass backdrop blurs are expensive to repaint and caused flicker during page
-   changes. Panels keep their translucent backgrounds; only the blur is dropped. */
+/* Phones: page-content glass blurs are expensive to repaint and caused flicker during page
+   changes, so they're dropped (panels keep their translucent backgrounds). The UI kit's
+   surfaces (ui_*: navbar, drawer, buttons) and the bottom tab bar keep their iOS blur. */
 @media (max-width: 768px) {
-  * {
+  *:not([class*="ui_"]):not([class*="AppBottomNav_glassBar"]) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }

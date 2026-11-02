@@ -52,10 +52,10 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
           window.location.href = authUser?.role === 'admin' ? '/admin' : '/';
         }
       } else {
-        onError?.('Google credential token was not provided.');
+        onError?.('Google didn\'t return your sign-in details. Try again.');
       }
     } catch (err: any) {
-      onError?.(err.message || 'Google sign-in verification failed.');
+      onError?.(err.message || 'We couldn\'t verify your Google sign-in. Try again.');
     } finally {
       setIsProcessing(false);
     }
@@ -75,14 +75,14 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
           }
         }
       } catch (err: any) {
-        onError?.(err.message || 'Google authentication failed.');
+        onError?.(err.message || 'Google sign-in failed. Try again.');
       } finally {
         setIsProcessing(false);
       }
     },
     onError: (err) => {
       setIsProcessing(false);
-      onError?.('Google popup closed or cancelled.');
+      onError?.('Google sign-in was cancelled.');
     },
   });
 
@@ -93,7 +93,7 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
           {/* Official Google Identity Services button with One-Tap */}
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
-            onError={() => onError?.('Google sign in failed.')}
+            onError={() => onError?.('Google sign-in failed. Try again.')}
             theme="outline"
             size="large"
             text="continue_with"
@@ -155,7 +155,7 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
                 d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.25 2.64 1.26 6.58l4.02 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
               />
             </svg>
-            {isProcessing ? 'Connecting to Google...' : 'Continue with Google'}
+            {isProcessing ? 'Connecting…' : 'Continue with Google'}
           </button>
 
           {/* Clean setup banner if Google Client ID is not yet defined */}

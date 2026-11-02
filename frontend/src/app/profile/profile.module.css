@@ -98,7 +98,6 @@
   gap: 8px;
 }
 
-.navBtn,
 .navLink {
   display: inline-flex;
   align-items: center;
@@ -118,7 +117,6 @@
   box-shadow: none;
 }
 
-.navBtn:hover,
 .navLink:hover {
   background: #f4f4f5;
   color: #000000;
@@ -133,10 +131,10 @@
 }
 
 .profileNavBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px 4px 6px !important;
 }
 
 .profileNavAvatar {
@@ -161,7 +159,6 @@
   object-fit: cover;
   border-radius: 50%;
 }
-
 
 .userPill {
   display: flex;
@@ -204,21 +201,10 @@
 }
 
 .logoutBtn {
-  background: transparent;
-  border: none;
-  color: #a8a29e;
-  cursor: pointer;
+  composes: btn destructive sm from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  border-radius: 50%;
-  transition: all 0.2s ease;
-}
-
-.logoutBtn:hover {
-  color: #ef4444;
-  background: #fee2e2;
 }
 
 /* Hero Header */
@@ -482,41 +468,14 @@
 }
 
 .uploadPhotoBtn {
-  background: #fff7ed;
-  border: 1.5px solid #fed7aa;
-  color: #ea580c;
-  padding: 9px 16px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: all 0.2s ease;
-}
-
-.uploadPhotoBtn:hover {
-  background: #ffedd5;
-  border-color: #fdba74;
 }
 
 .removePhotoBtn {
-  background: #ffffff;
-  border: 1.5px solid #e7e5e4;
-  color: #78716c;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.removePhotoBtn:hover {
-  color: #ef4444;
-  border-color: #fca5a5;
-  background: #fef2f2;
+  composes: btn destructive sm from '../../styles/ui.module.css';
 }
 
 .compressionBadge {
@@ -720,74 +679,24 @@
 }
 
 .saveBtn {
-  background: #ea580c;
-  color: #ffffff;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
+  composes: btn primary from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
-  transition: all 0.2s ease;
-}
-
-.saveBtn:hover:not(:disabled) {
-  background: #c2410c;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
-}
-
-.saveBtn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .cancelBtn {
-  background: #fafaf9;
-  color: #57534e;
-  border: 1px solid #e7e5e4;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  composes: btn glass from '../../styles/ui.module.css';
 }
 
-.cancelBtn:hover {
-  background: #f5f5f4;
-  color: #292524;
-}
-
-/* Logout button inside profile sidebar */
 .profileLogoutBtn {
+  composes: btn destructive from '../../styles/ui.module.css';
   width: 100%;
   margin-top: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: #fff1f2;
-  border: 1.5px solid #fecdd3;
-  color: #e11d48;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
-}
-
-.profileLogoutBtn:hover {
-  background: #ffe4e6;
-  border-color: #fda4af;
-  color: #be123c;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.15);
 }
 
 /* Confirmation Modal Overlay */
@@ -853,39 +762,11 @@
 }
 
 .modalCancelBtn {
-  background: #f5f5f4;
-  border: 1px solid #d6d3d1;
-  color: #57534e;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.modalCancelBtn:hover {
-  background: #e7e5e4;
-  color: #1c1917;
+  composes: btn glass from '../../styles/ui.module.css';
 }
 
 .modalConfirmBtn {
-  background: #e11d48;
-  border: none;
-  color: #ffffff;
-  padding: 12px 18px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
-  transition: all 0.2s ease;
-}
-
-.modalConfirmBtn:hover {
-  background: #be123c;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(225, 29, 72, 0.4);
+  composes: btn destructive from '../../styles/ui.module.css';
 }
 
 @keyframes fadeIn {
@@ -920,3 +801,7 @@
   }
 }
 
+
+.navBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
+}

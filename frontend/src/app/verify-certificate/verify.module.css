@@ -71,11 +71,8 @@
   gap: 8px;
 }
 
-.navBtn,
 .navLink,
-.navLinkHighlight,
-.loginBtn,
-.primaryBtn {
+.navLinkHighlight {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -94,11 +91,8 @@
   box-shadow: none;
 }
 
-.navBtn:hover,
 .navLink:hover,
-.navLinkHighlight:hover,
-.loginBtn:hover,
-.primaryBtn:hover {
+.navLinkHighlight:hover {
   background: #f4f4f5;
   color: #000000;
   transform: none;
@@ -202,25 +196,11 @@
 }
 
 .verifyBtn {
+  composes: btn primary from '../../styles/ui.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0 28px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
-  transition: all 0.2s ease;
   white-space: nowrap;
-}
-
-.verifyBtn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
 }
 
 .errorMessage {
@@ -256,22 +236,7 @@
 }
 
 .sampleBadgeBtn {
-  font-size: 12px;
-  font-family: monospace;
-  font-weight: 700;
-  color: #ea580c;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  padding: 5px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.sampleBadgeBtn:hover {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: #ea580c;
+  composes: btn tinted sm from '../../styles/ui.module.css';
 }
 
 .credentialsGridSection {
@@ -481,4 +446,16 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.navBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
+}
+
+.loginBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
+}
+
+.primaryBtn {
+  composes: btn primary from '../../styles/ui.module.css';
 }

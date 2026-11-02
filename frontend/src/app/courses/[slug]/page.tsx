@@ -89,11 +89,11 @@ export default function CourseDetailPage() {
         if (data.success && data.course) {
           setCourse(data.course);
         } else {
-          setErrorMsg(data.message || 'Course not found');
+          setErrorMsg(data.message || 'Course not found.');
         }
       } catch (err: any) {
         console.error('Failed to load course details:', err);
-        setErrorMsg('Failed to load course. Please try again.');
+        setErrorMsg('We couldn’t load this course. Try again.');
       } finally {
         setLoading(false);
       }
@@ -104,7 +104,7 @@ export default function CourseDetailPage() {
   if (loading) {
     return (
       <div className={styles.container} style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading…" />
       </div>
     );
   }
@@ -114,13 +114,13 @@ export default function CourseDetailPage() {
       <div className={styles.container}>
         <div style={{ maxWidth: '600px', margin: '80px auto', padding: '40px', background: '#fff', borderRadius: '16px', border: '1px solid #e7e5e4', textAlign: 'center' }}>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917', marginBottom: '8px' }}>
-            Course Not Found
+            Course not found
           </h2>
           <p style={{ color: '#78716c', marginBottom: '20px' }}>
-            {errorMsg || "The course you're looking for doesn't exist or is currently unpublished."}
+            {errorMsg || "This course doesn’t exist or isn’t published yet."}
           </p>
           <Link href="/courses" style={{ padding: '10px 20px', borderRadius: '8px', background: '#ea580c', color: '#fff', textDecoration: 'none', fontWeight: 700 }}>
-            Browse All Masterclasses
+            Browse courses
           </Link>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function CourseDetailPage() {
           <div>
             <div className={styles.tagRow}>
               <span className={styles.categoryTag}>{course.category}</span>
-              <span className={styles.levelTag}>{course.level} Level</span>
+              <span className={styles.levelTag}>{course.level}</span>
             </div>
 
             <h1 className={styles.courseTitle}>{course.title}</h1>
@@ -167,10 +167,10 @@ export default function CourseDetailPage() {
                 <span>{course.rating || 4.9}</span>
               </div>
               <span>•</span>
-              <span>{(course.enrolledCount || 120).toLocaleString()} engineers enrolled</span>
+              <span>{(course.enrolledCount || 120).toLocaleString()} learners enrolled</span>
               <span>•</span>
               <span style={{ color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <ShieldCheck size={14} /> Verified Certification
+                <ShieldCheck size={14} /> Verified certificate
               </span>
             </div>
 
@@ -181,7 +181,7 @@ export default function CourseDetailPage() {
               </div>
               <div>
                 <span style={{ fontSize: '11px', color: '#78716c', textTransform: 'uppercase', fontWeight: 700 }}>
-                  Curriculum Creator &amp; Lead Faculty
+                  Lead instructor
                 </span>
                 <div style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
                   {course.instructor}
@@ -193,7 +193,7 @@ export default function CourseDetailPage() {
             <div className={styles.priceBox}>
               <div className={styles.priceRow}>
                 <span className={styles.currentPrice}>
-                  {course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free Access'}
+                  {course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free'}
                 </span>
                 {course.price > 0 && (
                   <>
@@ -201,17 +201,17 @@ export default function CourseDetailPage() {
                       ₹{originalPrice.toLocaleString('en-IN')}
                     </span>
                     <span className={styles.discountBadge}>
-                      {discountPercent}% OFF • Scholarship Tier
+                      {discountPercent}% off • Scholarship pricing
                     </span>
                   </>
                 )}
               </div>
               <p style={{ margin: '0 0 16px 0', fontSize: '12px', color: '#78716c' }}>
-                One-time enrollment fee. Includes lifetime unlimited access, project codebases, and digital certificate.
+                One-time payment. Includes lifetime access, project code and a digital certificate.
               </p>
 
               <Link href={`/courses/${course.slug || course.id}/checkout`} className={styles.heroEnrollBtn}>
-                Enroll Now <ArrowRight size={18} />
+                Enroll now <ArrowRight size={18} />
               </Link>
             </div>
           </div>
@@ -234,23 +234,23 @@ export default function CourseDetailPage() {
             <div className={styles.visualHighlights}>
               <div className={styles.highlightItem}>
                 <Clock size={16} color="#ea580c" />
-                <span>{course.duration} comprehensive duration</span>
+                <span>{course.duration} total</span>
               </div>
               <div className={styles.highlightItem}>
                 <BookOpen size={16} color="#ea580c" />
-                <span>Industry-aligned hands-on curriculum</span>
+                <span>Hands-on, job-ready curriculum</span>
               </div>
               <div className={styles.highlightItem}>
                 <Code2 size={16} color="#ea580c" />
-                <span>Production codebases &amp; real-world projects</span>
+                <span>Real-world projects with full code</span>
               </div>
               <div className={styles.highlightItem}>
                 <Award size={16} color="#ea580c" />
-                <span>Verifiable digital certification</span>
+                <span>Verifiable digital certificate</span>
               </div>
               <div className={styles.highlightItem}>
                 <CheckCircle2 size={16} color="#ea580c" />
-                <span>Lifetime access with all future updates</span>
+                <span>Lifetime access, including future updates</span>
               </div>
             </div>
           </div>
@@ -261,11 +261,11 @@ export default function CourseDetailPage() {
       <section className={styles.contentSection} id="curriculum">
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <Layers size={14} /> Curriculum Architecture
+            <Layers size={14} /> Curriculum
           </div>
-          <h2 className={styles.sectionTitle}>Track Modules &amp; Engineering Path</h2>
+          <h2 className={styles.sectionTitle}>What you&apos;ll learn</h2>
           <p className={styles.sectionSubtitle}>
-            Engineered learning path designed for production mastery. Complete interactive video lectures, exercises, and guided codebases are unlocked upon enrollment inside your LMS student portal.
+            A step-by-step path from fundamentals to production. Video lessons, exercises and guided code unlock in your student portal when you enroll.
           </p>
         </div>
 
@@ -276,12 +276,12 @@ export default function CourseDetailPage() {
                 <div className={styles.chapterHeader}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span style={{ fontSize: '11px', fontWeight: 800, background: '#ea580c', color: '#ffffff', padding: '3px 8px', borderRadius: '6px' }}>
-                      MODULE {chIdx + 1}
+                      Module {chIdx + 1}
                     </span>
                     <strong style={{ fontSize: '15px', color: '#1c1917' }}>{chapter.title}</strong>
                   </div>
                   <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <CheckCircle2 size={13} /> Included in Track
+                    <CheckCircle2 size={13} /> Included
                   </span>
                 </div>
 
@@ -300,21 +300,21 @@ export default function CourseDetailPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
-                    Interactive Video Lectures &amp; Code Player
+                    Video lessons &amp; code player
                   </div>
                   <div style={{ fontSize: '13px', color: '#78716c' }}>
-                    Full chapter video lectures, exercises, progress tracking, and downloadable repositories are reserved for enrolled students in LMS.
+                    Enroll to unlock every video lesson, exercise, progress tracking and downloadable repository.
                   </div>
                 </div>
               </div>
               <Link href={`/courses/${course.slug || course.id}/checkout`} className={styles.heroEnrollBtn} style={{ padding: '10px 22px', fontSize: '13px' }}>
-                Enroll to Access Videos <ArrowRight size={14} />
+                Unlock videos <ArrowRight size={14} />
               </Link>
             </div>
           </div>
         ) : (
           <div style={{ padding: '32px', textAlign: 'center', background: '#fff', borderRadius: '12px', border: '1px solid #e7e5e4', color: '#78716c' }}>
-            Curriculum overview is being finalized. Full modules will be unlocked upon enrollment.
+            The curriculum is being finalized. All modules unlock when you enroll.
           </div>
         )}
       </section>
@@ -323,11 +323,11 @@ export default function CourseDetailPage() {
       <section className={styles.contentSection}>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <Users size={14} /> Target Audience
+            <Users size={14} /> Who it&apos;s for
           </div>
-          <h2 className={styles.sectionTitle}>Who This Masterclass Is For</h2>
+          <h2 className={styles.sectionTitle}>Built for learners like you</h2>
           <p className={styles.sectionSubtitle}>
-            Engineered to cater to diverse backgrounds seeking technical depth and real-world proficiency.
+            For anyone who wants real depth and real-world skills, whatever your background.
           </p>
         </div>
 
@@ -338,10 +338,10 @@ export default function CourseDetailPage() {
             </div>
             <div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-                Aspiring Software Developers
+                Aspiring developers
               </h3>
               <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-                Learners looking to build a rock-solid engineering foundation with production architectures instead of shallow tutorials.
+                Build a solid engineering foundation on real production architecture, not shallow tutorials.
               </p>
             </div>
           </div>
@@ -352,10 +352,10 @@ export default function CourseDetailPage() {
             </div>
             <div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-                Computer Science &amp; Engineering Students
+                CS &amp; engineering students
               </h3>
               <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-                College students wanting to bridge the gap between academic textbooks and real tech industry expectations for placements.
+                Bridge the gap between your textbooks and what companies expect at placements.
               </p>
             </div>
           </div>
@@ -366,10 +366,10 @@ export default function CourseDetailPage() {
             </div>
             <div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-                Working Engineers Looking to Upskill
+                Working engineers
               </h3>
               <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-                Professionals transitioning to modern stacks, distributed systems, cloud containers, or AI pipelines to accelerate career growth.
+                Move to modern stacks, distributed systems, cloud containers or AI pipelines and grow your career faster.
               </p>
             </div>
           </div>
@@ -380,10 +380,10 @@ export default function CourseDetailPage() {
             </div>
             <div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-                Product &amp; FAANG Interview Candidates
+                Product &amp; FAANG candidates
               </h3>
               <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-                Engineers preparing for rigorous technical interviews, system design rounds, and high-frequency live coding assessments.
+                Prepare for technical interviews, system design rounds and live coding assessments.
               </p>
             </div>
           </div>
@@ -394,11 +394,11 @@ export default function CourseDetailPage() {
       <section className={styles.contentSection}>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <Sparkles size={14} /> Tangible Deliverables
+            <Sparkles size={14} /> What&apos;s included
           </div>
-          <h2 className={styles.sectionTitle}>What You Get With Your Enrollment</h2>
+          <h2 className={styles.sectionTitle}>Everything you get when you enroll</h2>
           <p className={styles.sectionSubtitle}>
-            Complete learning ecosystem designed to turn concepts into shipped, production-tested software.
+            Everything you need to turn concepts into shipped, production-tested software.
           </p>
         </div>
 
@@ -408,10 +408,10 @@ export default function CourseDetailPage() {
               <Video size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Full Multi-Chapter Video Tracks
+              Multi-chapter video courses
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              On-demand high-definition video masterclasses with individual lesson bookmarks, code breakdowns, and zero fluff.
+              On-demand HD lessons with bookmarks and code walkthroughs. No fluff.
             </p>
           </div>
 
@@ -420,10 +420,10 @@ export default function CourseDetailPage() {
               <Code2 size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Production Capstone Repositories
+              Capstone project repositories
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              Direct access to clean, modular starter boilerplates and end-to-end GitHub code repositories for your portfolio.
+              Clean starter templates and complete GitHub repositories for your portfolio.
             </p>
           </div>
 
@@ -432,10 +432,10 @@ export default function CourseDetailPage() {
               <Award size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Verifiable Digital Certification
+              Verifiable certificate
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              Receive an authentic, shareable credential with a unique verification URL for LinkedIn and employer resumes.
+              A shareable credential with its own verification link for LinkedIn and your resume.
             </p>
           </div>
 
@@ -444,10 +444,10 @@ export default function CourseDetailPage() {
               <Clock size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Lifetime Unlimited Access
+              Lifetime access
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              Study at your own pace without arbitrary deadlines. Receive all future syllabus refreshes and lectures at zero extra cost.
+              Learn at your own pace, with no deadlines. Get every future update and lesson at no extra cost.
             </p>
           </div>
 
@@ -456,10 +456,10 @@ export default function CourseDetailPage() {
               <Users size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Discord Community &amp; Mentor Q&amp;A
+              Discord community &amp; mentor Q&amp;A
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              Collaborate with 15,000+ peers, participate in live hack sessions, and receive code feedback from experienced mentors.
+              Learn alongside 15,000+ peers, join live hack sessions and get code feedback from experienced mentors.
             </p>
           </div>
 
@@ -468,10 +468,10 @@ export default function CourseDetailPage() {
               <ShieldCheck size={22} />
             </div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-              Institutional Guarantee
+              Our guarantee
             </h3>
             <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
-              Backed by Binary Vidya&apos;s commitment to technical rigor. 100% money-back satisfaction guarantee within 7 days.
+              Not satisfied? Get a 100% refund within 7 days.
             </p>
           </div>
         </div>
@@ -481,10 +481,10 @@ export default function CourseDetailPage() {
       <div className={styles.bottomBanner}>
         <div style={{ maxWidth: '640px', margin: '0 auto' }}>
           <h2 style={{ fontSize: '32px', fontWeight: 900, marginBottom: '12px' }}>
-            Ready to Master {course.title}?
+            Ready to learn {course.title}?
           </h2>
           <p style={{ fontSize: '15px', color: '#d6d3d1', marginBottom: '28px', lineHeight: 1.6 }}>
-            Join thousands of ambitious engineers who have transformed their technical careers with Binary Vidya.
+            Join thousands of engineers who have grown their careers with Binary Vidya.
           </p>
 
           <Link
@@ -503,7 +503,7 @@ export default function CourseDetailPage() {
               boxShadow: '0 8px 24px rgba(234, 88, 12, 0.4)',
             }}
           >
-            Enroll Now for {course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free'} <ArrowRight size={18} />
+            Enroll for {course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free'} <ArrowRight size={18} />
           </Link>
         </div>
       </div>

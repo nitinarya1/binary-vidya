@@ -32,17 +32,9 @@
 }
 
 .authCard {
+  composes: glassSheet from '../../styles/ui.module.css';
   width: 100%;
   max-width: 450px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-radius: 28px;
-  box-shadow: 
-    0 30px 70px -10px rgba(0, 0, 0, 0.45),
-    0 10px 25px -5px rgba(234, 88, 12, 0.25),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
   padding: 38px 32px 32px;
   position: relative;
   z-index: 1;
@@ -50,29 +42,15 @@
 }
 
 .glassCloseBtn {
+  composes: btn icon from '../../styles/ui.module.css';
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #78716c;
-  background: rgba(245, 245, 244, 0.85);
-  border: 1px solid rgba(214, 211, 209, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
   text-decoration: none;
   z-index: 10;
-}
-
-.glassCloseBtn:hover {
-  background: #e7e5e4;
-  color: #1c1917;
-  transform: scale(1.08);
 }
 
 @keyframes cardFadeIn {
@@ -138,30 +116,16 @@
 }
 
 .tabBtn {
+  composes: tab from '../../styles/ui.module.css';
   flex: 1;
-  padding: 9px 12px;
-  border: none;
-  background: transparent;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #78716c;
-  cursor: pointer;
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
 
-.tabBtn:hover {
-  color: #7c2d12;
-}
-
 .tabBtnActive {
-  background: rgba(255, 255, 255, 0.95);
-  color: #ea580c;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
+  composes: tabActive from '../../styles/ui.module.css';
 }
 
 /* Alert Banners */
@@ -218,19 +182,7 @@
 }
 
 .forgotBtn {
-  background: none;
-  border: none;
-  color: #ea580c;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.2s;
-}
-
-.forgotBtn:hover {
-  color: #c2410c;
-  text-decoration: underline;
+  composes: btn plain from '../../styles/ui.module.css';
 }
 
 .inputWrapper {
@@ -271,21 +223,12 @@
 }
 
 .eyeToggleBtn {
+  composes: btn icon from '../../styles/ui.module.css';
   position: absolute;
   right: 12px;
-  background: none;
-  border: none;
-  color: #78716c;
-  cursor: pointer;
-  padding: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-}
-
-.eyeToggleBtn:hover {
-  color: #ea580c;
 }
 
 /* Phone input row */
@@ -337,33 +280,13 @@
   cursor: pointer;
 }
 
-/* Submit Button */
 .submitBtn {
+  composes: btn primary lg block from '../../styles/ui.module.css';
   width: 100%;
-  padding: 13px 20px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
-  transition: all 0.2s ease;
-}
-
-.submitBtn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.38);
-}
-
-.submitBtn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
 }
 
 /* Divider */
@@ -397,18 +320,7 @@
 }
 
 .switchBtn {
-  background: none;
-  border: none;
-  color: #ea580c;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0 4px;
-}
-
-.switchBtn:hover {
-  color: #c2410c;
-  text-decoration: underline;
+  composes: btn plain from '../../styles/ui.module.css';
 }
 
 /* ==========================================================================
@@ -486,39 +398,15 @@
 }
 
 .resendBtn {
-  background: none;
-  border: none;
-  color: #ea580c;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0;
-}
-
-.resendBtn:hover:not(:disabled) {
-  text-decoration: underline;
-}
-
-.resendBtn:disabled {
-  color: #a8a29e;
-  cursor: not-allowed;
+  composes: btn plain from '../../styles/ui.module.css';
 }
 
 .backToSignInBtn {
-  background: none;
-  border: none;
-  color: #78716c;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+  composes: btn plain from '../../styles/ui.module.css';
   margin-top: 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.backToSignInBtn:hover {
-  color: #ea580c;
 }
 
 /* Page Footer */

@@ -124,11 +124,11 @@ export default function CoursesPageClient({
       <header className={styles.heroSection}>
         <div className={styles.heroContent}>
           <div className={styles.heroBadge}>
-            <Sparkles size={14} color="#fb923c" /> Technical Specializations &amp; Tracks
+            <Sparkles size={14} color="#fb923c" /> Courses &amp; learning tracks
           </div>
-          <h1 className={styles.heroTitle}>Master In-Demand Technical Specializations</h1>
+          <h1 className={styles.heroTitle}>Learn the skills teams hire for</h1>
           <p className={styles.heroSubtitle}>
-            Browse our complete collection of industry-designed masterclasses with multi-chapter video tracks, hands-on architectural codebases, and verified certifications.
+            Video courses with hands-on projects and a verified certificate. Pick a track and start learning.
           </p>
 
           {/* Search & Filter Control Bar */}
@@ -139,11 +139,11 @@ export default function CoursesPageClient({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search courses by title, topic, or instructor (e.g. Next.js, Docker, DSA)..."
+                placeholder="Search courses, topics or instructors"
                 className={styles.searchInput}
               />
               {search && (
-                <button onClick={() => setSearch('')} className={styles.clearSearchBtn}>
+                <button onClick={() => setSearch('')} className={styles.clearSearchBtn} aria-label="Clear search">
                   <X size={16} />
                 </button>
               )}
@@ -156,7 +156,7 @@ export default function CoursesPageClient({
                 onChange={(e) => setSelectedLevel(e.target.value)}
                 className={styles.filterSelect}
               >
-                <option value="all">All Difficulty Levels</option>
+                <option value="all">All levels</option>
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
                 <option value="Advanced">Advanced</option>
@@ -174,7 +174,7 @@ export default function CoursesPageClient({
             onClick={() => setSelectedCategory('all')}
             className={`${styles.catPill} ${selectedCategory === 'all' ? styles.catPillActive : ''}`}
           >
-            All Tracks
+            All courses
           </button>
           {categories.map((cat) => (
             <button
@@ -191,7 +191,7 @@ export default function CoursesPageClient({
         <div className={styles.resultsMetaRow}>
           <div>
             <span style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
-              Showing {courses.length} {courses.length === 1 ? 'Masterclass' : 'Masterclasses'}
+              {courses.length} {courses.length === 1 ? 'course' : 'courses'}
             </span>
             {selectedCategory !== 'all' && (
               <span style={{ fontSize: '13px', color: '#78716c', marginLeft: '6px' }}>
@@ -209,7 +209,7 @@ export default function CoursesPageClient({
               }}
               className={styles.resetFiltersBtn}
             >
-              Reset Filters
+              Reset filters
             </button>
           )}
         </div>
@@ -233,10 +233,10 @@ export default function CoursesPageClient({
           <div className={styles.emptyStateCard}>
             <BookOpen size={48} color="#a8a29e" style={{ marginBottom: '14px' }} />
             <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#292524', marginBottom: '6px' }}>
-              No matching courses found
+              No courses found
             </h3>
             <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '440px', margin: '0 auto 20px' }}>
-              We couldn&apos;t find any masterclasses matching your search criteria. Try adjusting your query or filters.
+              Try a different search or adjust your filters.
             </p>
             <button
               onClick={() => {
@@ -247,7 +247,7 @@ export default function CoursesPageClient({
               className={styles.catPillActive}
               style={{ padding: '10px 24px', borderRadius: '10px', cursor: 'pointer', border: 'none' }}
             >
-              Clear All Filters
+              Clear filters
             </button>
           </div>
         ) : (
@@ -268,10 +268,10 @@ export default function CoursesPageClient({
                   <div className={styles.courseBanner}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div className={styles.categoryTrackBadge}>{course.category}</div>
-                      <span className={styles.levelBadge}>{course.level || 'All Levels'}</span>
+                      <span className={styles.levelBadge}>{course.level || 'All levels'}</span>
                     </div>
                     <div style={{ fontSize: '12px', color: '#ffedd5', fontWeight: 600 }}>
-                      Guided Projects &amp; Certificate
+                      Guided projects &amp; certificate
                     </div>
                   </div>
                 )}
@@ -297,12 +297,12 @@ export default function CoursesPageClient({
                   <div className={styles.metaRow}>
                     <span className={styles.metaItem}>
                       <Clock size={14} color="#ea580c" />
-                      <strong>{course.duration && !course.duration.includes('Lecture') ? course.duration : 'Flexible Track'}</strong>
+                      <strong>{course.duration && !course.duration.includes('Lecture') ? course.duration : 'Self-paced'}</strong>
                     </span>
                     <span>•</span>
                     <span className={styles.metaItem}>
                       <BookOpen size={14} color="#ea580c" />
-                      <strong>Verified Certificate</strong>
+                      <strong>Verified certificate</strong>
                     </span>
                   </div>
 
@@ -311,7 +311,7 @@ export default function CoursesPageClient({
                     <div>
                       <span className={styles.priceLabel}>Price</span>
                       <div className={styles.priceAmount}>
-                        {course.price && course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free Access'}
+                        {course.price && course.price > 0 ? `₹${course.price.toLocaleString('en-IN')}` : 'Free'}
                       </div>
                     </div>
                     <Link
@@ -319,7 +319,7 @@ export default function CoursesPageClient({
                       className={styles.enrollBtn}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      Enroll Now
+                      Enroll now
                     </Link>
                   </div>
                 </div>

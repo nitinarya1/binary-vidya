@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { apiRequest } from '../lib/api';
 import { X, Mail, KeyRound, CheckCircle, ArrowRight, ShieldCheck, RefreshCw, AlertCircle, MessageSquare } from 'lucide-react';
+import ui from '../styles/ui.module.css';
 
 interface ForgotPasswordModalProps {
   isOpen: boolean;
@@ -49,7 +50,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     if (e) e.preventDefault();
     setError(null);
     if (!email.trim()) {
-      setError('Please enter your registered email or mobile number');
+      setError('Enter your registered email or mobile number.');
       return;
     }
 
@@ -66,13 +67,13 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         setEmail(res.email);
       }
 
-      setSuccessMsg(res.message || 'OTP code sent to your registered email.');
+      setSuccessMsg(res.message || 'We sent a code to your registered email.');
       setStep(2);
       setResendCooldown(20);
       setOtpDigits(['', '', '', '', '', '']);
       setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
     } catch (err: any) {
-      setError(err.message || 'Failed to send OTP. Please check your credentials.');
+      setError(err.message || 'We couldn\'t send a code. Check your email or number and try again.');
     } finally {
       setLoading(false);
     }
@@ -115,7 +116,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     setError(null);
 
     if (fullOtp.length < 6) {
-      setError('Please enter the complete 6-digit OTP code');
+      setError('Enter all 6 digits of your code.');
       return;
     }
 
@@ -125,10 +126,10 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         method: 'POST',
         body: JSON.stringify({ email, otp: fullOtp }),
       });
-      setSuccessMsg('OTP verified! Now enter your new password.');
+      setSuccessMsg('Code verified. Now choose a new password.');
       setStep(3);
     } catch (err: any) {
-      setError(err.message || 'Invalid or expired OTP code.');
+      setError(err.message || 'That code is invalid or expired. Try again.');
     } finally {
       setLoading(false);
     }
@@ -140,11 +141,11 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     setError(null);
 
     if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters long');
+      setError('Use at least 6 characters for your password.');
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match');
+      setError('Passwords don\'t match. Try again.');
       return;
     }
 
@@ -156,7 +157,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
       });
       setStep(4);
     } catch (err: any) {
-      setError(err.message || 'Failed to reset password.');
+      setError(err.message || 'We couldn\'t reset your password. Try again.');
     } finally {
       setLoading(false);
     }
@@ -168,7 +169,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(28, 25, 23, 0.45)',
+        background: 'rgba(28, 25, 23, 0.32)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -182,32 +183,22 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           maxWidth: '470px',
           padding: '32px',
           position: 'relative',
-          background: '#ffffff',
+          background: 'rgba(255, 255, 255, 0.86)',
+          backdropFilter: 'blur(30px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(30px) saturate(180%)',
           border: '1px solid #fed7aa',
-          borderRadius: '20px',
-          boxShadow: '0 20px 50px rgba(234, 88, 12, 0.15), 0 4px 12px rgba(0,0,0,0.05)',
+          borderRadius: '28px',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08), 0 30px 60px -24px rgba(28, 25, 23, 0.35)',
         }}
       >
         {/* Close Button */}
         <button
+            className={`${ui.btn} ${ui.icon}`}
           onClick={onClose}
           id="close-forgot-modal"
-          style={{
-            position: 'absolute',
-            top: '20px',
-            right: '20px',
-            background: '#f5f5f4',
-            border: '1px solid #e7e5e4',
-            borderRadius: '50%',
-            width: '32px',
-            height: '32px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#78716c',
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = '#1c1917')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = '#78716c')}
+          style={{ position: 'absolute', top: '20px', right: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+
+
         >
           <X size={16} />
         </button>
@@ -231,16 +222,16 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {/* Header */}
         <div style={{ marginBottom: '20px' }}>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917', marginBottom: '6px' }}>
-            {step === 1 && 'Reset Your Password'}
-            {step === 2 && 'Enter Verification Code'}
-            {step === 3 && 'Create New Password'}
-            {step === 4 && 'Password Updated!'}
+            {step === 1 && 'Reset your password'}
+            {step === 2 && 'Enter your code'}
+            {step === 3 && 'Choose a new password'}
+            {step === 4 && 'Password updated'}
           </h2>
           <p style={{ fontSize: '13px', color: '#78716c', lineHeight: 1.5 }}>
-            {step === 1 && 'Enter your registered email address or mobile number to receive your 6-digit OTP code.'}
-            {step === 2 && (successMsg || `Check your email inbox for the 6-digit verification code.`)}
-            {step === 3 && 'Choose a strong password with at least 6 characters.'}
-            {step === 4 && 'Your password has been updated. You can now sign in.'}
+            {step === 1 && 'Enter your email or mobile number and we\'ll send you a 6-digit code.'}
+            {step === 2 && (successMsg || `Check your email for a 6-digit code.`)}
+            {step === 3 && 'Use at least 6 characters.'}
+            {step === 4 && 'You can now sign in with your new password.'}
           </p>
         </div>
 
@@ -271,7 +262,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           <form onSubmit={handleSendOtp}>
             <div style={{ marginBottom: '22px' }}>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
-                Email or Mobile Number <span style={{ color: '#dc2626' }}>*</span>
+                Email or mobile number <span style={{ color: '#dc2626' }}>*</span>
               </label>
               <div
                 style={{
@@ -304,32 +295,19 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </div>
 
             <button
+            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
               type="submit"
               id="send-otp-btn"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '13px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                color: '#fff',
-                fontSize: '14px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                opacity: loading ? 0.7 : 1,
-                boxShadow: '0 6px 16px rgba(234, 88, 12, 0.25)',
-              }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: loading ? 0.7 : 1 }}
             >
               {loading ? (
                 <>
-                  <RefreshCw className="animate-spin" size={16} /> Sending Code...
+                  <RefreshCw className="animate-spin" size={16} /> Sending…
                 </>
               ) : (
                 <>
-                  Send Reset OTP <ArrowRight size={16} />
+                  Send code <ArrowRight size={16} />
                 </>
               )}
             </button>
@@ -341,7 +319,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           <form onSubmit={handleVerifyOtp}>
             <div style={{ marginBottom: '24px' }}>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '12px', textAlign: 'center' }}>
-                Enter 4-Digit Code from Email
+                6-digit code from your email
               </label>
               <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
                 {otpDigits.map((digit, idx) => (
@@ -376,32 +354,19 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </div>
 
             <button
+            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
               type="submit"
               id="verify-otp-btn"
               disabled={loading || fullOtp.length < 6}
-              style={{
-                width: '100%',
-                padding: '13px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                color: '#fff',
-                fontSize: '14px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                opacity: loading || fullOtp.length < 6 ? 0.6 : 1,
-                boxShadow: '0 6px 16px rgba(234, 88, 12, 0.25)',
-              }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: loading || fullOtp.length < 6 ? 0.6 : 1 }}
             >
               {loading ? (
                 <>
-                  <RefreshCw className="animate-spin" size={16} /> Verifying Code...
+                  <RefreshCw className="animate-spin" size={16} /> Verifying…
                 </>
               ) : (
                 <>
-                  Verify Code <ShieldCheck size={16} />
+                  Verify code <ShieldCheck size={16} />
                 </>
               )}
             </button>
@@ -409,18 +374,14 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             {/* Resend OTP */}
             <div style={{ textAlign: 'center', marginTop: '16px' }}>
               <button
+            className={`${ui.btn} ${ui.plain}`}
                 type="button"
                 id="resend-otp-btn"
                 onClick={() => handleSendOtp()}
                 disabled={resendCooldown > 0 || loading}
-                style={{
-                  background: 'none',
-                  color: resendCooldown > 0 ? '#a8a29e' : '#ea580c',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                }}
+                
               >
-                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : "Didn't receive code? Resend Email OTP"}
+                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : "Didn't get it? Resend code"}
               </button>
             </div>
           </form>
@@ -431,7 +392,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           <form onSubmit={handleResetPassword}>
             <div style={{ marginBottom: '16px' }}>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '8px' }}>
-                New Password
+                New password
               </label>
               <div
                 style={{
@@ -465,7 +426,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
 
             <div style={{ marginBottom: '22px' }}>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '8px' }}>
-                Confirm New Password
+                Confirm password
               </label>
               <div
                 style={{
@@ -484,7 +445,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                   id="forgot-confirm-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter new password"
+                  placeholder="Re-enter your new password"
                   required
                   style={{
                     background: 'transparent',
@@ -498,32 +459,19 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </div>
 
             <button
+            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
               type="submit"
               id="submit-new-password-btn"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '13px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                color: '#fff',
-                fontSize: '14px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                opacity: loading ? 0.7 : 1,
-                boxShadow: '0 6px 16px rgba(234, 88, 12, 0.25)',
-              }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: loading ? 0.7 : 1 }}
             >
               {loading ? (
                 <>
-                  <RefreshCw className="animate-spin" size={16} /> Updating Password...
+                  <RefreshCw className="animate-spin" size={16} /> Saving…
                 </>
               ) : (
                 <>
-                  Save New Password <CheckCircle size={16} />
+                  Reset password <CheckCircle size={16} />
                 </>
               )}
             </button>
@@ -550,22 +498,15 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
               <CheckCircle size={32} />
             </div>
             <p style={{ fontSize: '14px', color: '#44403c', marginBottom: '24px' }}>
-              Your password has been changed. You can now log into your Binary Vidya account.
+              You&apos;re all set. Sign in to your Binary Vidya account.
             </p>
             <button
+            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
               id="back-to-login-btn"
               onClick={onClose}
-              style={{
-                width: '100%',
-                padding: '12px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                color: '#fff',
-                fontSize: '14px',
-                fontWeight: 700,
-              }}
+              
             >
-              Return to Login
+              Back to sign in
             </button>
           </div>
         )}

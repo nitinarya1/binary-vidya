@@ -1,0 +1,218 @@
+/* =====================================================================
+   Binary Vidya UI kit: iOS-style buttons and glass surfaces.
+
+   Page stylesheets inherit these with CSS Modules `composes`, e.g.
+     .enrollBtn { composes: btn primary from '../../styles/ui.module.css'; }
+   so every button shares one look, one set of states and one size scale.
+   Layout (width, margin, flex) stays in the page stylesheet.
+   ===================================================================== */
+
+/* ------------------------------- Button base ------------------------------- */
+.btn {
+  --ui-ink: #1c1917;
+  --ui-brand: #ea580c;
+  --ui-brand-deep: #c2410c;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px; /* Apple's minimum comfortable tap target */
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1), background-color 0.2s ease, box-shadow 0.2s ease,
+    color 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97); /* iOS press feedback */
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(234, 88, 12, 0.55);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Filled: the one main action on a screen */
+.primary {
+  background: linear-gradient(180deg, #fb7a2c 0%, #ea580c 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(124, 45, 18, 0.22),
+    0 10px 22px -12px rgba(234, 88, 12, 0.75);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(124, 45, 18, 0.22),
+    0 14px 28px -12px rgba(234, 88, 12, 0.8);
+}
+
+/* Glass: frosted secondary action (iOS material) */
+.glass {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: var(--ui-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.1),
+    0 6px 18px -10px rgba(28, 25, 23, 0.25);
+}
+
+.glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ui-brand-deep);
+}
+
+/* Tinted: soft orange fill for supporting actions */
+.tinted {
+  background: rgba(234, 88, 12, 0.1);
+  color: var(--ui-brand-deep);
+}
+
+.tinted:hover:not(:disabled) {
+  background: rgba(234, 88, 12, 0.16);
+}
+
+/* Plain: text-only action (links like "Forgot password?") */
+.plain {
+  height: auto;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-brand-deep);
+  font-weight: 600;
+}
+
+.plain:hover:not(:disabled) {
+  color: var(--ui-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Destructive: sign out, remove */
+.destructive {
+  background: rgba(220, 38, 38, 0.09);
+  color: #dc2626;
+}
+
+.destructive:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+/* Round icon-only button (close, menu, show password) */
+.icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(120, 113, 108, 0.12);
+  color: #57534e;
+}
+
+.icon:hover:not(:disabled) {
+  background: rgba(120, 113, 108, 0.2);
+  color: var(--ui-ink);
+}
+
+/* Sizes */
+.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.lg {
+  height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.block {
+  width: 100%;
+}
+
+/* --------------------------- Segmented control --------------------------- */
+/* iOS-style segments: inactive tabs are plain, the active one is a raised glass pill. */
+.tab {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #57534e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--ui-brand-deep, #c2410c);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: #fff;
+  color: #1c1917;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08), 0 4px 12px -6px rgba(28, 25, 23, 0.25), 0 0 0 0.5px rgba(28, 25, 23, 0.06);
+}
+
+/* ------------------------------ Glass surfaces ------------------------------ */
+/* Frosted bars (navbar, bottom tab bar): kept on phones too, since there are only a few. */
+.glassBar {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 0.5px 0 rgba(28, 25, 23, 0.12);
+}
+
+/* Floating sheets and popovers (modals, drawers) */
+.glassSheet {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08),
+    0 30px 60px -24px rgba(28, 25, 23, 0.35);
+}
+
+/* Content cards on tinted backgrounds */
+.glassCard {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 0.5px rgba(28, 25, 23, 0.07),
+    0 10px 30px -18px rgba(28, 25, 23, 0.3);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glassBar,
+  .glassSheet,
+  .glassCard {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

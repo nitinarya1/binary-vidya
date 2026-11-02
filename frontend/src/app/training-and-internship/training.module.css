@@ -101,8 +101,7 @@
   gap: 8px;
 }
 
-.navBadge,
-.navBtn {
+.navBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -121,8 +120,7 @@
   box-shadow: none;
 }
 
-.navBadge:hover,
-.navBtn:hover {
+.navBadge:hover {
   background: #f4f4f5;
   color: #000000;
   transform: none;
@@ -135,7 +133,6 @@
   color: #000000;
   background: #f0f0f0;
 }
-
 
 /* HERO SECTION */
 .hero {
@@ -316,27 +313,12 @@
 }
 
 .enrollBtn {
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
-  color: #ffffff;
-  padding: 14px 24px;
-  border-radius: 12px;
-  border: none;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
+  composes: btn primary from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.4);
-  transition: all 0.2s ease;
   text-decoration: none;
-}
-
-.enrollBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 25px -4px rgba(234, 88, 12, 0.5);
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
 }
 
 .viewInvoiceLink {
@@ -454,30 +436,14 @@
 }
 
 .navTabBtn {
+  composes: tab from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 20px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  border: 1px solid #e7e5e4;
-  background: #ffffff;
-  color: #57534e;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.navTabBtn:hover {
-  background: #f5f5f4;
-  color: #1c1917;
 }
 
 .navTabBtnActive {
-  background: #7c2d12 !important;
-  color: #ffffff !important;
-  border-color: #7c2d12 !important;
-  box-shadow: 0 6px 16px -2px rgba(124, 45, 18, 0.3);
+  composes: tabActive from '../../styles/ui.module.css';
 }
 
 .tabNumberBadge {
@@ -956,30 +922,11 @@
 }
 
 .catalogTabBtn {
-  padding: 8px 16px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 237, 213, 0.75);
-  color: #57534e;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.catalogTabBtn:hover {
-  background: rgba(255, 255, 255, 0.95);
-  color: #1c1917;
-  border-color: #fdba74;
+  composes: tab from '../../styles/ui.module.css';
 }
 
 .catalogTabBtnActive {
-  background: #ea580c !important;
-  color: #ffffff !important;
-  border-color: #ea580c !important;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+  composes: tabActive from '../../styles/ui.module.css';
 }
 
 .catalogSearchWrap {
@@ -1234,46 +1181,19 @@
 }
 
 .progCardViewBtn {
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: #f5f5f4;
-  border: 1px solid #d6d3d1;
-  color: #292524;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  composes: btn glass sm from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.2s ease;
-}
-
-.progCardViewBtn:hover {
-  background: #e7e5e4;
-  border-color: #a8a29e;
 }
 
 .progCardEnrollBtn {
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: #ea580c;
-  border: none;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
+  composes: btn primary sm from '../../styles/ui.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
-}
-
-.progCardEnrollBtn:hover {
-  background: #c2410c;
-  box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
 }
 
 .progActiveIndicator {
@@ -1409,3 +1329,7 @@
   }
 }
 
+
+.navBtn {
+  composes: btn glass sm from '../../styles/ui.module.css';
+}

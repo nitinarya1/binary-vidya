@@ -31,7 +31,7 @@ export default function AppBottomNav() {
   const profileHref = user ? '/profile' : '/login';
 
   return (
-    <nav className={styles.bottomNavContainer} aria-label="Mobile Navigation">
+    <nav className={styles.bottomNavContainer} aria-label="Main navigation">
       <div className={styles.glassBar}>
         <Link
           href="/"

@@ -78,7 +78,7 @@ export default function CareersPage() {
       setApplySubmitted(false);
       setActiveJobModal(null);
       setApplyForm({ name: '', email: '', phone: '', resumeLink: '', notes: '' });
-      alert('Application received! Our recruitment team will review your profile within 48 hours.');
+      alert("Application received. We'll review your profile within 48 hours.");
     }, 1200);
   };
 
@@ -88,29 +88,29 @@ export default function CareersPage() {
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.badge}>
-          <Sparkles size={15} /> Join the Binary Vidya Team
+          <Sparkles size={15} /> Join the Binary Vidya team
         </div>
         <h1 className={styles.heroTitle}>
-          Build the Future of <span className={styles.heroGradient}>Engineering Education</span>
+          Build the future of <span className={styles.heroGradient}>engineering education</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          We are empowering the next generation of software developers and engineers with hands-on industrial mentorship, production projects, and verified credentials. Join our passionate remote-first team!
+          We help the next generation of engineers grow through hands-on mentorship, real projects and verified credentials. Join our remote-first team.
         </p>
 
         <div className={styles.heroMetrics}>
           <div className={styles.metricItem}>
             <div className={styles.metricVal}>15,000+</div>
-            <div className={styles.metricLabel}>Learners Impacted</div>
+            <div className={styles.metricLabel}>Learners impacted</div>
           </div>
           <div className={styles.metricDivider} />
           <div className={styles.metricItem}>
             <div className={styles.metricVal}>100%</div>
-            <div className={styles.metricLabel}>Remote-First Flexibility</div>
+            <div className={styles.metricLabel}>Remote-first</div>
           </div>
           <div className={styles.metricDivider} />
           <div className={styles.metricItem}>
             <div className={styles.metricVal}>4.9/5</div>
-            <div className={styles.metricLabel}>Glassdoor Rating</div>
+            <div className={styles.metricLabel}>Glassdoor rating</div>
           </div>
         </div>
       </section>
@@ -118,9 +118,9 @@ export default function CareersPage() {
       {/* Benefits Grid */}
       <section className={styles.perksSection}>
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Why Work at Binary Vidya?</h2>
+          <h2 className={styles.sectionTitle}>Why Binary Vidya</h2>
           <p className={styles.sectionSubtitle}>
-            We invest deeply in our team members with competitive pay, autonomy, and work-life balance.
+            Competitive pay, real autonomy and a healthy work-life balance.
           </p>
         </div>
 
@@ -129,32 +129,32 @@ export default function CareersPage() {
             <div className={styles.perkIconWrap}>
               <Laptop size={24} color="#ea580c" />
             </div>
-            <h3>100% Remote Flexibility</h3>
-            <p>Work from anywhere in India. Flexible working hours that respect your rhythm and deep work time.</p>
+            <h3>100% remote</h3>
+            <p>Work from anywhere in India, on flexible hours that protect your focus time.</p>
           </div>
 
           <div className={styles.perkCard}>
             <div className={styles.perkIconWrap}>
               <IndianRupee size={24} color="#059669" />
             </div>
-            <h3>Competitive Compensation</h3>
-            <p>Industry-leading salaries, performance bonuses, and equity options for core leadership roles.</p>
+            <h3>Competitive pay</h3>
+            <p>Strong salaries, performance bonuses, and equity options for core leadership roles.</p>
           </div>
 
           <div className={styles.perkCard}>
             <div className={styles.perkIconWrap}>
               <Users size={24} color="#d97706" />
             </div>
-            <h3>Impactful Mentorship</h3>
-            <p>Directly mentor college students and freshers, helping them transition into high-paying SDE careers.</p>
+            <h3>Mentorship that matters</h3>
+            <p>Mentor college students and freshers as they move into high-paying SDE careers.</p>
           </div>
 
           <div className={styles.perkCard}>
             <div className={styles.perkIconWrap}>
               <Coffee size={24} color="#7c3aed" />
             </div>
-            <h3>Learning &amp; Wellness Stipend</h3>
-            <p>Annual budget for books, cloud certifications (AWS/GCP), conferences, and high-speed home office gear.</p>
+            <h3>Learning &amp; wellness stipend</h3>
+            <p>An annual budget for books, cloud certifications (AWS/GCP), conferences, and home office gear.</p>
           </div>
         </div>
       </section>
@@ -163,11 +163,11 @@ export default function CareersPage() {
       <section id="openings" className={styles.openingsSection}>
         <div className={styles.sectionHeader}>
           <div className={styles.badge} style={{ margin: '0 auto 12px' }}>
-            <Briefcase size={14} /> Current Job Openings
+            <Briefcase size={14} /> Open roles
           </div>
-          <h2 className={styles.sectionTitle}>Explore Open Positions</h2>
+          <h2 className={styles.sectionTitle}>Find your role</h2>
           <p className={styles.sectionSubtitle}>
-            Find a role where you can thrive and shape the careers of thousands of engineers.
+            Do your best work and shape the careers of thousands of engineers.
           </p>
         </div>
 
@@ -179,16 +179,16 @@ export default function CareersPage() {
               onClick={() => setSelectedDept(dept)}
               className={`${styles.filterBtn} ${selectedDept === dept ? styles.filterBtnActive : ''}`}
             >
-              {dept === 'all' ? 'All Roles' : dept}
+              {dept === 'all' ? 'All roles' : dept}
             </button>
           ))}
         </div>
 
         {/* Job Cards */}
         {loading ? (
-          <div className={styles.loadingBox}>Loading active opportunities...</div>
+          <div className={styles.loadingBox}>Loading roles…</div>
         ) : filteredJobs.length === 0 ? (
-          <div className={styles.emptyBox}>No open roles in this category right now. Check back soon!</div>
+          <div className={styles.emptyBox}>No open roles here yet. Check back soon.</div>
         ) : (
           <div className={styles.jobsList}>
             {filteredJobs.map((job) => (
@@ -218,7 +218,7 @@ export default function CareersPage() {
                     onClick={() => setActiveJobModal(job)}
                     className={styles.applyBtn}
                   >
-                    Apply Now <ArrowRight size={15} />
+                    Apply now <ArrowRight size={15} />
                   </button>
                 </div>
               </div>
@@ -249,7 +249,7 @@ export default function CareersPage() {
 
             <form onSubmit={handleApplySubmit} className={styles.modalForm}>
               <div className={styles.formGroup}>
-                <label>Full Name *</label>
+                <label>Full name *</label>
                 <input
                   type="text"
                   required
@@ -261,7 +261,7 @@ export default function CareersPage() {
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label>Email Address *</label>
+                  <label>Email *</label>
                   <input
                     type="email"
                     required
@@ -271,7 +271,7 @@ export default function CareersPage() {
                   />
                 </div>
                 <div className={styles.formGroup}>
-                  <label>Phone / WhatsApp *</label>
+                  <label>Phone or WhatsApp *</label>
                   <input
                     type="tel"
                     required
@@ -283,21 +283,21 @@ export default function CareersPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>Resume / Portfolio Link (Google Drive, LinkedIn, or GitHub) *</label>
+                <label>Resume or portfolio link (Google Drive, LinkedIn or GitHub) *</label>
                 <input
                   type="url"
                   required
-                  placeholder="https://linkedin.com/in/username or drive link"
+                  placeholder="https://linkedin.com/in/username or a Drive link"
                   value={applyForm.resumeLink}
                   onChange={(e) => setApplyForm({ ...applyForm, resumeLink: e.target.value })}
                 />
               </div>
 
               <div className={styles.formGroup}>
-                <label>Why do you want to join Binary Vidya? (Optional)</label>
+                <label>Why Binary Vidya? (optional)</label>
                 <textarea
                   rows={3}
-                  placeholder="Share a brief intro about your experience and passion..."
+                  placeholder="Tell us a little about your experience and what drives you."
                   value={applyForm.notes}
                   onChange={(e) => setApplyForm({ ...applyForm, notes: e.target.value })}
                 />
@@ -316,7 +316,7 @@ export default function CareersPage() {
                   disabled={applySubmitted}
                   className={styles.submitBtn}
                 >
-                  {applySubmitted ? 'Submitting...' : 'Submit Application'} <Send size={15} />
+                  {applySubmitted ? 'Submitting…' : 'Submit application'} <Send size={15} />
                 </button>
               </div>
             </form>
@@ -334,20 +334,20 @@ export default function CareersPage() {
               className={styles.footerLogoImg}
             />
             <p>
-              Binary Vidya Careers • Empowering passionate educators, engineers, and student leaders across India.
+              Binary Vidya Careers • Empowering educators, engineers and student leaders across India.
             </p>
           </div>
           <div className={styles.footerLinks}>
             <Link href="/">Home</Link>
             <Link href="/#courses">Courses</Link>
-            <Link href="/training-and-internship">Training &amp; Internships</Link>
-            <Link href="/verify-certificate">Verify Certificate</Link>
+            <Link href="/training-and-internship">Training &amp; internships</Link>
+            <Link href="/verify-certificate">Verify certificate</Link>
             <a href="mailto:careers@binaryvidya.com">careers@binaryvidya.com</a>
           </div>
         </div>
         <div className={styles.footerBottom}>
           <div>&copy; {new Date().getFullYear()} Binary Vidya Inc. All rights reserved.</div>
-          <div>Equal Opportunity Employer • Remote-First Culture</div>
+          <div>Equal opportunity employer • Remote-first culture</div>
         </div>
       </footer>
     </div>

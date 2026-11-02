@@ -97,11 +97,11 @@ export default function MyLearningDashboardPage() {
     } else {
       const remaining = Math.max(0, (course.totalLessons || 0) - (course.completedLessonsCount || 0));
       alert(
-        `🔒 Certificate Locked\n\nYou have completed ${course.completedLessonsCount || 0} of ${
+        `Certificate locked\n\nYou've completed ${course.completedLessonsCount || 0} of ${
           course.totalLessons || 0
-        } videos (${course.progressPercentage || 0}%).\n\nYou must watch and complete all ${
+        } videos (${course.progressPercentage || 0}%).\n\nFinish the ${
           remaining > 0 ? remaining : 'remaining'
-        } video lectures to earn your verified certificate.`
+        } videos left to earn your verified certificate.`
       );
     }
   };
@@ -133,10 +133,10 @@ export default function MyLearningDashboardPage() {
         );
         router.push(`/certificates/${data.certificateId}`);
       } else {
-        alert(data.message || 'Failed to issue certificate');
+        alert(data.message || 'We couldn\'t issue your certificate. Try again.');
       }
     } catch (err: any) {
-      alert(err.message || 'Failed to issue certificate');
+      alert(err.message || 'We couldn\'t issue your certificate. Try again.');
     } finally {
       setIssuingCertLoading(false);
     }
@@ -276,7 +276,7 @@ export default function MyLearningDashboardPage() {
       {/* Main Content */}
       {authLoading ? (
         <div style={{ padding: '80px 24px', display: 'flex', justifyContent: 'center' }}>
-          <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
+          <BinaryLoadingCircle fullscreen={false} size={42} text="Loading…" />
         </div>
       ) : !user ? (
         /* Not Logged In State */
@@ -288,12 +288,12 @@ export default function MyLearningDashboardPage() {
               style={{ height: '60px', width: 'auto', objectFit: 'contain' }}
             />
           </div>
-          <h2 className={styles.emptyTitle}>Sign In to Access Your Learning Dashboard</h2>
+          <h2 className={styles.emptyTitle}>Sign in to see your learning</h2>
           <p className={styles.emptySubtitle}>
-            Access your personalized learning portal, ongoing batches, hands-on code projects, and certificates.
+            Your batches, projects and certificates, all in one place.
           </p>
           <Link href="/login" className={styles.exploreBtn}>
-            Sign In to Account <ArrowRight size={16} />
+            Sign in <ArrowRight size={16} />
           </Link>
         </div>
       ) : (
@@ -301,10 +301,10 @@ export default function MyLearningDashboardPage() {
           {/* Hero Welcome Header */}
           <header className={styles.heroHeader}>
             <div className={styles.heroContent}>
-              <h1 className={styles.heroTitle}>My Learning</h1>
+              <h1 className={styles.heroTitle}>My learning</h1>
 
               <p style={{ color: '#78716c', fontSize: '14px', marginTop: '6px' }}>
-                Access all your active enrolled batches, recorded video masterclasses, curriculum materials, and verifiable certificates.
+                Your batches, recorded classes, course materials and verifiable certificates.
               </p>
             </div>
           </header>
@@ -320,19 +320,19 @@ export default function MyLearningDashboardPage() {
                   onClick={() => setFilterType('all')}
                   className={`${styles.tabBtn} ${filterType === 'all' ? styles.tabBtnActive : ''}`}
                 >
-                  All Enrolled Programs ({safeCourses.length})
+                  All ({safeCourses.length})
                 </button>
                 <button
                   onClick={() => setFilterType('course')}
                   className={`${styles.tabBtn} ${filterType === 'course' ? styles.tabBtnActive : ''}`}
                 >
-                  Technical Courses ({safeCourses.filter((c) => c?.type === 'course').length})
+                  Courses ({safeCourses.filter((c) => c?.type === 'course').length})
                 </button>
                 <button
                   onClick={() => setFilterType('internship')}
                   className={`${styles.tabBtn} ${filterType === 'internship' ? styles.tabBtnActive : ''}`}
                 >
-                  Training &amp; Internships ({safeCourses.filter((c) => c?.type === 'internship').length})
+                  Training &amp; internships ({safeCourses.filter((c) => c?.type === 'internship').length})
                 </button>
               </div>
             </div>
@@ -340,7 +340,7 @@ export default function MyLearningDashboardPage() {
             {/* Content Display */}
             {loading ? (
               <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
-                Fetching your enrolled programs and video records...
+                Loading your programs…
               </div>
             ) : filteredCourses.length === 0 ? (
               /* Empty State (User has 0 enrollments) */
@@ -352,12 +352,12 @@ export default function MyLearningDashboardPage() {
                     style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
                   />
                 </div>
-                <h3 className={styles.emptyTitle}>No Enrolled Programs Found</h3>
+                <h3 className={styles.emptyTitle}>Nothing here yet</h3>
                 <p className={styles.emptySubtitle}>
-                  You are not currently enrolled in any courses or batches under this category. Discover our flagship technical roadmaps to get started.
+                  You&apos;re not enrolled in anything in this category. Browse our courses to get started.
                 </p>
                 <Link href="/courses" className={styles.exploreBtn}>
-                  Explore Available Masterclasses <ArrowRight size={16} />
+                  Browse courses <ArrowRight size={16} />
                 </Link>
               </div>
             ) : (
@@ -385,7 +385,7 @@ export default function MyLearningDashboardPage() {
                         </div>
 
                         <div style={{ color: '#ffffff', fontSize: '12px', fontWeight: 600 }}>
-                          {enrolled.duration} • {enrolled.totalLessons} Lectures Available
+                          {enrolled.duration} • {enrolled.totalLessons} lectures
                         </div>
                       </div>
                     </div>
@@ -399,7 +399,7 @@ export default function MyLearningDashboardPage() {
                       <div className={styles.progressContainer}>
                         <div className={styles.progressMeta}>
                           <span style={{ color: '#1c1917' }}>
-                            {enrolled.progressPercentage}% Completed
+                            {enrolled.progressPercentage}% complete
                           </span>
                           <span style={{ color: '#78716c' }}>
                             {enrolled.completedLessonsCount} of {enrolled.totalLessons} lectures
@@ -419,7 +419,7 @@ export default function MyLearningDashboardPage() {
                           Instructor: <strong>{enrolled.instructor}</strong>
                         </span>
                         <span style={{ color: enrolled.certificateUnlocked ? '#059669' : '#d97706', fontWeight: 700 }}>
-                          {enrolled.certificateUnlocked ? '🏆 Certificate Unlocked' : '⏳ Certificate in Progress'}
+                          {enrolled.certificateUnlocked ? 'Certificate unlocked' : 'Certificate in progress'}
                         </span>
                       </div>
 
@@ -429,7 +429,7 @@ export default function MyLearningDashboardPage() {
                           href={`/my-learning/watch?courseId=${enrolled.id}`}
                           className={styles.minimalStartBtn}
                         >
-                          <PlayCircle size={17} /> Enter Batch &amp; Lectures &rarr;
+                          <PlayCircle size={17} /> Start learning
                         </Link>
 
                         {enrolled.certificateId ? (
@@ -437,28 +437,28 @@ export default function MyLearningDashboardPage() {
                             type="button"
                             onClick={() => handleClaimOrDownloadCertificate(enrolled)}
                             className={styles.minimalCertBtn}
-                            title="View official verified certificate"
+                            title="View your verified certificate"
                           >
                             <Award size={15} />
-                            View Certificate
+                            View certificate
                           </button>
                         ) : enrolled.certificateUnlocked ? (
                           <button
                             type="button"
                             onClick={() => handleClaimOrDownloadCertificate(enrolled)}
                             className={styles.minimalClaimBtn}
-                            title="Claim your verified completion certificate"
+                            title="Claim your verified certificate"
                           >
                             <Award size={15} />
-                            Claim Certificate
+                            Claim certificate
                           </button>
                         ) : (
                           <span
                             className={styles.minimalLockedText}
-                            title={`Complete all ${enrolled.totalLessons} videos to unlock certificate`}
+                            title={`Finish all ${enrolled.totalLessons} videos to unlock your certificate`}
                           >
                             <Lock size={14} />
-                            Cert. Locked ({enrolled.completedLessonsCount}/{enrolled.totalLessons})
+                            Locked ({enrolled.completedLessonsCount}/{enrolled.totalLessons})
                           </span>
                         )}
                       </div>

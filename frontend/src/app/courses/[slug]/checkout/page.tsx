@@ -139,7 +139,7 @@ function CourseCheckoutContent() {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Invalid coupon code');
+        throw new Error(data.message || 'This coupon code isn’t valid.');
       }
 
       setAppliedCoupon({
@@ -149,10 +149,10 @@ function CourseCheckoutContent() {
         description: data.coupon.description,
       });
       setCouponInput(data.coupon.code);
-      setCouponSuccess(`Coupon "${data.coupon.code}" applied! You save ₹${data.discountAmount.toLocaleString('en-IN')}.`);
+      setCouponSuccess(`${data.coupon.code} applied. You save ₹${data.discountAmount.toLocaleString('en-IN')}.`);
       return true;
     } catch (err: any) {
-      setCouponError(err.message || 'Failed to apply coupon');
+      setCouponError(err.message || 'Couldn’t apply this coupon. Try again.');
       throw err;
     } finally {
       setCouponLoading(false);
@@ -188,10 +188,10 @@ function CourseCheckoutContent() {
         if (data.success && data.course) {
           setCourse(data.course);
         } else {
-          setErrorMsg(data.message || 'Course not found');
+          setErrorMsg(data.message || 'Course not found.');
         }
       } catch (err: any) {
-        setErrorMsg('Failed to load course details');
+        setErrorMsg('We couldn’t load this course. Try again.');
       } finally {
         setLoading(false);
       }
@@ -211,7 +211,7 @@ function CourseCheckoutContent() {
         // 1. Ensure Razorpay SDK is available
         const loaded = await ensureRazorpayLoaded();
         if (!loaded || typeof (window as any).Razorpay === 'undefined') {
-          throw new Error('Razorpay Checkout SDK failed to load. Please check your internet connection.');
+          throw new Error('Payment couldn’t load. Check your connection and try again.');
         }
 
         // 2. Call backend to create official Razorpay order with test keys and optional coupon
@@ -229,7 +229,7 @@ function CourseCheckoutContent() {
 
         const orderData = await orderRes.json();
         if (!orderData.success || (!orderData.orderId && !orderData.isFree)) {
-          throw new Error(orderData.message || 'Unable to initialize secure payment order.');
+          throw new Error(orderData.message || 'We couldn’t start your payment. Try again.');
         }
 
         // If coupon gave 100% discount (finalAmount === 0 or isFree), complete enrollment immediately without Razorpay
@@ -274,7 +274,7 @@ function CourseCheckoutContent() {
             display: {
               blocks: {
                 upi: {
-                  name: 'UPI / QR Code (Instant Scan & Pay)',
+                  name: 'UPI or QR code',
                   instruments: [
                     {
                       method: 'upi',
@@ -284,7 +284,7 @@ function CourseCheckoutContent() {
                   ],
                 },
                 cards: {
-                  name: 'Debit/Credit Cards & NetBanking',
+                  name: 'Cards & netbanking',
                   instruments: [
                     { method: 'card' },
                     { method: 'netbanking' },
@@ -341,11 +341,11 @@ function CourseCheckoutContent() {
                 } catch (cErr) {}
               } else {
                 setPaymentStep('failed');
-                setPaymentError(verifyData.message || 'Payment signature verification failed.');
+                setPaymentError(verifyData.message || 'We couldn’t verify your payment. Contact support if you were charged.');
               }
             } catch (err: any) {
               setPaymentStep('failed');
-              setPaymentError(err.message || 'Payment verification network error.');
+              setPaymentError(err.message || 'Network error while verifying your payment. Contact support if you were charged.');
             }
           },
           prefill: {
@@ -374,12 +374,12 @@ function CourseCheckoutContent() {
         const rzp = new (window as any).Razorpay(options);
         rzp.on('payment.failed', function (resp: any) {
           setPaymentStep('failed');
-          setPaymentError(resp.error?.description || 'Payment was declined or cancelled in Razorpay.');
+          setPaymentError(resp.error?.description || 'Your payment was declined or cancelled.');
         });
         rzp.open();
       } catch (err: any) {
         setPaymentStep('failed');
-        setPaymentError(err.message || 'Failed to open Razorpay gateway.');
+        setPaymentError(err.message || 'Couldn’t open payment. Try again.');
       }
     },
     [course, appliedCoupon, selectedMethod]
@@ -434,7 +434,7 @@ function CourseCheckoutContent() {
   if (loading) {
     return (
       <div className={styles.container} style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
+        <BinaryLoadingCircle fullscreen={false} size={42} text="Loading…" />
       </div>
     );
   }
@@ -453,9 +453,9 @@ function CourseCheckoutContent() {
             border: '1px solid #e7e5e4',
           }}
         >
-          <h3>{errorMsg || 'Course Not Found'}</h3>
+          <h3>{errorMsg || 'Course not found'}</h3>
           <Link href="/courses" style={{ color: '#ea580c', fontWeight: 700 }}>
-            &larr; Return to Courses
+            Back to courses
           </Link>
         </div>
       </div>
@@ -488,13 +488,13 @@ function CourseCheckoutContent() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div className={styles.secureBadge}>
-              <ShieldCheck size={16} /> Verified Secure Checkout
+              <ShieldCheck size={16} /> Secure checkout
             </div>
             <Link
               href={`/courses/${course.slug || course.id}`}
               style={{ fontSize: '13px', color: '#78716c', textDecoration: 'none', fontWeight: 600 }}
             >
-              &larr; Back to Details
+              Back to course
             </Link>
           </div>
         </div>
@@ -509,7 +509,7 @@ function CourseCheckoutContent() {
             <section className={styles.cardSection}>
               <div className={styles.cardHeader}>
                 <BookOpen size={20} color="#ea580c" />
-                <h2 className={styles.cardTitle}>About This Course</h2>
+                <h2 className={styles.cardTitle}>About this course</h2>
               </div>
 
               <div className={styles.courseSummaryRow}>
@@ -548,18 +548,18 @@ function CourseCheckoutContent() {
 
                   <div className={styles.metaPillsRow}>
                     <span className={styles.metaPill}>
-                      <Clock size={13} color="#ea580c" /> {course.duration && !course.duration.includes('Lecture') ? course.duration : 'Flexible Self-Paced Track'}
+                      <Clock size={13} color="#ea580c" /> {course.duration && !course.duration.includes('Lecture') ? course.duration : 'Self-paced'}
                     </span>
                     <span>•</span>
                     <span className={styles.metaPill}>
-                      <Award size={13} color="#059669" /> Verified Certificate Included
+                      <Award size={13} color="#059669" /> Verified certificate included
                     </span>
                   </div>
                 </div>
               </div>
 
               <div style={{ borderTop: '1px solid #f5f5f4', paddingTop: '14px', fontSize: '12px', color: '#57534e' }}>
-                Lead Instructor: <strong>{course.instructor || 'Binary Vidya Faculty'}</strong>
+                Instructor: <strong>{course.instructor || 'Binary Vidya Faculty'}</strong>
               </div>
             </section>
 
@@ -567,24 +567,24 @@ function CourseCheckoutContent() {
             <section className={styles.cardSection}>
               <div className={styles.cardHeader}>
                 <ShieldCheck size={20} color="#d97706" />
-                <h2 className={styles.cardTitle}>Verified Secure Payment Gateway</h2>
+                <h2 className={styles.cardTitle}>Secure payment</h2>
               </div>
 
               <p style={{ fontSize: '13px', color: '#57534e', margin: '0 0 14px 0', lineHeight: 1.5 }}>
-                Your payment is processed securely through end-to-end encryption. Binary Vidya never stores your card, UPI PIN, or banking passwords.
+                Payments are end-to-end encrypted. We never store your card details, UPI PIN or banking passwords.
               </p>
 
               <div className={styles.validityGrid}>
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>UPI Instant Pay</div>
-                  <div className={styles.validityValue} style={{ color: '#d97706' }}>Zero Surcharges</div>
+                  <div className={styles.validityLabel}>UPI</div>
+                  <div className={styles.validityValue} style={{ color: '#d97706' }}>No extra fees</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
                     Google Pay, PhonePe, Paytm, BHIM, Dynamic QR
                   </span>
                 </div>
 
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>Credit &amp; Debit Cards</div>
+                  <div className={styles.validityLabel}>Credit &amp; debit cards</div>
                   <div className={styles.validityValue} style={{ color: '#d97706' }}>3D Secure OTP</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
                     Visa, MasterCard, RuPay, Maestro, Diners
@@ -592,18 +592,18 @@ function CourseCheckoutContent() {
                 </div>
 
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>Indian NetBanking</div>
-                  <div className={styles.validityValue} style={{ color: '#d97706' }}>50+ Banks</div>
+                  <div className={styles.validityLabel}>Netbanking</div>
+                  <div className={styles.validityValue} style={{ color: '#d97706' }}>50+ banks</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
                     HDFC, SBI, ICICI, Axis, Kotak, PNB &amp; more
                   </span>
                 </div>
 
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>Buyer Protection</div>
-                  <div className={styles.validityValue} style={{ color: '#059669' }}>100% Risk-Free</div>
+                  <div className={styles.validityLabel}>Buyer protection</div>
+                  <div className={styles.validityValue} style={{ color: '#059669' }}>100% risk-free</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
-                    7-Day Money-Back Guarantee
+                    7-day money-back guarantee
                   </span>
                 </div>
               </div>
@@ -613,27 +613,27 @@ function CourseCheckoutContent() {
             <section className={styles.cardSection}>
               <div className={styles.cardHeader}>
                 <Calendar size={20} color="#059669" />
-                <h2 className={styles.cardTitle}>Access Validity &amp; Perpetual License</h2>
+                <h2 className={styles.cardTitle}>Access that never expires</h2>
               </div>
 
               <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 14px 0' }}>
-                Your enrollment is backed by our permanent perpetual license policy. Study on your own schedule without arbitrary expirations.
+                Your access is permanent. Learn on your own schedule, with no expiry dates.
               </p>
 
               <div className={styles.validityGrid}>
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>Curriculum Access</div>
-                  <div className={styles.validityValue}>Lifetime Unlimited Access</div>
+                  <div className={styles.validityLabel}>Course access</div>
+                  <div className={styles.validityValue}>Lifetime access</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
-                    Never expires • Rewatch any lecture anytime
+                    Never expires • Rewatch any lesson, anytime
                   </span>
                 </div>
 
                 <div className={styles.validityBox}>
-                  <div className={styles.validityLabel}>Certificate Validity</div>
-                  <div className={styles.validityValue}>Perpetual Digital Credential</div>
+                  <div className={styles.validityLabel}>Certificate</div>
+                  <div className={styles.validityValue}>Valid for life</div>
                   <span style={{ fontSize: '11px', color: '#78716c' }}>
-                    Globally verifiable link for LinkedIn &amp; CVs
+                    Verifiable link for LinkedIn &amp; your CV
                   </span>
                 </div>
               </div>
@@ -653,10 +653,10 @@ function CourseCheckoutContent() {
                   </div>
                   <div>
                     <strong style={{ fontSize: '14px', color: '#1c1917', display: 'block' }}>
-                      15,000+ Active Engineers
+                      15,000+ active engineers
                     </strong>
                     <span style={{ fontSize: '12px', color: '#78716c' }}>
-                      A thriving community of developers across top tier tech companies.
+                      A community of developers at top tech companies.
                     </span>
                   </div>
                 </div>
@@ -667,7 +667,7 @@ function CourseCheckoutContent() {
                   </div>
                   <div>
                     <strong style={{ fontSize: '14px', color: '#1c1917', display: 'block' }}>
-                      Verified Industry Credentials
+                      Verified credentials
                     </strong>
                     <span style={{ fontSize: '12px', color: '#78716c' }}>
                       Recognized technical assessments and verifiable badges.
@@ -686,53 +686,53 @@ function CourseCheckoutContent() {
                 <div className={styles.receiptIconWrap}>
                   <CheckCircle2 size={40} />
                 </div>
-                <h2 className={styles.receiptTitle}>Payment Confirmed!</h2>
+                <h2 className={styles.receiptTitle}>Payment confirmed</h2>
                 <p className={styles.receiptSubtitle}>
-                  Your course enrollment has been successfully activated via the official Razorpay Gateway.
+                  You&apos;re enrolled. Your course is ready in My Learning.
                 </p>
 
                 <div className={styles.receiptTable}>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Course Enrolled</span>
+                    <span className={styles.receiptLabel}>Course</span>
                     <span className={styles.receiptValue}>{paymentReceipt.courseTitle}</span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Amount Paid</span>
+                    <span className={styles.receiptLabel}>Amount paid</span>
                     <span className={styles.receiptValue} style={{ color: '#059669', fontSize: '15px' }}>
                       ₹{paymentReceipt.amount.toLocaleString('en-IN')}
                     </span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Razorpay Payment ID</span>
+                    <span className={styles.receiptLabel}>Payment ID</span>
                     <span className={styles.receiptValue} style={{ fontFamily: 'monospace', fontSize: '12px' }}>
                       {paymentReceipt.paymentId}
                     </span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Razorpay Order ID</span>
+                    <span className={styles.receiptLabel}>Order ID</span>
                     <span className={styles.receiptValue} style={{ fontFamily: 'monospace', fontSize: '12px' }}>
                       {paymentReceipt.orderId}
                     </span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Student Account</span>
+                    <span className={styles.receiptLabel}>Account</span>
                     <span className={styles.receiptValue}>{paymentReceipt.userEmail}</span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Date &amp; Time</span>
+                    <span className={styles.receiptLabel}>Date &amp; time</span>
                     <span className={styles.receiptValue}>{paymentReceipt.date}</span>
                   </div>
                   <div className={styles.receiptRow}>
-                    <span className={styles.receiptLabel}>Access Status</span>
+                    <span className={styles.receiptLabel}>Access</span>
                     <span className={styles.receiptValue} style={{ color: '#ea580c' }}>
-                      Lifetime Perpetual Access Active
+                      Lifetime access active
                     </span>
                   </div>
                 </div>
 
                 <div className={styles.receiptActions}>
                   <Link href="/lms" className={styles.startCourseBtn}>
-                    Go to My Learning &amp; Start Watching <ArrowRight size={18} />
+                    Start learning <ArrowRight size={18} />
                   </Link>
 
                   <button
@@ -740,20 +740,20 @@ function CourseCheckoutContent() {
                     onClick={() => window.print()}
                     className={styles.printReceiptBtn}
                   >
-                    <Printer size={15} /> Print Official Receipt
+                    <Printer size={15} /> Print receipt
                   </button>
                 </div>
               </div>
             ) : (
               /* ORDER SUMMARY & AUTHENTIC RAZORPAY TRIGGER CARD */
               <div className={styles.orderCard}>
-                <h3 className={styles.orderTitle}>Order Summary</h3>
+                <h3 className={styles.orderTitle}>Order summary</h3>
 
                 {/* Razorpay Trust Badge */}
                 <div className={styles.razorpayTrustBadge}>
                   <div className={styles.razorpayLogoText}>
                     <Zap size={15} color="#d97706" />
-                    <span>Razorpay Secure</span>
+                    <span>Secured by Razorpay</span>
                   </div>
                   <span>PCI-DSS Level 1</span>
                 </div>
@@ -764,39 +764,39 @@ function CourseCheckoutContent() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <CheckCircle2 size={16} color="#059669" />
                       <span>
-                        Logged in as <strong>{user.email}</strong>
+                        Signed in as <strong>{user.email}</strong>
                       </span>
                     </div>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#78716c' }}>
                       <UserIcon size={16} />
-                      <span>Guest Checkout (Sign In on 1-Click Pay)</span>
+                      <span>Checking out as guest. You&apos;ll sign in when you pay.</span>
                     </div>
                   )}
                 </div>
 
                 <div className={styles.summaryRow}>
-                  <span>Tuition Base Price:</span>
+                  <span>Original price</span>
                   <span style={{ textDecoration: 'line-through', color: '#a8a29e' }}>
                     ₹{originalPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
 
                 <div className={styles.summaryRow}>
-                  <span style={{ color: '#059669', fontWeight: 600 }}>Scholarship Tier Discount:</span>
+                  <span style={{ color: '#059669', fontWeight: 600 }}>Scholarship discount</span>
                   <span style={{ color: '#059669', fontWeight: 700 }}>
                     -₹{discountAmount.toLocaleString('en-IN')}
                   </span>
                 </div>
 
                 <div className={styles.summaryRow}>
-                  <span>Lifetime Cloud Lab &amp; Code Access:</span>
-                  <span style={{ color: '#059669', fontWeight: 700 }}>FREE</span>
+                  <span>Lifetime lab &amp; code access</span>
+                  <span style={{ color: '#059669', fontWeight: 700 }}>Free</span>
                 </div>
 
                 <div className={styles.summaryRow}>
-                  <span>Certification Verification Fee:</span>
-                  <span style={{ color: '#059669', fontWeight: 700 }}>FREE</span>
+                  <span>Certificate verification</span>
+                  <span style={{ color: '#059669', fontWeight: 700 }}>Free</span>
                 </div>
 
                 {/* Dynamic Coupon Discount Row */}
@@ -814,7 +814,7 @@ function CourseCheckoutContent() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Sparkles size={15} color="#059669" />
                       <span style={{ color: '#047857', fontWeight: 800 }}>
-                        Coupon ({appliedCoupon.code}):
+                        Coupon ({appliedCoupon.code})
                       </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -865,7 +865,7 @@ function CourseCheckoutContent() {
                     }}
                   >
                     <Tag size={14} color="#ea580c" />
-                    <span>Have a Promo Coupon?</span>
+                    <span>Have a coupon?</span>
                   </div>
 
                   {!appliedCoupon ? (
@@ -873,7 +873,7 @@ function CourseCheckoutContent() {
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
                           type="text"
-                          placeholder="Enter promo coupon code"
+                          placeholder="Coupon code"
                           value={couponInput}
                           onChange={(e) => {
                             setCouponInput(e.target.value.toUpperCase());
@@ -915,7 +915,7 @@ function CourseCheckoutContent() {
                             transition: 'background 0.2s ease',
                           }}
                         >
-                          {couponLoading ? 'Checking...' : 'Apply'}
+                          {couponLoading ? 'Checking…' : 'Apply'}
                         </button>
                       </div>
                       {couponError && (
@@ -946,10 +946,10 @@ function CourseCheckoutContent() {
                 <div className={styles.totalRow}>
                   <div>
                     <span style={{ fontSize: '12px', color: '#78716c', display: 'block' }}>
-                      Total Payable Amount
+                      Total
                     </span>
                     <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
-                      Inclusive of all taxes
+                      Includes all taxes
                     </span>
                   </div>
                   <div className={styles.totalAmount}>
@@ -977,7 +977,7 @@ function CourseCheckoutContent() {
                       letterSpacing: '0.04em',
                     }}
                   >
-                    Select Payment Option:
+                    Payment method
                   </div>
 
                   {/* 1. UPI & QR Code */}
@@ -1014,7 +1014,7 @@ function CourseCheckoutContent() {
                       </div>
                       <div>
                         <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917' }}>
-                          UPI &amp; QR Code (Instant Scan &amp; Pay)
+                          UPI or QR code
                         </div>
                         <div style={{ fontSize: '11px', color: '#78716c' }}>
                           Google Pay • PhonePe • Paytm • BHIM • Dynamic QR
@@ -1063,10 +1063,10 @@ function CourseCheckoutContent() {
                       </div>
                       <div>
                         <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917' }}>
-                          Cards &amp; NetBanking
+                          Cards &amp; netbanking
                         </div>
                         <div style={{ fontSize: '11px', color: '#78716c' }}>
-                          Visa, MasterCard, RuPay, 50+ Banks &amp; EMI
+                          Visa, MasterCard, RuPay, 50+ banks &amp; EMI
                         </div>
                       </div>
                     </div>
@@ -1105,27 +1105,27 @@ function CourseCheckoutContent() {
                       {paymentStep === 'initiating' ? (
                         <>
                           <div className={styles.spinner} />
-                          <span>{isFree ? 'Activating Free Enrollment...' : 'Opening Razorpay Secure Gateway...'}</span>
+                          <span>{isFree ? 'Enrolling you…' : 'Opening secure payment…'}</span>
                         </>
                       ) : paymentStep === 'verifying' ? (
                         <>
                           <div className={styles.spinner} />
-                          <span>Verifying Official Enrollment...</span>
+                          <span>Confirming enrollment…</span>
                         </>
                       ) : isFree ? (
                         <>
                           <Sparkles size={18} />
-                          <span>Claim 100% Free Enrollment (₹0) &rarr;</span>
+                          <span>Enroll for free (₹0)</span>
                         </>
                       ) : selectedMethod === 'upi_qr' ? (
                         <>
                           <QrCode size={18} />
-                          <span>Pay ₹{finalPayable.toLocaleString('en-IN')} via UPI / QR</span>
+                          <span>Pay ₹{finalPayable.toLocaleString('en-IN')} with UPI</span>
                         </>
                       ) : (
                         <>
                           <CreditCard size={18} />
-                          <span>Pay ₹{finalPayable.toLocaleString('en-IN')} via Cards / NetBanking</span>
+                          <span>Pay ₹{finalPayable.toLocaleString('en-IN')} with card or netbanking</span>
                         </>
                       )}
                     </button>
@@ -1135,7 +1135,7 @@ function CourseCheckoutContent() {
                 {/* Supported Methods Badges */}
                 <div className={styles.methodsGrid}>
                   <span className={styles.methodBadge}>
-                    <Smartphone size={13} color="#d97706" /> UPI Apps
+                    <Smartphone size={13} color="#d97706" /> UPI apps
                   </span>
                   <span className={styles.methodBadge}>
                     <QrCode size={13} color="#059669" /> UPI QR
@@ -1144,7 +1144,7 @@ function CourseCheckoutContent() {
                     <CreditCard size={13} color="#ea580c" /> Cards
                   </span>
                   <span className={styles.methodBadge}>
-                    <Building2 size={13} color="#7c3aed" /> NetBanking
+                    <Building2 size={13} color="#7c3aed" /> Netbanking
                   </span>
                 </div>
 
@@ -1157,7 +1157,7 @@ function CourseCheckoutContent() {
                     lineHeight: 1.5,
                   }}
                 >
-                  🔒 Officially powered by Razorpay. 100% authentic gateway.
+                  🔒 Payments securely processed by Razorpay.
                 </div>
               </div>
             )}
@@ -1170,8 +1170,8 @@ function CourseCheckoutContent() {
         isOpen={showAuthModal}
         onClose={() => setShowAuthModal(false)}
         onSuccess={handleAuthSuccess}
-        title="Sign In to Complete Enrollment"
-        subtitle={`Please sign in or create an account to proceed with your enrollment for "${course?.title || 'Course'}".`}
+        title="Sign in to enroll"
+        subtitle={`Sign in or create an account to enroll in ${course?.title || 'this course'}.`}
       />
     </div>
   );
@@ -1182,7 +1182,7 @@ export default function CourseCheckoutPage() {
     <React.Suspense
       fallback={
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a8a29e' }}>
-          Loading checkout...
+          Loading checkout…
         </div>
       }
     >
