@@ -1,63 +1,31 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '../../context/AuthContext';
 import styles from '../../app/home.module.css';
-import Navbar from '../Navbar';
+import Footer from '../Footer';
 import {
-  Sparkles,
   ArrowRight,
-  ShieldCheck,
-  BookOpen,
-  Code2,
-  Users,
   Award,
-  Star,
-  CheckCircle2,
-  LogOut,
-  Cloud,
-  Check,
-  Film,
-  Clock,
-  Layers,
-  X,
-  Zap,
+  BookOpen,
   Briefcase,
-  Search,
-  FileCheck2,
-  Menu,
-  ChevronDown,
   Building2,
-  Lock,
-  ArrowUp,
-  CreditCard,
-  Mail,
-  Phone,
-  MapPin,
-  GraduationCap,
   Calendar,
-  Home,
-  PlayCircle,
-  User,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  FileCheck2,
+  GraduationCap,
+  Layers,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Zap,
 } from 'lucide-react';
-
-interface VideoLesson {
-  id?: string;
-  title: string;
-  videoUrl: string;
-  duration: string;
-  thumbnail?: string;
-  description?: string;
-}
-
-interface Chapter {
-  id?: string;
-  title: string;
-  description?: string;
-  lessons: VideoLesson[];
-}
 
 interface CourseItem {
   id: string;
@@ -71,14 +39,13 @@ interface CourseItem {
   instructor: string;
   thumbnail?: string;
   tags?: string[];
-  chapters?: Chapter[];
   chaptersCount?: number;
   totalLessons?: number;
   rating?: number;
   enrolledCount?: number;
 }
 
-const COMPANY_LOGOS_ROW1 = [
+const COMPANY_LOGOS = [
   { name: 'Google', logo: '/companies/google.webp' },
   { name: 'Amazon', logo: '/companies/amzon.webp' },
   { name: 'NVIDIA', logo: '/companies/nvidia.webp' },
@@ -91,9 +58,6 @@ const COMPANY_LOGOS_ROW1 = [
   { name: 'PayPal', logo: '/companies/paypal.webp' },
   { name: 'Nutanix', logo: '/companies/nutanix.webp' },
   { name: 'Intuit', logo: '/companies/intuit.webp' },
-];
-
-const COMPANY_LOGOS_ROW2 = [
   { name: 'Flipkart', logo: '/companies/flipkart.webp' },
   { name: 'Paytm', logo: '/companies/paytm.webp' },
   { name: 'Myntra', logo: '/companies/myntra.webp' },
@@ -108,39 +72,85 @@ const COMPANY_LOGOS_ROW2 = [
   { name: 'Pazcare', logo: '/companies/64895ffa7442a2bef79ee408_pazcare-logo-text.svg' },
 ];
 
-const SAMPLE_CERT_IDS = [
-  'BV-CERT-FRONTEND-2026',
-  'BV-CERT-FULLSTACK-9842',
-  'BV-CERT-DEVOPS-5120',
-  'BV-CERT-AI-3301',
+const SAMPLE_CERT_IDS = ['BV-CERT-FRONTEND-2026', 'BV-CERT-FULLSTACK-9842', 'BV-CERT-DEVOPS-5120', 'BV-CERT-AI-3301'];
+
+const CURRICULUM = [
+  {
+    step: '01',
+    tag: 'Intensive Live Training',
+    title: 'Frontend Engineering Mastery',
+    desc: 'Weekend live cohorts covering semantic HTML5, CSS Grid/Flexbox, the ES6+ event loop, TypeScript and Next.js 14 App Router architecture.',
+    points: ['Responsive layouts & CSS variables', 'Async/await & REST API integration', 'Server Components & SSR optimisation'],
+  },
+  {
+    step: '02',
+    tag: 'Minor Project',
+    title: 'Dynamic SaaS Dashboard',
+    desc: 'Build an end-to-end analytics dashboard with role-based auth, client-side caching, theming and real-time state management.',
+    points: ['Modular React components in TypeScript', 'Real-time filtering, pagination & search', 'Git branching & pull-request reviews'],
+  },
+  {
+    step: '03',
+    tag: 'Major Capstone',
+    title: 'Cloud LMS & AI Platform',
+    desc: 'Ship a production-ready learning platform with Razorpay payments, video pipelines and cloud database indexing.',
+    points: ['Production payment gateway', 'Streaming player with progress tracking', 'Cloud production deployment'],
+  },
+];
+
+const CREDENTIALS = [
+  { icon: Award, title: 'Training Completion Certificate', desc: 'Validates mastery of the full curriculum, lab assignments and weekend workshops.' },
+  { icon: Briefcase, title: '2-Month Internship Experience Letter', desc: 'Proof of industrial internship, agile workflow contributions and team code reviews.' },
+  { icon: FileCheck2, title: 'Letter of Recommendation', desc: 'Signed by lead mentors, highlighting code quality and problem-solving ability.' },
+  { icon: ShieldCheck, title: 'Course & Project Transcript', desc: 'Minor and major capstone projects, Git metrics and module evaluations.' },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: 'The weekend classes fit perfectly into my final-year schedule. The internship gave me real production Git workflow experience that impressed my interviewers at Flipkart.',
+    name: 'Ananya Sharma',
+    role: 'Frontend Engineer · Flipkart',
+  },
+  {
+    quote: 'The four credentials with instant QR verification made my resume stand out. The mentor-led capstone helped me land a 12 LPA SDE offer before graduation.',
+    name: 'Rohan Verma',
+    role: 'Software Engineer · Razorpay',
+  },
+  {
+    quote: 'Getting the 2-month internship free with the ₹2,400 training fee was unbeatable. You build actual production code, not basic todo apps.',
+    name: 'Priya Nair',
+    role: 'Full-Stack Developer · Swiggy',
+  },
 ];
 
 const FAQS = [
   {
     q: 'When are the live classes conducted for the Training & Internship program?',
-    a: 'Classes are strictly held on Weekends (Every Saturday and Sunday) to ensure zero conflict with college exams, university schedules, or working hours. In addition, all live sessions are recorded in HD and available 24/7 in your dashboard.',
+    a: 'Classes are held on weekends (every Saturday and Sunday) so they never clash with college exams or working hours. Every live session is also recorded in HD and available 24/7 in your dashboard.',
   },
   {
-    q: 'Is the 2-Month Industrial Internship really 100% Free of Cost?',
-    a: 'Yes! The 2-Month Industrial Internship is bundled completely free of charge (₹0 fee) along with the training tuition (₹2,400). You receive full industrial mentorship, code reviews, and live production experience at no additional charge.',
+    q: 'Is the 2-Month Industrial Internship really free of cost?',
+    a: 'Yes. The 2-month industrial internship is bundled free (₹0) with the training tuition (₹2,400). You get full industrial mentorship, code reviews and live production experience at no extra charge.',
   },
   {
-    q: 'What official credentials do I receive upon program completion?',
-    a: 'Upon successful completion of the training and 2-month internship projects, you receive 4 verifiable credentials: (1) Training Completion Certificate, (2) 2-Month Industrial Internship Experience Letter, (3) Official Letter of Recommendation (LOR), and (4) Comprehensive Project & Course Transcript.',
+    q: 'What official credentials do I receive on completion?',
+    a: 'Four verifiable credentials: a Training Completion Certificate, a 2-Month Internship Experience Letter, a Letter of Recommendation (LOR), and a Course & Project Transcript.',
   },
   {
-    q: 'How does the Certificate Verification system work?',
-    a: 'Every certificate and experience letter issued by Binary Vidya contains a unique tamper-proof ID (e.g., BV-CERT-FRONTEND-2026) and a dynamic QR code. Recruiters and employers can instantly verify credential authenticity by entering the ID into our central verification portal.',
+    q: 'How does certificate verification work?',
+    a: 'Every certificate and experience letter carries a unique tamper-proof ID (for example BV-CERT-FRONTEND-2026) and a QR code. Recruiters can verify authenticity instantly by entering the ID on our verification portal.',
   },
   {
-    q: 'What payment modes are supported for course and training enrollments?',
-    a: 'We use authentic Razorpay Checkout integration supporting all Indian payment methods including UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards (Visa, Mastercard, RuPay), NetBanking from 50+ banks, and Wallets.',
+    q: 'Which payment modes are supported?',
+    a: 'Payments run on Razorpay and support UPI (Google Pay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, RuPay), net banking from 50+ banks, and wallets.',
   },
   {
-    q: 'Can I apply for career opportunities and instructor roles at Binary Vidya?',
-    a: 'Absolutely! We are actively expanding our mentor network and engineering team. You can check our open roles on the Careers page and submit your profile directly.',
+    q: 'Can I apply for careers and mentor roles at Binary Vidya?',
+    a: 'Absolutely. We are growing our mentor network and engineering team. See the open roles on the Careers page and apply directly.',
   },
 ];
+
+const formatINR = (n: number) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
 
 export default function HomePageClient({
   initialPrograms = [],
@@ -150,43 +160,27 @@ export default function HomePageClient({
   initialCourses?: CourseItem[];
 }) {
   const router = useRouter();
-  const { user, logout, isLoading, isAdmin } = useAuth();
 
-  // Training & Internship programs initialized from Server Data (eliminates flash of old data)
+  // Programs and courses arrive pre-rendered from the server (refreshed every 60s).
   const [trainingPrograms, setTrainingPrograms] = useState<any[]>(initialPrograms);
-
-  // Courses state initialized from Server Data
   const [courses, setCourses] = useState<CourseItem[]>(initialCourses);
   const [loadingCourses, setLoadingCourses] = useState<boolean>(initialCourses.length === 0);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [categories, setCategories] = useState<string[]>(() =>
     Array.from(new Set(initialCourses.map((c) => c.category).filter(Boolean)))
   );
-  const [previewCourse, setPreviewCourse] = useState<CourseItem | null>(null);
 
-  // Verification Search State
   const [verifyInput, setVerifyInput] = useState<string>('');
   const [verifyError, setVerifyError] = useState<string>('');
-
-  // Mobile Drawer State
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
-  // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Hero Video State (Zero-flash ambient fallback + smooth video reveal)
-  const [isVideoReady, setIsVideoReady] = useState<boolean>(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  // The server already renders fresh programs and courses (the page is force-dynamic),
-  // so the client only fetches what the server didn't provide or a category filter needs.
+  // The client only fetches what the server didn't provide or a category filter needs.
   const isFirstLoad = useRef(true);
   useEffect(() => {
     const firstLoad = isFirstLoad.current;
     isFirstLoad.current = false;
 
     async function loadClientData() {
-      // 1. Training programs: only when the server returned none
       if (firstLoad && initialPrograms.length === 0) {
         try {
           const res = await fetch('/api/training-internship', { cache: 'no-store' });
@@ -199,12 +193,9 @@ export default function HomePageClient({
         }
       }
 
-      // 2. Courses: skip the initial "all" fetch when the server already sent them
       if (firstLoad && selectedCategory === 'all' && initialCourses.length > 0) return;
       try {
-        if (selectedCategory !== 'all' || courses.length === 0) {
-          setLoadingCourses(true);
-        }
+        setLoadingCourses(true);
         const url =
           selectedCategory === 'all'
             ? '/api/courses'
@@ -213,9 +204,7 @@ export default function HomePageClient({
         const data = await res.json();
         if (data.success && Array.isArray(data.courses)) {
           setCourses(data.courses);
-          if (data.categories && data.categories.length > 0) {
-            setCategories(data.categories);
-          }
+          if (data.categories && data.categories.length > 0) setCategories(data.categories);
         }
       } catch (err) {
         console.error('Failed to load courses from backend:', err);
@@ -225,11 +214,11 @@ export default function HomePageClient({
     }
 
     loadClientData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial props are only read on first load
   }, [selectedCategory]);
 
-  const handleInstantVerify = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const cleanId = verifyInput.trim();
+  const goToCertificate = (id: string) => {
+    const cleanId = id.trim();
     if (!cleanId) {
       setVerifyError('Please enter a valid Certificate ID');
       return;
@@ -238,971 +227,480 @@ export default function HomePageClient({
     router.push(`/certificates/${encodeURIComponent(cleanId)}`);
   };
 
-  const handleSampleVerify = (id: string) => {
-    setVerifyInput(id);
-    setVerifyError('');
-    router.push(`/certificates/${encodeURIComponent(id)}`);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-
   return (
-    <div className={styles.container}>
-
-      {/* =====================================================================
-          HERO SECTION (Live DB Data Pre-rendered: Zero Flash)
-          ===================================================================== */}
-      {/* =====================================================================
-          HERO SECTION (Fullscreen Laptop Video + Texts Over Video + Gradient Transparent Blur)
-          ===================================================================== */}
+    <div className={styles.page}>
+      {/* ============================== HERO ============================== */}
       <section className={styles.hero}>
-        {/* Ambient Tech Fallback Backdrop (Zero loading spinner/flash: instant high-tech ambient glow) */}
-        <div className={styles.heroFallbackBackdrop}>
-          <div className={styles.heroGlowOrb1} />
-          <div className={styles.heroGlowOrb2} />
-          <div className={styles.heroGridMesh} />
-        </div>
-
-        {/* Fullscreen Background Video (Smooth fade-in on load, no loading flicker) */}
-        <video
-          ref={videoRef}
-          src="/homepage-hero.mp4"
-          className={`${styles.heroVideoBg} ${isVideoReady ? styles.heroVideoReady : ''}`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          onLoadedData={() => setIsVideoReady(true)}
-          onCanPlay={() => setIsVideoReady(true)}
-          onPlaying={() => setIsVideoReady(true)}
-        />
-
-        {/* Gradient Transparent Blur Overlay */}
-        <div className={styles.heroGlassBlurOverlay} />
-
-        {/* Curved Gradient Transition in Bottom 20% Area */}
-        <div className={styles.heroCurvedBottom} />
-        <div className={styles.heroCurvedDivider}>
-          <svg viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" className={styles.heroCurveSvg}>
-            <path d="M0,0 C360,90 1080,90 1440,0 L1440,90 L0,90 Z" fill="#fafaf9" />
-          </svg>
-        </div>
-
-        {/* Open Light Mode Hero Layout with 20% Bottom Curved Gradient */}
-        <div className={styles.heroContainer}>
-          {/* Brand Name Typography */}
-          <h1 className={styles.heroTitle}>
-            <span className={styles.heroBrandText}>
-              Binary <span className={styles.heroBrandTextGrad}>Vidya</span>
+        <div className={styles.heroBackdrop} aria-hidden="true" />
+        <div className={`${styles.wrap} ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <span className={styles.eyebrow}>
+              <span className={styles.liveDot} /> New weekend cohorts are enrolling
             </span>
-          </h1>
-
-          {/* One-Liner Value Proposition */}
-          <p className={styles.heroSubtitle}>
-            Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
-          </p>
-
-          {/* Action Buttons */}
-          <div className={styles.heroCtaGroup}>
-            <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
-              <Sparkles size={16} /> Internships
-            </Link>
-            <a href="#courses" className={styles.heroSecondaryBtn}>
-              <BookOpen size={16} /> Browse All Courses
-            </a>
-          </div>
-
-          {/* Bottom Status Highlights Chips */}
-          <div className={styles.heroHighlightsChips}>
-            <div className={styles.heroChipItem}>
-              <span className={styles.heroChipIcon}>⚡</span>
-              <span>100% Practical Cohorts</span>
-            </div>
-            <div className={styles.heroChipItem}>
-              <span className={styles.heroChipIcon}>🎓</span>
-              <span>ISO 9001:2015 Certified</span>
-            </div>
-            <div className={styles.heroChipItem}>
-              <span className={styles.heroChipIcon}>💼</span>
-              <span>Experience Letter</span>
-            </div>
-            <div className={styles.heroChipItem}>
-              <span className={styles.heroChipIcon}>⭐</span>
-              <span>4.9/5 Rating</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          OUR INTERNS HIRED BY TOP COMPANIES - GLASS UI ANIMATED MARQUEE
-          ===================================================================== */}
-      <section className={styles.hiredSection}>
-        <div className={styles.hiredGlowOrb} />
-
-        <div className={styles.hiredContainer}>
-          <div className={styles.hiredHeader}>
-            <div className={styles.hiredBadge}>
-              <Building2 size={14} /> Proven Hiring &amp; Internship Network
-            </div>
-            <h2 className={styles.hiredTitle}>
-              Our Interns Are Hired by <span className={styles.hiredTitleGradient}>Top Global Tech Leaders</span>
-            </h2>
-            <p className={styles.hiredSubtitle}>
-              From Fortune 500 engineering enterprises to high-growth unicorns, our graduates prove their production capabilities in high-impact technical roles.
+            <h1 className={styles.heroTitle}>
+              Learn to build.
+              <br />
+              <span className={styles.gradientText}>Get hired.</span>
+            </h1>
+            <p className={styles.heroLead}>
+              Industry-aligned engineering training, hands-on masterclasses and a verified 2-month industrial
+              internship, taught live on weekends by engineers from top product companies.
             </p>
+            <div className={styles.heroActions}>
+              <Link href="/training-and-internship" className={styles.btnPrimary}>
+                Explore internships <ArrowRight size={18} />
+              </Link>
+              <a href="#courses" className={styles.btnGhost}>
+                <BookOpen size={18} /> Browse courses
+              </a>
+            </div>
+            <ul className={styles.heroTrust}>
+              <li>
+                <Star size={16} fill="#f59e0b" color="#f59e0b" /> 4.9/5 student rating
+              </li>
+              <li>
+                <ShieldCheck size={16} /> ISO 9001:2015 certified
+              </li>
+              <li>
+                <Briefcase size={16} /> Experience letter included
+              </li>
+            </ul>
+          </div>
 
-            <div className={styles.hiredStatsRow}>
-              <div className={styles.hiredStatPill}>
-                <span className={styles.hiredStatDot} />
-                <span>24+ Global Tech Partners</span>
+          {/* Code-editor illustration drawn in CSS: no image or video to download */}
+          <div className={styles.heroVisual} aria-hidden="true">
+            <div className={styles.editor}>
+              <div className={styles.editorBar}>
+                <span />
+                <span />
+                <span />
+                <em>capstone-project — zsh</em>
               </div>
-              <div className={styles.hiredStatPill}>
-                <span className={styles.hiredStatDot} style={{ background: '#ea580c' }} />
-                <span>₹12.5 LPA Average Package</span>
+              <pre className={styles.editorBody}>
+                <code>
+                  <span className={styles.cMuted}>$</span> git push origin main{'\n'}
+                  <span className={styles.cMuted}>$</span> npm run build{'\n'}
+                  <span className={styles.cOk}>✓</span> Compiled successfully{'\n'}
+                  <span className={styles.cOk}>✓</span> 42 tests passed{'\n'}
+                  <span className={styles.cAccent}>→</span> Deploying to production…{'\n'}
+                  <span className={styles.cOk}>✓</span> Live at <span className={styles.cAccent}>your-portfolio.dev</span>
+                  <span className={styles.caret} />
+                </code>
+              </pre>
+            </div>
+            <div className={`${styles.floatCard} ${styles.floatTop}`}>
+              <span className={styles.floatIcon}>
+                <Rocket size={18} />
+              </span>
+              <div>
+                <strong>₹12.5 LPA</strong>
+                <span>average package</span>
               </div>
-              <div className={styles.hiredStatPill}>
-                <span className={styles.hiredStatDot} style={{ background: '#f59e0b' }} />
-                <span>89% First-Round Offer Rate</span>
+            </div>
+            <div className={`${styles.floatCard} ${styles.floatBottom}`}>
+              <span className={`${styles.floatIcon} ${styles.floatIconGreen}`}>
+                <CheckCircle2 size={18} />
+              </span>
+              <div>
+                <strong>89%</strong>
+                <span>first-round offer rate</span>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Dual-Track Counter-Scrolling Glass Marquee */}
-        <div className={styles.marqueeWrapper}>
-          {/* Row 1: Scrolling Left */}
-          <div className={`${styles.marqueeRow} ${styles.marqueeRowLeft}`}>
-            {[...COMPANY_LOGOS_ROW1, ...COMPANY_LOGOS_ROW1].map((company, index) => (
-              <div
-                key={`r1-${company.name}-${index}`}
-                className={styles.glassLogoCard}
-                title={`Interns Hired at ${company.name}`}
-              >
-                <img
-                  src={company.logo}
-                  alt={company.name}
-                  className={styles.companyLogoImg}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2: Scrolling Right */}
-          <div className={`${styles.marqueeRow} ${styles.marqueeRowRight}`}>
-            {[...COMPANY_LOGOS_ROW2, ...COMPANY_LOGOS_ROW2].map((company, index) => (
-              <div
-                key={`r2-${company.name}-${index}`}
-                className={styles.glassLogoCard}
-                title={`Interns Hired at ${company.name}`}
-              >
-                <img
-                  src={company.logo}
-                  alt={company.name}
-                  className={styles.companyLogoImg}
-                  loading="lazy"
-                />
-              </div>
+      {/* ========================= HIRING PARTNERS ========================= */}
+      <section className={styles.partners} id="partners">
+        <p className={styles.partnersLabel}>
+          <Building2 size={15} /> Our interns work at 24+ global tech companies
+        </p>
+        <div className={styles.marquee}>
+          <div className={styles.marqueeTrack}>
+            {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((c, i) => (
+              <img
+                key={`${c.name}-${i}`}
+                src={c.logo}
+                alt={i < COMPANY_LOGOS.length ? c.name : ''}
+                className={styles.partnerLogo}
+                loading="lazy"
+                decoding="async"
+              />
             ))}
           </div>
         </div>
       </section>
 
-
-
-      {/* =====================================================================
-          PROGRAMS CATALOG SHOWCASE (ALL PROGRAMS UPDATED BY SUPER ADMIN)
-          ===================================================================== */}
+      {/* ============================ PROGRAMS ============================ */}
       {trainingPrograms.length > 0 && (
-        <section id="programs" className={styles.homeProgramsSection}>
-          <div className={styles.sectionHeaderCenter}>
-            <div className={styles.sectionBadge}>
-              <GraduationCap size={14} /> Live Cohorts ({trainingPrograms.length})
-            </div>
-            <h2 className={styles.sectionMainTitle}>Flagship Engineering Programs</h2>
-            <p className={styles.sectionDescription}>
-              Accelerate your engineering journey with live weekend sessions, industry projects, and verified internship credentials.
-            </p>
-          </div>
+        <section className={styles.section} id="programs">
+          <div className={styles.wrap}>
+            <header className={styles.sectionHead}>
+              <span className={styles.kicker}>
+                <GraduationCap size={15} /> Live cohorts
+              </span>
+              <h2 className={styles.sectionTitle}>Flagship engineering programs</h2>
+              <p className={styles.sectionLead}>
+                Live weekend sessions, real industry projects and verified internship credentials.
+              </p>
+            </header>
 
-          <div className={styles.homeProgramsGrid}>
-            {trainingPrograms.map((prog) => {
-              const trainingPrice =
-                prog.pricing?.trainingPrice !== undefined ? prog.pricing.trainingPrice : 2400;
-              const originalPrice =
-                prog.pricing?.originalPrice !== undefined ? prog.pricing.originalPrice : 7999;
-              const discountPct =
-                prog.pricing?.discountPercentage ||
-                Math.round((1 - trainingPrice / originalPrice) * 100) ||
-                70;
+            <div className={styles.programGrid}>
+              {trainingPrograms.slice(0, 6).map((prog) => {
+                const trainingPrice = prog.pricing?.trainingPrice ?? 2400;
+                const originalPrice = prog.pricing?.originalPrice ?? 7999;
+                const discountPct =
+                  prog.pricing?.discountPercentage || Math.round((1 - trainingPrice / originalPrice) * 100) || 70;
+                const programHref = `/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`;
 
-              return (
-                <div
-                  key={prog.id || prog.slug}
-                  className={styles.homeProgCard}
-                  onClick={() => {
-                    window.location.href = `/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`;
-                  }}
-                  style={{ cursor: 'pointer' }}
-                >
-                  {/* Thumbnail Image or Gradient Cover */}
-                  {prog.thumbnail && prog.thumbnail.trim() ? (
-                    <div className={styles.homeProgThumbBox}>
-                      <img
-                        src={prog.thumbnail}
-                        loading="lazy"
-                        decoding="async"
-                        alt={prog.title}
-                        className={styles.homeProgThumbImg}
-                        onError={(e) => {
-                          const parent = (e.currentTarget as HTMLElement).parentElement;
-                          if (parent) parent.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  ) : null}
-
-                  {/* Body */}
-                  <div className={styles.homeProgBody}>
-                    <h3 className={styles.homeProgTitle} title={prog.title}>
-                      {prog.title}
-                    </h3>
-                    <p className={styles.homeProgSubtitle}>
-                      {prog.subtitle ||
-                        'Comprehensive mentor-led weekend live sessions, capstone projects, and verified credentials.'}
-                    </p>
-
-                    <div className={styles.homeProgMetaRow}>
-                      <div className={styles.homeProgMetaItem}>
-                        <Calendar size={14} color="#059669" />
-                        <span>{prog.schedule?.badge || 'Weekend Live Classes'}</span>
-                      </div>
-                      <div className={styles.homeProgMetaItem}>
-                        <Clock size={14} color="#ea580c" />
-                        <span>{prog.rawDuration || prog.duration?.total || '2 Months Internship + Training'}</span>
-                      </div>
-                    </div>
-
-                    <div className={styles.homeProgPriceBlock}>
-                      <div>
-                        <div style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>
-                          Tuition Bundle
-                        </div>
-                        <span className={styles.homeProgPriceVal}>
-                          ₹{trainingPrice.toLocaleString('en-IN')}
+                return (
+                  <article key={prog.id || prog.slug} className={styles.programCard}>
+                    <Link href={programHref} prefetch={false} className={styles.programMedia}>
+                      {prog.thumbnail ? (
+                        <img src={prog.thumbnail} alt={prog.title} loading="lazy" decoding="async" />
+                      ) : (
+                        <span className={styles.mediaFallback}>
+                          <GraduationCap size={34} />
                         </span>
-                        {originalPrice > trainingPrice && (
-                          <span className={styles.homeProgOrigPrice}>
-                            ₹{originalPrice.toLocaleString('en-IN')}
-                          </span>
-                        )}
+                      )}
+                      {discountPct > 0 && <span className={styles.discountTag}>{discountPct}% off</span>}
+                    </Link>
+                    <div className={styles.programBody}>
+                      <h3 className={styles.cardTitle}>
+                        <Link href={programHref} prefetch={false}>{prog.title}</Link>
+                      </h3>
+                      <p className={`${styles.cardText} ${styles.clamp3}`}>
+                        {prog.subtitle ||
+                          'Mentor-led weekend live sessions, capstone projects and verified credentials.'}
+                      </p>
+                      <div className={styles.chips}>
+                        <span className={styles.chip}>
+                          <Calendar size={13} /> {prog.schedule?.badge || 'Weekend live classes'}
+                        </span>
+                        <span className={styles.chip}>
+                          <Clock size={13} /> {prog.rawDuration || prog.duration?.total || '2 months + training'}
+                        </span>
                       </div>
-                      <span className={styles.homeProgDiscountPill}>{discountPct}% Off</span>
+                      <div className={styles.programFoot}>
+                        <div className={styles.price}>
+                          <strong>{formatINR(trainingPrice)}</strong>
+                          {originalPrice > trainingPrice && <s>{formatINR(originalPrice)}</s>}
+                        </div>
+                        <div className={styles.cardActions}>
+                          {prog.brochureUrl ? (
+                            <a
+                              href={prog.brochureUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.btnSmallGhost}
+                            >
+                              Brochure
+                            </a>
+                          ) : (
+                            <Link href={programHref} prefetch={false} className={styles.btnSmallGhost}>
+                              Syllabus
+                            </Link>
+                          )}
+                          <Link
+                            href={`/training-and-internship/checkout?slug=${prog.slug || prog.id}`}
+                            prefetch={false}
+                            className={styles.btnSmall}
+                          >
+                            <Zap size={14} /> Enroll
+                          </Link>
+                        </div>
+                      </div>
                     </div>
+                  </article>
+                );
+              })}
+            </div>
 
-                    <div className={styles.homeProgBtnGroup} onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (prog.brochureUrl) {
-                            window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
-                          } else {
-                            window.location.href = `/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`;
-                          }
-                        }}
-                        className={styles.homeProgViewBtn}
-                        title={prog.brochureUrl ? 'View Official Program Brochure' : 'View Curriculum'}
-                      >
-                        <BookOpen size={13} /> Brochure
-                      </button>
-                      <Link
-                        href={`/training-and-internship/checkout?slug=${prog.slug || prog.id}`}
-                        className={styles.homeProgEnrollBtn}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <Zap size={13} /> Enroll Now
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '36px' }}>
-            <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
-              <span>View All Training &amp; Internship Programs</span>
-              <ArrowRight size={16} />
-            </Link>
+            <div className={styles.centerAction}>
+              <Link href="/training-and-internship" className={styles.btnGhost}>
+                View all programs <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </section>
       )}
 
-      {/* =====================================================================
-          FLAGSHIP SPOTLIGHT: 3 DEDICATED CURRICULUM SECTIONS
-          ===================================================================== */}
-      <section className={styles.curriculumSpotlightSection}>
-        <div className={styles.sectionHeaderCenter}>
-          <div className={styles.sectionBadge}>
-            <Layers size={14} /> Comprehensive 3-Tier Architecture
-          </div>
-          <h2 className={styles.sectionMainTitle}>
-            Industrial Engineering Curriculum &amp; Projects
-          </h2>
-          <p className={styles.sectionDescription}>
-            Designed by senior tech architects from top product firms. From foundational HTML5/CSS3 to enterprise React 18, Next.js 14, and real-world microservices.
-          </p>
-        </div>
-
-        <div className={styles.curriculum3Cards}>
-          {/* Section 1 */}
-          <div className={styles.currSectionCard}>
-            <div className={styles.currCardHeader}>
-              <div className={styles.currNumberBox}>1</div>
-              <div>
-                <span className={styles.currSectionTag}>Intensive Live Training</span>
-                <h3 className={styles.currCardTitle}>Frontend Engineering Mastery</h3>
-              </div>
-            </div>
-            <p className={styles.currCardDesc}>
-              Weekend live cohorts covering Semantic HTML5, CSS Grid/Flexbox, ES6+ Javascript event loop, TypeScript scalability, and Next.js 14 App Router architectures.
+      {/* =========================== CURRICULUM =========================== */}
+      <section className={`${styles.section} ${styles.sectionTinted}`} id="curriculum">
+        <div className={styles.wrap}>
+          <header className={styles.sectionHead}>
+            <span className={styles.kicker}>
+              <Layers size={15} /> Train → Build → Ship
+            </span>
+            <h2 className={styles.sectionTitle}>A curriculum built like a real job</h2>
+            <p className={styles.sectionLead}>
+              Designed by senior engineers from top product firms, from foundations to production deployments.
             </p>
-            <ul className={styles.currModulesList}>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Responsive Glassmorphism &amp; CSS Variables</span>
-              </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Promises, Async/Await &amp; REST API Integration</span>
-              </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Next.js 14 Server Components &amp; SSR Optimizations</span>
-              </li>
-            </ul>
-          </div>
+          </header>
 
-          {/* Section 2 */}
-          <div className={styles.currSectionCard}>
-            <div className={styles.currCardHeader}>
-              <div className={styles.currNumberBox}>2</div>
-              <div>
-                <span className={styles.currSectionTag}>Minor Project Architecture</span>
-                <h3 className={styles.currCardTitle}>Dynamic SaaS Dashboard</h3>
-              </div>
-            </div>
-            <p className={styles.currCardDesc}>
-              Construct an end-to-end analytics and management dashboard with role-based auth, client-side caching, dark/light modes, and real-time state management.
-            </p>
-            <ul className={styles.currModulesList}>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Modular React Components with TypeScript</span>
+          <ol className={styles.steps}>
+            {CURRICULUM.map((item) => (
+              <li key={item.step} className={styles.stepCard}>
+                <span className={styles.stepNum}>{item.step}</span>
+                <span className={styles.stepTag}>{item.tag}</span>
+                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.cardText}>{item.desc}</p>
+                <ul className={styles.checkList}>
+                  {item.points.map((p) => (
+                    <li key={p}>
+                      <Check size={16} /> {p}
+                    </li>
+                  ))}
+                </ul>
               </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Real-time Filtering, Pagination &amp; Search</span>
-              </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Clean Git branching &amp; pull request reviews</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Section 3 */}
-          <div className={styles.currSectionCard}>
-            <div className={styles.currCardHeader}>
-              <div className={styles.currNumberBox}>3</div>
-              <div>
-                <span className={styles.currSectionTag}>Major Capstone Project</span>
-                <h3 className={styles.currCardTitle}>Cloud LMS &amp; AI Platform</h3>
-              </div>
-            </div>
-            <p className={styles.currCardDesc}>
-              A production-ready, full-scale learning management and streaming platform featuring Razorpay payments, video pipelines, and cloud database indexing.
-            </p>
-            <ul className={styles.currModulesList}>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Production Payment Gateway Integration</span>
-              </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Streaming Video Player with progress tracking</span>
-              </li>
-              <li className={styles.currModuleItem}>
-                <Check size={16} color="#ea580c" />
-                <span>Vercel / AWS Cloud Production Deployment</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div style={{ textAlign: 'center' }}>
-          <Link href="/training-and-internship" className={styles.heroPrimaryBtn}>
-            <span>View Complete Training &amp; Internship Syllabus</span>
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          COURSES SECTION (#courses)
-          ===================================================================== */}
-      <section id="courses" className={styles.coursesSection}>
-        <div className={styles.sectionHeaderCenter}>
-          <div className={styles.sectionBadge}>
-            <BookOpen size={14} /> Comprehensive Catalog
-          </div>
-          <h2 className={styles.sectionMainTitle}>Explore Masterclasses &amp; Video Courses</h2>
-          <p className={styles.sectionDescription}>
-            Self-paced, high-definition courses with interactive chapters, downloadable code repositories, and verifiable certificates.
-          </p>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className={styles.categoryFilterBar}>
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`${styles.catBtn} ${selectedCategory === 'all' ? styles.catBtnActive : ''}`}
-          >
-            All Courses
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`${styles.catBtn} ${selectedCategory === cat ? styles.catBtnActive : ''}`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Courses Cards Grid */}
-        {loadingCourses ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
-            Loading courses catalog...
-          </div>
-        ) : courses.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
-            No courses found in this category.
-          </div>
-        ) : (
-          <div className={styles.coursesGrid}>
-            {courses.map((course) => (
-              <div
-                key={course.id}
-                className={styles.courseCard}
-                onClick={() => {
-                  window.location.href = `/courses/${course.slug || course.id}`;
-                }}
-                style={{ cursor: 'pointer' }}
-              >
-                <div className={styles.courseThumbWrap}>
-                  {course.thumbnail ? (
-                    <img
-                      src={course.thumbnail}
-                      loading="lazy"
-                      decoding="async"
-                      alt={course.title}
-                      className={styles.courseThumbImg}
-                    />
-                  ) : (
-                    <div className={styles.courseThumbPlaceholder}>
-                      <img
-                        src="/images/binary-vidya-icon-192.png?v=4"
-                        alt="Binary Vidya"
-                        style={{ height: '44px', width: 'auto', objectFit: 'contain', marginBottom: '4px' }}
-                      />
-                      <span style={{ fontSize: '12px', fontWeight: 700 }}>Binary Vidya Academy</span>
-                      <span className={styles.courseCategoryPill}>{course.category}</span>
-                      <span className={styles.courseLevelPill}>{course.level}</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className={styles.courseBody}>
-                  <h3 className={styles.courseTitle}>{course.title}</h3>
-                  <p className={styles.courseDesc}>{course.description}</p>
-
-                  <div className={styles.courseMetaRow}>
-                    <div className={styles.courseMetaItem}>
-                      <Clock size={13} color="#ea580c" />
-                      <span>{course.duration || 'Flexible Track'}</span>
-                    </div>
-                    <div className={styles.courseMetaItem}>
-                      <Star size={13} color="#f59e0b" fill="#f59e0b" />
-                      <span>{course.rating || 4.9}</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.courseFooter}>
-                    <div className={styles.coursePrice}>₹{course.price}</div>
-                    <div className={styles.courseActions} onClick={(e) => e.stopPropagation()}>
-                      <Link
-                        href={`/courses/${course.slug || course.id}`}
-                        className={styles.syllabusBtn}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Details
-                      </Link>
-                      <Link
-                        href={`/courses/${course.slug || course.id}`}
-                        className={styles.enrollBtn}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Enroll <ArrowRight size={13} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
             ))}
+          </ol>
+
+          <div className={styles.centerAction}>
+            <Link href="/training-and-internship" className={styles.btnPrimary}>
+              See the full syllabus <ArrowRight size={18} />
+            </Link>
           </div>
-        )}
+        </div>
       </section>
 
-      {/* =====================================================================
-          4 VERIFIED CREDENTIALS WITH INTERACTIVE LIVE VERIFICATION
-          ===================================================================== */}
-      <section className={styles.credentialsSection}>
-        <div className={styles.credentialsContainer}>
-          <div className={styles.sectionHeaderCenter}>
-            <div className={styles.sectionBadge}>
-              <Award size={14} /> Career Security
-            </div>
-            <h2 className={styles.sectionMainTitle}>
-              4 Official Credentials with Instant Verification
-            </h2>
-            <p className={styles.sectionDescription}>
-              Stand out to recruiters with verifiable, tamper-proof credentials issued by Binary Vidya.
+      {/* ============================= COURSES ============================= */}
+      <section className={styles.section} id="courses">
+        <div className={styles.wrap}>
+          <header className={styles.sectionHead}>
+            <span className={styles.kicker}>
+              <BookOpen size={15} /> Self-paced
+            </span>
+            <h2 className={styles.sectionTitle}>Masterclasses &amp; video courses</h2>
+            <p className={styles.sectionLead}>
+              HD chapters, downloadable code and verifiable certificates, learn at your own pace.
             </p>
-          </div>
+          </header>
 
-          {/* Interactive Live Certificate Verification Box */}
-          <div className={styles.instantVerifyCard}>
-            <div className={styles.instantVerifyHeader}>
-              <div className={styles.instantVerifyTitleWrap}>
-                <div className={styles.instantVerifyIconWrap}>
-                  <ShieldCheck size={28} color="#ea580c" />
-                </div>
-                <div>
-                  <h3 className={styles.instantVerifyTitle}>Instant Credential Verification</h3>
-                  <p className={styles.instantVerifySubtitle}>
-                    Enter any Certificate or Internship ID to authenticate student credentials directly from our central registry.
-                  </p>
-                </div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#059669' }}>
-                <CheckCircle2 size={16} /> Live Verified Registry
-              </div>
-            </div>
-
-            <form onSubmit={handleInstantVerify} className={styles.instantVerifyForm}>
-              <input
-                type="text"
-                value={verifyInput}
-                onChange={(e) => {
-                  setVerifyInput(e.target.value);
-                  if (verifyError) setVerifyError('');
-                }}
-                placeholder="Enter Certificate ID (e.g. BV-CERT-FRONTEND-2026)"
-                className={styles.instantVerifyInput}
-              />
-              <button type="submit" className={styles.instantVerifySubmitBtn}>
-                <Search size={16} /> Verify Credential
-              </button>
-            </form>
-
-            {verifyError && (
-              <div style={{ color: '#dc2626', fontSize: '13px', fontWeight: 600, marginBottom: '12px' }}>
-                {verifyError}
-              </div>
-            )}
-
-            <div className={styles.sampleBadgesRow}>
-              <span className={styles.sampleBadgeLabel}>Try Sample Verifiable IDs:</span>
-              {SAMPLE_CERT_IDS.map((id) => (
+          {categories.length > 0 && (
+            <div className={styles.filters} role="tablist" aria-label="Course categories">
+              {['all', ...categories].map((cat) => (
                 <button
-                  key={id}
+                  key={cat}
                   type="button"
-                  onClick={() => handleSampleVerify(id)}
-                  className={styles.sampleBtn}
+                  role="tab"
+                  aria-selected={selectedCategory === cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`${styles.filter} ${selectedCategory === cat ? styles.filterActive : ''}`}
                 >
-                  {id}
+                  {cat === 'all' ? 'All courses' : cat}
                 </button>
               ))}
             </div>
-          </div>
+          )}
 
-          {/* 4 Credentials Grid */}
-          <div className={styles.credentials4Grid}>
-            <div className={styles.credCardItem}>
-              <div className={styles.credCardIcon}>
-                <Award size={24} color="#ea580c" />
-              </div>
-              <div className={styles.credCardNumber}>Credential 1</div>
-              <h3>Training Completion Certificate</h3>
-              <p>
-                Validates in-depth mastery of the full curriculum, hands-on lab assignments, and weekend workshop participation.
-              </p>
+          {loadingCourses ? (
+            <div className={styles.courseGrid}>
+              {[0, 1, 2].map((i) => (
+                <div key={i} className={`${styles.courseCard} ${styles.skeleton}`} />
+              ))}
             </div>
-
-            <div className={styles.credCardItem}>
-              <div className={styles.credCardIcon}>
-                <Briefcase size={24} color="#d97706" />
-              </div>
-              <div className={styles.credCardNumber}>Credential 2</div>
-              <h3>2-Month Internship Experience Letter</h3>
-              <p>
-                Official proof of 2-month industrial internship completion, real-world agile workflow contributions, and team code reviews.
-              </p>
+          ) : courses.length === 0 ? (
+            <p className={styles.empty}>No courses found in this category yet.</p>
+          ) : (
+            <div className={styles.courseGrid}>
+              {courses.map((course) => {
+                const href = `/courses/${course.slug || course.id}`;
+                return (
+                  <Link key={course.id} href={href} prefetch={false} className={styles.courseCard}>
+                    <span className={styles.courseMedia}>
+                      {course.thumbnail ? (
+                        <img src={course.thumbnail} alt={course.title} loading="lazy" decoding="async" />
+                      ) : (
+                        <span className={styles.mediaFallback}>
+                          <BookOpen size={30} />
+                        </span>
+                      )}
+                      <span className={styles.levelTag}>{course.level}</span>
+                    </span>
+                    <span className={styles.courseBody}>
+                      <span className={styles.courseCategory}>{course.category}</span>
+                      <span className={styles.cardTitle}>{course.title}</span>
+                      <span className={`${styles.cardText} ${styles.clamp2}`}>{course.description}</span>
+                      <span className={styles.courseFoot}>
+                        <span className={styles.courseMeta}>
+                          <Clock size={14} /> {course.duration || 'Flexible'}
+                          <Star size={14} fill="#f59e0b" color="#f59e0b" /> {course.rating || 4.9}
+                        </span>
+                        <strong className={styles.coursePrice}>{formatINR(course.price)}</strong>
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
-
-            <div className={styles.credCardItem}>
-              <div className={styles.credCardIcon}>
-                <FileCheck2 size={24} color="#059669" />
-              </div>
-              <div className={styles.credCardNumber}>Credential 3</div>
-              <h3>Letter of Recommendation (LOR)</h3>
-              <p>
-                Personalized letter signed by lead engineering mentors highlighting code architecture quality and algorithmic mastery.
-              </p>
-            </div>
-
-            <div className={styles.credCardItem}>
-              <div className={styles.credCardIcon}>
-                <ShieldCheck size={24} color="#7c3aed" />
-              </div>
-              <div className={styles.credCardNumber}>Credential 4</div>
-              <h3>Official Course &amp; Project Transcript</h3>
-              <p>
-                Detailed transcript outlining the minor and major production capstone projects, Git metrics, and module evaluations.
-              </p>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
-
-
-      {/* =====================================================================
-          STUDENT TESTIMONIALS
-          ===================================================================== */}
-      <section className={styles.testimonialsSection}>
-        <div className={styles.sectionHeaderCenter}>
-          <div className={styles.sectionBadge}>
-            <Star size={14} /> Student Reviews
-          </div>
-          <h2 className={styles.sectionMainTitle}>Loved by Ambitious Coders Across India</h2>
-          <p className={styles.sectionDescription}>
-            Hear how Binary Vidya&apos;s weekend cohorts and industrial internship launched high-growth careers.
-          </p>
-        </div>
-
-        <div className={styles.testimonialsGrid}>
-          <div className={styles.testimonialCard}>
-            <div className={styles.testimonialRating}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />
-              ))}
-            </div>
-            <p className={styles.testimonialText}>
-              &ldquo;The weekend classes fit perfectly into my final-year engineering schedule. The 2-month internship gave me real production Git workflow experience that impressed my interviewers at Flipkart!&rdquo;
+      {/* =========================== CREDENTIALS =========================== */}
+      <section className={`${styles.section} ${styles.sectionTinted}`} id="credentials">
+        <div className={`${styles.wrap} ${styles.credGrid}`}>
+          <div>
+            <span className={styles.kicker}>
+              <Award size={15} /> Career security
+            </span>
+            <h2 className={styles.sectionTitle}>4 official credentials, verifiable in seconds</h2>
+            <p className={styles.sectionLead}>
+              Every certificate carries a tamper-proof ID and QR code that recruiters can check instantly.
             </p>
-            <div className={styles.testimonialAuthor}>
-              <div className={styles.testimonialAvatar}>A</div>
-              <div>
-                <div className={styles.testimonialName}>Ananya Sharma</div>
-                <div className={styles.testimonialRole}>Frontend Engineer • Flipkart</div>
-              </div>
-            </div>
-          </div>
 
-          <div className={styles.testimonialCard}>
-            <div className={styles.testimonialRating}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />
-              ))}
-            </div>
-            <p className={styles.testimonialText}>
-              &ldquo;The 4 credentials with the instant QR code verification made my resume stand out. The mentor-led capstone project helped me land a 12 LPA SDE offer before graduation.&rdquo;
-            </p>
-            <div className={styles.testimonialAuthor}>
-              <div className={styles.testimonialAvatar}>R</div>
-              <div>
-                <div className={styles.testimonialName}>Rohan Verma</div>
-                <div className={styles.testimonialRole}>Software Engineer • Razorpay</div>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.testimonialCard}>
-            <div className={styles.testimonialRating}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />
-              ))}
-            </div>
-            <p className={styles.testimonialText}>
-              &ldquo;Getting the 2-month industrial internship completely free with the ₹2,400 training fee was unbeatable. You build actual production code, not just basic todo apps.&rdquo;
-            </p>
-            <div className={styles.testimonialAuthor}>
-              <div className={styles.testimonialAvatar}>P</div>
-              <div>
-                <div className={styles.testimonialName}>Priya Nair</div>
-                <div className={styles.testimonialRole}>Full-Stack Developer • Swiggy</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          FAQ SECTION
-          ===================================================================== */}
-      <section className={styles.faqSection}>
-        <div className={styles.sectionHeaderCenter}>
-          <div className={styles.sectionBadge}>
-            <CheckCircle2 size={14} /> Got Questions?
-          </div>
-          <h2 className={styles.sectionMainTitle}>Frequently Asked Questions</h2>
-          <p className={styles.sectionDescription}>
-            Everything you need to know about our training programs, internship, certificates, and payment process.
-          </p>
-        </div>
-
-        <div className={styles.faqContainer}>
-          {FAQS.map((faq, idx) => (
-            <div
-              key={idx}
-              className={`${styles.faqItem} ${openFaqIndex === idx ? styles.faqItemOpen : ''}`}
+            <form
+              className={styles.verifyCard}
+              onSubmit={(e) => {
+                e.preventDefault();
+                goToCertificate(verifyInput);
+              }}
             >
-              <button
-                className={styles.faqQuestion}
-                onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
-              >
-                <span>{faq.q}</span>
-                <ChevronDown
-                  size={18}
-                  style={{
-                    transform: openFaqIndex === idx ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.2s ease',
+              <label htmlFor="verify-id" className={styles.verifyLabel}>
+                <ShieldCheck size={18} /> Verify a credential
+              </label>
+              <div className={styles.verifyRow}>
+                <input
+                  id="verify-id"
+                  type="text"
+                  value={verifyInput}
+                  onChange={(e) => {
+                    setVerifyInput(e.target.value);
+                    if (verifyError) setVerifyError('');
                   }}
+                  placeholder="e.g. BV-CERT-FRONTEND-2026"
+                  className={styles.verifyInput}
                 />
-              </button>
-              {openFaqIndex === idx && <div className={styles.faqAnswer}>{faq.a}</div>}
-            </div>
-          ))}
+                <button type="submit" className={styles.btnPrimary}>
+                  <Search size={17} /> Verify
+                </button>
+              </div>
+              {verifyError && <p className={styles.verifyError}>{verifyError}</p>}
+              <div className={styles.sampleRow}>
+                <span>Try:</span>
+                {SAMPLE_CERT_IDS.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={styles.sampleBtn}
+                    onClick={() => {
+                      setVerifyInput(id);
+                      goToCertificate(id);
+                    }}
+                  >
+                    {id}
+                  </button>
+                ))}
+              </div>
+            </form>
+          </div>
+
+          <ul className={styles.credList}>
+            {CREDENTIALS.map(({ icon: Icon, title, desc }, i) => (
+              <li key={title} className={styles.credItem}>
+                <span className={styles.credIcon}>
+                  <Icon size={22} />
+                </span>
+                <div>
+                  <span className={styles.credIndex}>Credential {i + 1}</span>
+                  <h3 className={styles.credTitle}>{title}</h3>
+                  <p className={styles.cardText}>{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-
-
-      {/* =====================================================================
-          COMPREHENSIVE RICH FOOTER
-          ===================================================================== */}
-      <footer className={styles.footer}>
-        <div className={styles.footerWrapper}>
-          <div className={styles.footerTopGrid}>
-            {/* Brand Column */}
-            <div className={styles.footerBrandCol}>
-              <img
-                src="/images/binary-vidya-icon-192.png?v=4"
-                alt="Binary Vidya Academy"
-                className={styles.footerLogoImg}
-              />
-              <p className={styles.footerBrandDesc}>
-                Binary Vidya is India&apos;s leading modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.
-              </p>
-              <div className={styles.footerContactList}>
-                <div className={styles.footerContactItem}>
-                  <Mail size={14} color="#f97316" />
-                  <span>support@binaryvidya.com</span>
+      {/* =========================== TESTIMONIALS =========================== */}
+      <section className={styles.section} id="testimonials">
+        <div className={styles.wrap}>
+          <header className={styles.sectionHead}>
+            <span className={styles.kicker}>
+              <Star size={15} /> Student stories
+            </span>
+            <h2 className={styles.sectionTitle}>Loved by ambitious engineers across India</h2>
+          </header>
+          <div className={styles.quoteGrid}>
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className={styles.quoteCard}>
+                <div className={styles.stars} aria-label="5 out of 5 stars">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />
+                  ))}
                 </div>
-                <div className={styles.footerContactItem}>
-                  <Phone size={14} color="#f97316" />
-                  <span>+91 98765 43210 / +91 80 4567 8900</span>
-                </div>
-                <div className={styles.footerContactItem}>
-                  <MapPin size={14} color="#f97316" />
-                  <span>Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Column 1: Programs & Tracks */}
-            <div>
-              <div className={styles.footerColTitle}>Programs &amp; Tracks</div>
-              <ul className={styles.footerLinksList}>
-                <li>
-                  <Link href="/training-and-internship">
-                    <Sparkles size={12} color="#f97316" /> Frontend Dev (Weekend)
-                  </Link>
-                </li>
-                <li>
-                  <a href="#courses">Full Stack Web Engineering</a>
-                </li>
-                <li>
-                  <a href="#courses">Data Structures &amp; Algorithms</a>
-                </li>
-                <li>
-                  <a href="#courses">Cloud &amp; DevOps Engineering</a>
-                </li>
-                <li>
-                  <a href="#courses">Applied AI &amp; Deep Learning</a>
-                </li>
-                <li>
-                  <a href="#courses">System Design Masterclass</a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 2: Internships & Projects */}
-            <div>
-              <div className={styles.footerColTitle}>Internships &amp; Labs</div>
-              <ul className={styles.footerLinksList}>
-                <li>
-                  <Link href="/training-and-internship">2-Month Free Internship</Link>
-                </li>
-                <li>
-                  <a href="#curriculum">Minor Production SaaS Project</a>
-                </li>
-                <li>
-                  <a href="#curriculum">Major Enterprise Cloud LMS</a>
-                </li>
-                <li>
-                  <a href="#curriculum">Live Code Review Audits</a>
-                </li>
-                <li>
-                  <a href="#curriculum">GitHub Portfolio Building</a>
-                </li>
-                <li>
-                  <a href="#curriculum">Pre-Placement Offer (PPO) Prep</a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Credentials & Verification */}
-            <div>
-              <div className={styles.footerColTitle}>Credentials &amp; Trust</div>
-              <ul className={styles.footerLinksList}>
-                <li>
-                  <Link href="/verify-certificate">
-                    <ShieldCheck size={12} color="#f97316" /> Verify Certificate Portal
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">Training Completion Certificate</Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">2-Month Internship Letter</Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">Official Recommendation (LOR)</Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">Course &amp; Project Transcript</Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">LinkedIn 1-Click Integration</Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 4: Careers & Mentorship */}
-            <div>
-              <div className={styles.footerColTitle}>Careers &amp; Network</div>
-              <ul className={styles.footerLinksList}>
-                <li>
-                  <Link href="/careers">
-                    <Briefcase size={12} color="#059669" /> We&apos;re Hiring (All Roles)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/careers">Become a Technical Mentor</Link>
-                </li>
-                <li>
-                  <Link href="/careers">Campus Ambassador Program</Link>
-                </li>
-                <li>
-                  <a href="#partners">Hiring Partner Companies</a>
-                </li>
-                <li>
-                  <a href="#testimonials">Student Success Stories</a>
-                </li>
-                <li>
-                  <a href="mailto:careers@binaryvidya.com">Contact Recruitment</a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 5: Student Hub & Policies */}
-            <div>
-              <div className={styles.footerColTitle}>Student Hub &amp; Legal</div>
-              <ul className={styles.footerLinksList}>
-                <li>
-                  <Link href="/login">Student Sign In</Link>
-                </li>
-                <li>
-                  <Link href="/my-learning">My Learning Dashboard</Link>
-                </li>
-                <li>
-                  <Link href="/profile">Profile &amp; Account Settings</Link>
-                </li>
-                <li>
-                  <a href="#terms">Terms &amp; Conditions</a>
-                </li>
-                <li>
-                  <a href="#privacy">Privacy Policy</a>
-                </li>
-                <li>
-                  <a href="#refund">Refund &amp; Cancellation Policy</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Trust Badges Strip */}
-          <div className={styles.footerTrustStrip}>
-            <div className={styles.trustBadgeItem}>
-              <ShieldCheck size={18} color="#f97316" />
-              <span>ISO 9001:2015 Educational Standard Certified</span>
-            </div>
-            <div className={styles.trustBadgeItem}>
-              <CreditCard size={18} color="#059669" />
-              <span>Instant &amp; Verified Secure Payments</span>
-            </div>
-            <div className={styles.trustBadgeItem}>
-              <Lock size={18} color="#d97706" />
-              <span>Tamper-Proof QR Credential Registry</span>
-            </div>
-          </div>
-
-          {/* Bottom Bar */}
-          <div className={styles.footerBottomBar}>
-            <div>
-              &copy; {new Date().getFullYear()} Binary Vidya Technologies Pvt. Ltd. All rights reserved.
-            </div>
-            <div className={styles.footerBottomLinks}>
-              <span>Privacy Policy</span>
-              <span>Terms of Service</span>
-              <span>Security Compliance</span>
-              <button onClick={scrollToTop} className={styles.backToTopBtn}>
-                <ArrowUp size={14} /> Back to Top
-              </button>
-            </div>
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption>
+                  <span className={styles.avatar}>{t.name[0]}</span>
+                  <span>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* =============================== FAQ =============================== */}
+      <section className={`${styles.section} ${styles.sectionTinted}`} id="faq">
+        <div className={`${styles.wrap} ${styles.faqGrid}`}>
+          <header className={styles.faqHead}>
+            <span className={styles.kicker}>
+              <CheckCircle2 size={15} /> FAQ
+            </span>
+            <h2 className={styles.sectionTitle}>Questions, answered</h2>
+            <p className={styles.sectionLead}>
+              Everything about the programs, internship, certificates and payments. Still curious?{' '}
+              <Link href="/get-counselling" className={styles.inlineLink}>
+                Talk to a counsellor
+              </Link>
+              .
+            </p>
+          </header>
+          <div className={styles.faqList}>
+            {FAQS.map((faq, idx) => {
+              const open = openFaqIndex === idx;
+              return (
+                <div key={faq.q} className={`${styles.faqItem} ${open ? styles.faqOpen : ''}`}>
+                  <button
+                    type="button"
+                    className={styles.faqQ}
+                    aria-expanded={open}
+                    onClick={() => setOpenFaqIndex(open ? null : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown size={20} className={styles.faqChevron} />
+                  </button>
+                  {open && <p className={styles.faqA}>{faq.a}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ CTA BAND ============================ */}
+      <section className={styles.ctaSection}>
+        <div className={`${styles.wrap} ${styles.ctaBand}`}>
+          <div>
+            <h2 className={styles.ctaTitle}>Start your engineering career this weekend.</h2>
+            <p className={styles.ctaLead}>Live classes, a free 2-month internship and 4 verified credentials.</p>
+          </div>
+          <div className={styles.ctaActions}>
+            <Link href="/training-and-internship" className={styles.btnLight}>
+              <Sparkles size={18} /> Enroll now
+            </Link>
+            <Link href="/get-counselling" className={styles.btnOutlineLight}>
+              Free counselling
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

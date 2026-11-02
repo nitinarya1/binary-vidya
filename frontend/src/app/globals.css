@@ -104,7 +104,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Multi-layered ambient warm-orange mesh background for glass transparency depth (GPU-accelerated) */
+/* Ambient warm-orange glow behind every page. The gradients fade out on their own,
+   so no filter: blur() is needed; that blur forced a costly full-screen repaint on
+   every page change and scroll. */
 body::before {
   content: '';
   position: fixed;
@@ -112,14 +114,9 @@ body::before {
   left: 5%;
   width: 55vw;
   height: 55vw;
-  background: radial-gradient(circle, rgba(254, 215, 170, 0.55) 0%, rgba(254, 243, 199, 0.25) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(254, 215, 170, 0.5) 0%, rgba(254, 243, 199, 0.22) 50%, rgba(254, 243, 199, 0.08) 75%, transparent 100%);
   pointer-events: none;
   z-index: 0;
-  filter: blur(80px);
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
 body::after {
@@ -129,14 +126,9 @@ body::after {
   right: 5%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(253, 230, 138, 0.5) 0%, rgba(255, 247, 237, 0.35) 60%, transparent 80%);
+  background: radial-gradient(closest-side, rgba(253, 230, 138, 0.45) 0%, rgba(255, 247, 237, 0.3) 55%, rgba(255, 247, 237, 0.1) 78%, transparent 100%);
   pointer-events: none;
   z-index: 0;
-  filter: blur(80px);
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -260,3 +252,12 @@ input {
   }
 }
 
+
+/* Phones: glass backdrop blurs are expensive to repaint and caused flicker during page
+   changes. Panels keep their translucent backgrounds; only the blur is dropped. */
+@media (max-width: 768px) {
+  * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getHomepageData } from '../lib/getHomepageData';
 import HomePageClient from '../components/home/HomePageClient';
 
-export const dynamic = 'force-dynamic';
+// Static page, refreshed in the background at most once a minute, so navigating
+// to Home is instant and Next.js can prefetch it.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Binary Vidya | Premier Learning, Courses & Industrial Training Internship',

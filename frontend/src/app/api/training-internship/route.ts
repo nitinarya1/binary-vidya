@@ -1,67 +1,10 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../lib/db';
 import { TrainingInternship } from '../../../lib/models';
-import { programThumbnailUrl } from '../../../lib/thumbnails';
+import { formatSingleProgram } from '../../../lib/programs';
 import { FRONTEND_INTERNSHIP_PROGRAM } from '../../../lib/trainingProgramData';
 
 export const dynamic = 'force-dynamic';
-
-function formatSingleProgram(p: any, defaultSlug?: string) {
-  const slug = p.slug || defaultSlug || FRONTEND_INTERNSHIP_PROGRAM.slug;
-  const trainingPrice = p.trainingPrice !== undefined ? Number(p.trainingPrice) : 2400;
-  const originalPrice = p.originalPrice !== undefined ? Number(p.originalPrice) : 7999;
-  const internshipPrice = p.internshipPrice !== undefined ? Number(p.internshipPrice) : 0;
-
-  return {
-    id: p._id?.toString() || slug,
-    slug,
-    title: p.title || FRONTEND_INTERNSHIP_PROGRAM.title,
-    subtitle: p.subtitle || FRONTEND_INTERNSHIP_PROGRAM.subtitle,
-    thumbnail: programThumbnailUrl(p),
-    brochureUrl: p.brochureUrl || '',
-    brochureName: p.brochureName || '',
-    track: p.track || p.domain || 'Software Engineer',
-    domain: p.domain || p.track || 'Engineering',
-    type: p.type || 'internship',
-    mode: p.mode || 'Live Online • Weekend Classes',
-    schedule: p.schedule || {
-      badge: 'Weekend Live Batches',
-      days: 'Every Saturday & Sunday',
-      timings: 'Live Interactive Sessions + 24/7 Session Recordings',
-      flexibility: 'Specially crafted for College Students & Working Professionals',
-    },
-    duration: p.durations || {
-      total: p.duration || '2 Months Internship + Training',
-      trainingWeeks: '4 Weeks Intensive Live Training',
-      internshipWeeks: '2 Months Hands-on Industrial Internship',
-    },
-    rawDuration: p.duration || '2 Months Internship + Training',
-    pricing: {
-      trainingPrice,
-      originalPrice,
-      discountPercentage: Math.round((1 - (trainingPrice / (originalPrice || 7999))) * 100) || 70,
-      internshipPrice,
-      internshipStatusText:
-        internshipPrice === 0
-          ? '100% Free of Cost (Bundled with Training)'
-          : `₹${internshipPrice.toLocaleString('en-IN')}`,
-      currency: 'INR',
-      currencySymbol: '₹',
-    },
-    sections: p.sections && p.sections.length > 0 ? p.sections : FRONTEND_INTERNSHIP_PROGRAM.sections,
-    credentials:
-      p.credentials && p.credentials.length > 0 ? p.credentials : FRONTEND_INTERNSHIP_PROGRAM.credentials,
-    highlights:
-      p.perks && p.perks.length > 0
-        ? p.perks
-        : (FRONTEND_INTERNSHIP_PROGRAM as any).benefits || [],
-    eligibility: p.eligibility || 'College Students, Freshers & Working Professionals',
-    deadline: p.deadline || 'Enrollment Open',
-    status: p.status || 'open',
-    applicantsCount: p.applicantsCount || 0,
-    createdAt: p.createdAt,
-  };
-}
 
 export async function GET(req: Request) {
   try {

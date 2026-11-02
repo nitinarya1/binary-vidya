@@ -2,6 +2,22 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+// Public page styles ship in the initial stylesheet. Next.js 14 (React 18) draws a
+// newly navigated page before its own CSS file has loaded, which caused a visible
+// unstyled flash; preloading them here removes that per-navigation download.
+import './home.module.css';
+import './courses/courses.module.css';
+import './courses/[slug]/course-detail.module.css';
+import './courses/[slug]/checkout/checkout.module.css';
+import './training-and-internship/training.module.css';
+import './training-and-internship/checkout/checkout.module.css';
+import './careers/careers.module.css';
+import './verify-certificate/verify.module.css';
+import './login/login.module.css';
+import './my-learning/my-learning.module.css';
+import './profile/profile.module.css';
+import '../components/Footer.module.css';
+import '../components/BinaryLoadingCircle.module.css';
 import { ClientProviders } from '../components/ClientProviders';
 
 // Self-hosted at build time: no render-blocking request to Google Fonts.
@@ -101,7 +117,6 @@ export const metadata: Metadata = {
 };
 
 import AppBottomNav from '../components/AppBottomNav';
-import PageTransitionLoader from '../components/PageTransitionLoader';
 import Navbar from '../components/Navbar';
 
 export default function RootLayout({

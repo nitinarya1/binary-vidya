@@ -161,10 +161,8 @@ binary-vidya/
 │       │   ├── ClientProviders.tsx # Context & notification wrapper
 │       │   ├── ConfirmNameModal.tsx # Certificate name confirmation modal
 │       │   ├── CouponAdminModal.tsx # Super Admin coupon creation modal
-│       │   ├── CouponModal.tsx    # Checkout coupon selection modal
 │       │   ├── ForgotPasswordModal.tsx # OTP-based password recovery modal
 │       │   ├── GoogleLoginBtn.tsx # Google OAuth button component
-│       │   ├── PaymentModal.tsx   # Razorpay checkout wrapper modal
 │       │   ├── VideoPlayer.tsx    # Custom HTML5/YouTube responsive player
 │       │   ├── ScheduleLiveModal.tsx # Schedule a live class
 │       │   ├── ErrorBoundary.tsx  # Client-side error fallback
@@ -313,11 +311,9 @@ Located in `frontend/src/components/`:
 - **`AuthModal.tsx`**: Lightweight modal for logging in or signing up without leaving the current course page.
 - **`ClientProviders.tsx`**: Wraps the root layout with `AuthProvider`, `CrmProvider`, and toaster notifications.
 - **`ConfirmNameModal.tsx`**: Prompts students to confirm their official name spelling before generating a non-modifiable certificate.
-- **`CouponModal.tsx`**: Modal for students to browse and apply promo codes during checkout.
 - **`CouponAdminModal.tsx`**: Super Admin modal for creating, configuring, and toggling discount codes.
 - **`ForgotPasswordModal.tsx`**: 3-step modal (Send OTP -> Verify 6-digit code -> Enter new password).
 - **`GoogleLoginBtn.tsx`**: One-click Google Sign-In button utilizing Google Identity Services (GIS).
-- **`PaymentModal.tsx`**: Bridges the checkout UI with Razorpay Checkout.js client library.
 - **`VideoPlayer.tsx`**: Feature-rich HTML5/YouTube video player with:
   - Playback speed selection (0.75x, 1x, 1.25x, 1.5x, 2x)
   - Auto-resume playback from last saved timestamp
@@ -752,7 +748,7 @@ The site uses a **light mode, orange theme** taken from the Binary Vidya logo (a
 ### 14.2 Performance rules
 - **Thumbnails**: admin uploads are stored in MongoDB as base64 data URIs. Public responses (homepage, `/api/courses`, `/api/courses/[slug]`, `/api/training-internship`) must never embed them; use the helpers in `src/lib/thumbnails.ts`, which swap them for cacheable `/api/thumbnail/[kind]/[id]` URLs. Admin APIs keep the raw data URIs for editing.
 - **Fonts**: Outfit and Plus Jakarta Sans are self-hosted with `next/font` in `layout.tsx` (CSS variables `--font-outfit`, `--font-jakarta`). Don't add Google Fonts `<link>` tags.
-- **Hero video**: `public/homepage-hero.mp4` (854px, ~0.9 MB, no audio). It is not preloaded globally; only the homepage `<video>` loads it.
+- **Homepage hero**: no video or large images; the code-editor illustration is pure CSS. Keep the hero free of heavy media so it paints instantly.
 - **Google sign-in**: `GoogleOAuthProvider` lives inside `GoogleLoginBtn`, so Google's script loads only where the button renders.
 
 ### 14.3 Colour tokens (`frontend/src/app/globals.css`)

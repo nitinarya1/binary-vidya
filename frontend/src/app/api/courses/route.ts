@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../lib/db';
 import { Course } from '../../../lib/models';
-import { courseThumbnailUrl, chaptersWithThumbnailUrls } from '../../../lib/thumbnails';
+import { formatCourseListItem } from '../../../lib/courses';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,40 +36,7 @@ export async function GET(req: Request) {
 
     const courses = await courseQuery.lean();
 
-    const formatted = courses.map((c: any) => {
-      const chapters = chaptersWithThumbnailUrls(c);
-      let totalLessons = 0;
-      chapters.forEach((ch: any) => {
-        if (Array.isArray(ch.lessons)) totalLessons += ch.lessons.length;
-      });
-      if (totalLessons === 0 && Array.isArray(c.modules)) {
-        totalLessons = c.modules.reduce((sum: number, m: any) => sum + (m.lecturesCount || 0), 0);
-      }
-
-      return {
-        id: c._id.toString(),
-        title: c.title,
-        slug: c.slug,
-        description: c.description,
-        category: c.category,
-        level: c.level,
-        duration: c.duration,
-        price: c.price,
-        instructor: c.instructor,
-        thumbnail: courseThumbnailUrl(c),
-        brochureUrl: c.brochureUrl || '',
-        brochureName: c.brochureName || '',
-        tags: c.tags || [],
-        chapters: chapters,
-        chaptersCount: chapters.length,
-        totalLessons: totalLessons || 20,
-        modules: c.modules || [],
-        status: c.status,
-        enrolledCount: c.enrolledCount || 0,
-        rating: c.rating || 4.8,
-        createdAt: c.createdAt,
-      };
-    });
+    const formatted = courses.map(formatCourseListItem);
 
     const categoriesList = await Course.distinct('category', { status: 'active' });
 
