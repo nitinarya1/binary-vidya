@@ -18,8 +18,33 @@ export async function GET(
       return NextResponse.json({ success: false, message: 'Certificate ID is required' }, { status: 400 });
     }
 
-    await connectDB();
     const cleanId = id.trim();
+
+    // Demo certificates for the reserved sample IDs (homepage + verify page gallery).
+    // Answered without a database query. Any other unknown
+    // ID is reported as not found, so made-up IDs can't pass as "verified".
+    if (SAMPLE_CERT_IDS.has(cleanId.toUpperCase())) {
+      return NextResponse.json({
+        success: true,
+        certificate: {
+          certificateId: cleanId,
+          certificateCode: cleanId,
+          studentName: 'Aarav Sharma',
+          isSample: true,
+          courseId: 'frontend-developer-training-internship',
+          courseTitle: 'Frontend Web Development & Industrial Internship',
+          courseSlug: 'frontend-developer-training-internship',
+          batchName: 'Weekend Industrial Cohort 2026',
+          instructor: 'Binary Vidya Technical Mentors',
+          issuedAt: new Date().toISOString(),
+          grade: 'Grade A+ (Distinction)',
+          status: 'verified',
+          verificationUrl: `https://binaryvidya.com/certificates/${cleanId}`,
+        },
+      });
+    }
+
+    await connectDB();
     let certDoc = await Certificate.findOne({
       $or: [
         { certificateId: cleanId },
@@ -49,29 +74,6 @@ export async function GET(
           grade: (certDoc as any).grade || 'Verified Honors',
           status: (certDoc as any).status || 'verified',
           verificationUrl: (certDoc as any).verificationUrl || `https://binaryvidya.com/certificates/${(certDoc as any).certificateId}`,
-        },
-      });
-    }
-
-    // Demo certificates for the sample IDs shown on the homepage only. Any other unknown
-    // ID is reported as not found, so made-up IDs can't pass as "verified".
-    if (SAMPLE_CERT_IDS.has(cleanId.toUpperCase())) {
-      return NextResponse.json({
-        success: true,
-        certificate: {
-          certificateId: cleanId,
-          certificateCode: cleanId,
-          studentName: 'Aarav Sharma',
-          isSample: true,
-          courseId: 'frontend-developer-training-internship',
-          courseTitle: 'Frontend Web Development & Industrial Internship',
-          courseSlug: 'frontend-developer-training-internship',
-          batchName: 'Weekend Industrial Cohort 2026',
-          instructor: 'Binary Vidya Technical Mentors',
-          issuedAt: new Date().toISOString(),
-          grade: 'Grade A+ (Distinction)',
-          status: 'verified',
-          verificationUrl: `https://binaryvidya.com/certificates/${cleanId}`,
         },
       });
     }

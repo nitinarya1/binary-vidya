@@ -18,6 +18,42 @@ const SAMPLE_CERT_IDS = [
   'BV-CERT-AI-3301',
 ];
 
+// One sample per credential type. Each opens the full certificate viewer on that type.
+const SAMPLE_CERTS = [
+  {
+    id: 'BV-CERT-FRONTEND-2026',
+    type: 'internship',
+    label: 'Internship certificate',
+    title: 'Certificate of Internship',
+    sub: 'Completion',
+    desc: 'Awarded after the 2-month industrial internship.',
+  },
+  {
+    id: 'BV-CERT-FULLSTACK-9842',
+    type: 'training',
+    label: 'Training certificate',
+    title: 'Certificate of Training',
+    sub: 'Completion',
+    desc: 'For completing the live weekend training.',
+  },
+  {
+    id: 'BV-CERT-DEVOPS-5120',
+    type: 'lor',
+    label: 'Letter of Recommendation (LOR)',
+    title: 'Letter of Recommendation',
+    sub: 'Official endorsement',
+    desc: 'Signed by lead mentors for strong performers.',
+  },
+  {
+    id: 'BV-CERT-AI-3301',
+    type: 'excellence',
+    label: 'Certificate of Excellence',
+    title: 'Certificate of Excellence',
+    sub: 'Outstanding merit & honors',
+    desc: 'For top performers in a cohort.',
+  },
+] as const;
+
 export default function VerifyCertificatePage() {
   const router = useRouter();
   const [certId, setCertId] = useState('');
@@ -106,6 +142,62 @@ export default function VerifyCertificatePage() {
             </div>
           </div>
         </div>
+
+        {/* Sample certificates gallery */}
+        <section className={styles.samplesSection} aria-labelledby="sample-certs-title">
+          <header className={styles.samplesHead}>
+            <h2 id="sample-certs-title" className={styles.samplesTitle}>Sample certificates</h2>
+            <p className={styles.samplesLead}>
+              See what each credential looks like. Every one carries a unique ID that anyone can verify here.
+            </p>
+          </header>
+
+          <div className={styles.sampleGrid}>
+            {SAMPLE_CERTS.map((c) => (
+              <Link
+                key={c.id}
+                href={`/certificates/${c.id}?type=${c.type}`}
+                className={styles.sampleCard}
+                aria-label={`View sample ${c.label}`}
+              >
+                {/* Miniature certificate drawn in CSS */}
+                <div className={`${styles.miniCert} ${styles[`mini_${c.type}`]}`} aria-hidden="true">
+                  <div className={styles.miniFrame}>
+                    <div className={styles.miniBrand}>
+                      <img src="/images/binary-vidya-icon-48.png?v=4" alt="" />
+                      <span>Binary Vidya</span>
+                    </div>
+                    <span className={styles.miniTitle}>{c.title}</span>
+                    <span className={styles.miniSub}>{c.sub}</span>
+                    <span className={styles.miniLead}>Presented to</span>
+                    <span className={styles.miniName}>Aarav Sharma</span>
+                    <span className={styles.miniLines}>
+                      <i />
+                      <i />
+                      {c.type === 'lor' && <i />}
+                    </span>
+                    <span className={styles.miniFoot}>
+                      <span className={styles.miniSign} />
+                      <span className={styles.miniSeal} />
+                      <span className={styles.miniSign} />
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.sampleMeta}>
+                  <span className={styles.sampleType}>{c.label}</span>
+                  <span className={styles.sampleDesc}>{c.desc}</span>
+                  <span className={styles.sampleFootRow}>
+                    <code className={styles.sampleCode}>{c.id}</code>
+                    <span className={styles.viewSample}>
+                      View <ArrowRight size={14} />
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Footer */}

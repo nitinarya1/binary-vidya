@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -10,8 +10,6 @@ import {
   PlayCircle,
   ShieldCheck,
   Briefcase,
-  Menu,
-  X,
   User as UserIcon,
   Sparkles,
 } from 'lucide-react';
@@ -25,25 +23,6 @@ interface NavbarProps {
 export default function Navbar({ currentTrackAction }: NavbarProps) {
   const pathname = usePathname() || '';
   const { user, isLoading, isAdmin } = useAuth();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  // Close mobile drawer on route change (unconditional hook)
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  // Lock body scroll when mobile menu is open (unconditional hook)
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
-
   // Do not render public Navbar on specialized admin/sales/crm, get-counselling, or fullscreen LMS player pages
   const isExcluded =
     pathname.startsWith('/super-admin') ||
@@ -117,10 +96,10 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             {/* Contextual Action Button if provided (e.g. Enroll Now on details page) */}
             {currentTrackAction}
 
-            {/* Quick Verify Certificate Pill */}
+            {/* Verify pill: phones only. Desktop already has Verify in the main nav. */}
             <Link
               href="/verify-certificate"
-              className={styles.verifyBtn}
+              className={`${styles.verifyBtn} ${styles.mobileOnly}`}
               title="Verify a certificate"
               id="top-nav-verify"
             >
@@ -173,17 +152,6 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               </div>
             )}
 
-            {/* Animated Hamburger Menu Button */}
-            <button
-              type="button"
-              className={`${styles.hamburgerBtn} ${mobileOpen ? styles.hamburgerActive : ''}`}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileOpen}
-              id="mobile-hamburger-btn"
-            >
-              {mobileOpen ? <X size={20} className={styles.hamburgerIcon} /> : <Menu size={20} className={styles.hamburgerIcon} />}
-            </button>
           </div>
         </nav>
       </header>
@@ -191,128 +159,6 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       {/* Stable spacer so all page layouts sit perfectly below the fixed white header */}
       <div className={styles.headerSpacer} />
 
-      {/* Mobile Drawer Backdrop */}
-      <div
-        className={`${styles.mobileDrawerOverlay} ${mobileOpen ? styles.mobileDrawerOverlayOpen : ''}`}
-        onClick={() => setMobileOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Animated Mobile Drawer Panel */}
-      <aside
-        className={`${styles.mobileDrawer} ${mobileOpen ? styles.mobileDrawerOpen : ''}`}
-        aria-label="Menu"
-      >
-        <div className={styles.drawerHeader}>
-          <Link href="/" className={styles.brandLink} onClick={() => setMobileOpen(false)}>
-            <img
-              src="/images/binary-vidya-icon-192.png?v=4"
-              alt="Binary Vidya"
-              width={32}
-              height={32}
-              style={{ height: '32px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png?v=4"
-              alt="Binary Vidya"
-              width={130}
-              height={18}
-              style={{ height: '18px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
-              className={styles.brandNavWordmark}
-            />
-          </Link>
-
-          <button
-            type="button"
-            className={styles.drawerCloseBtn}
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close menu"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className={styles.drawerContent}>
-          {navLinks.map((link) => {
-            const active = isLinkActive(link.href, link.exact);
-            const Icon = link.icon;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`${styles.drawerItem} ${active ? styles.drawerActiveItem : ''}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                <Icon size={18} color={active ? '#ea580c' : '#78716c'} strokeWidth={active ? 2.4 : 1.9} />
-                <span>{link.label}</span>
-              </Link>
-            );
-          })}
-
-          <div className={styles.drawerDivider} />
-
-          {user && (
-            <>
-              <Link
-                href="/my-learning"
-                className={styles.drawerItem}
-                onClick={() => setMobileOpen(false)}
-              >
-                <PlayCircle size={18} color="#ea580c" />
-                <span>My Learning</span>
-              </Link>
-              <Link
-                href="/profile"
-                className={styles.drawerItem}
-                onClick={() => setMobileOpen(false)}
-              >
-                <UserIcon size={18} color="#78716c" />
-                <span>Profile</span>
-              </Link>
-              {isAdmin && (
-                <Link
-                  href="/super-admin"
-                  className={styles.drawerItem}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Sparkles size={18} color="#dc2626" />
-                  <span>Admin</span>
-                </Link>
-              )}
-            </>
-          )}
-        </div>
-
-        <div className={styles.drawerFooter}>
-          {user ? (
-            <Link
-              href="/my-learning"
-              className={`${styles.drawerAuthBtn} ${styles.drawerPrimaryBtn}`}
-              onClick={() => setMobileOpen(false)}
-            >
-              Go to My Learning
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className={`${styles.drawerAuthBtn} ${styles.drawerPrimaryBtn}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                Get started
-              </Link>
-              <Link
-                href="/login"
-                className={`${styles.drawerAuthBtn} ${styles.drawerSecondaryBtn}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                Sign in
-              </Link>
-            </>
-          )}
-        </div>
-      </aside>
     </>
   );
 }

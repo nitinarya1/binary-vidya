@@ -79,9 +79,12 @@ export default function CertificateDetailPage() {
         if (data.success && data.certificate) {
           setCert(data.certificate);
 
-          // Infer initial credential type if applicable
+          // Open the type asked for in ?type= (used by the sample gallery), else infer it
+          const requested = new URLSearchParams(window.location.search).get('type');
           const titleLower = (data.certificate.courseTitle || '').toLowerCase();
-          if (titleLower.includes('training') && !titleLower.includes('internship')) {
+          if (requested === 'internship' || requested === 'training' || requested === 'lor' || requested === 'excellence') {
+            setCredentialType(requested);
+          } else if (titleLower.includes('training') && !titleLower.includes('internship')) {
             setCredentialType('training');
           } else {
             setCredentialType('internship');
