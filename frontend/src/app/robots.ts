@@ -7,8 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/super-admin', '/admin', '/sales', '/api'],
+        // Public, read-only APIs are allowed so Google can render course and program pages
+        // (the more specific Allow wins over Disallow: /api).
+        allow: ['/', '/api/courses', '/api/training-internship', '/api/thumbnail', '/api/certificates'],
+        disallow: ['/super-admin', '/admin', '/sales', '/crm', '/api', '/profile', '/my-learning', '/lms', '/live', '/login'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

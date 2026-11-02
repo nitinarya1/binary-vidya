@@ -152,7 +152,7 @@ export default function VerifyCertificatePage() {
             </p>
           </header>
 
-          <div className={styles.sampleGrid}>
+          <div className={styles.sampleGrid} data-reveal-stagger>
             {SAMPLE_CERTS.map((c) => (
               <Link
                 key={c.id}

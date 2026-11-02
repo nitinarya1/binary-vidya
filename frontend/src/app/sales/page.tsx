@@ -259,7 +259,7 @@ export default function SalesDashboardPage() {
       <div
         style={{
           minHeight: '100vh',
-          background: '#fff8f1',
+          background: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -327,12 +327,12 @@ export default function SalesDashboardPage() {
                   borderRadius: '6px',
                   background:
                     crmUser.role === 'super_admin'
-                      ? '#fff7ed'
+                      ? '#fafaf9'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#faf5ff'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#ecfdf5'
-                      : '#fff7ed',
+                      : '#fafaf9',
                   color:
                     crmUser.role === 'super_admin'
                       ? '#ea580c'
@@ -343,12 +343,12 @@ export default function SalesDashboardPage() {
                       : '#c2410c',
                   border: `1px solid ${
                     crmUser.role === 'super_admin'
-                      ? '#fed7aa'
+                      ? '#e7e5e4'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#ddd6fe'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#a7f3d0'
-                      : '#fed7aa'
+                      : '#e7e5e4'
                   }`,
                 }}
               >
@@ -376,7 +376,7 @@ export default function SalesDashboardPage() {
               style={{
                 display: 'flex',
                 background: '#ffffff',
-                border: '1px solid #fed7aa',
+                border: '1px solid #e7e5e4',
                 borderRadius: '10px',
                 padding: '3px',
                 gap: '2px',
@@ -434,7 +434,7 @@ export default function SalesDashboardPage() {
                 gap: '8px',
                 padding: '9px 15px',
                 background: '#ffffff',
-                border: '1px solid #fed7aa',
+                border: '1px solid #e7e5e4',
                 borderRadius: '10px',
                 color: '#ea580c',
                 fontSize: '13px',
@@ -515,7 +515,7 @@ export default function SalesDashboardPage() {
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    background: '#fff7ed',
+                    background: '#fafaf9',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -604,7 +604,7 @@ export default function SalesDashboardPage() {
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    background: '#fff7ed',
+                    background: '#fafaf9',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -731,8 +731,8 @@ export default function SalesDashboardPage() {
                               width: '26px',
                               height: '26px',
                               borderRadius: '6px',
-                              border: '1px solid #fed7aa',
-                              background: '#fff7ed',
+                              border: '1px solid #e7e5e4',
+                              background: '#fafaf9',
                               cursor: 'pointer',
                               display: 'inline-flex',
                               alignItems: 'center',

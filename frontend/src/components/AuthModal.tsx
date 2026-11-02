@@ -285,7 +285,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {isOtpStep ? (
             <form onSubmit={handleOtpSubmit}>
               <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                <div style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '50%', background: '#fff7ed', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
+                <div style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '50%', background: '#fafaf9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
                   <ShieldCheck size={28} />
                 </div>
                 <h4 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>

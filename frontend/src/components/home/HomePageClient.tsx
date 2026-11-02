@@ -345,7 +345,7 @@ export default function HomePageClient({
               </p>
             </header>
 
-            <div className={styles.programGrid}>
+            <div className={styles.programGrid} data-reveal-stagger>
               {trainingPrograms.slice(0, 6).map((prog) => {
                 const trainingPrice = prog.pricing?.trainingPrice ?? 2400;
                 const originalPrice = prog.pricing?.originalPrice ?? 7999;
@@ -438,7 +438,7 @@ export default function HomePageClient({
             </p>
           </header>
 
-          <ol className={styles.steps}>
+          <ol className={styles.steps} data-reveal-stagger>
             {CURRICULUM.map((item) => (
               <li key={item.step} className={styles.stepCard}>
                 <span className={styles.stepNum}>{item.step}</span>
@@ -495,7 +495,7 @@ export default function HomePageClient({
           )}
 
           {loadingCourses ? (
-            <div className={styles.courseGrid}>
+            <div className={styles.courseGrid} data-reveal-stagger>
               {[0, 1, 2].map((i) => (
                 <div key={i} className={`${styles.courseCard} ${styles.skeleton}`} />
               ))}
@@ -503,7 +503,7 @@ export default function HomePageClient({
           ) : courses.length === 0 ? (
             <p className={styles.empty}>No courses found in this category yet.</p>
           ) : (
-            <div className={styles.courseGrid}>
+            <div className={styles.courseGrid} data-reveal-stagger>
               {courses.map((course) => {
                 const href = `/courses/${course.slug || course.id}`;
                 return (
@@ -596,7 +596,7 @@ export default function HomePageClient({
             </form>
           </div>
 
-          <ul className={styles.credList}>
+          <ul className={styles.credList} data-reveal-stagger>
             {CREDENTIALS.map(({ icon: Icon, title, desc }, i) => (
               <li key={title} className={styles.credItem}>
                 <span className={styles.credIcon}>
@@ -622,7 +622,7 @@ export default function HomePageClient({
             </span>
             <h2 className={styles.sectionTitle}>Loved by ambitious engineers across India</h2>
           </header>
-          <div className={styles.quoteGrid}>
+          <div className={styles.quoteGrid} data-reveal-stagger>
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className={styles.quoteCard}>
                 <div className={styles.stars} aria-label="5 out of 5 stars">

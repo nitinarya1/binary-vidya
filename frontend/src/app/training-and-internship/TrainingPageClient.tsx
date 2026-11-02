@@ -949,10 +949,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 1. LOR */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#fff7ed', color: '#ea580c' }}>
+                  <div className={styles.certIconWrap} style={{ background: '#fafaf9', color: '#ea580c' }}>
                     <FileText size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#fff7ed', color: '#c2410c' }}>
+                  <span className={styles.certBadge} style={{ background: '#fafaf9', color: '#c2410c' }}>
                     Recommendation
                   </span>
                   <h3 className={styles.certTitle}>Letter of Recommendation (LOR)</h3>
@@ -1006,10 +1006,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 4. Outstanding & Excellence Certificate */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#fffbeb', color: '#d97706' }}>
+                  <div className={styles.certIconWrap} style={{ background: '#fafaf9', color: '#d97706' }}>
                     <Sparkles size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#fffbeb', color: '#b45309' }}>
+                  <span className={styles.certBadge} style={{ background: '#fafaf9', color: '#b45309' }}>
                     Honors
                   </span>
                   <h3 className={styles.certTitle}>Outstanding &amp; Excellence Certificate</h3>

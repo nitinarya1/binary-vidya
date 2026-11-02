@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Verify Certificate & Internship Credentials | Binary Vidya',
+  title: 'Verify a Certificate or Internship Letter',
   description:
     'Verify the authenticity of student training completion certificates and 2-month industrial internship letters issued by Binary Vidya Technologies.',
   keywords: [

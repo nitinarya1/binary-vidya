@@ -890,7 +890,7 @@ export default function SuperAdminDashboard() {
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessPill} style={{ background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a' }}>
+          <div className={styles.accessPill} style={{ background: '#f5f5f4', color: '#b45309', border: '1px solid #e7e5e4' }}>
             <Key size={14} color="#b45309" />
             <span>Action Required: Set Permanent Password</span>
           </div>
@@ -1240,7 +1240,7 @@ export default function SuperAdminDashboard() {
                   {metrics.activeCourses} Active • {metrics.totalStudentsEnrolled} Enrolled
                 </span>
               </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#fff7ed', color: '#ea580c' }}>
+              <div className={styles.metricIconWrapper} style={{ background: '#fafaf9', color: '#ea580c' }}>
                 <BookOpen size={24} />
               </div>
             </div>
@@ -1285,7 +1285,7 @@ export default function SuperAdminDashboard() {
                   {metrics.activeTeam} Active Staff • HR / Content / Operations
                 </span>
               </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#fff7ed', color: '#ea580c' }}>
+              <div className={styles.metricIconWrapper} style={{ background: '#fafaf9', color: '#ea580c' }}>
                 <Users size={24} />
               </div>
             </div>
@@ -1430,7 +1430,7 @@ export default function SuperAdminDashboard() {
           >
             <Sparkles size={16} />
             <span>Internship Domains</span>
-            <span className={styles.tabCountPill} style={{ backgroundColor: '#fff7ed', color: '#ea580c' }}>
+            <span className={styles.tabCountPill} style={{ backgroundColor: '#fafaf9', color: '#ea580c' }}>
               Form Live
             </span>
           </Link>
@@ -2136,8 +2136,8 @@ export default function SuperAdminDashboard() {
           <div>
             {/* Sales vs Admin Separation Banner */}
             <div style={{
-              background: '#fff7ed',
-              border: '1.5px solid #fed7aa',
+              background: '#fafaf9',
+              border: '1.5px solid #e7e5e4',
               borderRadius: '12px',
               padding: '12px 18px',
               marginBottom: '18px',
@@ -2310,7 +2310,7 @@ export default function SuperAdminDashboard() {
                                   style={
                                     member.teamStatus === 'suspended'
                                       ? { background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca', textDecoration: 'none', opacity: 1 }
-                                      : { background: '#fff7ed', color: '#c2410c', borderColor: '#fed7aa' }
+                                      : { background: '#fafaf9', color: '#c2410c', borderColor: '#e7e5e4' }
                                   }
                                 >
                                   <ShieldCheck size={12} />{' '}
@@ -2381,8 +2381,8 @@ export default function SuperAdminDashboard() {
                                     onClick={() => handleToggleTeamStatus(member)}
                                     className={styles.editRowBtn}
                                     style={{
-                                      background: member.teamStatus === 'suspended' ? '#ecfdf5' : '#fff7ed',
-                                      borderColor: member.teamStatus === 'suspended' ? '#a7f3d0' : '#fed7aa',
+                                      background: member.teamStatus === 'suspended' ? '#ecfdf5' : '#fafaf9',
+                                      borderColor: member.teamStatus === 'suspended' ? '#a7f3d0' : '#e7e5e4',
                                       color: member.teamStatus === 'suspended' ? '#047857' : '#c2410c',
                                     }}
                                     title={member.teamStatus === 'suspended' ? 'Activate Account' : 'Suspend Account'}
@@ -2522,7 +2522,7 @@ export default function SuperAdminDashboard() {
                                   fontSize: '14px',
                                   fontWeight: 800,
                                   color: '#d97706',
-                                  backgroundColor: '#fffbeb',
+                                  backgroundColor: '#fafaf9',
                                   border: '1px dashed #fbbf24',
                                   padding: '4px 8px',
                                   borderRadius: '6px',
@@ -2572,9 +2572,9 @@ export default function SuperAdminDashboard() {
                                   borderRadius: '6px',
                                   fontSize: '12px',
                                   fontWeight: 800,
-                                  backgroundColor: coupon.discountType === 'percentage' ? '#fef3c7' : '#ecfdf5',
+                                  backgroundColor: coupon.discountType === 'percentage' ? '#f5f5f4' : '#ecfdf5',
                                   color: coupon.discountType === 'percentage' ? '#b45309' : '#047857',
-                                  border: `1px solid ${coupon.discountType === 'percentage' ? '#fde68a' : '#a7f3d0'}`,
+                                  border: `1px solid ${coupon.discountType === 'percentage' ? '#e7e5e4' : '#a7f3d0'}`,
                                 }}
                               >
                                 {coupon.discountType === 'percentage' ? (
@@ -2600,7 +2600,7 @@ export default function SuperAdminDashboard() {
                                 borderRadius: '6px',
                                 backgroundColor:
                                   coupon.applicableTo === 'courses'
-                                    ? '#fff7ed'
+                                    ? '#fafaf9'
                                     : coupon.applicableTo === 'training'
                                     ? '#fdf2f8'
                                     : '#f5f5f4',
@@ -3188,7 +3188,7 @@ function CourseFormModal({
       <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '860px' }}>
         <div className={styles.modalHeader}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fff7ed', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fafaf9', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpen size={20} />
             </div>
             <div>
@@ -3473,8 +3473,8 @@ function CourseFormModal({
                     gap: '6px',
                     padding: '8px 14px',
                     borderRadius: '8px',
-                    background: '#fff7ed',
-                    border: '1px solid #fed7aa',
+                    background: '#fafaf9',
+                    border: '1px solid #e7e5e4',
                     color: '#c2410c',
                     fontSize: '12px',
                     fontWeight: 700,
@@ -3500,7 +3500,7 @@ function CourseFormModal({
                     {/* Item Top Row */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                        <span style={{ fontWeight: 800, fontSize: '12px', color: '#ea580c', background: '#fff7ed', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fed7aa' }}>
+                        <span style={{ fontWeight: 800, fontSize: '12px', color: '#ea580c', background: '#fafaf9', padding: '3px 8px', borderRadius: '6px', border: '1px solid #e7e5e4' }}>
                           Video #{idx + 1}
                         </span>
                         <input
@@ -4539,8 +4539,8 @@ function TrainingFormModal({
                 1,
                 'Section 1: Training Videos & Related PPTs',
                 '#ea580c',
-                '#fff7ed',
-                '#fed7aa',
+                '#fafaf9',
+                '#e7e5e4',
                 sec1Items
               )}
 
@@ -4653,7 +4653,7 @@ function CareerFormModal({
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                background: '#fff7ed',
+                background: '#fafaf9',
                 color: '#ea580c',
                 display: 'flex',
                 alignItems: 'center',
@@ -4707,7 +4707,7 @@ function CareerFormModal({
                       padding: '14px 16px',
                       borderRadius: '12px',
                       border: employmentType === 'full-time' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: employmentType === 'full-time' ? '#fff7ed' : '#ffffff',
+                      background: employmentType === 'full-time' ? '#fafaf9' : '#ffffff',
                       color: employmentType === 'full-time' ? '#c2410c' : '#57534e',
                       fontWeight: 700,
                       fontSize: '14px',
@@ -4732,7 +4732,7 @@ function CareerFormModal({
                       padding: '14px 16px',
                       borderRadius: '12px',
                       border: employmentType === 'internship' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: employmentType === 'internship' ? '#fff7ed' : '#ffffff',
+                      background: employmentType === 'internship' ? '#fafaf9' : '#ffffff',
                       color: employmentType === 'internship' ? '#c2410c' : '#57534e',
                       fontWeight: 700,
                       fontSize: '14px',
@@ -4768,7 +4768,7 @@ function CareerFormModal({
                         fontSize: '13px',
                         fontWeight: 600,
                         border: locationMode === 'remote' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                        background: locationMode === 'remote' ? '#fff7ed' : '#fafaf9',
+                        background: locationMode === 'remote' ? '#fafaf9' : '#fafaf9',
                         color: locationMode === 'remote' ? '#c2410c' : '#57534e',
                         cursor: 'pointer',
                         display: 'flex',
@@ -4787,7 +4787,7 @@ function CareerFormModal({
                         fontSize: '13px',
                         fontWeight: 600,
                         border: locationMode === 'custom' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                        background: locationMode === 'custom' ? '#fff7ed' : '#fafaf9',
+                        background: locationMode === 'custom' ? '#fafaf9' : '#fafaf9',
                         color: locationMode === 'custom' ? '#c2410c' : '#57534e',
                         cursor: 'pointer',
                         display: 'flex',

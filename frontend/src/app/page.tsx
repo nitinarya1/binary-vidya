@@ -7,7 +7,7 @@ import HomePageClient from '../components/home/HomePageClient';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Binary Vidya | Premier Learning, Courses & Industrial Training Internship',
+  title: { absolute: 'Binary Vidya | Coding Courses, Training & 2-Month Internships' },
   description:
     'Master software engineering with industry-grade courses, 2-month verified industrial internships, live weekend cohorts, and verifiable ISO credentials at Binary Vidya.',
   alternates: {

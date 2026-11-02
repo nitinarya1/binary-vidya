@@ -4,19 +4,19 @@
    ===================================================================== */
 
 .page {
-  --ink: #1c1917;
-  --ink-2: #44403c;
-  --muted: #78716c;
-  --line: #ece7e2;
+  --ink: #1a1715;
+  --ink-2: #3f3a36;
+  --muted: #736b65;
+  --line: #ebe8e3;
   --surface: #ffffff;
-  --tint: #fff7ef;
+  --tint: #f8f7f4; /* warm sand for alternating sections */
   --brand: #ea580c;
   --brand-dark: #c2410c;
-  --brand-soft: #fff1e6;
+  --brand-soft: #f5f5f4;
   --amber: #f59e0b;
   --radius: 20px;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -12px rgba(28, 25, 23, 0.12);
-  --shadow-lift: 0 2px 4px rgba(28, 25, 23, 0.04), 0 22px 44px -20px rgba(194, 65, 12, 0.35);
+  --shadow-lift: 0 2px 4px rgba(28, 25, 23, 0.04), 0 22px 44px -22px rgba(28, 25, 23, 0.28);
 
   position: relative;
   z-index: 1;
@@ -33,10 +33,17 @@
 
 /* ---------- Shared type ---------- */
 .gradientText {
-  background: linear-gradient(100deg, #ea580c 0%, #f97316 45%, #f59e0b 100%);
+  background: linear-gradient(100deg, #ea580c 0%, #f97316 25%, #f59e0b 50%, #f97316 75%, #ea580c 100%) 0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: shimmerText 8s ease-in-out infinite;
+}
+
+@keyframes shimmerText {
+  50% {
+    background-position: 100% 0;
+  }
 }
 
 .kicker {
@@ -47,7 +54,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brand-dark);
+  color: #78716c;
 }
 
 .sectionTitle {
@@ -186,12 +193,68 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(60% 70% at 85% 30%, rgba(253, 186, 116, 0.35) 0%, transparent 70%),
-    radial-gradient(45% 55% at 10% 10%, rgba(254, 215, 170, 0.45) 0%, transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(194, 65, 12, 0.13) 1px, transparent 0) 0 0 / 26px 26px;
+  overflow: hidden;
+  background: radial-gradient(circle at 1px 1px, rgba(120, 113, 108, 0.13) 1px, transparent 0) 0 0 / 26px 26px;
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.heroBackdrop::before,
+.heroBackdrop::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.heroBackdrop::before {
+  top: -8%;
+  right: 4%;
+  width: 46vw;
+  max-width: 620px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.28) 0%, rgba(251, 146, 60, 0) 68%);
+  animation: blobDrift 18s ease-in-out infinite alternate;
+}
+
+.heroBackdrop::after {
+  bottom: -12%;
+  left: -6%;
+  width: 40vw;
+  max-width: 520px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.2) 0%, rgba(250, 204, 21, 0) 68%);
+  animation: blobDrift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blobDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-6%, 8%, 0) scale(1.12);
+  }
+}
+
+/* Hero entrance: copy and visual rise in, one after another */
+.heroCopy > *,
+.heroVisual {
+  animation: riseIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.heroCopy > :nth-child(1) { animation-delay: 0.05s; }
+.heroCopy > :nth-child(2) { animation-delay: 0.14s; }
+.heroCopy > :nth-child(3) { animation-delay: 0.24s; }
+.heroCopy > :nth-child(4) { animation-delay: 0.34s; }
+.heroCopy > :nth-child(5) { animation-delay: 0.44s; }
+.heroVisual { animation-delay: 0.3s; animation-duration: 1s; }
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 .heroGrid {
@@ -494,7 +557,7 @@
 
 .programCard:hover {
   transform: translateY(-4px);
-  border-color: #fed7aa;
+  border-color: #e7e5e4;
   box-shadow: var(--shadow-lift);
 }
 
@@ -503,7 +566,7 @@
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #fff1e6, #ffedd5);
+  background: linear-gradient(135deg, #f5f5f4, #f5f5f4);
   overflow: hidden;
 }
 
@@ -631,7 +694,7 @@
   font-size: 44px;
   font-weight: 800;
   line-height: 1;
-  color: #fed7aa;
+  color: #e7e5e4;
 }
 
 .stepTag {
@@ -689,7 +752,7 @@
 }
 
 .filter:hover {
-  border-color: #fdba74;
+  border-color: #d6d3d1;
 }
 
 .filterActive,
@@ -719,7 +782,7 @@
 
 .courseCard:hover {
   transform: translateY(-4px);
-  border-color: #fed7aa;
+  border-color: #e7e5e4;
   box-shadow: var(--shadow-lift);
 }
 
@@ -985,7 +1048,7 @@
 }
 
 .faqOpen {
-  border-color: #fed7aa;
+  border-color: #e7e5e4;
   box-shadow: var(--shadow);
 }
 
@@ -1035,10 +1098,10 @@
   padding: 52px 56px;
   border-radius: 28px;
   background:
-    radial-gradient(60% 120% at 100% 0%, rgba(253, 186, 116, 0.5) 0%, transparent 60%),
-    linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+    radial-gradient(60% 120% at 100% 0%, rgba(234, 88, 12, 0.32) 0%, transparent 60%),
+    linear-gradient(135deg, #2a2522 0%, #1a1715 100%);
   color: #fff;
-  box-shadow: 0 30px 60px -30px rgba(194, 65, 12, 0.7);
+  box-shadow: 0 30px 60px -30px rgba(28, 25, 23, 0.6);
 }
 
 .ctaTitle {
@@ -1177,7 +1240,12 @@
   .marqueeTrack,
   .floatCard,
   .caret,
-  .skeleton {
+  .skeleton,
+  .gradientText,
+  .heroBackdrop::before,
+  .heroBackdrop::after,
+  .heroCopy > *,
+  .heroVisual {
     animation: none;
   }
 }

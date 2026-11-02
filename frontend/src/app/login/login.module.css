@@ -11,8 +11,8 @@
   padding: 32px 16px calc(64px + env(safe-area-inset-bottom, 16px));
   background: radial-gradient(circle at 50% 15%, rgba(249, 115, 22, 0.16) 0%, transparent 55%),
               radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
-              radial-gradient(circle at 15% 85%, rgba(254, 215, 170, 0.35) 0%, transparent 45%),
-              #fff8f1;
+              radial-gradient(circle at 15% 85%, rgba(231, 229, 228, 0.35) 0%, transparent 45%),
+              #ffffff;
   position: relative;
   overflow: hidden;
   font-family: inherit;
@@ -334,8 +334,8 @@
   width: 60px;
   height: 60px;
   border-radius: 16px;
-  background: #fff7ed;
-  border: 1.5px solid #fed7aa;
+  background: #fafaf9;
+  border: 1.5px solid #e7e5e4;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -5,27 +5,20 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './profile.module.css';
-import Navbar from '../../components/Navbar';
+import ui from '../../styles/ui.module.css';
 import { compressAvatar, formatBytes } from '../../lib/imageCompressor';
 import {
-  User as UserIcon,
-  Mail,
-  Calendar,
   Camera,
-  Upload,
-  Trash2,
   CheckCircle2,
   AlertCircle,
-  Save,
-  RotateCcw,
   BookOpen,
   Award,
   ShieldCheck,
-  Sparkles,
   LogOut,
   ChevronRight,
-  ArrowRight,
-  Phone,
+  Upload,
+  Trash2,
+  Mail,
 } from 'lucide-react';
 
 const PRESET_AVATARS = [
@@ -265,393 +258,287 @@ export default function UserProfilePage() {
     return dobStr;
   };
 
-  return (
-    <div className={styles.container}>
+  const GENDERS = [
+    { id: 'male', label: 'Male' },
+    { id: 'female', label: 'Female' },
+    { id: 'other', label: 'Other' },
+    { id: 'prefer-not-to-say', label: 'Prefer not to say' },
+  ];
 
-      {/* Hero Header */}
-      <header className={styles.heroSection}>
-        <div className={styles.heroContent}>
-          <div className={styles.badge}>
-            <Sparkles size={13} /> Your account
-          </div>
-          <h1 className={styles.heroTitle}>Your profile</h1>
-          <p className={styles.heroSubtitle}>
-            Update your name, photo and personal details. Your name appears on your course certificates.
-          </p>
+  const isDirty =
+    !!initialData &&
+    (name !== initialData.name ||
+      dateOfBirth !== (initialData.dateOfBirth || '') ||
+      gender !== (initialData.gender || '') ||
+      avatar !== (initialData.avatar || '') ||
+      phone !== (initialData.phone || ''));
+
+  const initials = (name || user?.name || 'U')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+
+  if (authLoading || pageLoading) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.wrap}>
+          <div className={`${styles.skeleton} ${styles.skeletonHeader}`} />
+          <div className={`${styles.skeleton} ${styles.skeletonBlock}`} />
+          <div className={`${styles.skeleton} ${styles.skeletonBlock}`} />
         </div>
-      </header>
+      </div>
+    );
+  }
 
-      {/* Main Content Body */}
-      {authLoading || pageLoading ? (
-        <div style={{ padding: '80px 24px', textAlign: 'center', color: '#78716c' }}>
-          Loading your profile…
-        </div>
-      ) : !user ? (
-        <div style={{ maxWidth: '600px', margin: '60px auto', textAlign: 'center', padding: '40px 24px' }}>
-          <UserIcon size={54} color="#a8a29e" style={{ marginBottom: '16px' }} />
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917' }}>Sign in to see your profile</h2>
-          <p style={{ color: '#78716c', fontSize: '14px', marginBottom: '24px' }}>
-            Sign in to your Binary Vidya account to manage your photo, name and personal details.
-          </p>
-          <Link
-            href="/login"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: '#ea580c',
-              color: '#fff',
-              padding: '12px 24px',
-              borderRadius: '10px',
-              textDecoration: 'none',
-              fontWeight: 700,
-            }}
-          >
-            Sign in <ArrowRight size={16} />
-          </Link>
-        </div>
-      ) : (
-        <main className={styles.mainLayout}>
-          <div className={styles.profileGrid}>
-            {/* Left Sidebar: Profile Summary & Stats */}
-            <aside className={styles.sidebarCard}>
-              <div className={styles.largeAvatarContainer}>
-                {avatar ? (
-                  <img src={avatar} alt={name || 'Profile photo'} className={styles.largeAvatar} />
-                ) : (
-                  <div className={styles.largeAvatar}>
-                    {name ? name.charAt(0).toUpperCase() : 'U'}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  className={styles.cameraBadge}
-                  onClick={() => fileInputRef.current?.click()}
-                  title="Upload profile photo"
-                >
-                  <Camera size={16} />
-                </button>
-              </div>
-
-              <h2 className={styles.profileDisplayName}>{name || 'Engineer'}</h2>
-              <div className={styles.profileEmail}>{user.email}</div>
-
-              <div
-                className={`${styles.roleTag} ${
-                  user.role === 'admin' ? styles.roleTagAdmin : styles.roleTagStudent
-                }`}
-              >
-                <img
-                  src="/images/binary-vidya-icon-192.png?v=4"
-                  alt="BV"
-                  style={{ width: '16px', height: '16px', objectFit: 'contain' }}
-                />
-                {user.role === 'admin' ? 'Super admin' : 'Verified student'}
-              </div>
-
-              <div className={styles.statsRow}>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>{stats.enrolledCount}</div>
-                  <div className={styles.statLabel}>Courses</div>
-                </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>{stats.certificatesCount}</div>
-                  <div className={styles.statLabel}>Certificates</div>
-                </div>
-              </div>
-
-              <div className={styles.infoBox}>
-                <Award size={18} color="#ea580c" style={{ flexShrink: 0, marginTop: '2px' }} />
-                <div>
-                  <strong>Good to know:</strong> The name you save here appears on all your downloadable certificates.
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowLogoutConfirm(true)}
-                className={styles.profileLogoutBtn}
-                id="profile-logout-btn"
-              >
-                <LogOut size={16} /> Sign out
-              </button>
-            </aside>
-
-            {/* Right Main Form: Edit Profile */}
-            <section className={styles.formCard}>
-              {successMessage && (
-                <div className={styles.alertSuccess}>
-                  <CheckCircle2 size={18} />
-                  <span>{successMessage}</span>
-                </div>
-              )}
-
-              {errorMessage && (
-                <div className={styles.alertError}>
-                  <AlertCircle size={18} />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSaveChanges}>
-                {/* 1. Profile Photo Section */}
-                <div className={styles.formSection}>
-                  <div className={styles.sectionHeader}>
-                    <Camera size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Profile photo</h3>
-                  </div>
-
-                  <div className={styles.avatarControlRow}>
-                    {avatar ? (
-                      <img src={avatar} alt="Profile photo preview" className={styles.previewThumb} />
-                    ) : (
-                      <div
-                        className={styles.previewThumb}
-                        style={{
-                          background: '#fff7ed',
-                          color: '#ea580c',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 800,
-                          fontSize: '24px',
-                        }}
-                      >
-                        {name ? name.charAt(0).toUpperCase() : 'U'}
-                      </div>
-                    )}
-
-                    <div className={styles.avatarActionBtns}>
-                      <input
-                        type="file"
-                        ref={fileInputRef}
-                        onChange={handlePhotoSelect}
-                        accept="image/png, image/jpeg, image/webp, image/gif"
-                        style={{ display: 'none' }}
-                      />
-
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className={styles.uploadPhotoBtn}
-                      >
-                        <Upload size={14} /> Upload photo
-                      </button>
-
-                      {avatar && (
-                        <button
-                          type="button"
-                          onClick={handleRemovePhoto}
-                          className={styles.removePhotoBtn}
-                          title="Remove photo"
-                        >
-                          <Trash2 size={14} /> Remove
-                        </button>
-                      )}
-
-                      {compressionInfo && (
-                        <div className={styles.compressionBadge}>
-                          Compressed: {compressionInfo.originalSize} → {compressionInfo.compressedSize} ({compressionInfo.ratio}% smaller)
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className={styles.presetGalleryTitle}>Or pick an avatar</div>
-                    <div className={styles.presetGrid}>
-                      {PRESET_AVATARS.map((url, idx) => (
-                        <div
-                          key={idx}
-                          onClick={() => handleSelectPresetAvatar(url)}
-                          className={`${styles.presetItem} ${avatar === url ? styles.presetItemActive : ''}`}
-                          title={`Avatar ${idx + 1}`}
-                        >
-                          <img src={url} alt={`Avatar ${idx + 1}`} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Personal Information Section */}
-                <div className={styles.formSection}>
-                  <div className={styles.sectionHeader}>
-                    <UserIcon size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Personal details</h3>
-                  </div>
-
-                  {/* Legal Name */}
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Full legal name *</label>
-                    <div className={styles.inputWrapper}>
-                      <UserIcon size={16} className={styles.inputIcon} />
-                      <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Aditya Sharma"
-                        className={styles.inputField}
-                        required
-                      />
-                    </div>
-                    <div className={styles.fieldHelper}>
-                      Enter your name exactly as it should appear on your certificates.
-                    </div>
-                  </div>
-
-                  {/* Date of Birth */}
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Date of birth</label>
-                    <div className={styles.inputWrapper}>
-                      <Calendar size={16} className={styles.inputIcon} />
-                      <input
-                        type="date"
-                        value={dateOfBirth}
-                        onChange={(e) => setDateOfBirth(e.target.value)}
-                        max={new Date().toISOString().split('T')[0]}
-                        className={styles.inputField}
-                      />
-                    </div>
-                    {dateOfBirth && (
-                      <div className={styles.fieldHelper} style={{ color: '#ea580c', fontWeight: 600 }}>
-                        Formatted: {formatDatePreview(dateOfBirth)}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Gender Selector */}
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Gender</label>
-                    <div className={styles.genderGrid}>
-                      {[
-                        { id: 'male', label: 'Male', emoji: '👨' },
-                        { id: 'female', label: 'Female', emoji: '👩' },
-                        { id: 'other', label: 'Non-binary or other', emoji: '⚧️' },
-                        { id: 'prefer-not-to-say', label: 'Prefer not to say', emoji: '🔒' },
-                      ].map((item) => {
-                        const isSelected = gender === item.id;
-                        return (
-                          <div
-                            key={item.id}
-                            className={`${styles.genderCard} ${isSelected ? styles.genderCardActive : ''}`}
-                            onClick={() => setGender(item.id as any)}
-                          >
-                            <span className={styles.genderIcon}>{item.emoji}</span>
-                            <span className={styles.genderLabel}>{item.label}</span>
-                            {isSelected && (
-                              <CheckCircle2 size={14} color="#ea580c" style={{ marginTop: '2px' }} />
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Account Information */}
-                <div className={styles.formSection}>
-                  <div className={styles.sectionHeader}>
-                    <ShieldCheck size={18} color="#ea580c" />
-                    <h3 className={styles.sectionTitle}>Account</h3>
-                  </div>
-
-                  {/* Email */}
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Email</label>
-                    <div className={styles.inputWrapper}>
-                      <Mail size={16} className={styles.inputIcon} />
-                      <input
-                        type="email"
-                        value={user.email}
-                        readOnly
-                        className={`${styles.inputField} ${styles.inputFieldReadOnly}`}
-                      />
-                    </div>
-                    <div className={styles.fieldHelper}>
-                      This is your sign-in email. It&apos;s verified and can&apos;t be changed.
-                    </div>
-                  </div>
-
-                  {/* Phone */}
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Mobile number (optional)</label>
-                    <div className={styles.inputWrapper}>
-                      <Phone size={16} className={styles.inputIcon} />
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className={styles.inputField}
-                      />
-                    </div>
-                    <div className={styles.fieldHelper}>
-                      Used for security alerts and verification codes.
-                    </div>
-                  </div>
-                </div>
-
-                {/* Form Actions */}
-                <div className={styles.formActions}>
-                  <button
-                    type="button"
-                    onClick={handleResetForm}
-                    className={styles.cancelBtn}
-                    disabled={saveLoading}
-                  >
-                    <RotateCcw size={14} style={{ display: 'inline', marginRight: '6px' }} />
-                    Reset
-                  </button>
-
-                  <button
-                    type="submit"
-                    className={styles.saveBtn}
-                    disabled={saveLoading}
-                  >
-                    {saveLoading ? (
-                      'Saving…'
-                    ) : (
-                      <>
-                        <Save size={16} /> Save changes
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            </section>
-          </div>
-        </main>
-      )}
-
-      {/* Confirmation Modal Before Logout */}
-      {showLogoutConfirm && (
-        <div className={styles.modalOverlay} onClick={() => setShowLogoutConfirm(false)}>
-          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalIconBox}>
-              <LogOut size={30} color="#ef4444" />
+  if (!user) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.wrap}>
+          <div className={styles.signedOut}>
+            <div className={styles.signedOutIcon}>
+              <ShieldCheck size={28} />
             </div>
-            <h3 className={styles.modalTitle}>Sign out?</h3>
-            <p className={styles.modalSubtitle}>
-              You&apos;ll be signed out of <strong>{user?.email}</strong> on this device. Sign in again anytime to get back to your courses and certificates.
+            <h1 className={styles.signedOutTitle}>Sign in to see your profile</h1>
+            <p className={styles.signedOutText}>Your courses, certificates and personal details live here.</p>
+            <Link href="/login" className={`${ui.btn} ${ui.primary} ${ui.lg}`}>
+              Sign in
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.page}>
+      <div className={styles.wrap}>
+        {/* ── Profile header ── */}
+        <section className={styles.headerCard}>
+          <div className={styles.avatarWrap}>
+            <div className={styles.avatar}>
+              {avatar ? <img src={avatar} alt={name || 'Profile photo'} /> : <span>{initials}</span>}
+            </div>
+            <button
+              type="button"
+              className={styles.avatarCamera}
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Change photo"
+            >
+              <Camera size={16} />
+            </button>
+          </div>
+          <div className={styles.identity}>
+            <h1 className={styles.name}>{name || user.name || 'Your profile'}</h1>
+            <p className={styles.email}>
+              <Mail size={14} /> {user.email}
             </p>
-            <div className={styles.modalActions}>
-              <button
-                type="button"
-                onClick={() => setShowLogoutConfirm(false)}
-                className={styles.modalCancelBtn}
-              >
+            <span className={styles.roleTag}>
+              <ShieldCheck size={13} />
+              {user.role === 'admin' ? 'Admin' : 'Verified student'}
+            </span>
+          </div>
+          <div className={styles.stats}>
+            <Link href="/my-learning" className={styles.stat}>
+              <strong>{stats.enrolledCount}</strong>
+              <span>Courses</span>
+            </Link>
+            <Link href="/my-learning" className={styles.stat}>
+              <strong>{stats.certificatesCount}</strong>
+              <span>Certificates</span>
+            </Link>
+          </div>
+        </section>
+
+        {/* ── Feedback ── */}
+        {successMessage && (
+          <div className={`${styles.banner} ${styles.bannerSuccess}`} role="status">
+            <CheckCircle2 size={18} /> {successMessage}
+          </div>
+        )}
+        {errorMessage && (
+          <div className={`${styles.banner} ${styles.bannerError}`} role="alert">
+            <AlertCircle size={18} /> {errorMessage}
+          </div>
+        )}
+
+        <form onSubmit={handleSaveChanges} className={styles.form}>
+          {/* ── Photo ── */}
+          <h2 className={styles.groupTitle}>Photo</h2>
+          <div className={styles.group}>
+            <div className={styles.row}>
+              <div className={styles.presets} role="radiogroup" aria-label="Choose an avatar">
+                {PRESET_AVATARS.map((url) => (
+                  <button
+                    key={url}
+                    type="button"
+                    role="radio"
+                    aria-checked={avatar === url}
+                    className={`${styles.preset} ${avatar === url ? styles.presetActive : ''}`}
+                    onClick={() => handleSelectPresetAvatar(url)}
+                  >
+                    <img src={url} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className={`${styles.row} ${styles.rowActions}`}>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png, image/jpeg, image/webp, image/gif"
+                onChange={handlePhotoSelect}
+                hidden
+              />
+              <button type="button" className={`${ui.btn} ${ui.glass} ${ui.sm}`} onClick={() => fileInputRef.current?.click()}>
+                <Upload size={15} /> Upload photo
+              </button>
+              {avatar && (
+                <button type="button" className={`${ui.btn} ${ui.destructive} ${ui.sm}`} onClick={handleRemovePhoto}>
+                  <Trash2 size={15} /> Remove
+                </button>
+              )}
+              {compressionInfo && (
+                <span className={styles.hint}>
+                  Optimised {compressionInfo.originalSize} → {compressionInfo.compressedSize}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* ── Personal details ── */}
+          <h2 className={styles.groupTitle}>Personal details</h2>
+          <div className={styles.group}>
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Full name</span>
+              <input
+                className={styles.input}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="As it should appear on certificates"
+                autoComplete="name"
+              />
+            </label>
+            <p className={styles.fieldHint}>Shown on all your certificates.</p>
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Phone</span>
+              <input
+                className={styles.input}
+                type="tel"
+                inputMode="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Add a phone number"
+                autoComplete="tel"
+              />
+            </label>
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Date of birth</span>
+              <input
+                className={styles.input}
+                type="date"
+                value={dateOfBirth}
+                max={new Date().toISOString().split('T')[0]}
+                onChange={(e) => setDateOfBirth(e.target.value)}
+              />
+            </label>
+            {dateOfBirth && <p className={styles.fieldHint}>{formatDatePreview(dateOfBirth)}</p>}
+            <div className={styles.field}>
+              <span className={styles.fieldLabel}>Gender</span>
+              <div className={styles.segmented} role="radiogroup" aria-label="Gender">
+                {GENDERS.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={gender === g.id}
+                    className={`${ui.tab} ${gender === g.id ? ui.tabActive : ''}`}
+                    onClick={() => setGender(g.id as any)}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* ── Account ── */}
+          <h2 className={styles.groupTitle}>Account</h2>
+          <div className={styles.group}>
+            <div className={styles.field}>
+              <span className={styles.fieldLabel}>Email</span>
+              <span className={styles.readonly}>{user.email}</span>
+            </div>
+          </div>
+
+          {/* ── Save bar ── */}
+          <div className={styles.saveBar}>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.glass}`}
+              onClick={handleResetForm}
+              disabled={!isDirty || saveLoading}
+            >
+              Reset
+            </button>
+            <button type="submit" className={`${ui.btn} ${ui.primary}`} disabled={!isDirty || saveLoading}>
+              {saveLoading ? 'Saving…' : 'Save changes'}
+            </button>
+          </div>
+        </form>
+
+        {/* ── Shortcuts ── */}
+        <h2 className={styles.groupTitle}>Shortcuts</h2>
+        <nav className={styles.group} aria-label="Shortcuts">
+          <Link href="/my-learning" className={styles.linkRow}>
+            <span className={styles.linkIcon}>
+              <BookOpen size={17} />
+            </span>
+            <span className={styles.linkText}>My Learning</span>
+            <span className={styles.linkMeta}>{stats.enrolledCount}</span>
+            <ChevronRight size={18} className={styles.chevron} />
+          </Link>
+          <Link href="/verify-certificate" className={styles.linkRow}>
+            <span className={`${styles.linkIcon} ${styles.linkIconAmber}`}>
+              <Award size={17} />
+            </span>
+            <span className={styles.linkText}>Verify a certificate</span>
+            <ChevronRight size={18} className={styles.chevron} />
+          </Link>
+        </nav>
+
+        <div className={styles.group}>
+          <button type="button" className={styles.signOutRow} onClick={() => setShowLogoutConfirm(true)}>
+            <LogOut size={17} /> Sign out
+          </button>
+        </div>
+      </div>
+
+      {/* ── Sign-out confirmation (iOS sheet) ── */}
+      {showLogoutConfirm && (
+        <div className={styles.sheetOverlay} onClick={() => setShowLogoutConfirm(false)}>
+          <div
+            className={styles.sheet}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="signout-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="signout-title" className={styles.sheetTitle}>Sign out?</h2>
+            <p className={styles.sheetText}>You can sign back in any time with your email or Google.</p>
+            <div className={styles.sheetActions}>
+              <button type="button" className={`${ui.btn} ${ui.glass} ${ui.block}`} onClick={() => setShowLogoutConfirm(false)}>
                 Cancel
               </button>
               <button
                 type="button"
+                className={`${ui.btn} ${ui.destructive} ${ui.block}`}
                 onClick={() => {
                   setShowLogoutConfirm(false);
                   logout();
                   router.push('/login');
                 }}
-                className={styles.modalConfirmBtn}
-                id="confirm-logout-btn"
               >
                 Sign out
               </button>

@@ -270,7 +270,7 @@ export default function CoursesPageClient({
                       <div className={styles.categoryTrackBadge}>{course.category}</div>
                       <span className={styles.levelBadge}>{course.level || 'All levels'}</span>
                     </div>
-                    <div style={{ fontSize: '12px', color: '#ffedd5', fontWeight: 600 }}>
+                    <div style={{ fontSize: '12px', color: '#f5f5f4', fontWeight: 600 }}>
                       Guided projects &amp; certificate
                     </div>
                   </div>

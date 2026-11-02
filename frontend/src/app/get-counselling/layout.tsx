@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Get Free Career Counselling & Technical Roadmap | Binary Vidya',
+  title: 'Free Career Counselling for Tech Careers',
   description:
     'Schedule a free 1-on-1 personalized career consultation with senior software engineers. Get a custom learning roadmap tailored to your tech goals.',
   alternates: {

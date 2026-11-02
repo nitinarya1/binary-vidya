@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Login to Student Learning Portal | Binary Vidya',
+  title: 'Sign in',
   description:
     'Sign in to your Binary Vidya student account to access enrolled courses, live classroom sessions, lecture recordings, assignments, and certificates.',
   alternates: {

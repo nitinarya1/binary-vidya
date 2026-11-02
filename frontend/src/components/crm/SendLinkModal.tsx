@@ -228,7 +228,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   width: '28px',
                   height: '28px',
                   borderRadius: '8px',
-                  background: '#fff7ed',
+                  background: '#fafaf9',
                   color: '#ea580c',
                   display: 'flex',
                   alignItems: 'center',
@@ -460,7 +460,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                       borderRadius: '6px',
                       fontSize: '11px',
                       fontWeight: 700,
-                      background: selectedItem.type === 'training' ? '#fff7ed' : '#f0fdf4',
+                      background: selectedItem.type === 'training' ? '#fafaf9' : '#f0fdf4',
                       color: selectedItem.type === 'training' ? '#c2410c' : '#15803d',
                     }}
                   >
@@ -497,7 +497,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   padding: '10px 12px',
                   borderRadius: '10px',
                   border: linkMode === 'direct' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
-                  background: linkMode === 'direct' ? '#fff7ed' : '#fafaf9',
+                  background: linkMode === 'direct' ? '#fafaf9' : '#fafaf9',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
@@ -519,7 +519,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   padding: '10px 12px',
                   borderRadius: '10px',
                   border: linkMode === 'checkout' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
-                  background: linkMode === 'checkout' ? '#fff7ed' : '#fafaf9',
+                  background: linkMode === 'checkout' ? '#fafaf9' : '#fafaf9',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}

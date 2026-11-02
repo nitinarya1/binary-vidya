@@ -850,7 +850,7 @@ function CourseCheckoutContent() {
                     backdropFilter: 'blur(10px)',
                     WebkitBackdropFilter: 'blur(10px)',
                     borderRadius: '14px',
-                    border: '1.5px solid rgba(255, 237, 213, 0.8)',
+                    border: '1.5px solid rgba(245, 245, 244, 0.8)',
                   }}
                 >
                   <div
@@ -889,7 +889,7 @@ function CourseCheckoutContent() {
                             flex: 1,
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            border: couponError ? '1.5px solid #ef4444' : '1.5px solid rgba(255, 237, 213, 0.85)',
+                            border: couponError ? '1.5px solid #ef4444' : '1.5px solid rgba(245, 245, 244, 0.85)',
                             fontSize: '12px',
                             fontWeight: 700,
                             letterSpacing: '0.04em',
@@ -987,7 +987,7 @@ function CourseCheckoutContent() {
                       padding: '12px 14px',
                       borderRadius: '12px',
                       border: selectedMethod === 'upi_qr' ? '2px solid #d97706' : '1.5px solid #e7e5e4',
-                      background: selectedMethod === 'upi_qr' ? '#fffbeb' : '#ffffff',
+                      background: selectedMethod === 'upi_qr' ? '#fafaf9' : '#ffffff',
                       cursor: 'pointer',
                       marginBottom: '10px',
                       transition: 'all 0.15s ease',
@@ -1037,7 +1037,7 @@ function CourseCheckoutContent() {
                       padding: '12px 14px',
                       borderRadius: '12px',
                       border: selectedMethod === 'cards_all' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: selectedMethod === 'cards_all' ? '#fff7ed' : '#ffffff',
+                      background: selectedMethod === 'cards_all' ? '#fafaf9' : '#ffffff',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       display: 'flex',

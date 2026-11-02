@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Careers at Binary Vidya | Join Our Tech & Mentorship Team',
+  title: 'Careers: Engineering & Mentor Jobs',
   description:
     'Explore hiring opportunities at Binary Vidya. We are hiring mentors, full-stack software engineers, course instructors, and campus ambassadors.',
   keywords: [

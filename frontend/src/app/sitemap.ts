@@ -2,6 +2,9 @@ import { MetadataRoute } from 'next';
 import { connectDB } from '../lib/db';
 import { Course } from '../lib/models';
 
+// Rebuilt at most once an hour, so new courses appear without a redeploy.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://binaryvidya.com';
   const currentDate = new Date();
@@ -43,17 +46,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
-    {
-      url: `${baseUrl}/login`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
   ];
 
   try {
     await connectDB();
-    const courses = await Course.find({ status: { $ne: 'draft' } }).select('slug updatedAt').lean();
+    const courses = await Course.find({ status: 'active' }).select('slug updatedAt').lean();
     const courseRoutes: MetadataRoute.Sitemap = courses.map((course: any) => ({
       url: `${baseUrl}/courses/${course.slug}`,
       lastModified: course.updatedAt ? new Date(course.updatedAt) : currentDate,

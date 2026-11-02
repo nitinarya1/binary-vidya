@@ -201,7 +201,7 @@ export default function GetCounsellingPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#fff8f1',
+      backgroundColor: '#ffffff',
       color: '#1c1917',
       display: 'flex',
       flexDirection: 'column',
@@ -234,7 +234,7 @@ export default function GetCounsellingPage() {
               borderRadius: '24px',
               padding: '40px 24px',
               textAlign: 'center',
-              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #ffedd5',
+              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #f5f5f4',
               animation: 'fadeIn 0.3s ease-out',
             }}>
               <div style={{
@@ -350,7 +350,7 @@ export default function GetCounsellingPage() {
               backgroundColor: '#ffffff',
               borderRadius: '24px',
               padding: '32px 24px',
-              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #ffedd5',
+              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #f5f5f4',
               boxSizing: 'border-box',
               width: '100%',
             }}>
@@ -360,8 +360,8 @@ export default function GetCounsellingPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  backgroundColor: '#fff7ed',
-                  border: '1px solid #fed7aa',
+                  backgroundColor: '#fafaf9',
+                  border: '1px solid #e7e5e4',
                   color: '#c2410c',
                   padding: '5px 14px',
                   borderRadius: '9999px',
@@ -836,13 +836,13 @@ export default function GetCounsellingPage() {
                               border: '1.5px solid #f97316',
                               fontSize: '14px',
                               color: '#1c1917',
-                              backgroundColor: '#fff7ed',
+                              backgroundColor: '#fafaf9',
                               boxSizing: 'border-box',
                               outline: 'none',
                               transition: 'all 0.2s',
                             }}
                             onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
-                            onBlur={(e) => { e.target.style.borderColor = '#f97316'; e.target.style.backgroundColor = '#fff7ed'; }}
+                            onBlur={(e) => { e.target.style.borderColor = '#f97316'; e.target.style.backgroundColor = '#fafaf9'; }}
                           />
                         </div>
                       </div>

@@ -27,8 +27,8 @@ const TEAM_OPTIONS = [
     fullName: 'Business Development Associate',
     description: 'Handles student admissions, counseling calls & direct course enrollments.',
     color: '#ea580c',
-    bg: '#fff7ed',
-    border: '#fed7aa',
+    bg: '#fafaf9',
+    border: '#e7e5e4',
   },
   {
     id: 'Lead Generation',
@@ -148,7 +148,7 @@ export default function TeamPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "var(--font-jakarta), sans-serif" }}>
+      <div style={{ minHeight: '100vh', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "var(--font-jakarta), sans-serif" }}>
         <div style={{ color: '#ea580c', fontWeight: 600 }}>Loading Team...</div>
       </div>
     );
@@ -200,7 +200,7 @@ export default function TeamPage() {
                 gap: '8px',
                 padding: '9px 14px',
                 background: '#ffffff',
-                border: '1px solid #fed7aa',
+                border: '1px solid #e7e5e4',
                 borderRadius: '10px',
                 color: '#ea580c',
                 fontSize: '13px',
@@ -258,7 +258,7 @@ export default function TeamPage() {
             background: '#ffffff',
             borderRadius: '16px',
             padding: '24px',
-            border: '1px solid #ffedd5',
+            border: '1px solid #f5f5f4',
             boxShadow: '0 10px 30px -5px rgba(234, 88, 12, 0.08)',
             marginBottom: '24px',
           }}>
@@ -537,7 +537,7 @@ export default function TeamPage() {
                   fontSize: '12px',
                   fontWeight: 600,
                   border: '1px solid',
-                  borderColor: active ? '#ea580c' : '#fed7aa',
+                  borderColor: active ? '#ea580c' : '#e7e5e4',
                   background: active ? '#ea580c' : '#ffffff',
                   color: active ? '#ffffff' : '#7c2d12',
                   cursor: 'pointer',
@@ -555,7 +555,7 @@ export default function TeamPage() {
                     fontWeight: 700,
                     padding: '1px 6px',
                     borderRadius: '10px',
-                    background: active ? 'rgba(255,255,255,0.25)' : '#fff7ed',
+                    background: active ? 'rgba(255,255,255,0.25)' : '#fafaf9',
                     color: active ? '#ffffff' : '#ea580c',
                   }}
                 >
@@ -570,14 +570,14 @@ export default function TeamPage() {
         <div style={{
           background: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid #ffedd5',
+          border: '1px solid #f5f5f4',
           boxShadow: '0 4px 20px -4px rgba(234, 88, 12, 0.06)',
           overflow: 'hidden',
         }}>
           <div style={{
             padding: '16px 20px',
             borderBottom: '1px solid #f5f5f4',
-            background: 'linear-gradient(180deg, #ffffff 0%, #fffaf5 100%)',
+            background: 'linear-gradient(180deg, #ffffff 0%, #ffffff 100%)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -647,7 +647,7 @@ export default function TeamPage() {
                                 width: '34px',
                                 height: '34px',
                                 borderRadius: '10px',
-                                background: agent.role === 'super_admin' ? '#fff7ed' : isCsm ? '#faf5ff' : '#f5f5f4',
+                                background: agent.role === 'super_admin' ? '#fafaf9' : isCsm ? '#faf5ff' : '#f5f5f4',
                                 color: agent.role === 'super_admin' ? '#ea580c' : isCsm ? '#7c3aed' : '#78716c',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -671,9 +671,9 @@ export default function TeamPage() {
                                 fontWeight: 700,
                                 padding: '3px 10px',
                                 borderRadius: '99px',
-                                background: '#fff7ed',
+                                background: '#fafaf9',
                                 color: '#ea580c',
-                                border: '1px solid #fed7aa',
+                                border: '1px solid #e7e5e4',
                               }}>
                                 Executive
                               </span>
@@ -691,8 +691,8 @@ export default function TeamPage() {
                                     cursor: 'pointer',
                                     outline: 'none',
                                     border: '1px solid',
-                                    borderColor: isCsm ? '#ddd6fe' : isLeadGen ? '#a7f3d0' : '#fed7aa',
-                                    background: isCsm ? '#faf5ff' : isLeadGen ? '#ecfdf5' : '#fff7ed',
+                                    borderColor: isCsm ? '#ddd6fe' : isLeadGen ? '#a7f3d0' : '#e7e5e4',
+                                    background: isCsm ? '#faf5ff' : isLeadGen ? '#ecfdf5' : '#fafaf9',
                                     color: isCsm ? '#7c3aed' : isLeadGen ? '#047857' : '#c2410c',
                                   }}
                                 >
@@ -723,12 +723,12 @@ export default function TeamPage() {
                               padding: '3px 10px',
                               borderRadius: '99px',
                               background: agent.role === 'super_admin'
-                                ? '#fff7ed'
+                                ? '#fafaf9'
                                 : isCsm
                                 ? '#faf5ff'
                                 : isLeadGen
                                 ? '#ecfdf5'
-                                : '#fff7ed',
+                                : '#fafaf9',
                               color: agent.role === 'super_admin'
                                 ? '#ea580c'
                                 : isCsm
@@ -738,12 +738,12 @@ export default function TeamPage() {
                                 : '#c2410c',
                               border: `1px solid ${
                                 agent.role === 'super_admin'
-                                  ? '#fed7aa'
+                                  ? '#e7e5e4'
                                   : isCsm
                                   ? '#ddd6fe'
                                   : isLeadGen
                                   ? '#a7f3d0'
-                                  : '#fed7aa'
+                                  : '#e7e5e4'
                               }`,
                             }}>
                               {agent.role === 'super_admin' ? 'Super Admin' : (currentTeam || 'BDA')}

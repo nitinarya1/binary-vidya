@@ -19,6 +19,7 @@ import './profile/profile.module.css';
 import '../components/Footer.module.css';
 import '../components/BinaryLoadingCircle.module.css';
 import { ClientProviders } from '../components/ClientProviders';
+import RevealOnScroll from '../components/RevealOnScroll';
 
 // Self-hosted at build time: no render-blocking request to Google Fonts.
 const outfit = Outfit({
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://binaryvidya.com'),
   applicationName: 'Binary Vidya',
   title: {
-    default: 'Binary Vidya | Premier Learning, Courses & Training',
+    default: 'Binary Vidya | Coding Courses, Training & Internships',
     template: '%s | Binary Vidya',
   },
   description: 'Master full-stack development, AI, data science and engineering with certified courses, live mentorship, and industrial training at Binary Vidya.',
@@ -248,6 +249,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <AppBottomNav />
+          <RevealOnScroll />
         </ClientProviders>
       </body>
     </html>

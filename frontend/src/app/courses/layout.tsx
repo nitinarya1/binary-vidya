@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Courses & Masterclasses | Binary Vidya',
+  title: 'Online Coding Courses with Certificates',
   description:
     'Explore certified online programming courses in Full-Stack Web Development, MERN Stack, React, Cloud Computing, and AI Engineering at Binary Vidya.',
   keywords: [

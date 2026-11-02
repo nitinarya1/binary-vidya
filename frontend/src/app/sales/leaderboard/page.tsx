@@ -57,7 +57,7 @@ export default function LeaderboardPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
@@ -91,7 +91,7 @@ export default function LeaderboardPage() {
               gap: '8px',
               padding: '9px 16px',
               background: '#ffffff',
-              border: '1px solid #fed7aa',
+              border: '1px solid #e7e5e4',
               borderRadius: '10px',
               color: '#ea580c',
               fontSize: '13px',

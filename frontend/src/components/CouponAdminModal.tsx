@@ -209,8 +209,8 @@ export function CouponAdminModal({
                 width: '44px',
                 height: '44px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
-                border: '1px solid #fed7aa',
+                background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
+                border: '1px solid #e7e5e4',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -404,7 +404,7 @@ export function CouponAdminModal({
                       : '1.5px solid #e7e5e4',
                   backgroundColor:
                     discountType === 'percentage'
-                      ? '#fff7ed'
+                      ? '#fafaf9'
                       : '#ffffff',
                   cursor: 'pointer',
                   display: 'flex',
@@ -602,8 +602,8 @@ export function CouponAdminModal({
                   width: '36px',
                   height: '36px',
                   borderRadius: '10px',
-                  background: '#fff7ed',
-                  border: '1px solid #fed7aa',
+                  background: '#fafaf9',
+                  border: '1px solid #e7e5e4',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -626,9 +626,9 @@ export function CouponAdminModal({
             </div>
             <span
               style={{
-                backgroundColor: discountType === 'percentage' ? '#fff7ed' : '#ecfdf5',
+                backgroundColor: discountType === 'percentage' ? '#fafaf9' : '#ecfdf5',
                 color: discountType === 'percentage' ? '#c2410c' : '#047857',
-                border: `1px solid ${discountType === 'percentage' ? '#fed7aa' : '#a7f3d0'}`,
+                border: `1px solid ${discountType === 'percentage' ? '#e7e5e4' : '#a7f3d0'}`,
                 padding: '6px 12px',
                 borderRadius: '8px',
                 fontSize: '12.5px',

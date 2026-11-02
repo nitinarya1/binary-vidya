@@ -168,7 +168,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                 width: '40px',
                 height: '40px',
                 borderRadius: '12px',
-                background: isEdit ? '#fff7ed' : '#ecfdf5',
+                background: isEdit ? '#fafaf9' : '#ecfdf5',
                 color: isEdit ? '#ea580c' : '#059669',
                 display: 'flex',
                 alignItems: 'center',

@@ -736,7 +736,7 @@ export default function LoginPage() {
             =================================================================== */}
         {mode === 'first-login-change-password' && (
           <div className={styles.otpCard}>
-            <div className={styles.otpShieldWrap} style={{ background: '#fef3c7', borderColor: '#f59e0b' }}>
+            <div className={styles.otpShieldWrap} style={{ background: '#f5f5f4', borderColor: '#f59e0b' }}>
               <Lock size={30} color="#d97706" />
             </div>
 

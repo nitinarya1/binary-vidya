@@ -24,7 +24,7 @@ export const CallbacksBadgeTab: React.FC<CallbacksBadgeTabProps> = ({
         padding: '8px 14px',
         borderRadius: '10px',
         border: isActive ? '1px solid #ea580c' : '1px solid #d6d3d1',
-        background: isActive ? '#fff7ed' : '#ffffff',
+        background: isActive ? '#fafaf9' : '#ffffff',
         color: isActive ? '#c2410c' : '#44403c',
         fontSize: '13px',
         fontWeight: 700,

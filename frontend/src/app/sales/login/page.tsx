@@ -241,7 +241,7 @@ export default function SalesLoginPage() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#fff8f1',
+        background: '#ffffff',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -255,7 +255,7 @@ export default function SalesLoginPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #fff7ed 0%, #ffefe0 50%, #fff8f1 100%)',
+      background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 50%, #ffffff 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -300,7 +300,7 @@ export default function SalesLoginPage() {
             alignItems: 'center',
             gap: '6px',
             background: '#ffffff',
-            border: '1px solid #fed7aa',
+            border: '1px solid #e7e5e4',
             padding: '4px 12px',
             borderRadius: '99px',
             fontSize: '11px',
@@ -319,7 +319,7 @@ export default function SalesLoginPage() {
           background: '#ffffff',
           borderRadius: '20px',
           padding: '32px',
-          border: '1px solid #ffedd5',
+          border: '1px solid #f5f5f4',
           boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 6px 16px rgba(0, 0, 0, 0.03)',
           position: 'relative',
           overflow: 'hidden',
@@ -558,7 +558,7 @@ export default function SalesLoginPage() {
              ============================================================= */}
           {mode === 'first-login-change-password' && (
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fff7ed', color: '#ea580c', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 800, marginBottom: '12px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fafaf9', color: '#ea580c', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 800, marginBottom: '12px' }}>
                 <KeyRound size={12} />
                 <span>FIRST-TIME SETUP</span>
               </div>
@@ -696,7 +696,7 @@ export default function SalesLoginPage() {
                 >
                   <ArrowLeft size={14} /> Back
                 </button>
-                <span style={{ fontSize: '11px', background: '#fff7ed', color: '#ea580c', padding: '3px 8px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ fontSize: '11px', background: '#fafaf9', color: '#ea580c', padding: '3px 8px', borderRadius: '4px', fontWeight: 800 }}>
                   SUPER ADMIN 2FA
                 </span>
               </div>

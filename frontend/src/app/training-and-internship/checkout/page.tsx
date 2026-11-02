@@ -584,7 +584,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', borderTop: '1px solid #f5f5f4', paddingTop: '14px' }}>
-                  <span style={{ background: '#fff7ed', color: '#c2410c', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
+                  <span style={{ background: '#fafaf9', color: '#c2410c', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
                     Live weekend batches (Sat &amp; Sun)
                   </span>
                   <span style={{ background: '#ecfdf5', color: '#059669', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>

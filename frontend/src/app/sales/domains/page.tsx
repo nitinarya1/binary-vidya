@@ -223,7 +223,7 @@ export default function CounsellingDomainsManagementPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
               <span style={{
-                backgroundColor: '#fff7ed',
+                backgroundColor: '#fafaf9',
                 color: '#ea580c',
                 padding: '4px 10px',
                 borderRadius: '8px',
@@ -392,7 +392,7 @@ export default function CounsellingDomainsManagementPage() {
               <div style={{
                 width: '28px',
                 height: '28px',
-                border: '3px solid #fed7aa',
+                border: '3px solid #e7e5e4',
                 borderTopColor: '#ea580c',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
@@ -492,8 +492,8 @@ export default function CounsellingDomainsManagementPage() {
                             style={{
                               padding: '6px 12px',
                               borderRadius: '8px',
-                              backgroundColor: '#fff7ed',
-                              border: '1px solid #fed7aa',
+                              backgroundColor: '#fafaf9',
+                              border: '1px solid #e7e5e4',
                               color: '#ea580c',
                               fontSize: '12.5px',
                               fontWeight: 700,

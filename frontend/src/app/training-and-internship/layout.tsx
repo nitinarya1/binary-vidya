@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Training & Internship Programs | 2-Month Guaranteed Internship | Binary Vidya',
+  title: 'Training & 2-Month Internship Programs',
   description:
     'Apply for Binary Vidya\'s industry-grade software engineering training with a 2-month guaranteed industrial internship, live weekend classes, capstone projects, and 4 verifiable ISO credentials.',
   keywords: [

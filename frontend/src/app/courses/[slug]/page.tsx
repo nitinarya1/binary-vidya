@@ -295,7 +295,7 @@ export default function CourseDetailPage() {
 
             <div style={{ marginTop: '24px', padding: '22px 24px', background: '#fafaf9', borderRadius: '14px', border: '1.5px dashed #d6d3d1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fff7ed', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
+                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fafaf9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
                   <BookOpen size={22} />
                 </div>
                 <div>

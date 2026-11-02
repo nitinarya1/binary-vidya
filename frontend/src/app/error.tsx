@@ -68,12 +68,12 @@ export default function GlobalError({
             width: '64px',
             height: '64px',
             borderRadius: '18px',
-            background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+            background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 20px',
-            border: '1px solid #fed7aa',
+            border: '1px solid #e7e5e4',
           }}
         >
           <svg

@@ -766,7 +766,7 @@ export function ScheduleLiveModal({
                               ) : isScheduled ? (
                                 <span
                                   style={{
-                                    background: '#fff7ed',
+                                    background: '#fafaf9',
                                     color: '#ea580c',
                                     fontSize: '11px',
                                     fontWeight: 700,
@@ -1034,7 +1034,7 @@ export function ScheduleLiveModal({
                       padding: '12px 16px',
                       borderRadius: '10px',
                       border: targetType === 'course' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                      background: targetType === 'course' ? '#fff7ed' : '#ffffff',
+                      background: targetType === 'course' ? '#fafaf9' : '#ffffff',
                       color: targetType === 'course' ? '#9a3412' : '#78716c',
                       fontSize: '13px',
                       fontWeight: 800,
