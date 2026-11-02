@@ -7,13 +7,13 @@ type LeadStatus = 'new' | 'contacted' | 'interested' | 'follow_up' | 'converted'
 
 const STATUS_OPTIONS: { value: LeadStatus; label: string; color: string }[] = [
   { value: 'interested', label: 'Interested', color: '#059669' },
-  { value: 'contacted', label: 'Contacted', color: '#2563eb' },
+  { value: 'contacted', label: 'Contacted', color: '#ea580c' },
   { value: 'follow_up', label: 'Follow Up', color: '#d97706' },
   { value: 'converted', label: 'Converted ✓', color: '#7c3aed' },
   { value: 'not_interested', label: 'Not Interested', color: '#dc2626' },
-  { value: 'no_answer', label: 'No Answer', color: '#64748b' },
+  { value: 'no_answer', label: 'No Answer', color: '#78716c' },
   { value: 'invalid', label: 'Invalid Number', color: '#9ca3af' },
-  { value: 'new', label: 'New / Reset', color: '#0284c7' },
+  { value: 'new', label: 'New / Reset', color: '#d97706' },
 ];
 
 interface DispositionModalProps {
@@ -64,7 +64,7 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
 
   return (
     <div style={{
-      position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.65)', backdropFilter: 'blur(4px)',
+      position: 'fixed', inset: 0, background: 'rgba(28,25,23,0.65)', backdropFilter: 'blur(4px)',
       zIndex: 9000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px',
     }}>
       <div style={{
@@ -72,16 +72,16 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
         boxShadow: '0 24px 60px rgba(0,0,0,0.2)',
       }}>
         {/* Header */}
-        <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid #f5f5f4', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1c1917' }}>
               Call Feedback &amp; Disposition
             </div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+            <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
               {lead.name} · {lead.phone}
             </div>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '2px' }}>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e', padding: '2px' }}>
             <X size={18} />
           </button>
         </div>
@@ -90,8 +90,8 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
           {/* Current Status & Last Updated By Notice */}
           <div style={{
             padding: '10px 14px',
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0',
+            background: '#fafaf9',
+            border: '1px solid #e7e5e4',
             borderRadius: '10px',
             marginBottom: '16px',
             display: 'flex',
@@ -101,27 +101,27 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
             gap: '8px',
           }}>
             <div>
-              <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Current Status: </span>
+              <span style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>Current Status: </span>
               <span style={{
                 fontSize: '11px',
                 fontWeight: 700,
                 padding: '2px 7px',
                 borderRadius: '99px',
-                background: `${STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#64748b'}18`,
-                color: STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#64748b',
+                background: `${STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#78716c'}18`,
+                color: STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#78716c',
               }}>
                 {STATUS_OPTIONS.find(s => s.value === lead.status)?.label || lead.status}
               </span>
             </div>
             {lastUpdatedBy && (
-              <div style={{ fontSize: '11px', color: '#475569', fontWeight: 500 }}>
-                Updated by: <strong style={{ color: '#0f172a' }}>{lastUpdatedBy}</strong>
+              <div style={{ fontSize: '11px', color: '#57534e', fontWeight: 500 }}>
+                Updated by: <strong style={{ color: '#1c1917' }}>{lastUpdatedBy}</strong>
               </div>
             )}
           </div>
 
           {/* Status grid */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '10px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '10px' }}>
             New Call Outcome
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '20px' }}>
@@ -132,9 +132,9 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
                 style={{
                   padding: '10px 12px',
                   borderRadius: '8px',
-                  border: status === opt.value ? `2px solid ${opt.color}` : '2px solid #e2e8f0',
-                  background: status === opt.value ? `${opt.color}15` : '#f8fafc',
-                  color: status === opt.value ? opt.color : '#475569',
+                  border: status === opt.value ? `2px solid ${opt.color}` : '2px solid #e7e5e4',
+                  background: status === opt.value ? `${opt.color}15` : '#fafaf9',
+                  color: status === opt.value ? opt.color : '#57534e',
                   fontSize: '12px',
                   fontWeight: status === opt.value ? 700 : 500,
                   cursor: 'pointer',
@@ -148,7 +148,7 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
           </div>
 
           {/* Note */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
             <MessageSquare size={12} style={{ display: 'inline', marginRight: '4px' }} />
             Call Note (optional)
           </div>
@@ -159,9 +159,9 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
             rows={3}
             style={{
               width: '100%', padding: '10px 12px', borderRadius: '8px',
-              border: '1px solid #e2e8f0', fontSize: '13px', fontFamily: 'inherit',
+              border: '1px solid #e7e5e4', fontSize: '13px', fontFamily: 'inherit',
               resize: 'vertical', outline: 'none', boxSizing: 'border-box',
-              color: '#0f172a',
+              color: '#1c1917',
             }}
           />
 
@@ -170,8 +170,8 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
             <button
               onClick={onClose}
               style={{
-                flex: 1, padding: '11px', borderRadius: '8px', border: '1px solid #e2e8f0',
-                background: '#f8fafc', color: '#475569', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
+                flex: 1, padding: '11px', borderRadius: '8px', border: '1px solid #e7e5e4',
+                background: '#fafaf9', color: '#57534e', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
               }}
             >
               Cancel
@@ -181,7 +181,7 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
               disabled={saving || saved}
               style={{
                 flex: 2, padding: '11px', borderRadius: '8px', border: 'none',
-                background: saved ? '#059669' : '#2563eb', color: '#fff',
+                background: saved ? '#059669' : '#ea580c', color: '#fff',
                 fontSize: '13px', fontWeight: 700, cursor: saving ? 'wait' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                 transition: 'background 0.2s ease',

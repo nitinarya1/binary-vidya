@@ -861,7 +861,7 @@ export default function SuperAdminDashboard() {
             className={styles.accessLogoImg}
           />
           <div className={styles.accessPill}>
-            <ShieldCheck size={14} color="#1e40af" />
+            <ShieldCheck size={14} color="#9a3412" />
             <span>Super Administrator Console</span>
           </div>
           <h2 className={styles.accessTitle}>Sign In Required</h2>
@@ -906,7 +906,7 @@ export default function SuperAdminDashboard() {
               </div>
             )}
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
                 New Permanent Password
               </label>
               <input
@@ -915,12 +915,12 @@ export default function SuperAdminDashboard() {
                 value={firstPassValue}
                 onChange={(e) => setFirstPassValue(e.target.value)}
                 placeholder="At least 6 characters"
-                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' }}
+                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d6d3d1', fontSize: '14px', outline: 'none' }}
                 autoFocus
               />
             </div>
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
                 Confirm New Password
               </label>
               <input
@@ -929,7 +929,7 @@ export default function SuperAdminDashboard() {
                 value={firstPassConfirm}
                 onChange={(e) => setFirstPassConfirm(e.target.value)}
                 placeholder="Re-enter your new password"
-                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' }}
+                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d6d3d1', fontSize: '14px', outline: 'none' }}
               />
             </div>
             <button
@@ -1114,7 +1114,7 @@ export default function SuperAdminDashboard() {
         <section className={styles.headerBanner}>
           <div>
             <h1 className={styles.headerTitle}>
-              <Sparkles size={28} color="#60a5fa" />
+              <Sparkles size={28} color="#fb923c" />
               {isSuper ? 'Super Admin Control Console' : `${user?.department || 'Staff'} Control Console`}
             </h1>
             <p className={styles.headerSubtitle}>
@@ -1240,7 +1240,7 @@ export default function SuperAdminDashboard() {
                   {metrics.activeCourses} Active • {metrics.totalStudentsEnrolled} Enrolled
                 </span>
               </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#eff6ff', color: '#2563eb' }}>
+              <div className={styles.metricIconWrapper} style={{ background: '#fff7ed', color: '#ea580c' }}>
                 <BookOpen size={24} />
               </div>
             </div>
@@ -1285,7 +1285,7 @@ export default function SuperAdminDashboard() {
                   {metrics.activeTeam} Active Staff • HR / Content / Operations
                 </span>
               </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#eef2ff', color: '#4f46e5' }}>
+              <div className={styles.metricIconWrapper} style={{ background: '#fff7ed', color: '#ea580c' }}>
                 <Users size={24} />
               </div>
             </div>
@@ -1313,7 +1313,7 @@ export default function SuperAdminDashboard() {
                 <span className={styles.metricValue} style={{ color: '#10b981', fontSize: '24px' }}>
                   Operational
                 </span>
-                <span className={styles.metricSubtext} style={{ color: '#64748b' }}>
+                <span className={styles.metricSubtext} style={{ color: '#78716c' }}>
                   Mongo Atlas Connected
                 </span>
               </div>
@@ -1430,7 +1430,7 @@ export default function SuperAdminDashboard() {
           >
             <Sparkles size={16} />
             <span>Internship Domains</span>
-            <span className={styles.tabCountPill} style={{ backgroundColor: '#eff6ff', color: '#2563eb' }}>
+            <span className={styles.tabCountPill} style={{ backgroundColor: '#fff7ed', color: '#ea580c' }}>
               Form Live
             </span>
           </Link>
@@ -1445,11 +1445,11 @@ export default function SuperAdminDashboard() {
                 <div className={styles.tableContainer} style={{ padding: '24px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <BookOpen size={18} color="#2563eb" /> Active Courses Snapshot
+                      <BookOpen size={18} color="#ea580c" /> Active Courses Snapshot
                     </h3>
                     <button
                       onClick={() => setActiveTab('courses')}
-                      style={{ background: 'none', border: 'none', color: '#2563eb', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                      style={{ background: 'none', border: 'none', color: '#ea580c', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                     >
                       View All ({courses.length}) &rarr;
                     </button>
@@ -1461,17 +1461,17 @@ export default function SuperAdminDashboard() {
                         key={c.id}
                         style={{
                           padding: '12px 14px',
-                          background: '#f8fafc',
+                          background: '#fafaf9',
                           borderRadius: '12px',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid #e7e5e4',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
                         }}
                       >
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>{c.title}</div>
-                          <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{c.title}</div>
+                          <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
                             {c.category} • {c.duration} • ₹{c.price.toLocaleString()}
                           </div>
                         </div>
@@ -1518,17 +1518,17 @@ export default function SuperAdminDashboard() {
                         key={t.id}
                         style={{
                           padding: '12px 14px',
-                          background: '#f8fafc',
+                          background: '#fafaf9',
                           borderRadius: '12px',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid #e7e5e4',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
                         }}
                       >
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>{t.title}</div>
-                          <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{t.title}</div>
+                          <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
                             {t.domain} • {t.mode.toUpperCase()} • {t.duration}
                           </div>
                         </div>
@@ -1562,23 +1562,23 @@ export default function SuperAdminDashboard() {
                         key={job.id}
                         style={{
                           padding: '14px 16px',
-                          background: '#f8fafc',
+                          background: '#fafaf9',
                           borderRadius: '12px',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid #e7e5e4',
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'space-between',
                         }}
                       >
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>{job.title}</div>
-                          <div style={{ fontSize: '12px', color: '#64748b', margin: '4px 0' }}>
+                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{job.title}</div>
+                          <div style={{ fontSize: '12px', color: '#78716c', margin: '4px 0' }}>
                             {job.department} • {job.location}
                           </div>
                           <div style={{ fontSize: '12px', fontWeight: 600, color: '#10b981' }}>{job.salary}</div>
                         </div>
                         <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '11px', color: '#64748b' }}>{job.applicantsCount} Applicants</span>
+                          <span style={{ fontSize: '11px', color: '#78716c' }}>{job.applicantsCount} Applicants</span>
                           <span className={`${styles.statusBadge} ${job.status === 'active' ? styles.statusActive : styles.statusClosed}`}>
                             {job.status}
                           </span>
@@ -1591,11 +1591,11 @@ export default function SuperAdminDashboard() {
 
               {!canManageCourses && !canManageTraining && !canManageCareers && (
                 <div className={styles.tableContainer} style={{ padding: '32px', textAlign: 'center', gridColumn: 'span 2' }}>
-                  <TrendingUp size={36} color="#3b82f6" style={{ margin: '0 auto 12px' }} />
-                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
+                  <TrendingUp size={36} color="#f97316" style={{ margin: '0 auto 12px' }} />
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>
                     Platform Overview & Analytics
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '460px', margin: '0 auto' }}>
+                  <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '460px', margin: '0 auto' }}>
                     You have view access to monitor system analytics, platform activity, and operational statistics.
                   </p>
                 </div>
@@ -1610,7 +1610,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#64748b" />
+                <Search size={18} color="#78716c" />
                 <input
                   type="text"
                   placeholder="Search courses by title, instructor, category..."
@@ -1677,7 +1677,7 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={8}>
                         <div className={styles.emptyState}>
-                          <BookOpen size={40} color="#94a3b8" />
+                          <BookOpen size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No courses found</div>
                           <p>Try refining your search terms or add a new course.</p>
                         </div>
@@ -1690,7 +1690,7 @@ export default function SuperAdminDashboard() {
                           <div className={styles.titleCol}>
                             <span>{c.title}</span>
                             <span className={styles.subDesc}>{c.description}</span>
-                            <span style={{ fontSize: '11px', color: '#3b82f6', fontWeight: 600 }}>
+                            <span style={{ fontSize: '11px', color: '#f97316', fontWeight: 600 }}>
                               Instructor: {c.instructor}
                             </span>
                           </div>
@@ -1699,18 +1699,18 @@ export default function SuperAdminDashboard() {
                           <span className={styles.categoryPill}>{c.category}</span>
                         </td>
                         <td>
-                          <span style={{ fontSize: '12px', fontWeight: 600, color: '#475569' }}>{c.level}</span>
+                          <span style={{ fontSize: '12px', fontWeight: 600, color: '#57534e' }}>{c.level}</span>
                         </td>
                         <td>
-                          <span style={{ fontSize: '12px', color: '#64748b' }}>{c.duration}</span>
+                          <span style={{ fontSize: '12px', color: '#78716c' }}>{c.duration}</span>
                         </td>
                         <td>
-                          <span style={{ fontWeight: 700, color: '#0f172a' }}>
+                          <span style={{ fontWeight: 700, color: '#1c1917' }}>
                             {c.price === 0 ? 'FREE' : `₹${c.price.toLocaleString()}`}
                           </span>
                         </td>
                         <td>
-                          <span style={{ fontWeight: 600, color: '#2563eb' }}>{c.enrolledCount} students</span>
+                          <span style={{ fontWeight: 600, color: '#ea580c' }}>{c.enrolledCount} students</span>
                         </td>
                         <td>
                           <span
@@ -1765,7 +1765,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#64748b" />
+                <Search size={18} color="#78716c" />
                 <input
                   type="text"
                   placeholder="Search training & internship by domain, title, eligibility..."
@@ -1832,7 +1832,7 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={8}>
                         <div className={styles.emptyState}>
-                          <GraduationCap size={40} color="#94a3b8" />
+                          <GraduationCap size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No training or internships found</div>
                           <p>Try refining your search terms or create a new program.</p>
                         </div>
@@ -1853,7 +1853,7 @@ export default function SuperAdminDashboard() {
                                   borderRadius: '6px',
                                   objectFit: 'cover',
                                   flexShrink: 0,
-                                  border: '1px solid #cbd5e1',
+                                  border: '1px solid #d6d3d1',
                                 }}
                               />
                             ) : (
@@ -1862,13 +1862,13 @@ export default function SuperAdminDashboard() {
                                   width: '52px',
                                   height: '32px',
                                   borderRadius: '6px',
-                                  background: '#f1f5f9',
+                                  background: '#f5f5f4',
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                   flexShrink: 0,
-                                  border: '1px solid #e2e8f0',
-                                  color: '#94a3b8',
+                                  border: '1px solid #e7e5e4',
+                                  color: '#a8a29e',
                                 }}
                               >
                                 <GraduationCap size={15} />
@@ -1877,7 +1877,7 @@ export default function SuperAdminDashboard() {
                             <div className={styles.titleCol}>
                               <span>{t.title}</span>
                               {t.subtitle && (
-                                <span style={{ fontSize: '11px', color: '#64748b', lineHeight: 1.3 }}>
+                                <span style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
                                   {t.subtitle}
                                 </span>
                               )}
@@ -1895,20 +1895,20 @@ export default function SuperAdminDashboard() {
                             <span style={{ textTransform: 'uppercase', fontSize: '10px', fontWeight: 800, background: '#ecfdf5', color: '#065f46', padding: '2px 6px', borderRadius: '4px', border: '1px solid #a7f3d0' }}>
                               {t.schedule?.badge || 'Weekend Batches'}
                             </span>
-                            <span style={{ fontSize: '11px', color: '#64748b' }}>
+                            <span style={{ fontSize: '11px', color: '#78716c' }}>
                               {t.mode}
                             </span>
                           </div>
                         </td>
                         <td>
-                          <span style={{ fontSize: '12px', color: '#334155', fontWeight: 600 }}>{t.duration}</span>
+                          <span style={{ fontSize: '12px', color: '#44403c', fontWeight: 600 }}>{t.duration}</span>
                         </td>
                         <td>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '13px' }}>
+                            <span style={{ fontWeight: 800, color: '#1c1917', fontSize: '13px' }}>
                               ₹{t.trainingPrice ? t.trainingPrice.toLocaleString('en-IN') : '2,400'}
                               {t.originalPrice ? (
-                                <span style={{ textDecoration: 'line-through', color: '#94a3b8', fontSize: '11px', marginLeft: '6px' }}>
+                                <span style={{ textDecoration: 'line-through', color: '#a8a29e', fontSize: '11px', marginLeft: '6px' }}>
                                   ₹{t.originalPrice.toLocaleString('en-IN')}
                                 </span>
                               ) : null}
@@ -1919,7 +1919,7 @@ export default function SuperAdminDashboard() {
                           </div>
                         </td>
                         <td style={{ maxWidth: '180px' }}>
-                          <span style={{ fontSize: '11px', color: '#475569', lineHeight: 1.3, display: 'block' }}>
+                          <span style={{ fontSize: '11px', color: '#57534e', lineHeight: 1.3, display: 'block' }}>
                             {t.eligibility}
                           </span>
                         </td>
@@ -1955,7 +1955,7 @@ export default function SuperAdminDashboard() {
                               href="/training-and-internship"
                               target="_blank"
                               className={styles.editRowBtn}
-                              style={{ color: '#2563eb', textDecoration: 'none' }}
+                              style={{ color: '#ea580c', textDecoration: 'none' }}
                               title="View Student Live Page"
                             >
                               <ExternalLink size={13} /> View
@@ -1987,7 +1987,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#64748b" />
+                <Search size={18} color="#78716c" />
                 <input
                   type="text"
                   placeholder="Search careers by title, department, location..."
@@ -2051,7 +2051,7 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={7}>
                         <div className={styles.emptyState}>
-                          <Briefcase size={40} color="#94a3b8" />
+                          <Briefcase size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No career openings found</div>
                           <p>Try refining your search terms or post a new job opportunity.</p>
                         </div>
@@ -2074,11 +2074,11 @@ export default function SuperAdminDashboard() {
                             <span style={{ fontWeight: 600, fontSize: '13px', textTransform: 'capitalize' }}>
                               {job.employmentType}
                             </span>
-                            <span style={{ fontSize: '11px', color: '#64748b' }}>{job.location}</span>
+                            <span style={{ fontSize: '11px', color: '#78716c' }}>{job.location}</span>
                           </div>
                         </td>
                         <td>
-                          <span style={{ fontSize: '12px', color: '#475569' }}>{job.experience}</span>
+                          <span style={{ fontSize: '12px', color: '#57534e' }}>{job.experience}</span>
                         </td>
                         <td>
                           <span style={{ fontWeight: 700, color: '#10b981', fontSize: '13px' }}>
@@ -2086,7 +2086,7 @@ export default function SuperAdminDashboard() {
                           </span>
                         </td>
                         <td>
-                          <span style={{ fontWeight: 600, color: '#2563eb' }}>{job.applicantsCount} applied</span>
+                          <span style={{ fontWeight: 600, color: '#ea580c' }}>{job.applicantsCount} applied</span>
                         </td>
                         <td>
                           <span
@@ -2136,8 +2136,8 @@ export default function SuperAdminDashboard() {
           <div>
             {/* Sales vs Admin Separation Banner */}
             <div style={{
-              background: '#eff6ff',
-              border: '1.5px solid #bfdbfe',
+              background: '#fff7ed',
+              border: '1.5px solid #fed7aa',
               borderRadius: '12px',
               padding: '12px 18px',
               marginBottom: '18px',
@@ -2148,8 +2148,8 @@ export default function SuperAdminDashboard() {
               flexWrap: 'wrap'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <ShieldCheck size={20} color="#2563eb" />
-                <div style={{ fontSize: '13px', color: '#1e3a8a', lineHeight: '1.4' }}>
+                <ShieldCheck size={20} color="#ea580c" />
+                <div style={{ fontSize: '13px', color: '#7c2d12', lineHeight: '1.4' }}>
                   <strong>Platform Staff Directory:</strong> This tab manages platform administrators and core departmental staff (HR, Content, Operations, Mentors).
                   Sales &amp; CRM agents (CSM, BDA, Lead Generation) are managed independently via the dedicated Sales Console.
                 </div>
@@ -2162,7 +2162,7 @@ export default function SuperAdminDashboard() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '12px',
                   fontWeight: 700,
@@ -2179,7 +2179,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#64748b" />
+                <Search size={18} color="#78716c" />
                 <input
                   type="text"
                   placeholder="Search team members by name, email, department, phone..."
@@ -2217,7 +2217,7 @@ export default function SuperAdminDashboard() {
                     setTeamModalOpen(true);
                   }}
                   className={styles.primaryActionBtn}
-                  style={{ background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)' }}
                 >
                   <UserPlus size={16} /> Add Team Member
                 </button>
@@ -2242,7 +2242,7 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={6}>
                         <div className={styles.emptyState}>
-                          <Users size={40} color="#94a3b8" />
+                          <Users size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No staff members found</div>
                           <p>Add your first HR, Content, Operations, or Mentorship staff member using the button above.</p>
                         </div>
@@ -2252,11 +2252,11 @@ export default function SuperAdminDashboard() {
                     filteredTeam.map((member) => {
                       const deptLower = (member.department || '').toLowerCase();
                       let badgeClass = styles.deptBadge_custom;
-                      let avatarBg = '#64748b';
+                      let avatarBg = '#78716c';
 
                       if (member.isSuperAdmin) {
                         badgeClass = styles.deptBadge_executive;
-                        avatarBg = '#0f172a';
+                        avatarBg = '#1c1917';
                       } else if (deptLower.includes('hr')) {
                         badgeClass = styles.deptBadge_hr;
                         avatarBg = '#7e22ce';
@@ -2265,13 +2265,13 @@ export default function SuperAdminDashboard() {
                         avatarBg = '#047857';
                       } else if (deptLower.includes('content')) {
                         badgeClass = styles.deptBadge_content;
-                        avatarBg = '#1d4ed8';
+                        avatarBg = '#c2410c';
                       } else if (deptLower.includes('op')) {
                         badgeClass = styles.deptBadge_operations;
                         avatarBg = '#b45309';
                       } else if (deptLower.includes('mentor') || deptLower.includes('instruct')) {
                         badgeClass = styles.deptBadge_mentor;
-                        avatarBg = '#4338ca';
+                        avatarBg = '#c2410c';
                       }
 
                       return (
@@ -2310,7 +2310,7 @@ export default function SuperAdminDashboard() {
                                   style={
                                     member.teamStatus === 'suspended'
                                       ? { background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca', textDecoration: 'none', opacity: 1 }
-                                      : { background: '#eff6ff', color: '#1d4ed8', borderColor: '#bfdbfe' }
+                                      : { background: '#fff7ed', color: '#c2410c', borderColor: '#fed7aa' }
                                   }
                                 >
                                   <ShieldCheck size={12} />{' '}
@@ -2355,7 +2355,7 @@ export default function SuperAdminDashboard() {
                           </td>
 
                           <td>
-                            <span style={{ fontSize: '12px', color: '#64748b' }}>
+                            <span style={{ fontSize: '12px', color: '#78716c' }}>
                               {member.createdAt ? new Date(member.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A'}
                             </span>
                           </td>
@@ -2521,9 +2521,9 @@ export default function SuperAdminDashboard() {
                                   fontFamily: 'monospace',
                                   fontSize: '14px',
                                   fontWeight: 800,
-                                  color: '#0284c7',
-                                  backgroundColor: '#f0f9ff',
-                                  border: '1px dashed #38bdf8',
+                                  color: '#d97706',
+                                  backgroundColor: '#fffbeb',
+                                  border: '1px dashed #fbbf24',
                                   padding: '4px 8px',
                                   borderRadius: '6px',
                                   letterSpacing: '0.5px',
@@ -2543,7 +2543,7 @@ export default function SuperAdminDashboard() {
                                 style={{
                                   background: 'none',
                                   border: 'none',
-                                  color: isCopied ? '#10b981' : '#94a3b8',
+                                  color: isCopied ? '#10b981' : '#a8a29e',
                                   cursor: 'pointer',
                                   display: 'flex',
                                   alignItems: 'center',
@@ -2555,7 +2555,7 @@ export default function SuperAdminDashboard() {
                               </button>
                             </div>
                             {coupon.description && (
-                              <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '4px' }}>
+                              <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginTop: '4px' }}>
                                 {coupon.description}
                               </span>
                             )}
@@ -2572,9 +2572,9 @@ export default function SuperAdminDashboard() {
                                   borderRadius: '6px',
                                   fontSize: '12px',
                                   fontWeight: 800,
-                                  backgroundColor: coupon.discountType === 'percentage' ? '#e0f2fe' : '#ecfdf5',
-                                  color: coupon.discountType === 'percentage' ? '#0369a1' : '#047857',
-                                  border: `1px solid ${coupon.discountType === 'percentage' ? '#bae6fd' : '#a7f3d0'}`,
+                                  backgroundColor: coupon.discountType === 'percentage' ? '#fef3c7' : '#ecfdf5',
+                                  color: coupon.discountType === 'percentage' ? '#b45309' : '#047857',
+                                  border: `1px solid ${coupon.discountType === 'percentage' ? '#fde68a' : '#a7f3d0'}`,
                                 }}
                               >
                                 {coupon.discountType === 'percentage' ? (
@@ -2600,16 +2600,16 @@ export default function SuperAdminDashboard() {
                                 borderRadius: '6px',
                                 backgroundColor:
                                   coupon.applicableTo === 'courses'
-                                    ? '#eff6ff'
+                                    ? '#fff7ed'
                                     : coupon.applicableTo === 'training'
                                     ? '#fdf2f8'
-                                    : '#f1f5f9',
+                                    : '#f5f5f4',
                                 color:
                                   coupon.applicableTo === 'courses'
-                                    ? '#2563eb'
+                                    ? '#ea580c'
                                     : coupon.applicableTo === 'training'
                                     ? '#db2777'
-                                    : '#475569',
+                                    : '#57534e',
                               }}
                             >
                               {coupon.applicableTo === 'all'
@@ -2621,7 +2621,7 @@ export default function SuperAdminDashboard() {
                           </td>
 
                           <td>
-                            <div style={{ fontSize: '11.5px', color: '#475569' }}>
+                            <div style={{ fontSize: '11.5px', color: '#57534e' }}>
                               <div>Min: {coupon.minOrderAmount ? `₹${coupon.minOrderAmount.toLocaleString('en-IN')}` : 'None'}</div>
                               {coupon.discountType === 'percentage' && coupon.maxDiscountAmount ? (
                                 <div>Cap: ₹{coupon.maxDiscountAmount.toLocaleString('en-IN')}</div>
@@ -2631,10 +2631,10 @@ export default function SuperAdminDashboard() {
 
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <span style={{ fontSize: '13px', fontWeight: 800, color: '#0f172a' }}>
+                              <span style={{ fontSize: '13px', fontWeight: 800, color: '#1c1917' }}>
                                 {coupon.usageCount || 0}
                               </span>
-                              <span style={{ fontSize: '11px', color: '#64748b' }}>uses</span>
+                              <span style={{ fontSize: '11px', color: '#78716c' }}>uses</span>
                             </div>
                           </td>
 
@@ -2652,8 +2652,8 @@ export default function SuperAdminDashboard() {
                                 fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer',
-                                backgroundColor: coupon.isActive ? '#ecfdf5' : '#f1f5f9',
-                                color: coupon.isActive ? '#047857' : '#64748b',
+                                backgroundColor: coupon.isActive ? '#ecfdf5' : '#f5f5f4',
+                                color: coupon.isActive ? '#047857' : '#78716c',
                               }}
                               title={coupon.isActive ? 'Click to deactivate' : 'Click to activate'}
                             >
@@ -2662,7 +2662,7 @@ export default function SuperAdminDashboard() {
                                   width: '7px',
                                   height: '7px',
                                   borderRadius: '50%',
-                                  backgroundColor: coupon.isActive ? '#10b981' : '#94a3b8',
+                                  backgroundColor: coupon.isActive ? '#10b981' : '#a8a29e',
                                 }}
                               />
                               {coupon.isActive ? 'Active' : 'Inactive'}
@@ -2670,7 +2670,7 @@ export default function SuperAdminDashboard() {
                           </td>
 
                           <td>
-                            <span style={{ fontSize: '12px', color: '#64748b' }}>
+                            <span style={{ fontSize: '12px', color: '#78716c' }}>
                               {coupon.createdAt
                                 ? new Date(coupon.createdAt).toLocaleDateString('en-IN', {
                                     day: 'numeric',
@@ -3188,12 +3188,12 @@ function CourseFormModal({
       <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '860px' }}>
         <div className={styles.modalHeader}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fff7ed', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpen size={20} />
             </div>
             <div>
               <h3 className={styles.modalTitle}>{course ? 'Edit Course' : 'Add New Course'}</h3>
-              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#64748b' }}>
+              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#78716c' }}>
                 Configure course title, pricing, description, thumbnail, and upload videos with related PPTs.
               </p>
             </div>
@@ -3222,9 +3222,9 @@ function CourseFormModal({
             </div>
 
             {/* 2. PRICING (ORIGINAL & AFTER DISCOUNT) */}
-            <div style={{ marginBottom: '22px', padding: '16px 18px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '22px', padding: '16px 18px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <IndianRupee size={16} color="#059669" /> Course Pricing
                 </span>
                 {discountAmount > 0 && (
@@ -3244,7 +3244,7 @@ function CourseFormModal({
                     onChange={(e) => setOriginalPrice(e.target.value)}
                     placeholder="e.g. 4999"
                   />
-                  <span style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+                  <span style={{ fontSize: '11px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                     Strikethrough reference price shown to learners
                   </span>
                 </div>
@@ -3261,7 +3261,7 @@ function CourseFormModal({
                     placeholder="e.g. 1499 (0 for Free)"
                     style={{ fontWeight: 700, color: '#059669' }}
                   />
-                  <span style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+                  <span style={{ fontSize: '11px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                     Final discounted price learner pays during checkout
                   </span>
                 </div>
@@ -3284,10 +3284,10 @@ function CourseFormModal({
             </div>
 
             {/* 4. COURSE THUMBNAIL */}
-            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <ImageIcon size={16} color="#2563eb" /> Course Thumbnail
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <ImageIcon size={16} color="#ea580c" /> Course Thumbnail
                 </span>
                 {thumbnail && (
                   <button
@@ -3305,12 +3305,12 @@ function CourseFormModal({
 
               <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
                 {thumbnail ? (
-                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #2563eb', flexShrink: 0, background: '#0f172a' }}>
+                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #ea580c', flexShrink: 0, background: '#1c1917' }}>
                     <img src={thumbnail} alt="Thumbnail Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                 ) : (
-                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #cbd5e1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
-                    <ImageIcon size={26} color="#cbd5e1" />
+                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #d6d3d1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#a8a29e', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
+                    <ImageIcon size={26} color="#d6d3d1" />
                     <span style={{ fontSize: '11px', fontWeight: 600 }}>16:9 Thumbnail</span>
                   </div>
                 )}
@@ -3323,12 +3323,12 @@ function CourseFormModal({
                       gap: '8px',
                       padding: '9px 16px',
                       borderRadius: '10px',
-                      background: '#2563eb',
+                      background: '#ea580c',
                       color: '#ffffff',
                       fontSize: '13px',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
                     }}
                   >
                     <Upload size={15} />
@@ -3350,7 +3350,7 @@ function CourseFormModal({
                   )}
 
                   <div style={{ marginTop: '10px' }}>
-                    <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
                       Or paste direct image URL:
                     </span>
                     <input
@@ -3367,9 +3367,9 @@ function CourseFormModal({
             </div>
 
             {/* 4b. OFFICIAL COURSE BROCHURE (PDF / PPT / DOCUMENT) */}
-            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <BookOpen size={16} color="#059669" /> Course Brochure (PDF / PPT / Document)
                 </span>
                 {brochureUrl && (
@@ -3439,7 +3439,7 @@ function CourseFormModal({
               </div>
 
               <div style={{ marginTop: '10px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
                   Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
                 </span>
                 <input
@@ -3457,10 +3457,10 @@ function CourseFormModal({
             <div style={{ marginBottom: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Video size={18} color="#2563eb" /> Course Videos &amp; Related PPT Presentations ({videos.length})
+                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Video size={18} color="#ea580c" /> Course Videos &amp; Related PPT Presentations ({videos.length})
                   </h4>
-                  <span style={{ fontSize: '12px', color: '#64748b' }}>
+                  <span style={{ fontSize: '12px', color: '#78716c' }}>
                     Upload video lessons and attach corresponding presentation PPT/PDF for each video.
                   </span>
                 </div>
@@ -3473,9 +3473,9 @@ function CourseFormModal({
                     gap: '6px',
                     padding: '8px 14px',
                     borderRadius: '8px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -3490,7 +3490,7 @@ function CourseFormModal({
                   <div
                     key={vid.id || idx}
                     style={{
-                      border: '1.5px solid #e2e8f0',
+                      border: '1.5px solid #e7e5e4',
                       borderRadius: '12px',
                       background: '#ffffff',
                       padding: '16px',
@@ -3500,7 +3500,7 @@ function CourseFormModal({
                     {/* Item Top Row */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                        <span style={{ fontWeight: 800, fontSize: '12px', color: '#2563eb', background: '#eff6ff', padding: '3px 8px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
+                        <span style={{ fontWeight: 800, fontSize: '12px', color: '#ea580c', background: '#fff7ed', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fed7aa' }}>
                           Video #{idx + 1}
                         </span>
                         <input
@@ -3538,12 +3538,12 @@ function CourseFormModal({
                     </div>
 
                     {/* Media Uploads Grid: Video & PPT */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px', background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #f1f5f9' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px', background: '#fafaf9', padding: '12px', borderRadius: '10px', border: '1px solid #f5f5f4' }}>
                       {/* Video Column */}
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <Video size={14} color="#2563eb" /> Video Lecture File / URL
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <Video size={14} color="#ea580c" /> Video Lecture File / URL
                           </span>
                           {vid.videoUrl && (
                             <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -3560,7 +3560,7 @@ function CourseFormModal({
                               gap: '6px',
                               padding: '7px 12px',
                               borderRadius: '8px',
-                              background: '#2563eb',
+                              background: '#ea580c',
                               color: '#ffffff',
                               fontSize: '12px',
                               fontWeight: 700,
@@ -3589,7 +3589,7 @@ function CourseFormModal({
                           />
                         </div>
                         {vid.videoName && (
-                          <span style={{ fontSize: '11px', color: '#64748b', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '11px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             📁 {vid.videoName}
                           </span>
                         )}
@@ -3598,7 +3598,7 @@ function CourseFormModal({
                       {/* Related PPT Column */}
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <FileText size={14} color="#059669" /> Related Presentation (PPT / PDF)
                           </span>
                           {vid.pptUrl && (
@@ -3645,7 +3645,7 @@ function CourseFormModal({
                           />
                         </div>
                         {vid.pptName && (
-                          <span style={{ fontSize: '11px', color: '#64748b', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '11px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             📊 {vid.pptName}
                           </span>
                         )}
@@ -4052,11 +4052,11 @@ function TrainingFormModal({
               <span style={{ fontSize: '11px', fontWeight: 800, color: accentColor, background: badgeBg, border: `1px solid ${badgeBorder}`, padding: '2px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
                 Section {sectionNumber}
               </span>
-              <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+              <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
                 {titleText}
               </h4>
             </div>
-            <span style={{ fontSize: '12px', color: '#64748b', marginTop: '2px', display: 'block' }}>
+            <span style={{ fontSize: '12px', color: '#78716c', marginTop: '2px', display: 'block' }}>
               Manage videos &amp; related presentation files with full CRUD operations.
             </span>
           </div>
@@ -4091,16 +4091,16 @@ function TrainingFormModal({
               <div
                 key={it.id || idx}
                 style={{
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #e7e5e4',
                   borderRadius: '10px',
-                  background: '#f8fafc',
+                  background: '#fafaf9',
                   padding: '14px',
                 }}
               >
                 {/* Title & Delete */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                    <span style={{ fontSize: '11px', fontWeight: 800, color: '#475569', background: '#ffffff', border: '1px solid #cbd5e1', padding: '3px 7px', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 800, color: '#57534e', background: '#ffffff', border: '1px solid #d6d3d1', padding: '3px 7px', borderRadius: '6px' }}>
                       #{idx + 1}
                     </span>
                     <input
@@ -4141,10 +4141,10 @@ function TrainingFormModal({
                 {/* Media Row: Video & PPT */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
                   {/* Video Box */}
-                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <Video size={13} color="#2563eb" /> Video Lecture
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Video size={13} color="#ea580c" /> Video Lecture
                       </span>
                       {it.videoUrl && (
                         <span style={{ fontSize: '10px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -4161,7 +4161,7 @@ function TrainingFormModal({
                           gap: '5px',
                           padding: '6px 10px',
                           borderRadius: '6px',
-                          background: '#2563eb',
+                          background: '#ea580c',
                           color: '#ffffff',
                           fontSize: '11px',
                           fontWeight: 700,
@@ -4190,16 +4190,16 @@ function TrainingFormModal({
                       />
                     </div>
                     {it.videoName && (
-                      <span style={{ fontSize: '10px', color: '#64748b', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '10px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         📁 {it.videoName}
                       </span>
                     )}
                   </div>
 
                   {/* PPT Box */}
-                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
                         <FileText size={13} color="#059669" /> Related PPT / PDF
                       </span>
                       {it.pptUrl && (
@@ -4246,7 +4246,7 @@ function TrainingFormModal({
                       />
                     </div>
                     {it.pptName && (
-                      <span style={{ fontSize: '10px', color: '#64748b', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '10px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         📊 {it.pptName}
                       </span>
                     )}
@@ -4272,7 +4272,7 @@ function TrainingFormModal({
               <h3 className={styles.modalTitle}>
                 {program ? 'Edit Training & Internship Program' : 'Add Training & Internship Program'}
               </h3>
-              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#64748b' }}>
+              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#78716c' }}>
                 Set title, description, thumbnail, training fees, and manage videos &amp; PPTs for Sections 1, 2, and 3.
               </p>
             </div>
@@ -4316,10 +4316,10 @@ function TrainingFormModal({
             </div>
 
             {/* 3. THUMBNAIL */}
-            <div style={{ padding: '16px 18px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div style={{ padding: '16px 18px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <ImageIcon size={16} color="#2563eb" /> Program Thumbnail
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <ImageIcon size={16} color="#ea580c" /> Program Thumbnail
                 </span>
                 {thumbnail && (
                   <button
@@ -4337,12 +4337,12 @@ function TrainingFormModal({
 
               <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
                 {thumbnail ? (
-                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #2563eb', flexShrink: 0, background: '#0f172a' }}>
+                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #ea580c', flexShrink: 0, background: '#1c1917' }}>
                     <img src={thumbnail} alt="Thumbnail Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                 ) : (
-                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #cbd5e1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
-                    <ImageIcon size={26} color="#cbd5e1" />
+                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #d6d3d1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#a8a29e', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
+                    <ImageIcon size={26} color="#d6d3d1" />
                     <span style={{ fontSize: '11px', fontWeight: 600 }}>16:9 Thumbnail</span>
                   </div>
                 )}
@@ -4355,12 +4355,12 @@ function TrainingFormModal({
                       gap: '8px',
                       padding: '9px 16px',
                       borderRadius: '10px',
-                      background: '#2563eb',
+                      background: '#ea580c',
                       color: '#ffffff',
                       fontSize: '13px',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
                     }}
                   >
                     <Upload size={15} />
@@ -4382,7 +4382,7 @@ function TrainingFormModal({
                   )}
 
                   <div style={{ marginTop: '10px' }}>
-                    <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
                       Or paste direct image URL:
                     </span>
                     <input
@@ -4399,9 +4399,9 @@ function TrainingFormModal({
             </div>
 
             {/* 3b. OFFICIAL INTERNSHIP & TRAINING BROCHURE (PDF / PPT / DOCUMENT) */}
-            <div style={{ marginBottom: '22px', padding: '18px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '22px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <BookOpen size={16} color="#059669" /> Official Program Brochure (PDF / PPT / Document)
                 </span>
                 {brochureUrl && (
@@ -4471,7 +4471,7 @@ function TrainingFormModal({
               </div>
 
               <div style={{ marginTop: '10px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginBottom: '4px' }}>
+                <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
                   Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
                 </span>
                 <input
@@ -4538,9 +4538,9 @@ function TrainingFormModal({
               {renderSectionCrud(
                 1,
                 'Section 1: Training Videos & Related PPTs',
-                '#2563eb',
-                '#eff6ff',
-                '#bfdbfe',
+                '#ea580c',
+                '#fff7ed',
+                '#fed7aa',
                 sec1Items
               )}
 
@@ -4653,8 +4653,8 @@ function CareerFormModal({
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                background: '#eff6ff',
-                color: '#2563eb',
+                background: '#fff7ed',
+                color: '#ea580c',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -4666,7 +4666,7 @@ function CareerFormModal({
               <h3 className={styles.modalTitle} style={{ margin: 0, fontSize: '18px' }}>
                 {career ? 'Edit Career Opening' : 'Post New Career Opportunity'}
               </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#64748b' }}>
+              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#78716c' }}>
                 Create or update a position visible to aspiring candidates on Binary Vidya Careers.
               </p>
             </div>
@@ -4706,9 +4706,9 @@ function CareerFormModal({
                     style={{
                       padding: '14px 16px',
                       borderRadius: '12px',
-                      border: employmentType === 'full-time' ? '2px solid #2563eb' : '1.5px solid #e2e8f0',
-                      background: employmentType === 'full-time' ? '#eff6ff' : '#ffffff',
-                      color: employmentType === 'full-time' ? '#1d4ed8' : '#475569',
+                      border: employmentType === 'full-time' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
+                      background: employmentType === 'full-time' ? '#fff7ed' : '#ffffff',
+                      color: employmentType === 'full-time' ? '#c2410c' : '#57534e',
                       fontWeight: 700,
                       fontSize: '14px',
                       cursor: 'pointer',
@@ -4719,10 +4719,10 @@ function CareerFormModal({
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Briefcase size={20} color={employmentType === 'full-time' ? '#2563eb' : '#64748b'} />
+                      <Briefcase size={20} color={employmentType === 'full-time' ? '#ea580c' : '#78716c'} />
                       <span>Full-Time</span>
                     </div>
-                    {employmentType === 'full-time' && <Check size={18} color="#2563eb" />}
+                    {employmentType === 'full-time' && <Check size={18} color="#ea580c" />}
                   </button>
 
                   <button
@@ -4731,9 +4731,9 @@ function CareerFormModal({
                     style={{
                       padding: '14px 16px',
                       borderRadius: '12px',
-                      border: employmentType === 'internship' ? '2px solid #2563eb' : '1.5px solid #e2e8f0',
-                      background: employmentType === 'internship' ? '#eff6ff' : '#ffffff',
-                      color: employmentType === 'internship' ? '#1d4ed8' : '#475569',
+                      border: employmentType === 'internship' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
+                      background: employmentType === 'internship' ? '#fff7ed' : '#ffffff',
+                      color: employmentType === 'internship' ? '#c2410c' : '#57534e',
                       fontWeight: 700,
                       fontSize: '14px',
                       cursor: 'pointer',
@@ -4744,10 +4744,10 @@ function CareerFormModal({
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <GraduationCap size={20} color={employmentType === 'internship' ? '#2563eb' : '#64748b'} />
+                      <GraduationCap size={20} color={employmentType === 'internship' ? '#ea580c' : '#78716c'} />
                       <span>Internship</span>
                     </div>
-                    {employmentType === 'internship' && <Check size={18} color="#2563eb" />}
+                    {employmentType === 'internship' && <Check size={18} color="#ea580c" />}
                   </button>
                 </div>
               </div>
@@ -4767,9 +4767,9 @@ function CareerFormModal({
                         borderRadius: '8px',
                         fontSize: '13px',
                         fontWeight: 600,
-                        border: locationMode === 'remote' ? '2px solid #2563eb' : '1px solid #cbd5e1',
-                        background: locationMode === 'remote' ? '#eff6ff' : '#f8fafc',
-                        color: locationMode === 'remote' ? '#1d4ed8' : '#475569',
+                        border: locationMode === 'remote' ? '2px solid #ea580c' : '1px solid #d6d3d1',
+                        background: locationMode === 'remote' ? '#fff7ed' : '#fafaf9',
+                        color: locationMode === 'remote' ? '#c2410c' : '#57534e',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -4786,9 +4786,9 @@ function CareerFormModal({
                         borderRadius: '8px',
                         fontSize: '13px',
                         fontWeight: 600,
-                        border: locationMode === 'custom' ? '2px solid #2563eb' : '1px solid #cbd5e1',
-                        background: locationMode === 'custom' ? '#eff6ff' : '#f8fafc',
-                        color: locationMode === 'custom' ? '#1d4ed8' : '#475569',
+                        border: locationMode === 'custom' ? '2px solid #ea580c' : '1px solid #d6d3d1',
+                        background: locationMode === 'custom' ? '#fff7ed' : '#fafaf9',
+                        color: locationMode === 'custom' ? '#c2410c' : '#57534e',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -4829,13 +4829,13 @@ function CareerFormModal({
                       top: '50%',
                       transform: 'translateY(-50%)',
                       pointerEvents: 'none',
-                      color: '#94a3b8',
+                      color: '#a8a29e',
                     }}
                   >
                     {locationMode === 'remote' ? <Globe size={18} /> : <MapPin size={18} />}
                   </div>
                 </div>
-                <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
+                <div style={{ fontSize: '12px', color: '#78716c', marginTop: '4px' }}>
                   {locationMode === 'remote'
                     ? '💡 Selected: Remote / Work From Anywhere (You can also customize the text above).'
                     : '✍️ Write any specific office, city, or hybrid location in the field above.'}
@@ -4866,7 +4866,7 @@ function CareerFormModal({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#2563eb',
+                    color: '#ea580c',
                     fontWeight: 600,
                     fontSize: '13px',
                     cursor: 'pointer',
@@ -5076,7 +5076,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                 width: '38px',
                 height: '38px',
                 borderRadius: '10px',
-                background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)',
+                background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -5089,7 +5089,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
               <h2 className={styles.modalTitle}>
                 {isEditing ? `Edit Team Member: ${member?.name}` : 'Add New Staff Team Member'}
               </h2>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b' }}>
+              <p style={{ margin: 0, fontSize: '12.5px', color: '#78716c' }}>
                 Assign department roles and customize granular administrative access permissions.
               </p>
             </div>
@@ -5174,7 +5174,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="priya.hr@binaryvidya.com"
-                  style={isEditing ? { background: '#f1f5f9', cursor: 'not-allowed' } : {}}
+                  style={isEditing ? { background: '#f5f5f4', cursor: 'not-allowed' } : {}}
                 />
               </div>
 
@@ -5202,8 +5202,8 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   <option value="Instructors & Mentors">Instructors & Mentors</option>
                   <option value="Custom Department">Custom Department</option>
                 </select>
-                <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px' }}>
-                  Need to add Sales / CRM agents (CSM, BDA, Lead Gen)? <a href="/sales/team" target="_blank" rel="noreferrer" style={{ color: '#2563eb', fontWeight: 600 }}>Use Sales Team Portal &rarr;</a>
+                <div style={{ fontSize: '11px', color: '#78716c', marginTop: '4px' }}>
+                  Need to add Sales / CRM agents (CSM, BDA, Lead Gen)? <a href="/sales/team" target="_blank" rel="noreferrer" style={{ color: '#ea580c', fontWeight: 600 }}>Use Sales Team Portal &rarr;</a>
                 </div>
               </div>
 
@@ -5237,10 +5237,10 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
             <div style={{ marginTop: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>
+                  <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
                     Granular Access &amp; Permissions
                   </h4>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748b' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: '#78716c' }}>
                     Control what this team member can view, create, edit, or manage on Binary Vidya.
                   </p>
                 </div>
@@ -5260,7 +5260,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#2563eb',
+                      color: '#ea580c',
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -5268,7 +5268,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   >
                     Check All
                   </button>
-                  <span style={{ color: '#cbd5e1' }}>•</span>
+                  <span style={{ color: '#d6d3d1' }}>•</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -5284,7 +5284,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#64748b',
+                      color: '#78716c',
                       fontSize: '12px',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -5309,7 +5309,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   />
                   <div className={styles.permissionContent}>
                     <span className={styles.permissionTitle}>
-                      <BookOpen size={15} color="#2563eb" /> Course Management
+                      <BookOpen size={15} color="#ea580c" /> Course Management
                     </span>
                     <span className={styles.permissionDesc}>
                       Create, edit, and publish technical courses, chapters, lectures, and video tutorials.
@@ -5393,7 +5393,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   />
                   <div className={styles.permissionContent}>
                     <span className={styles.permissionTitle}>
-                      <Award size={15} color="#0284c7" /> Certificate Verification
+                      <Award size={15} color="#d97706" /> Certificate Verification
                     </span>
                     <span className={styles.permissionDesc}>
                       Issue and verify authenticated certificates of completion, LORs, and internship credentials.
@@ -5414,7 +5414,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   />
                   <div className={styles.permissionContent}>
                     <span className={styles.permissionTitle}>
-                      <Users size={15} color="#4338ca" /> Team &amp; Staff Management
+                      <Users size={15} color="#c2410c" /> Team &amp; Staff Management
                     </span>
                     <span className={styles.permissionDesc}>
                       Add new staff team members, configure department roles, and manage access permissions (HR &amp; Leadership).
@@ -5432,7 +5432,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
             <button
               type="submit"
               className={styles.submitBtn}
-              style={{ background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)' }}
               disabled={submitting}
             >
               {submitting ? (

@@ -380,7 +380,7 @@ function WatchContent() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', color: '#64748b' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafaf9', color: '#78716c' }}>
         Loading video lectures...
       </div>
     );
@@ -388,9 +388,9 @@ function WatchContent() {
 
   if (!activeCourse) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: '20px' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#fafaf9', padding: '20px' }}>
         <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: 800 }}>Program Not Found</h3>
-        <Link href="/my-learning" style={{ color: '#2563eb', fontWeight: 700, textDecoration: 'none' }}>
+        <Link href="/my-learning" style={{ color: '#ea580c', fontWeight: 700, textDecoration: 'none' }}>
           ← Return to LMS Dashboard
         </Link>
       </div>
@@ -450,7 +450,7 @@ function WatchContent() {
                 onBack={() => router.push('/my-learning')}
               />
             ) : (
-              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#78716c' }}>
                 Select a video lesson to start
               </div>
             )}
@@ -488,12 +488,12 @@ function WatchContent() {
                       `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
                     )
                       ? '#059669'
-                      : '#64748b',
+                      : '#78716c',
                     borderColor: completedLessonKeys.has(
                       `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
                     )
                       ? '#6ee7b7'
-                      : '#cbd5e1',
+                      : '#d6d3d1',
                   }}
                 >
                   {completedLessonKeys.has(
@@ -596,8 +596,8 @@ function WatchContent() {
                 return (
                   <div className={styles.sectionScheduledBanner}>
                     <div>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#2563eb' }}>Scheduled</span>
-                      <h5 style={{ margin: '2px 0 0', fontSize: '12.5px', fontWeight: 700, color: '#1e3a8a' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c' }}>Scheduled</span>
+                      <h5 style={{ margin: '2px 0 0', fontSize: '12.5px', fontWeight: 700, color: '#7c2d12' }}>
                         {liveInSec.title}
                       </h5>
                     </div>
@@ -626,11 +626,11 @@ function WatchContent() {
                       <div
                         style={{
                           padding: '10px 18px',
-                          background: '#f8fafc',
-                          borderBottom: '1px solid #f1f5f9',
+                          background: '#fafaf9',
+                          borderBottom: '1px solid #f5f5f4',
                           fontSize: '12px',
                           fontWeight: 800,
-                          color: '#475569',
+                          color: '#57534e',
                           textTransform: 'uppercase',
                         }}
                       >

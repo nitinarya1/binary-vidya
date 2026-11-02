@@ -82,7 +82,7 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
         zIndex: 9500,
         display: 'flex',
         justifyContent: 'flex-end',
-        background: 'rgba(15, 23, 42, 0.45)',
+        background: 'rgba(28, 25, 23, 0.45)',
         backdropFilter: 'blur(3px)',
         animation: 'fadeIn 0.2s ease',
       }}
@@ -105,16 +105,16 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
         <div
           style={{
             padding: '20px 24px',
-            borderBottom: '1px solid #e2e8f0',
+            borderBottom: '1px solid #e7e5e4',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
-            background: '#f8fafc',
+            background: '#fafaf9',
           }}
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                 {lead ? lead.name : 'Lead Activity'}
               </h2>
               {lead && <TemperatureBadge createdAt={lead.createdAt} />}
@@ -123,11 +123,11 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
                 <a
                   href={`tel:${lead.phone}`}
-                  style={{ fontSize: '13px', color: '#2563eb', fontWeight: 700, textDecoration: 'none' }}
+                  style={{ fontSize: '13px', color: '#ea580c', fontWeight: 700, textDecoration: 'none' }}
                 >
                   {lead.phone}
                 </a>
-                {lead.email && <span style={{ fontSize: '12px', color: '#64748b' }}>· {lead.email}</span>}
+                {lead.email && <span style={{ fontSize: '12px', color: '#78716c' }}>· {lead.email}</span>}
               </div>
             )}
           </div>
@@ -137,7 +137,7 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              color: '#64748b',
+              color: '#78716c',
               padding: '4px',
             }}
           >
@@ -150,7 +150,7 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
           <div
             style={{
               padding: '12px 24px',
-              borderBottom: '1px solid #f1f5f9',
+              borderBottom: '1px solid #f5f5f4',
               background: '#ffffff',
               display: 'flex',
               gap: '8px',
@@ -165,9 +165,9 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                 gap: '6px',
                 padding: '7px 12px',
                 borderRadius: '8px',
-                border: '1px solid #bfdbfe',
-                background: '#eff6ff',
-                color: '#2563eb',
+                border: '1px solid #fed7aa',
+                background: '#fff7ed',
+                color: '#ea580c',
                 fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -203,9 +203,9 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                 gap: '6px',
                 padding: '7px 12px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
-                color: '#334155',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
+                color: '#44403c',
                 fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -220,45 +220,45 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
         {/* Content Body */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
           {loading ? (
-            <div style={{ padding: '60px 0', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
-              <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#2563eb' }} />
+            <div style={{ padding: '60px 0', textAlign: 'center', color: '#78716c', fontSize: '13px' }}>
+              <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#ea580c' }} />
               Loading lead timeline...
             </div>
           ) : !lead ? (
-            <div style={{ textAlign: 'center', color: '#94a3b8', padding: '40px 0' }}>No details found.</div>
+            <div style={{ textAlign: 'center', color: '#a8a29e', padding: '40px 0' }}>No details found.</div>
           ) : (
             <div>
               {/* Academic & Target Profile Box */}
               <div
                 style={{
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  background: '#fafaf9',
+                  border: '1px solid #e7e5e4',
                   borderRadius: '12px',
                   padding: '14px 16px',
                   marginBottom: '20px',
                 }}
               >
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '8px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', marginBottom: '8px' }}>
                   Student Profile
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
                   <div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>College</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>{lead.collegeName || '—'}</div>
+                    <div style={{ fontSize: '11px', color: '#78716c' }}>College</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{lead.collegeName || '—'}</div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>Year &amp; Branch</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
+                    <div style={{ fontSize: '11px', color: '#78716c' }}>Year &amp; Branch</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>
                       {[lead.year, lead.branch].filter(Boolean).join(' · ') || '—'}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>Target Track</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#2563eb' }}>{lead.course || '—'}</div>
+                    <div style={{ fontSize: '11px', color: '#78716c' }}>Target Track</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#ea580c' }}>{lead.course || '—'}</div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>Assigned Counselor</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>{lead.assignedAgentName || 'Unassigned'}</div>
+                    <div style={{ fontSize: '11px', color: '#78716c' }}>Assigned Counselor</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{lead.assignedAgentName || 'Unassigned'}</div>
                   </div>
                 </div>
 
@@ -267,7 +267,7 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                     style={{
                       marginTop: '12px',
                       paddingTop: '10px',
-                      borderTop: '1px dashed #cbd5e1',
+                      borderTop: '1px dashed #d6d3d1',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '6px',
@@ -291,12 +291,12 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
               </div>
 
               {/* Timeline Stream */}
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#1c1917', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Activity &amp; Call Timeline
               </div>
 
               {timeline.length === 0 ? (
-                <div style={{ color: '#94a3b8', fontSize: '13px' }}>No events recorded yet.</div>
+                <div style={{ color: '#a8a29e', fontSize: '13px' }}>No events recorded yet.</div>
               ) : (
                 <div style={{ position: 'relative', paddingLeft: '24px' }}>
                   {/* Vertical rule */}
@@ -307,7 +307,7 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                       bottom: '8px',
                       left: '7px',
                       width: '2px',
-                      background: '#e2e8f0',
+                      background: '#e7e5e4',
                     }}
                   />
 
@@ -322,16 +322,16 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                           width: '16px',
                           height: '16px',
                           borderRadius: '50%',
-                          background: item.type === 'created' ? '#059669' : item.type === 'payment_link' ? '#7c3aed' : '#2563eb',
+                          background: item.type === 'created' ? '#059669' : item.type === 'payment_link' ? '#7c3aed' : '#ea580c',
                           border: '3px solid #ffffff',
-                          boxShadow: '0 0 0 1px #cbd5e1',
+                          boxShadow: '0 0 0 1px #d6d3d1',
                         }}
                       />
 
-                      <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '10px', border: '1px solid #f1f5f9' }}>
+                      <div style={{ background: '#fafaf9', padding: '10px 14px', borderRadius: '10px', border: '1px solid #f5f5f4' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>{item.title}</span>
-                          <span style={{ fontSize: '10px', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{item.title}</span>
+                          <span style={{ fontSize: '10px', color: '#a8a29e' }}>
                             {new Date(item.timestamp).toLocaleDateString('en-IN', {
                               day: 'numeric',
                               month: 'short',
@@ -341,12 +341,12 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
                           </span>
                         </div>
                         {item.description && (
-                          <div style={{ fontSize: '12px', color: '#475569', marginTop: '4px', lineHeight: 1.4 }}>
+                          <div style={{ fontSize: '12px', color: '#57534e', marginTop: '4px', lineHeight: 1.4 }}>
                             {item.description}
                           </div>
                         )}
-                        <div style={{ fontSize: '10px', color: '#64748b', marginTop: '6px' }}>
-                          By: <strong style={{ color: '#334155' }}>{item.actor}</strong>
+                        <div style={{ fontSize: '10px', color: '#78716c', marginTop: '6px' }}>
+                          By: <strong style={{ color: '#44403c' }}>{item.actor}</strong>
                         </div>
                       </div>
                     </div>

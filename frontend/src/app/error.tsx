@@ -46,7 +46,7 @@ export default function GlobalError({
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px',
-        background: '#f8fafc',
+        background: '#fafaf9',
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       }}
@@ -59,7 +59,7 @@ export default function GlobalError({
           borderRadius: '20px',
           padding: '36px 32px',
           boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1)',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #e7e5e4',
           textAlign: 'center',
         }}
       >
@@ -68,12 +68,12 @@ export default function GlobalError({
             width: '64px',
             height: '64px',
             borderRadius: '18px',
-            background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
+            background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 20px',
-            border: '1px solid #bfdbfe',
+            border: '1px solid #fed7aa',
           }}
         >
           <svg
@@ -81,7 +81,7 @@ export default function GlobalError({
             height="30"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#2563eb"
+            stroke="#ea580c"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -94,7 +94,7 @@ export default function GlobalError({
           style={{
             fontSize: '22px',
             fontWeight: 700,
-            color: '#0f172a',
+            color: '#1c1917',
             marginBottom: '8px',
             letterSpacing: '-0.3px',
           }}
@@ -106,7 +106,7 @@ export default function GlobalError({
           style={{
             fontSize: '14px',
             lineHeight: 1.6,
-            color: '#64748b',
+            color: '#78716c',
             marginBottom: '28px',
           }}
         >
@@ -121,12 +121,12 @@ export default function GlobalError({
               padding: '13px 20px',
               borderRadius: '12px',
               border: 'none',
-              background: '#2563eb',
+              background: '#ea580c',
               color: '#ffffff',
               fontSize: '14.5px',
               fontWeight: 600,
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+              boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
               transition: 'all 0.15s ease',
             }}
           >
@@ -139,9 +139,9 @@ export default function GlobalError({
               width: '100%',
               padding: '12px 20px',
               borderRadius: '12px',
-              border: '1px solid #e2e8f0',
-              background: '#f8fafc',
-              color: '#475569',
+              border: '1px solid #e7e5e4',
+              background: '#fafaf9',
+              color: '#57534e',
               fontSize: '14px',
               fontWeight: 600,
               textDecoration: 'none',

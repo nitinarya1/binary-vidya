@@ -57,7 +57,7 @@ export default function LeaderboardPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f1f6fe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
@@ -72,12 +72,12 @@ export default function LeaderboardPage() {
         <div className={styles.headerRow}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <Trophy size={24} color="#2563eb" />
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+              <Trophy size={24} color="#ea580c" />
+              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
                 Sales &amp; Calling Leaderboard
               </h1>
             </div>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0' }}>
+            <p style={{ fontSize: '13px', color: '#78716c', margin: '4px 0 0' }}>
               Real-time daily outreach metrics and conversion rankings across BDA, CSM, and Lead Generation teams
             </p>
           </div>
@@ -91,13 +91,13 @@ export default function LeaderboardPage() {
               gap: '8px',
               padding: '9px 16px',
               background: '#ffffff',
-              border: '1px solid #bfdbfe',
+              border: '1px solid #fed7aa',
               borderRadius: '10px',
-              color: '#2563eb',
+              color: '#ea580c',
               fontSize: '13px',
               fontWeight: 700,
               cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(37, 99, 235, 0.06)',
+              boxShadow: '0 2px 6px rgba(234, 88, 12, 0.06)',
             }}
           >
             <RefreshCw size={14} style={{ animation: fetching ? 'spin 1s linear infinite' : 'none' }} />
@@ -106,8 +106,8 @@ export default function LeaderboardPage() {
         </div>
 
         {fetching && rankings.length === 0 ? (
-          <div style={{ padding: '60px 0', textAlign: 'center', color: '#64748b' }}>
-            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#2563eb' }} />
+          <div style={{ padding: '60px 0', textAlign: 'center', color: '#78716c' }}>
+            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#ea580c' }} />
             Calculating rankings...
           </div>
         ) : (

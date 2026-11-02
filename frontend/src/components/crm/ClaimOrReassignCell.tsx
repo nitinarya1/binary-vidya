@@ -70,9 +70,9 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
             gap: '5px',
             padding: '4px 10px',
             borderRadius: '7px',
-            border: '1px solid #bfdbfe',
-            background: '#eff6ff',
-            color: '#2563eb',
+            border: '1px solid #fed7aa',
+            background: '#fff7ed',
+            color: '#ea580c',
             fontSize: '11px',
             fontWeight: 700,
             cursor: loading ? 'wait' : 'pointer',
@@ -111,7 +111,7 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#64748b',
+                color: '#78716c',
                 padding: '2px',
                 display: 'flex',
                 alignItems: 'center',
@@ -127,7 +127,7 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
           <span
             style={{
               fontSize: '11px',
-              color: '#334155',
+              color: '#44403c',
               fontWeight: 600,
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -147,7 +147,7 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#64748b',
+                color: '#78716c',
                 padding: '2px',
                 display: 'flex',
                 alignItems: 'center',
@@ -171,7 +171,7 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
             marginTop: '4px',
             background: '#ffffff',
             borderRadius: '10px',
-            border: '1px solid #cbd5e1',
+            border: '1px solid #d6d3d1',
             boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
             minWidth: '180px',
             maxHeight: '220px',
@@ -179,7 +179,7 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
             padding: '4px',
           }}
         >
-          <div style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', padding: '6px 8px', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
             Reassign Lead To
           </div>
           {availableAgents.map((ag) => (
@@ -194,8 +194,8 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
                 padding: '7px 8px',
                 borderRadius: '6px',
                 border: 'none',
-                background: ag._id === assignedTo ? '#eff6ff' : 'transparent',
-                color: ag._id === assignedTo ? '#2563eb' : '#0f172a',
+                background: ag._id === assignedTo ? '#fff7ed' : 'transparent',
+                color: ag._id === assignedTo ? '#ea580c' : '#1c1917',
                 fontSize: '12px',
                 fontWeight: ag._id === assignedTo ? 700 : 500,
                 cursor: 'pointer',

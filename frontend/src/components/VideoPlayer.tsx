@@ -599,7 +599,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
               {showSpeedMenu && (
                 <div className={styles.menuPopup}>
-                  <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 800, padding: '4px 8px', textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: '10px', color: '#a8a29e', fontWeight: 800, padding: '4px 8px', textTransform: 'uppercase' }}>
                     Playback Speed
                   </div>
                   {SPEED_OPTIONS.map((spd) => (
@@ -614,7 +614,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     </button>
                   ))}
                   <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', margin: '4px 0' }} />
-                  <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 800, padding: '4px 8px', textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: '10px', color: '#a8a29e', fontWeight: 800, padding: '4px 8px', textTransform: 'uppercase' }}>
                     Quality
                   </div>
                   {QUALITY_OPTIONS.map((q) => (
@@ -724,7 +724,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 <X size={16} />
               </button>
             </div>
-            <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 10px', textAlign: 'center' }}>
+            <p style={{ fontSize: '13px', color: '#a8a29e', margin: '0 0 10px', textAlign: 'center' }}>
               How satisfied are you with the concept explanation and clarity?
             </p>
             <div className={styles.starRow}>
@@ -765,7 +765,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 <X size={16} />
               </button>
             </div>
-            <p style={{ fontSize: '12px', color: '#94a3b8', margin: '0 0 10px' }}>
+            <p style={{ fontSize: '12px', color: '#a8a29e', margin: '0 0 10px' }}>
               Report any audio distortion, missing slide, or playback glitch to faculty:
             </p>
             <textarea
@@ -870,7 +870,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 <X size={16} />
               </button>
             </div>
-            <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.6, maxHeight: '200px', overflowY: 'auto' }}>
+            <div style={{ fontSize: '12px', color: '#d6d3d1', lineHeight: 1.6, maxHeight: '200px', overflowY: 'auto' }}>
               <p style={{ margin: '0 0 8px' }}>
                 <strong>Key Takeaway:</strong> Understand the foundational architecture, event flow, and state propagation presented in this module.
               </p>

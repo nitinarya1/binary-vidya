@@ -79,7 +79,7 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15,23,42,0.65)',
+        background: 'rgba(28,25,23,0.65)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -102,7 +102,7 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
         <div
           style={{
             padding: '20px 24px 16px',
-            borderBottom: '1px solid #f1f5f9',
+            borderBottom: '1px solid #f5f5f4',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
@@ -124,10 +124,10 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               <CalendarClock size={18} color="#d97706" />
             </div>
             <div>
-              <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
                 Schedule Callback
               </div>
-              <div style={{ fontSize: '12px', color: '#64748b', marginTop: '1px' }}>
+              <div style={{ fontSize: '12px', color: '#78716c', marginTop: '1px' }}>
                 {lead.name} · {lead.phone}
               </div>
             </div>
@@ -138,7 +138,7 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              color: '#94a3b8',
+              color: '#a8a29e',
               padding: '4px',
             }}
           >
@@ -148,7 +148,7 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
 
         <div style={{ padding: '20px 24px' }}>
           {/* Quick Presets */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
             Quick Time Presets
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '16px' }}>
@@ -158,11 +158,11 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
                 fontSize: '12px',
                 fontWeight: 600,
-                color: '#334155',
+                color: '#44403c',
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
@@ -175,11 +175,11 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
                 fontSize: '12px',
                 fontWeight: 600,
-                color: '#334155',
+                color: '#44403c',
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
@@ -192,11 +192,11 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
                 fontSize: '12px',
                 fontWeight: 600,
-                color: '#334155',
+                color: '#44403c',
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
@@ -209,11 +209,11 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
                 fontSize: '12px',
                 fontWeight: 600,
-                color: '#334155',
+                color: '#44403c',
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
@@ -223,7 +223,7 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
           </div>
 
           {/* DateTime Picker */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
             <Clock size={12} style={{ display: 'inline', marginRight: '4px' }} />
             Scheduled Callback Date &amp; Time
           </div>
@@ -235,19 +235,19 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               width: '100%',
               padding: '10px 12px',
               borderRadius: '8px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #d6d3d1',
               fontSize: '13px',
-              color: '#0f172a',
+              color: '#1c1917',
               outline: 'none',
               marginBottom: '16px',
               boxSizing: 'border-box',
-              background: '#f8fafc',
+              background: '#fafaf9',
               fontWeight: 600,
             }}
           />
 
           {/* Note Input */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
             Follow-Up Note
           </div>
           <textarea
@@ -259,9 +259,9 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
               width: '100%',
               padding: '10px 12px',
               borderRadius: '8px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #d6d3d1',
               fontSize: '13px',
-              color: '#0f172a',
+              color: '#1c1917',
               outline: 'none',
               resize: 'vertical',
               boxSizing: 'border-box',
@@ -278,9 +278,9 @@ export const FollowUpSchedulerModal: React.FC<FollowUpSchedulerModalProps> = ({
                 flex: 1,
                 padding: '11px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
-                color: '#475569',
+                border: '1px solid #e7e5e4',
+                background: '#fafaf9',
+                color: '#57534e',
                 fontSize: '13px',
                 fontWeight: 600,
                 cursor: 'pointer',

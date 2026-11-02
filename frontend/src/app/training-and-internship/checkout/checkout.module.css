@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
   background-color: transparent;
-  color: #0f172a;
+  color: #1c1917;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -9,8 +9,8 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  border-bottom: 1px solid rgba(255, 237, 213, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
   padding: 14px 24px;
 }
 
@@ -45,7 +45,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   font-weight: 800;
   font-size: 15px;
@@ -57,7 +57,7 @@
 .brandName {
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .secureBadge {
@@ -95,11 +95,11 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border: 1.5px solid rgba(255, 237, 213, 0.8);
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.06);
 }
 
 .cardHeader {
@@ -107,14 +107,14 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
   padding-bottom: 12px;
 }
 
 .cardTitle {
   font-size: 17px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0;
 }
 
@@ -123,7 +123,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: #475569;
+  color: #57534e;
   margin-bottom: 12px;
 }
 
@@ -131,7 +131,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 2px dashed #e2e8f0;
+  border-top: 2px dashed #e7e5e4;
   padding-top: 16px;
   margin-top: 16px;
 }
@@ -139,17 +139,17 @@
 .totalAmount {
   font-size: 32px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .orderCard {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border: 1.5px solid rgba(37, 99, 235, 0.6);
+  border: 1.5px solid rgba(234, 88, 12, 0.6);
   border-radius: 22px;
   padding: 28px 24px;
-  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 45px -10px rgba(234, 88, 12, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   position: sticky;
   top: 90px;
 }
@@ -157,13 +157,13 @@
 .orderTitle {
   font-size: 19px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 16px;
 }
 
 .userStatusPill {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 12px;
@@ -183,14 +183,14 @@
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.4);
   transition: all 0.2s ease;
   margin-top: 16px;
 }
 
 .buyNowBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 25px -4px rgba(37, 99, 235, 0.5);
+  box-shadow: 0 12px 25px -4px rgba(234, 88, 12, 0.5);
 }
 
 .receiptContainer {
@@ -219,19 +219,19 @@
 .receiptTitle {
   font-size: 22px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 6px;
 }
 
 .receiptSubtitle {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   margin: 0 0 20px;
 }
 
 .receiptTable {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 12px;
   padding: 14px 18px;
   margin-bottom: 20px;
@@ -251,12 +251,12 @@
 }
 
 .receiptLabel {
-  color: #64748b;
+  color: #78716c;
 }
 
 .receiptValue {
   font-weight: 700;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .receiptActions {
@@ -266,7 +266,7 @@
 }
 
 .startCourseBtn {
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   padding: 14px;
   border-radius: 12px;
@@ -281,12 +281,12 @@
 
 .printReceiptBtn {
   background: none;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d6d3d1;
   padding: 12px;
   border-radius: 12px;
   font-weight: 600;
   font-size: 13px;
-  color: #475569;
+  color: #57534e;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -300,8 +300,8 @@
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 20px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f5f5f4;
+  border: 1px solid #e7e5e4;
   position: relative;
 }
 
@@ -315,7 +315,7 @@
 .placeholderThumb {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #d97706 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -333,7 +333,7 @@
 }
 
 .methodCard {
-  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border: 1.5px solid rgba(255, 237, 213, 0.8);
   border-radius: 12px;
   padding: 12px;
   display: flex;
@@ -346,19 +346,19 @@
   transition: all 0.2s ease;
   font-size: 13px;
   font-weight: 700;
-  color: #334155;
+  color: #44403c;
 }
 
 .methodCard:hover {
-  border-color: #93c5fd;
+  border-color: #fdba74;
   background: rgba(255, 255, 255, 0.95);
 }
 
 .methodCardActive {
-  border-color: #2563eb;
-  background: rgba(239, 246, 255, 0.95);
-  color: #1d4ed8;
-  box-shadow: 0 0 0 1px #2563eb;
+  border-color: #ea580c;
+  background: rgba(255, 247, 237, 0.95);
+  color: #c2410c;
+  box-shadow: 0 0 0 1px #ea580c;
 }
 
 .studentFields {
@@ -371,7 +371,7 @@
 .fieldLabel {
   font-size: 11px;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: 4px;
@@ -381,11 +381,11 @@
 .fieldInput {
   width: 100%;
   padding: 11px 14px;
-  border: 1.5px solid rgba(219, 234, 254, 0.85);
+  border: 1.5px solid rgba(255, 237, 213, 0.85);
   border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1c1917;
   outline: none;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
@@ -395,8 +395,8 @@
 
 .fieldInput:focus {
   background: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
 }
 
 .securityGuarantees {
@@ -405,7 +405,7 @@
   flex-direction: column;
   gap: 8px;
   padding-top: 16px;
-  border-top: 1px solid rgba(219, 234, 254, 0.7);
+  border-top: 1px solid rgba(255, 237, 213, 0.7);
 }
 
 .guaranteeItem {
@@ -413,7 +413,7 @@
   align-items: center;
   gap: 8px;
   font-size: 11.5px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 600;
 }
 

@@ -53,13 +53,13 @@ interface DashboardStats {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  new: '#2563eb',
-  contacted: '#0284c7',
+  new: '#ea580c',
+  contacted: '#d97706',
   interested: '#059669',
   follow_up: '#d97706',
   converted: '#7c3aed',
   not_interested: '#dc2626',
-  no_answer: '#64748b',
+  no_answer: '#78716c',
   invalid: '#9ca3af',
 };
 
@@ -119,7 +119,7 @@ function StatCard({ icon, label, value, sub, color, badge }: any) {
               gap: '6px',
               fontSize: '11px',
               fontWeight: 700,
-              color: '#64748b',
+              color: '#78716c',
               textTransform: 'uppercase',
               letterSpacing: '0.04em',
               marginBottom: '8px',
@@ -142,10 +142,10 @@ function StatCard({ icon, label, value, sub, color, badge }: any) {
               </span>
             )}
           </div>
-          <div style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', lineHeight: 1 }}>
+          <div style={{ fontSize: '32px', fontWeight: 800, color: '#1c1917', lineHeight: 1 }}>
             {value}
           </div>
-          {sub && <div style={{ fontSize: '11px', color: '#0284c7', fontWeight: 600, marginTop: '8px' }}>{sub}</div>}
+          {sub && <div style={{ fontSize: '11px', color: '#d97706', fontWeight: 600, marginTop: '8px' }}>{sub}</div>}
         </div>
         <div
           style={{
@@ -259,7 +259,7 @@ export default function SalesDashboardPage() {
       <div
         style={{
           minHeight: '100vh',
-          background: '#f1f6fe',
+          background: '#fff8f1',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -280,7 +280,7 @@ export default function SalesDashboardPage() {
         <div className={styles.headerRow}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
                 Sales Dashboard
               </h1>
 
@@ -315,9 +315,9 @@ export default function SalesDashboardPage() {
               </div>
             </div>
 
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <p style={{ fontSize: '13px', color: '#78716c', margin: '4px 0 0', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span>
-                Welcome, <strong style={{ color: '#0f172a' }}>{crmUser.name}</strong>
+                Welcome, <strong style={{ color: '#1c1917' }}>{crmUser.name}</strong>
               </span>
               <span
                 style={{
@@ -327,28 +327,28 @@ export default function SalesDashboardPage() {
                   borderRadius: '6px',
                   background:
                     crmUser.role === 'super_admin'
-                      ? '#eff6ff'
+                      ? '#fff7ed'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#faf5ff'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#ecfdf5'
-                      : '#eff6ff',
+                      : '#fff7ed',
                   color:
                     crmUser.role === 'super_admin'
-                      ? '#2563eb'
+                      ? '#ea580c'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#7c3aed'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#047857'
-                      : '#1d4ed8',
+                      : '#c2410c',
                   border: `1px solid ${
                     crmUser.role === 'super_admin'
-                      ? '#bfdbfe'
+                      ? '#fed7aa'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#ddd6fe'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#a7f3d0'
-                      : '#bfdbfe'
+                      : '#fed7aa'
                   }`,
                 }}
               >
@@ -362,7 +362,7 @@ export default function SalesDashboardPage() {
               </span>
               <span>· Real-time organization pipeline visible to everyone</span>
               {lastSyncedAt && (
-                <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                <span style={{ fontSize: '11px', color: '#a8a29e' }}>
                   (synced {lastSyncedAt.toLocaleTimeString()})
                 </span>
               )}
@@ -376,11 +376,11 @@ export default function SalesDashboardPage() {
               style={{
                 display: 'flex',
                 background: '#ffffff',
-                border: '1px solid #bfdbfe',
+                border: '1px solid #fed7aa',
                 borderRadius: '10px',
                 padding: '3px',
                 gap: '2px',
-                boxShadow: '0 1px 3px rgba(37, 99, 235, 0.05)',
+                boxShadow: '0 1px 3px rgba(234, 88, 12, 0.05)',
               }}
             >
               <button
@@ -392,8 +392,8 @@ export default function SalesDashboardPage() {
                   padding: '6px 12px',
                   borderRadius: '7px',
                   border: 'none',
-                  background: scope === 'all' ? '#2563eb' : 'transparent',
-                  color: scope === 'all' ? '#ffffff' : '#64748b',
+                  background: scope === 'all' ? '#ea580c' : 'transparent',
+                  color: scope === 'all' ? '#ffffff' : '#78716c',
                   fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -412,8 +412,8 @@ export default function SalesDashboardPage() {
                   padding: '6px 12px',
                   borderRadius: '7px',
                   border: 'none',
-                  background: scope === 'my' ? '#2563eb' : 'transparent',
-                  color: scope === 'my' ? '#ffffff' : '#64748b',
+                  background: scope === 'my' ? '#ea580c' : 'transparent',
+                  color: scope === 'my' ? '#ffffff' : '#78716c',
                   fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -434,13 +434,13 @@ export default function SalesDashboardPage() {
                 gap: '8px',
                 padding: '9px 15px',
                 background: '#ffffff',
-                border: '1px solid #bfdbfe',
+                border: '1px solid #fed7aa',
                 borderRadius: '10px',
-                color: '#2563eb',
+                color: '#ea580c',
                 fontSize: '13px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 2px 6px rgba(37, 99, 235, 0.06)',
+                boxShadow: '0 2px 6px rgba(234, 88, 12, 0.06)',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -455,13 +455,13 @@ export default function SalesDashboardPage() {
                 alignItems: 'center',
                 gap: '6px',
                 padding: '9px 18px',
-                background: 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)',
+                background: 'linear-gradient(135deg, #ea580c 0%, #d97706 100%)',
                 color: '#ffffff',
                 borderRadius: '10px',
                 fontSize: '13px',
                 fontWeight: 700,
                 textDecoration: 'none',
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
               }}
             >
               Calling Queue
@@ -476,14 +476,14 @@ export default function SalesDashboardPage() {
             icon={<Users />}
             label={scope === 'all' ? 'Total Organization Leads' : 'My Assigned Leads'}
             value={stats?.totalLeads ?? '—'}
-            color="#2563eb"
+            color="#ea580c"
             sub="All active prospects recorded"
           />
           <StatCard
             icon={<Clock />}
             label="Today's Fresh Leads"
             value={stats?.todayLeads ?? '—'}
-            color="#0284c7"
+            color="#d97706"
             badge="LIVE"
             sub="New inquiries arrived today"
           />
@@ -515,19 +515,19 @@ export default function SalesDashboardPage() {
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    background: '#eff6ff',
+                    background: '#fff7ed',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Phone size={16} color="#2563eb" />
+                  <Phone size={16} color="#ea580c" />
                 </div>
                 <div>
-                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Live Pipeline Breakdown
                   </h2>
-                  <p style={{ fontSize: '11px', color: '#64748b', margin: '2px 0 0' }}>
+                  <p style={{ fontSize: '11px', color: '#78716c', margin: '2px 0 0' }}>
                     Real-time status distribution for all prospects
                   </p>
                 </div>
@@ -536,7 +536,7 @@ export default function SalesDashboardPage() {
                 href="/sales/leads"
                 style={{
                   fontSize: '12px',
-                  color: '#2563eb',
+                  color: '#ea580c',
                   fontWeight: 700,
                   textDecoration: 'none',
                   display: 'flex',
@@ -569,12 +569,12 @@ export default function SalesDashboardPage() {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '12px', color: '#334155', fontWeight: 600 }}>{STATUS_LABELS[key]}</span>
+                      <span style={{ fontSize: '12px', color: '#44403c', fontWeight: 600 }}>{STATUS_LABELS[key]}</span>
                       <span style={{ fontSize: '12px', fontWeight: 700, color: STATUS_COLORS[key] }}>
-                        {count} <span style={{ color: '#94a3b8', fontWeight: 500, fontSize: '11px' }}>({pct}%)</span>
+                        {count} <span style={{ color: '#a8a29e', fontWeight: 500, fontSize: '11px' }}>({pct}%)</span>
                       </span>
                     </div>
-                    <div style={{ height: '7px', background: '#f1f5f9', borderRadius: '99px', overflow: 'hidden' }}>
+                    <div style={{ height: '7px', background: '#f5f5f4', borderRadius: '99px', overflow: 'hidden' }}>
                       <div
                         style={{
                           height: '100%',
@@ -589,7 +589,7 @@ export default function SalesDashboardPage() {
                 );
               })}
             {!stats && (
-              <div style={{ color: '#94a3b8', fontSize: '13px' }}>
+              <div style={{ color: '#a8a29e', fontSize: '13px' }}>
                 {fetching ? 'Syncing real-time stats...' : 'No lead data found.'}
               </div>
             )}
@@ -604,19 +604,19 @@ export default function SalesDashboardPage() {
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    background: '#eff6ff',
+                    background: '#fff7ed',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <TrendingUp size={16} color="#2563eb" />
+                  <TrendingUp size={16} color="#ea580c" />
                 </div>
                 <div>
-                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Live Activity Stream
                   </h2>
-                  <p style={{ fontSize: '11px', color: '#64748b', margin: '2px 0 0' }}>
+                  <p style={{ fontSize: '11px', color: '#78716c', margin: '2px 0 0' }}>
                     Real-time calls & updates from all team counselors
                   </p>
                 </div>
@@ -658,21 +658,21 @@ export default function SalesDashboardPage() {
                         alignItems: 'center',
                         padding: '12px 14px',
                         borderRadius: '12px',
-                        background: '#f8fafc',
-                        border: '1px solid #f1f5f9',
+                        background: '#fafaf9',
+                        border: '1px solid #f5f5f4',
                         transition: 'background 0.15s ease',
                       }}
                     >
                       {/* Student info */}
                       <div style={{ minWidth: 0, flex: 1, paddingRight: '12px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{lead.name}</span>
+                          <span style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917' }}>{lead.name}</span>
                           {lead.source && (
                             <span
                               style={{
                                 fontSize: '10px',
-                                color: '#64748b',
-                                background: '#f1f5f9',
+                                color: '#78716c',
+                                background: '#f5f5f4',
                                 padding: '1px 5px',
                                 borderRadius: '4px',
                                 textTransform: 'capitalize',
@@ -685,7 +685,7 @@ export default function SalesDashboardPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
                           <a
                             href={`tel:${lead.phone}`}
-                            style={{ fontSize: '11px', color: '#2563eb', fontWeight: 600, textDecoration: 'none' }}
+                            style={{ fontSize: '11px', color: '#ea580c', fontWeight: 600, textDecoration: 'none' }}
                           >
                             {lead.phone}
                           </a>
@@ -693,7 +693,7 @@ export default function SalesDashboardPage() {
                             <span
                               style={{
                                 fontSize: '11px',
-                                color: '#64748b',
+                                color: '#78716c',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
                                 whiteSpace: 'nowrap',
@@ -715,9 +715,9 @@ export default function SalesDashboardPage() {
                               fontWeight: 700,
                               padding: '3px 8px',
                               borderRadius: '99px',
-                              background: `${STATUS_COLORS[lead.status] || '#64748b'}18`,
-                              color: STATUS_COLORS[lead.status] || '#64748b',
-                              border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}30`,
+                              background: `${STATUS_COLORS[lead.status] || '#78716c'}18`,
+                              color: STATUS_COLORS[lead.status] || '#78716c',
+                              border: `1px solid ${STATUS_COLORS[lead.status] || '#78716c'}30`,
                               display: 'inline-block',
                               whiteSpace: 'nowrap',
                             }}
@@ -731,8 +731,8 @@ export default function SalesDashboardPage() {
                               width: '26px',
                               height: '26px',
                               borderRadius: '6px',
-                              border: '1px solid #bfdbfe',
-                              background: '#eff6ff',
+                              border: '1px solid #fed7aa',
+                              background: '#fff7ed',
                               cursor: 'pointer',
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -740,13 +740,13 @@ export default function SalesDashboardPage() {
                               padding: 0,
                             }}
                           >
-                            <Phone size={12} color="#2563eb" />
+                            <Phone size={12} color="#ea580c" />
                           </button>
                         </div>
                         <div
                           style={{
                             fontSize: '10px',
-                            color: '#64748b',
+                            color: '#78716c',
                             marginTop: '3px',
                             display: 'flex',
                             alignItems: 'center',
@@ -756,7 +756,7 @@ export default function SalesDashboardPage() {
                         >
                           {updater && (
                             <span>
-                              by <strong style={{ color: '#0f172a' }}>{updater}</strong>
+                              by <strong style={{ color: '#1c1917' }}>{updater}</strong>
                             </span>
                           )}
                           <span>· {formatRelativeTime(lead.updatedAt)}</span>
@@ -767,7 +767,7 @@ export default function SalesDashboardPage() {
                 })}
               </div>
             ) : (
-              <div style={{ color: '#94a3b8', fontSize: '13px', textAlign: 'center', padding: '40px 0' }}>
+              <div style={{ color: '#a8a29e', fontSize: '13px', textAlign: 'center', padding: '40px 0' }}>
                 {fetching ? 'Connecting to live updates...' : 'No activity logged yet.'}
               </div>
             )}

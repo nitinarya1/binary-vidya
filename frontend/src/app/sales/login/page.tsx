@@ -241,13 +241,13 @@ export default function SalesLoginPage() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#f1f6fe',
+        background: '#fff8f1',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         fontFamily: "'Plus Jakarta Sans', sans-serif"
       }}>
-        <div style={{ color: '#2563eb', fontSize: '14px', fontWeight: 600 }}>Loading Portal...</div>
+        <div style={{ color: '#ea580c', fontSize: '14px', fontWeight: 600 }}>Loading Portal...</div>
       </div>
     );
   }
@@ -255,7 +255,7 @@ export default function SalesLoginPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #f0f7ff 0%, #e0effe 50%, #f1f6fe 100%)',
+      background: 'linear-gradient(135deg, #fff7ed 0%, #ffefe0 50%, #fff8f1 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -272,7 +272,7 @@ export default function SalesLoginPage() {
               width: '52px',
               height: '52px',
               position: 'relative',
-              filter: 'drop-shadow(0 6px 14px rgba(37, 99, 235, 0.25))',
+              filter: 'drop-shadow(0 6px 14px rgba(234, 88, 12, 0.25))',
             }}>
               <Image
                 src="/images/binary-vidya-icon.png"
@@ -300,16 +300,16 @@ export default function SalesLoginPage() {
             alignItems: 'center',
             gap: '6px',
             background: '#ffffff',
-            border: '1px solid #bfdbfe',
+            border: '1px solid #fed7aa',
             padding: '4px 12px',
             borderRadius: '99px',
             fontSize: '11px',
             fontWeight: 800,
-            color: '#2563eb',
+            color: '#ea580c',
             letterSpacing: '0.04em',
-            boxShadow: '0 2px 6px rgba(37, 99, 235, 0.08)',
+            boxShadow: '0 2px 6px rgba(234, 88, 12, 0.08)',
           }}>
-            <ShieldCheck size={13} color="#2563eb" />
+            <ShieldCheck size={13} color="#ea580c" />
             <span>SALES &amp; ADMISSIONS CRM</span>
           </div>
         </div>
@@ -319,8 +319,8 @@ export default function SalesLoginPage() {
           background: '#ffffff',
           borderRadius: '20px',
           padding: '32px',
-          border: '1px solid #dbeafe',
-          boxShadow: '0 20px 45px -10px rgba(37, 99, 235, 0.12), 0 6px 16px rgba(0, 0, 0, 0.03)',
+          border: '1px solid #ffedd5',
+          boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 6px 16px rgba(0, 0, 0, 0.03)',
           position: 'relative',
           overflow: 'hidden',
         }}>
@@ -331,7 +331,7 @@ export default function SalesLoginPage() {
             left: 0,
             right: 0,
             height: '4px',
-            background: 'linear-gradient(90deg, #2563eb 0%, #0284c7 50%, #38bdf8 100%)',
+            background: 'linear-gradient(90deg, #ea580c 0%, #d97706 50%, #fbbf24 100%)',
           }} />
 
           {/* Alert Messages */}
@@ -378,10 +378,10 @@ export default function SalesLoginPage() {
              ============================================================= */}
           {mode === 'signin' && (
             <div>
-              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#1c1917', margin: '0 0 6px' }}>
                 Agent Sign In
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 24px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 24px', lineHeight: 1.5 }}>
                 Enter your work credentials to access the admissions console.
               </p>
 
@@ -392,7 +392,7 @@ export default function SalesLoginPage() {
                     display: 'block',
                     fontSize: '11px',
                     fontWeight: 700,
-                    color: '#475569',
+                    color: '#57534e',
                     marginBottom: '6px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
@@ -402,7 +402,7 @@ export default function SalesLoginPage() {
                   <div style={{ position: 'relative' }}>
                     <Mail
                       size={16}
-                      color="#94a3b8"
+                      color="#a8a29e"
                       style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }}
                     />
                     <input
@@ -421,9 +421,9 @@ export default function SalesLoginPage() {
                         width: '100%',
                         padding: '12px 14px 12px 42px',
                         borderRadius: '10px',
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
-                        color: '#0f172a',
+                        border: '1px solid #d6d3d1',
+                        background: '#fafaf9',
+                        color: '#1c1917',
                         fontSize: '14px',
                         fontWeight: 500,
                         outline: 'none',
@@ -440,7 +440,7 @@ export default function SalesLoginPage() {
                     <label style={{
                       fontSize: '11px',
                       fontWeight: 700,
-                      color: '#475569',
+                      color: '#57534e',
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
                     }}>
@@ -452,7 +452,7 @@ export default function SalesLoginPage() {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#2563eb',
+                        color: '#ea580c',
                         fontSize: '12px',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -465,7 +465,7 @@ export default function SalesLoginPage() {
                   <div style={{ position: 'relative' }}>
                     <Lock
                       size={16}
-                      color="#94a3b8"
+                      color="#a8a29e"
                       style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }}
                     />
                     <input
@@ -483,9 +483,9 @@ export default function SalesLoginPage() {
                         width: '100%',
                         padding: '12px 42px 12px 42px',
                         borderRadius: '10px',
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
-                        color: '#0f172a',
+                        border: '1px solid #d6d3d1',
+                        background: '#fafaf9',
+                        color: '#1c1917',
                         fontSize: '14px',
                         fontWeight: 500,
                         outline: 'none',
@@ -506,7 +506,7 @@ export default function SalesLoginPage() {
                         border: 'none',
                         cursor: 'pointer',
                         padding: 0,
-                        color: '#94a3b8',
+                        color: '#a8a29e',
                         display: 'flex',
                         alignItems: 'center',
                       }}
@@ -526,7 +526,7 @@ export default function SalesLoginPage() {
                     padding: '13px 18px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: '#2563eb',
+                    background: '#ea580c',
                     color: '#ffffff',
                     fontSize: '14px',
                     fontWeight: 700,
@@ -535,7 +535,7 @@ export default function SalesLoginPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                     transition: 'all 0.2s ease',
                     marginTop: '22px',
                   }}
@@ -558,25 +558,25 @@ export default function SalesLoginPage() {
              ============================================================= */}
           {mode === 'first-login-change-password' && (
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#2563eb', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 800, marginBottom: '12px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fff7ed', color: '#ea580c', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 800, marginBottom: '12px' }}>
                 <KeyRound size={12} />
                 <span>FIRST-TIME SETUP</span>
               </div>
-              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#1c1917', margin: '0 0 6px' }}>
                 Create Permanent Password
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
                 Welcome to Binary Vidya! For security, please replace your temporary password with a permanent password before accessing the CRM console.
               </p>
 
               <form onSubmit={handleChangeFirstPassword}>
                 {/* New Password */}
                 <div style={{ marginBottom: '16px' }}>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     New Permanent Password
                   </label>
                   <div style={{ position: 'relative' }}>
-                    <Lock size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
+                    <Lock size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
                     <input
                       type={showNewPassword ? 'text' : 'password'}
                       value={newPassword}
@@ -592,9 +592,9 @@ export default function SalesLoginPage() {
                         width: '100%',
                         padding: '12px 42px 12px 42px',
                         borderRadius: '10px',
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
-                        color: '#0f172a',
+                        border: '1px solid #d6d3d1',
+                        background: '#fafaf9',
+                        color: '#1c1917',
                         fontSize: '14px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -603,7 +603,7 @@ export default function SalesLoginPage() {
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', display: 'flex' }}
+                      style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e', display: 'flex' }}
                     >
                       {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -612,11 +612,11 @@ export default function SalesLoginPage() {
 
                 {/* Confirm New Password */}
                 <div style={{ marginBottom: '22px' }}>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Confirm Permanent Password
                   </label>
                   <div style={{ position: 'relative' }}>
-                    <Lock size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
+                    <Lock size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
                     <input
                       type={showNewPassword ? 'text' : 'password'}
                       value={confirmPassword}
@@ -631,9 +631,9 @@ export default function SalesLoginPage() {
                         width: '100%',
                         padding: '12px 14px 12px 42px',
                         borderRadius: '10px',
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
-                        color: '#0f172a',
+                        border: '1px solid #d6d3d1',
+                        background: '#fafaf9',
+                        color: '#1c1917',
                         fontSize: '14px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -651,7 +651,7 @@ export default function SalesLoginPage() {
                     padding: '13px 18px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: '#2563eb',
+                    background: '#ea580c',
                     color: '#ffffff',
                     fontSize: '14px',
                     fontWeight: 700,
@@ -660,7 +660,7 @@ export default function SalesLoginPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                   }}
                 >
                   {submitting ? 'Saving Password...' : 'Save Password & Enter CRM Dashboard \u2192'}
@@ -684,7 +684,7 @@ export default function SalesLoginPage() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#64748b',
+                    color: '#78716c',
                     fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -696,15 +696,15 @@ export default function SalesLoginPage() {
                 >
                   <ArrowLeft size={14} /> Back
                 </button>
-                <span style={{ fontSize: '11px', background: '#eff6ff', color: '#2563eb', padding: '3px 8px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ fontSize: '11px', background: '#fff7ed', color: '#ea580c', padding: '3px 8px', borderRadius: '4px', fontWeight: 800 }}>
                   SUPER ADMIN 2FA
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+              <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#1c1917', margin: '0 0 6px' }}>
                 Two-Factor Verification
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
                 A 4-digit security code was dispatched to <strong>{maskedEmail || email}</strong>. Enter it below to authorize sign-in.
               </p>
 
@@ -729,9 +729,9 @@ export default function SalesLoginPage() {
                         textAlign: 'center',
                         fontSize: '24px',
                         fontWeight: 800,
-                        color: '#1e3a8a',
-                        background: '#f8fafc',
-                        border: '2px solid #cbd5e1',
+                        color: '#7c2d12',
+                        background: '#fafaf9',
+                        border: '2px solid #d6d3d1',
                         borderRadius: '12px',
                         outline: 'none',
                         transition: 'all 0.2s ease',
@@ -749,7 +749,7 @@ export default function SalesLoginPage() {
                     padding: '13px 18px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: '#2563eb',
+                    background: '#ea580c',
                     color: '#ffffff',
                     fontSize: '14px',
                     fontWeight: 700,
@@ -758,7 +758,7 @@ export default function SalesLoginPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                     marginBottom: '16px',
                   }}
                 >
@@ -774,7 +774,7 @@ export default function SalesLoginPage() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: resendCooldown > 0 ? '#94a3b8' : '#2563eb',
+                      color: resendCooldown > 0 ? '#a8a29e' : '#ea580c',
                       cursor: resendCooldown > 0 ? 'not-allowed' : 'pointer',
                       fontSize: '12px',
                       fontWeight: 700,
@@ -795,19 +795,19 @@ export default function SalesLoginPage() {
           <div style={{
             marginTop: '22px',
             paddingTop: '16px',
-            borderTop: '1px solid #f1f5f9',
+            borderTop: '1px solid #f5f5f4',
             textAlign: 'center',
           }}>
             <Link
               href="/"
-              style={{ fontSize: '12px', color: '#64748b', textDecoration: 'none', fontWeight: 600 }}
+              style={{ fontSize: '12px', color: '#78716c', textDecoration: 'none', fontWeight: 600 }}
             >
               &larr; Back to Main Website
             </Link>
           </div>
         </div>
 
-        <p style={{ textAlign: 'center', marginTop: '18px', fontSize: '11px', color: '#64748b' }}>
+        <p style={{ textAlign: 'center', marginTop: '18px', fontSize: '11px', color: '#78716c' }}>
           🔒 Authorized access for Binary Vidya staff &amp; admissions personnel.
         </p>
       </div>
@@ -820,14 +820,14 @@ export default function SalesLoginPage() {
 
       <style>{`
         .crm-login-input:focus {
-          border-color: #2563eb !important;
+          border-color: #ea580c !important;
           background: #ffffff !important;
-          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+          box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15) !important;
         }
         .crm-login-btn:hover:not(:disabled) {
-          background: #1d4ed8 !important;
+          background: #c2410c !important;
           transform: translateY(-1px);
-          box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35) !important;
+          box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35) !important;
         }
         .crm-login-btn:active:not(:disabled) {
           transform: translateY(0);

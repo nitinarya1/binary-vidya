@@ -112,7 +112,7 @@ export default function CoursesCatalogPage() {
       <header className={styles.heroSection}>
         <div className={styles.heroContent}>
           <div className={styles.heroBadge}>
-            <Sparkles size={14} color="#60a5fa" /> Technical Specializations &amp; Tracks
+            <Sparkles size={14} color="#fb923c" /> Technical Specializations &amp; Tracks
           </div>
           <h1 className={styles.heroTitle}>Master In-Demand Technical Specializations</h1>
           <p className={styles.heroSubtitle}>
@@ -122,7 +122,7 @@ export default function CoursesCatalogPage() {
           {/* Search & Filter Control Bar */}
           <div className={styles.searchBarWrapper}>
             <div className={styles.searchInputBox}>
-              <Search size={18} color="#94a3b8" />
+              <Search size={18} color="#a8a29e" />
               <input
                 type="text"
                 value={search}
@@ -138,7 +138,7 @@ export default function CoursesCatalogPage() {
             </div>
 
             <div className={styles.filterDropdownWrapper}>
-              <Filter size={16} color="#64748b" />
+              <Filter size={16} color="#78716c" />
               <select
                 value={selectedLevel}
                 onChange={(e) => setSelectedLevel(e.target.value)}
@@ -178,11 +178,11 @@ export default function CoursesCatalogPage() {
         {/* Results Header */}
         <div className={styles.resultsMetaRow}>
           <div>
-            <span style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>
+            <span style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
               Showing {courses.length} {courses.length === 1 ? 'Masterclass' : 'Masterclasses'}
             </span>
             {selectedCategory !== 'all' && (
-              <span style={{ fontSize: '13px', color: '#64748b', marginLeft: '6px' }}>
+              <span style={{ fontSize: '13px', color: '#78716c', marginLeft: '6px' }}>
                 in {selectedCategory}
               </span>
             )}
@@ -207,23 +207,23 @@ export default function CoursesCatalogPage() {
           <div className={styles.coursesGrid}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className={styles.courseCard} style={{ opacity: 0.6 }}>
-                <div style={{ height: '180px', background: '#f1f5f9' }} />
+                <div style={{ height: '180px', background: '#f5f5f4' }} />
                 <div style={{ padding: '24px' }}>
-                  <div style={{ height: '14px', width: '35%', background: '#e2e8f0', borderRadius: '4px', marginBottom: '12px' }} />
-                  <div style={{ height: '22px', width: '85%', background: '#e2e8f0', borderRadius: '4px', marginBottom: '12px' }} />
-                  <div style={{ height: '48px', width: '100%', background: '#f8fafc', borderRadius: '4px', marginBottom: '16px' }} />
-                  <div style={{ height: '18px', width: '50%', background: '#e2e8f0', borderRadius: '4px' }} />
+                  <div style={{ height: '14px', width: '35%', background: '#e7e5e4', borderRadius: '4px', marginBottom: '12px' }} />
+                  <div style={{ height: '22px', width: '85%', background: '#e7e5e4', borderRadius: '4px', marginBottom: '12px' }} />
+                  <div style={{ height: '48px', width: '100%', background: '#fafaf9', borderRadius: '4px', marginBottom: '16px' }} />
+                  <div style={{ height: '18px', width: '50%', background: '#e7e5e4', borderRadius: '4px' }} />
                 </div>
               </div>
             ))}
           </div>
         ) : courses.length === 0 ? (
           <div className={styles.emptyStateCard}>
-            <BookOpen size={48} color="#94a3b8" style={{ marginBottom: '14px' }} />
-            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#1e293b', marginBottom: '6px' }}>
+            <BookOpen size={48} color="#a8a29e" style={{ marginBottom: '14px' }} />
+            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#292524', marginBottom: '6px' }}>
               No matching courses found
             </h3>
-            <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '440px', margin: '0 auto 20px' }}>
+            <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '440px', margin: '0 auto 20px' }}>
               We couldn&apos;t find any masterclasses matching your search criteria. Try adjusting your query or filters.
             </p>
             <button
@@ -258,7 +258,7 @@ export default function CoursesCatalogPage() {
                       <div className={styles.categoryTrackBadge}>{course.category}</div>
                       <span className={styles.levelBadge}>{course.level || 'All Levels'}</span>
                     </div>
-                    <div style={{ fontSize: '12px', color: '#dbeafe', fontWeight: 600 }}>
+                    <div style={{ fontSize: '12px', color: '#ffedd5', fontWeight: 600 }}>
                       Guided Projects &amp; Certificate
                     </div>
                   </div>
@@ -269,7 +269,7 @@ export default function CoursesCatalogPage() {
                   <div className={styles.courseRating}>
                     <Star size={15} fill="#f59e0b" color="#f59e0b" />
                     <span>{course.rating || 4.9}</span>
-                    <span style={{ color: '#94a3b8', fontSize: '12px', fontWeight: 500 }}>
+                    <span style={{ color: '#a8a29e', fontSize: '12px', fontWeight: 500 }}>
                       ({(course.enrolledCount || 150).toLocaleString()} students)
                     </span>
                   </div>
@@ -284,12 +284,12 @@ export default function CoursesCatalogPage() {
                   {/* Clean Track Metadata - Zero Module/Lecture counts */}
                   <div className={styles.metaRow}>
                     <span className={styles.metaItem}>
-                      <Clock size={14} color="#2563eb" />
+                      <Clock size={14} color="#ea580c" />
                       <strong>{course.duration && !course.duration.includes('Lecture') ? course.duration : 'Flexible Track'}</strong>
                     </span>
                     <span>•</span>
                     <span className={styles.metaItem}>
-                      <BookOpen size={14} color="#2563eb" />
+                      <BookOpen size={14} color="#ea580c" />
                       <strong>Verified Certificate</strong>
                     </span>
                   </div>

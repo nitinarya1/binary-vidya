@@ -1,9 +1,9 @@
 .bannerContainer {
   position: relative;
   width: 100%;
-  background: linear-gradient(90deg, #3b0764 0%, #701a75 22%, #831843 48%, #9a3412 76%, #7c2d12 100%);
+  background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 35%, #fef3c7 70%, #fff7ed 100%);
   border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
-  box-shadow: 0 4px 20px rgba(112, 26, 117, 0.35);
+  box-shadow: 0 4px 20px rgba(234, 88, 12, 0.12);
   overflow: hidden;
   z-index: 10000;
   box-sizing: border-box;
@@ -70,7 +70,7 @@
 .bulbSocket {
   width: 4px;
   height: 3px;
-  background: #1e293b;
+  background: #292524;
   border-radius: 1px 1px 0 0;
 }
 
@@ -164,7 +164,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: #ffffff;
+  color: #7c2d12;
   box-sizing: border-box;
 }
 
@@ -172,8 +172,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(251, 191, 36, 0.2);
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(234, 88, 12, 0.35);
   padding: 3px 9px;
   border-radius: 9999px;
   box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
@@ -201,12 +201,12 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: #fef08a;
+  color: #c2410c;
   text-transform: uppercase;
 }
 
 .sparkleIcon {
-  color: #fde047;
+  color: #f59e0b;
   animation: rotateSparkle 4s linear infinite;
 }
 
@@ -225,24 +225,24 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #f8fafc;
+  color: #44403c;
   white-space: nowrap;
 }
 
 .offerHighlight {
   font-size: 14px;
   font-weight: 800;
-  color: #fef08a;
+  color: #ea580c;
   letter-spacing: 0.3px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  text-shadow: none;
 }
 
 .offerDivider {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(194, 65, 12, 0.4);
 }
 
 .offerScope {
-  color: rgba(255, 255, 255, 0.9);
+  color: #57534e;
   font-weight: 500;
 }
 
@@ -257,21 +257,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px dashed #fde047;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed #f97316;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 4px 10px;
   border-radius: 8px;
-  color: #ffffff;
+  color: #7c2d12;
   cursor: pointer;
   transition: all 0.2s ease;
   outline: none;
 }
 
 .couponBtn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
+  background: #ffffff;
+  border-color: #ea580c;
   transform: translateY(-1px);
   box-shadow: 0 2px 10px rgba(253, 224, 71, 0.35);
 }
@@ -279,7 +279,7 @@
 .couponPrefix {
   font-size: 10px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  color: #78716c;
   letter-spacing: 0.5px;
 }
 
@@ -287,14 +287,14 @@
   font-size: 12.5px;
   font-weight: 800;
   font-family: monospace, monospace;
-  color: #fef08a;
+  color: #c2410c;
   letter-spacing: 0.8px;
 }
 
 .copyIconWrap {
   display: inline-flex;
   align-items: center;
-  color: #fde047;
+  color: #ea580c;
   transition: transform 0.15s ease;
 }
 
@@ -308,13 +308,13 @@
   gap: 3px;
   font-size: 11px;
   font-weight: 800;
-  color: #4ade80;
+  color: #059669;
   animation: popIn 0.2s ease-out;
 }
 
 .couponCopied {
-  background: rgba(74, 222, 128, 0.2) !important;
-  border-color: #4ade80 !important;
+  background: #ecfdf5 !important;
+  border-color: #059669 !important;
 }
 
 @keyframes popIn {
@@ -333,7 +333,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
@@ -365,7 +365,7 @@
 .dismissBtn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: #a8a29e;
   cursor: pointer;
   padding: 4px;
   display: inline-flex;
@@ -378,8 +378,8 @@
 }
 
 .dismissBtn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.15);
+  color: #c2410c;
+  background: rgba(234, 88, 12, 0.08);
 }
 
 /* =====================================================================

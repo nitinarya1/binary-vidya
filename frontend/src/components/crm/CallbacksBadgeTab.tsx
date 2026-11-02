@@ -23,17 +23,17 @@ export const CallbacksBadgeTab: React.FC<CallbacksBadgeTabProps> = ({
         gap: '8px',
         padding: '8px 14px',
         borderRadius: '10px',
-        border: isActive ? '1px solid #2563eb' : '1px solid #cbd5e1',
-        background: isActive ? '#eff6ff' : '#ffffff',
-        color: isActive ? '#1d4ed8' : '#334155',
+        border: isActive ? '1px solid #ea580c' : '1px solid #d6d3d1',
+        background: isActive ? '#fff7ed' : '#ffffff',
+        color: isActive ? '#c2410c' : '#44403c',
         fontSize: '13px',
         fontWeight: 700,
         cursor: 'pointer',
-        boxShadow: isActive ? '0 2px 8px rgba(37, 99, 235, 0.15)' : 'none',
+        boxShadow: isActive ? '0 2px 8px rgba(234, 88, 12, 0.15)' : 'none',
         transition: 'all 0.15s ease',
       }}
     >
-      <CalendarClock size={15} color={isActive ? '#2563eb' : '#64748b'} />
+      <CalendarClock size={15} color={isActive ? '#ea580c' : '#78716c'} />
       <span>Callbacks Due Today</span>
       {count > 0 && (
         <span
@@ -45,7 +45,7 @@ export const CallbacksBadgeTab: React.FC<CallbacksBadgeTabProps> = ({
             height: '20px',
             padding: '0 6px',
             borderRadius: '999px',
-            background: isActive ? '#2563eb' : '#dc2626',
+            background: isActive ? '#ea580c' : '#dc2626',
             color: '#ffffff',
             fontSize: '11px',
             fontWeight: 800,

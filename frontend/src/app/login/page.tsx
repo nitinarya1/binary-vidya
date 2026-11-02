@@ -669,13 +669,13 @@ export default function LoginPage() {
         {mode === 'superadmin-otp' && (
           <div className={styles.otpCard}>
             <div className={styles.otpShieldWrap}>
-              <ShieldCheck size={32} color="#2563eb" />
+              <ShieldCheck size={32} color="#ea580c" />
             </div>
 
             <h2 className={styles.otpTitle}>Two-Factor Authentication</h2>
             <p className={styles.otpSubtitle}>
               Please enter the 4-digit authorization code sent to{' '}
-              <strong style={{ color: '#0f172a' }}>{maskedEmail || email}</strong>
+              <strong style={{ color: '#1c1917' }}>{maskedEmail || email}</strong>
             </p>
 
             <form onSubmit={handleSuperAdminOtpSubmit}>

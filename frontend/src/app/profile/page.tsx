@@ -283,14 +283,14 @@ export default function UserProfilePage() {
 
       {/* Main Content Body */}
       {authLoading || pageLoading ? (
-        <div style={{ padding: '80px 24px', textAlign: 'center', color: '#64748b' }}>
+        <div style={{ padding: '80px 24px', textAlign: 'center', color: '#78716c' }}>
           Loading your student profile details...
         </div>
       ) : !user ? (
         <div style={{ maxWidth: '600px', margin: '60px auto', textAlign: 'center', padding: '40px 24px' }}>
-          <UserIcon size={54} color="#94a3b8" style={{ marginBottom: '16px' }} />
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a' }}>Sign In to View Your Profile</h2>
-          <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '24px' }}>
+          <UserIcon size={54} color="#a8a29e" style={{ marginBottom: '16px' }} />
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917' }}>Sign In to View Your Profile</h2>
+          <p style={{ color: '#78716c', fontSize: '14px', marginBottom: '24px' }}>
             Please log in to your Binary Vidya account to manage your profile photo, legal name, date of birth, and credentials.
           </p>
           <Link
@@ -299,7 +299,7 @@ export default function UserProfilePage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              background: '#2563eb',
+              background: '#ea580c',
               color: '#fff',
               padding: '12px 24px',
               borderRadius: '10px',
@@ -361,7 +361,7 @@ export default function UserProfilePage() {
               </div>
 
               <div className={styles.infoBox}>
-                <Award size={18} color="#2563eb" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <Award size={18} color="#ea580c" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
                   <strong>Official Transcripts Note:</strong> The legal name and details saved here will automatically appear on all your downloadable graduation certificates.
                 </div>
@@ -397,7 +397,7 @@ export default function UserProfilePage() {
                 {/* 1. Profile Photo Section */}
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
-                    <Camera size={18} color="#2563eb" />
+                    <Camera size={18} color="#ea580c" />
                     <h3 className={styles.sectionTitle}>Profile Photo</h3>
                   </div>
 
@@ -408,8 +408,8 @@ export default function UserProfilePage() {
                       <div
                         className={styles.previewThumb}
                         style={{
-                          background: '#eff6ff',
-                          color: '#2563eb',
+                          background: '#fff7ed',
+                          color: '#ea580c',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -477,7 +477,7 @@ export default function UserProfilePage() {
                 {/* 2. Personal Information Section */}
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
-                    <UserIcon size={18} color="#2563eb" />
+                    <UserIcon size={18} color="#ea580c" />
                     <h3 className={styles.sectionTitle}>Personal Details</h3>
                   </div>
 
@@ -514,7 +514,7 @@ export default function UserProfilePage() {
                       />
                     </div>
                     {dateOfBirth && (
-                      <div className={styles.fieldHelper} style={{ color: '#2563eb', fontWeight: 600 }}>
+                      <div className={styles.fieldHelper} style={{ color: '#ea580c', fontWeight: 600 }}>
                         Formatted: {formatDatePreview(dateOfBirth)}
                       </div>
                     )}
@@ -540,7 +540,7 @@ export default function UserProfilePage() {
                             <span className={styles.genderIcon}>{item.emoji}</span>
                             <span className={styles.genderLabel}>{item.label}</span>
                             {isSelected && (
-                              <CheckCircle2 size={14} color="#2563eb" style={{ marginTop: '2px' }} />
+                              <CheckCircle2 size={14} color="#ea580c" style={{ marginTop: '2px' }} />
                             )}
                           </div>
                         );
@@ -552,7 +552,7 @@ export default function UserProfilePage() {
                 {/* 3. Account Information */}
                 <div className={styles.formSection}>
                   <div className={styles.sectionHeader}>
-                    <ShieldCheck size={18} color="#2563eb" />
+                    <ShieldCheck size={18} color="#ea580c" />
                     <h3 className={styles.sectionTitle}>Account Credentials</h3>
                   </div>
 

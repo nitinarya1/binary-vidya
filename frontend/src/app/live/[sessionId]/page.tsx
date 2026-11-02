@@ -448,7 +448,7 @@ export default function LiveClassroomPage() {
 
         <div className={styles.navRight}>
           <div className={styles.attendeeCountBadge}>
-            <Users size={14} color="#2563eb" />
+            <Users size={14} color="#ea580c" />
             <span>{Math.max(attendeeCount, attendees.length || 1)} Online</span>
           </div>
 
@@ -494,7 +494,7 @@ export default function LiveClassroomPage() {
                 </span>
 
                 <div className={styles.waitingTimeRow}>
-                  <Clock size={14} color="#2563eb" />
+                  <Clock size={14} color="#ea580c" />
                   <span>
                     {sessionData.scheduledAt
                       ? new Date(sessionData.scheduledAt).toLocaleString('en-US', {
@@ -533,7 +533,7 @@ export default function LiveClassroomPage() {
               <div className={styles.waitingCard}>
                 <CheckCircle2 size={44} color="#10b981" />
                 <h2 className={styles.waitingTitle}>Live Session Ended</h2>
-                <Link href="/my-learning" className={styles.leaveBtn} style={{ color: '#ffffff', background: '#2563eb', borderColor: '#3b82f6', marginTop: '10px' }}>
+                <Link href="/my-learning" className={styles.leaveBtn} style={{ color: '#ffffff', background: '#ea580c', borderColor: '#f97316', marginTop: '10px' }}>
                   Return to LMS
                 </Link>
               </div>
@@ -730,16 +730,16 @@ export default function LiveClassroomPage() {
           {/* Messages Feed */}
           {activeTab === 'attendees' ? (
             <div className={styles.messagesFeed}>
-              <div style={{ fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>
+              <div style={{ fontSize: '11px', color: '#a8a29e', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>
                 Active in Classroom
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: 'rgba(37,99,235,0.1)', borderRadius: '8px', border: '1px solid rgba(59,130,246,0.3)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: 'rgba(234,88,12,0.1)', borderRadius: '8px', border: '1px solid rgba(249,115,22,0.3)' }}>
                 <div className={`${styles.avatar} ${styles.avatarInstructor}`}>F</div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
                     {sessionData?.instructorName || 'Nitin Arya (Technical Lead)'}
                   </div>
-                  <div style={{ fontSize: '11px', color: '#60a5fa' }}>Session Host &bull; Instructor</div>
+                  <div style={{ fontSize: '11px', color: '#fb923c' }}>Session Host &bull; Instructor</div>
                 </div>
               </div>
 
@@ -748,7 +748,7 @@ export default function LiveClassroomPage() {
                   <div className={styles.avatar}>{att.userName?.charAt(0).toUpperCase() || 'S'}</div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>{att.userName}</div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>{att.userEmail}</div>
+                    <div style={{ fontSize: '11px', color: '#78716c' }}>{att.userEmail}</div>
                   </div>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
                 </div>
@@ -757,7 +757,7 @@ export default function LiveClassroomPage() {
           ) : (
             <div className={styles.messagesFeed}>
               {messages.length === 0 ? (
-                <div style={{ textAlign: 'center', color: '#64748b', fontSize: '13px', marginTop: '40px' }}>
+                <div style={{ textAlign: 'center', color: '#78716c', fontSize: '13px', marginTop: '40px' }}>
                   No messages yet. Say hi to your peers and instructor!
                 </div>
               ) : (
@@ -834,10 +834,10 @@ export default function LiveClassroomPage() {
                   rows={3}
                   style={{
                     width: '100%',
-                    background: '#020617',
-                    border: '1px solid #3b82f6',
+                    background: '#0c0a09',
+                    border: '1px solid #f97316',
                     borderRadius: '8px',
-                    color: '#38bdf8',
+                    color: '#fbbf24',
                     fontFamily: 'monospace',
                     fontSize: '11px',
                     padding: '8px',

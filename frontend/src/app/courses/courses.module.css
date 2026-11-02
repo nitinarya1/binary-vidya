@@ -1,7 +1,7 @@
 .pageContainer {
   min-height: 100vh;
   background-color: transparent;
-  color: #0f172a;
+  color: #1c1917;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -13,8 +13,8 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  border-bottom: 1px solid rgba(255, 237, 213, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
 }
 
 .navWrapper {
@@ -49,7 +49,7 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   color: #ffffff;
   font-weight: 800;
   font-size: 16px;
@@ -61,13 +61,13 @@
 .brandName {
   font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   line-height: 1.2;
 }
 
 .brandTagline {
   font-size: 11px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 500;
 }
 
@@ -174,7 +174,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #1a1a1a;
+  background: #ea580c;
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
@@ -192,7 +192,7 @@
 .logoutBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: #a8a29e;
   cursor: pointer;
   padding: 2px;
   display: flex;
@@ -204,9 +204,9 @@
 
 /* Hero Section */
 .heroSection {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f4 100%);
   padding: 60px 24px 40px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e5e4;
   text-align: center;
 }
 
@@ -221,9 +221,9 @@
   gap: 6px;
   padding: 5px 14px;
   border-radius: 9999px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #2563eb;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #ea580c;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 16px;
@@ -232,7 +232,7 @@
 .heroTitle {
   font-size: 36px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
   letter-spacing: -0.02em;
   margin: 0 0 14px 0;
   line-height: 1.25;
@@ -240,7 +240,7 @@
 
 .heroSubtitle {
   font-size: 15px;
-  color: #64748b;
+  color: #78716c;
   line-height: 1.6;
   margin: 0 0 32px 0;
 }
@@ -262,7 +262,7 @@
   align-items: center;
   gap: 10px;
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #d6d3d1;
   border-radius: 12px;
   padding: 10px 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -270,8 +270,8 @@
 }
 
 .searchInputBox:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
 }
 
 .searchInput {
@@ -279,14 +279,14 @@
   border: none;
   outline: none;
   font-size: 14px;
-  color: #0f172a;
+  color: #1c1917;
   background: transparent;
 }
 
 .clearSearchBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: #a8a29e;
   cursor: pointer;
   display: flex;
   padding: 2px;
@@ -297,7 +297,7 @@
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #d6d3d1;
   border-radius: 12px;
   padding: 10px 14px;
 }
@@ -307,7 +307,7 @@
   outline: none;
   font-size: 13px;
   font-weight: 600;
-  color: #1e293b;
+  color: #292524;
   background: transparent;
   cursor: pointer;
 }
@@ -334,8 +334,8 @@
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(219, 234, 254, 0.75);
-  color: #475569;
+  border: 1.5px solid rgba(255, 237, 213, 0.75);
+  color: #57534e;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -344,19 +344,19 @@
 
 .catPill:hover {
   background: rgba(255, 255, 255, 0.95);
-  color: #0f172a;
-  border-color: #93c5fd;
+  color: #1c1917;
+  border-color: #fdba74;
 }
 
 .catPillActive {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #ea580c;
+  border-color: #ea580c;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
 }
 
 .catPillActive:hover {
-  background: #1d4ed8;
+  background: #c2410c;
   color: #ffffff;
 }
 
@@ -366,13 +366,13 @@
   justify-content: space-between;
   margin-bottom: 24px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e5e4;
 }
 
 .resetFiltersBtn {
   background: none;
   border: none;
-  color: #2563eb;
+  color: #ea580c;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -406,27 +406,27 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border: 1.5px solid rgba(255, 237, 213, 0.8);
   border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.07);
+  box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.07);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .courseCard:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.95);
-  border-color: #60a5fa;
-  box-shadow: 0 18px 40px -4px rgba(37, 99, 235, 0.15);
+  border-color: #fb923c;
+  box-shadow: 0 18px 40px -4px rgba(234, 88, 12, 0.15);
 }
 
 .thumbnailWrapper {
   position: relative;
   width: 100%;
   height: 180px;
-  background: #0f172a;
+  background: #1c1917;
   overflow: hidden;
 }
 
@@ -444,7 +444,7 @@
 .thumbnailOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.2) 0%, rgba(28, 25, 23, 0.8) 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -453,7 +453,7 @@
 
 .courseBanner {
   height: 140px;
-  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -478,7 +478,7 @@
   padding: 3px 8px;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.9);
-  color: #0f172a;
+  color: #1c1917;
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
@@ -504,14 +504,14 @@
 .courseTitle {
   font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   line-height: 1.4;
   margin: 0 0 8px 0;
 }
 
 .courseDesc {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   line-height: 1.6;
   margin: 0 0 14px 0;
   display: -webkit-box;
@@ -523,7 +523,7 @@
 
 .instructorInfo {
   font-size: 12px;
-  color: #475569;
+  color: #57534e;
   margin-bottom: 12px;
 }
 
@@ -532,7 +532,7 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: #64748b;
+  color: #78716c;
   margin-bottom: 12px;
 }
 
@@ -545,7 +545,7 @@
 .viewSyllabusBtn {
   background: none;
   border: none;
-  color: #2563eb;
+  color: #ea580c;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -558,7 +558,7 @@
 }
 
 .viewSyllabusBtn:hover {
-  color: #1d4ed8;
+  color: #c2410c;
   text-decoration: underline;
 }
 
@@ -567,13 +567,13 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 16px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f5f4;
 }
 
 .priceLabel {
   display: block;
   font-size: 10px;
-  color: #94a3b8;
+  color: #a8a29e;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -588,16 +588,16 @@
   text-decoration: none;
   padding: 8px 18px;
   border-radius: 8px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #2563eb;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #ea580c;
   font-size: 13px;
   font-weight: 700;
   transition: all 0.2s;
 }
 
 .enrollBtn:hover {
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
 }
 
@@ -605,7 +605,7 @@
   text-align: center;
   padding: 80px 24px;
   background: #ffffff;
-  border: 1.5px dashed #cbd5e1;
+  border: 1.5px dashed #d6d3d1;
   border-radius: 20px;
   margin-top: 20px;
 }
@@ -614,7 +614,7 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(28, 25, 23, 0.65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -631,7 +631,7 @@
   max-width: 800px;
   max-height: 85vh;
   overflow-y: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   animation: modalScale 0.2s ease-out;
 }
@@ -649,8 +649,8 @@
 
 .modalHeader {
   padding: 20px 24px;
-  background: #f8fafc;
-  border-bottom: 1.5px solid #f1f5f9;
+  background: #fafaf9;
+  border-bottom: 1.5px solid #f5f5f4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -662,7 +662,7 @@
 }
 
 .closeBtn {
-  background: #f1f5f9;
+  background: #f5f5f4;
   border: none;
   width: 32px;
   height: 32px;
@@ -670,18 +670,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: #78716c;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .closeBtn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .chapterCard {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   border-radius: 12px;
   margin-bottom: 14px;
   overflow: hidden;
@@ -690,8 +690,8 @@
 
 .chapterHeader {
   padding: 12px 16px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border-bottom: 1px solid #e7e5e4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -702,7 +702,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
   gap: 12px;
 }
 
@@ -715,25 +715,25 @@
   height: 36px;
   border-radius: 4px;
   object-fit: cover;
-  background: #0f172a;
+  background: #1c1917;
   flex-shrink: 0;
 }
 
 .modalCancelBtn {
   padding: 10px 20px;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: #f5f5f4;
   border: none;
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
+  color: #57534e;
   cursor: pointer;
 }
 
 .modalEnrollBtn {
   padding: 10px 24px;
   border-radius: 10px;
-  background: #2563eb;
+  background: #ea580c;
   border: none;
   font-size: 13px;
   font-weight: 700;

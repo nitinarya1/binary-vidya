@@ -201,8 +201,8 @@ export default function GetCounsellingPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#f1f6fe',
-      color: '#0f172a',
+      backgroundColor: '#fff8f1',
+      color: '#1c1917',
       display: 'flex',
       flexDirection: 'column',
       fontFamily: "'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif",
@@ -234,7 +234,7 @@ export default function GetCounsellingPage() {
               borderRadius: '24px',
               padding: '40px 24px',
               textAlign: 'center',
-              boxShadow: '0 20px 45px -10px rgba(37, 99, 235, 0.12), 0 0 0 1px #dbeafe',
+              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #ffedd5',
               animation: 'fadeIn 0.3s ease-out',
             }}>
               <div style={{
@@ -255,7 +255,7 @@ export default function GetCounsellingPage() {
               <h2 style={{
                 fontSize: '26px',
                 fontWeight: 900,
-                color: '#0f172a',
+                color: '#1c1917',
                 marginBottom: '10px',
                 letterSpacing: '-0.02em',
               }}>
@@ -264,7 +264,7 @@ export default function GetCounsellingPage() {
 
               <p style={{
                 fontSize: '15px',
-                color: '#475569',
+                color: '#57534e',
                 lineHeight: 1.6,
                 maxWidth: '520px',
                 margin: '0 auto 24px',
@@ -273,15 +273,15 @@ export default function GetCounsellingPage() {
               </p>
 
               <div style={{
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#fafaf9',
                 borderRadius: '16px',
                 padding: '16px 20px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e7e5e4',
                 maxWidth: '460px',
                 margin: '0 auto 28px',
                 textAlign: 'left',
                 fontSize: '13px',
-                color: '#334155',
+                color: '#44403c',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
@@ -303,12 +303,12 @@ export default function GetCounsellingPage() {
                     gap: '8px',
                     padding: '12px 24px',
                     borderRadius: '12px',
-                    backgroundColor: '#2563eb',
+                    backgroundColor: '#ea580c',
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: '14px',
                     textDecoration: 'none',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
+                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
                   }}
                 >
                   Explore All Programs
@@ -332,9 +332,9 @@ export default function GetCounsellingPage() {
                   style={{
                     padding: '12px 20px',
                     borderRadius: '12px',
-                    backgroundColor: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
-                    color: '#334155',
+                    backgroundColor: '#f5f5f4',
+                    border: '1px solid #d6d3d1',
+                    color: '#44403c',
                     fontWeight: 600,
                     fontSize: '14px',
                     cursor: 'pointer',
@@ -350,7 +350,7 @@ export default function GetCounsellingPage() {
               backgroundColor: '#ffffff',
               borderRadius: '24px',
               padding: '32px 24px',
-              boxShadow: '0 20px 45px -10px rgba(37, 99, 235, 0.12), 0 0 0 1px #dbeafe',
+              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #ffedd5',
               boxSizing: 'border-box',
               width: '100%',
             }}>
@@ -360,23 +360,23 @@ export default function GetCounsellingPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  backgroundColor: '#eff6ff',
-                  border: '1px solid #bfdbfe',
-                  color: '#1d4ed8',
+                  backgroundColor: '#fff7ed',
+                  border: '1px solid #fed7aa',
+                  color: '#c2410c',
                   padding: '5px 14px',
                   borderRadius: '9999px',
                   fontSize: '12px',
                   fontWeight: 800,
                   marginBottom: '12px',
                 }}>
-                  <Sparkles size={13} color="#2563eb" />
+                  <Sparkles size={13} color="#ea580c" />
                   AICTE • MSME • ISO 9001:2015 Verified Internship
                 </div>
 
                 <h1 style={{
                   fontSize: 'clamp(22px, 5.5vw, 30px)',
                   fontWeight: 900,
-                  color: '#0f172a',
+                  color: '#1c1917',
                   lineHeight: 1.25,
                   letterSpacing: '-0.02em',
                   marginBottom: '8px',
@@ -387,7 +387,7 @@ export default function GetCounsellingPage() {
 
                 <p style={{
                   fontSize: '14px',
-                  color: '#64748b',
+                  color: '#78716c',
                   lineHeight: 1.5,
                   maxWidth: '540px',
                   margin: '0 auto 16px',
@@ -407,23 +407,23 @@ export default function GetCounsellingPage() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    color: '#334155',
+                    backgroundColor: '#fafaf9',
+                    border: '1px solid #e7e5e4',
+                    color: '#44403c',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     padding: '4px 10px',
                     borderRadius: '8px',
                   }}>
-                    <Award size={13} color="#2563eb" /> AICTE Compliant
+                    <Award size={13} color="#ea580c" /> AICTE Compliant
                   </span>
                   <span style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    color: '#334155',
+                    backgroundColor: '#fafaf9',
+                    border: '1px solid #e7e5e4',
+                    color: '#44403c',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     padding: '4px 10px',
@@ -435,23 +435,23 @@ export default function GetCounsellingPage() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    color: '#334155',
+                    backgroundColor: '#fafaf9',
+                    border: '1px solid #e7e5e4',
+                    color: '#44403c',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     padding: '4px 10px',
                     borderRadius: '8px',
                   }}>
-                    <ShieldCheck size={13} color="#0284c7" /> ISO 9001:2015
+                    <ShieldCheck size={13} color="#d97706" /> ISO 9001:2015
                   </span>
                   <span style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    color: '#334155',
+                    backgroundColor: '#fafaf9',
+                    border: '1px solid #e7e5e4',
+                    color: '#44403c',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     padding: '4px 10px',
@@ -494,11 +494,11 @@ export default function GetCounsellingPage() {
                 }}>
                   {/* Full Name */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Full Name <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <User size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <User size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <input
                         type="text"
                         name="name"
@@ -510,27 +510,27 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: '#1c1917',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           transition: 'all 0.2s',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       />
                     </div>
                   </div>
 
                   {/* Email Address (Optional) */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-                      Email Address <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 500 }}>(Optional)</span>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
+                      Email Address <span style={{ color: '#78716c', fontSize: '11px', fontWeight: 500 }}>(Optional)</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <Mail size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <Mail size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <input
                         type="email"
                         name="email"
@@ -541,16 +541,16 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: '#1c1917',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           transition: 'all 0.2s',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       />
                     </div>
                   </div>
@@ -565,7 +565,7 @@ export default function GetCounsellingPage() {
                 }}>
                   {/* Phone */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Mobile / WhatsApp Number <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
@@ -577,12 +577,12 @@ export default function GetCounsellingPage() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '4px',
-                        color: '#475569',
+                        color: '#57534e',
                         fontSize: '13px',
                         fontWeight: 700,
                         pointerEvents: 'none',
                       }}>
-                        <Phone size={14} color="#94a3b8" />
+                        <Phone size={14} color="#a8a29e" />
                         <span>+91</span>
                       </div>
                       <input
@@ -597,27 +597,27 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 64px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: '#1c1917',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           transition: 'all 0.2s',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       />
                     </div>
                   </div>
 
                   {/* College Name */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       College / University Name <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <Building2 size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <Building2 size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <input
                         type="text"
                         name="collegeName"
@@ -629,16 +629,16 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: '#1c1917',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           transition: 'all 0.2s',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       />
                     </div>
                   </div>
@@ -653,11 +653,11 @@ export default function GetCounsellingPage() {
                 }}>
                   {/* Education */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Education Qualification <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <GraduationCap size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <GraduationCap size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <select
                         name="education"
                         value={formData.education}
@@ -667,20 +667,20 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: formData.education ? '#0f172a' : '#94a3b8',
-                          backgroundColor: '#f8fafc',
+                          color: formData.education ? '#1c1917' : '#a8a29e',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           cursor: 'pointer',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
                         <option value="">Select Education...</option>
                         {EDUCATION_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} style={{ color: '#0f172a' }}>{opt}</option>
+                          <option key={opt} value={opt} style={{ color: '#1c1917' }}>{opt}</option>
                         ))}
                       </select>
                     </div>
@@ -688,11 +688,11 @@ export default function GetCounsellingPage() {
 
                   {/* Branch / Specialization */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Branch / Specialization <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <Compass size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <Compass size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <input
                         type="text"
                         name="branch"
@@ -704,16 +704,16 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: '#1c1917',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           transition: 'all 0.2s',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       />
                     </div>
                   </div>
@@ -728,11 +728,11 @@ export default function GetCounsellingPage() {
                 }}>
                   {/* Current Year */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Current Year / Status <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <Calendar size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <Calendar size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <select
                         name="year"
                         value={formData.year}
@@ -742,20 +742,20 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: formData.year ? '#0f172a' : '#94a3b8',
-                          backgroundColor: '#f8fafc',
+                          color: formData.year ? '#1c1917' : '#a8a29e',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           cursor: 'pointer',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
                         <option value="">Select Year...</option>
                         {CURRENT_YEAR_OPTIONS.map((yr) => (
-                          <option key={yr} value={yr} style={{ color: '#0f172a' }}>{yr}</option>
+                          <option key={yr} value={yr} style={{ color: '#1c1917' }}>{yr}</option>
                         ))}
                       </select>
                     </div>
@@ -763,11 +763,11 @@ export default function GetCounsellingPage() {
 
                   {/* Preferred Internship Domain (Dynamically loaded & Managed) */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Preferred Internship Domain <span style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
-                      <Sparkles size={16} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                      <Sparkles size={16} color="#a8a29e" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                       <select
                         name="preferredDomain"
                         value={formData.preferredDomain}
@@ -783,16 +783,16 @@ export default function GetCounsellingPage() {
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid #d6d3d1',
                           fontSize: '14px',
-                          color: formData.preferredDomain ? '#0f172a' : '#94a3b8',
-                          backgroundColor: '#f8fafc',
+                          color: formData.preferredDomain ? '#1c1917' : '#a8a29e',
+                          backgroundColor: '#fafaf9',
                           boxSizing: 'border-box',
                           outline: 'none',
                           cursor: domainsLoading ? 'wait' : 'pointer',
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.backgroundColor = '#f8fafc'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#d6d3d1'; e.target.style.backgroundColor = '#fafaf9'; }}
                       >
                         <option value="">
                           {domainsLoading ? 'Loading verified domains...' : 'Select Internship Domain...'}
@@ -800,11 +800,11 @@ export default function GetCounsellingPage() {
                         {domains
                           .filter((dom) => !dom.name.toLowerCase().startsWith('other'))
                           .map((dom) => (
-                            <option key={dom.id || dom.name} value={dom.name} style={{ color: '#0f172a' }}>
+                            <option key={dom.id || dom.name} value={dom.name} style={{ color: '#1c1917' }}>
                               {dom.name}
                             </option>
                           ))}
-                        <option value="Other" style={{ color: '#2563eb', fontWeight: 700 }}>
+                        <option value="Other" style={{ color: '#ea580c', fontWeight: 700 }}>
                           Other / Write Domain...
                         </option>
                       </select>
@@ -813,11 +813,11 @@ export default function GetCounsellingPage() {
                     {/* Custom Domain Input when "Other" is selected */}
                     {formData.preferredDomain === 'Other' && (
                       <div style={{ marginTop: '10px' }}>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#2563eb', marginBottom: '6px' }}>
+                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#ea580c', marginBottom: '6px' }}>
                           Write / Specify Your Domain <span style={{ color: '#ef4444' }}>*</span>
                         </label>
                         <div style={{ position: 'relative' }}>
-                          <Compass size={16} color="#2563eb" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                          <Compass size={16} color="#ea580c" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                           <input
                             type="text"
                             name="customDomain"
@@ -833,16 +833,16 @@ export default function GetCounsellingPage() {
                               width: '100%',
                               padding: '12px 14px 12px 40px',
                               borderRadius: '12px',
-                              border: '1.5px solid #3b82f6',
+                              border: '1.5px solid #f97316',
                               fontSize: '14px',
-                              color: '#0f172a',
-                              backgroundColor: '#eff6ff',
+                              color: '#1c1917',
+                              backgroundColor: '#fff7ed',
                               boxSizing: 'border-box',
                               outline: 'none',
                               transition: 'all 0.2s',
                             }}
-                            onFocus={(e) => { e.target.style.borderColor = '#2563eb'; e.target.style.backgroundColor = '#ffffff'; }}
-                            onBlur={(e) => { e.target.style.borderColor = '#3b82f6'; e.target.style.backgroundColor = '#eff6ff'; }}
+                            onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = '#ffffff'; }}
+                            onBlur={(e) => { e.target.style.borderColor = '#f97316'; e.target.style.backgroundColor = '#fff7ed'; }}
                           />
                         </div>
                       </div>
@@ -859,8 +859,8 @@ export default function GetCounsellingPage() {
                     width: '100%',
                     padding: '14px 20px',
                     borderRadius: '14px',
-                    backgroundColor: '#2563eb',
-                    backgroundImage: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                    backgroundColor: '#ea580c',
+                    backgroundImage: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
                     color: '#ffffff',
                     fontSize: '15.5px',
                     fontWeight: 800,
@@ -870,7 +870,7 @@ export default function GetCounsellingPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '10px',
-                    boxShadow: '0 8px 20px -4px rgba(37, 99, 235, 0.4)',
+                    boxShadow: '0 8px 20px -4px rgba(234, 88, 12, 0.4)',
                     transition: 'all 0.2s',
                     opacity: loading ? 0.8 : 1,
                   }}
@@ -903,14 +903,14 @@ export default function GetCounsellingPage() {
                   gap: '16px',
                   marginTop: '8px',
                   fontSize: '12px',
-                  color: '#64748b',
+                  color: '#78716c',
                   flexWrap: 'wrap',
                 }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <ShieldCheck size={14} color="#059669" /> AICTE Compliant &amp; MSME Registered
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <Clock size={14} color="#2563eb" /> Application Review within 24 Hours
+                    <Clock size={14} color="#ea580c" /> Application Review within 24 Hours
                   </span>
                 </div>
               </form>

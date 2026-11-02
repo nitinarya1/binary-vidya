@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #fafaf9;
+  color: #1c1917;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   display: flex;
   flex-direction: column;
@@ -13,8 +13,8 @@
   top: 0;
   z-index: 50;
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.05);
+  border-bottom: 1px solid #e7e5e4;
+  box-shadow: 0 1px 4px rgba(234, 88, 12, 0.05);
   transition: all 0.2s ease;
   padding: 10px 24px;
 }
@@ -66,7 +66,7 @@
 .brandLogo {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
   color: #ffffff;
   border-radius: 10px;
   display: flex;
@@ -74,19 +74,19 @@
   justify-content: center;
   font-weight: 900;
   font-size: 18px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
 }
 
 .brandName {
   font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   line-height: 1.1;
 }
 
 .brandTagline {
   font-size: 11px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -127,9 +127,9 @@
 }
 
 .navLinkActive {
-  background: #dbeafe;
-  border-color: #93c5fd;
-  color: #1d4ed8;
+  background: #ffedd5;
+  border-color: #fdba74;
+  color: #c2410c;
 }
 
 .profileNavBtn {
@@ -144,7 +144,7 @@
   height: 26px;
   border-radius: 50%;
   overflow: hidden;
-  background: #1a1a1a;
+  background: #ea580c;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -167,8 +167,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f5f5f4;
+  border: 1px solid #e7e5e4;
   padding: 4px 12px 4px 4px;
   border-radius: 30px;
 }
@@ -177,7 +177,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #7c3aed 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -196,7 +196,7 @@
 .userName {
   font-size: 13px;
   font-weight: 700;
-  color: #1e293b;
+  color: #292524;
   max-width: 140px;
   white-space: nowrap;
   overflow: hidden;
@@ -206,7 +206,7 @@
 .logoutBtn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #a8a29e;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -223,8 +223,8 @@
 
 /* Hero Header */
 .heroSection {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+  border-bottom: 1px solid #e7e5e4;
   padding: 40px 24px 32px;
 }
 
@@ -237,27 +237,27 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: #fff7ed;
+  color: #ea580c;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 12px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #fed7aa;
 }
 
 .heroTitle {
   font-size: 28px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 8px;
   letter-spacing: -0.5px;
 }
 
 .heroSubtitle {
   font-size: 14px;
-  color: #64748b;
+  color: #78716c;
   margin: 0;
   line-height: 1.5;
   max-width: 680px;
@@ -289,7 +289,7 @@
 .sidebarCard {
   background: #ffffff;
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   padding: 28px 24px;
   display: flex;
@@ -304,7 +304,7 @@
   height: 120px;
   border-radius: 50%;
   margin-bottom: 16px;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.2);
 }
 
 .largeAvatar {
@@ -312,7 +312,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -328,7 +328,7 @@
   right: 4px;
   width: 34px;
   height: 34px;
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   border-radius: 50%;
   display: flex;
@@ -341,20 +341,20 @@
 }
 
 .cameraBadge:hover {
-  background: #1d4ed8;
+  background: #c2410c;
   transform: scale(1.08);
 }
 
 .profileDisplayName {
   font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 4px;
 }
 
 .profileEmail {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   margin: 0 0 16px;
   word-break: break-all;
 }
@@ -390,8 +390,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding: 16px 0;
-  border-top: 1px solid #f1f5f9;
-  border-bottom: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f5f4;
+  border-bottom: 1px solid #f5f5f4;
   margin-bottom: 20px;
 }
 
@@ -404,24 +404,24 @@
 .statNum {
   font-size: 22px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
   line-height: 1.1;
 }
 
 .statLabel {
   font-size: 11px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 600;
   margin-top: 4px;
 }
 
 .infoBox {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
+  background: #fafaf9;
+  border: 1px dashed #d6d3d1;
   border-radius: 12px;
   padding: 14px;
   font-size: 12px;
-  color: #475569;
+  color: #57534e;
   line-height: 1.5;
   text-align: left;
   display: flex;
@@ -432,7 +432,7 @@
 .formCard {
   background: #ffffff;
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   padding: 32px;
 }
@@ -447,13 +447,13 @@
   gap: 10px;
   margin-bottom: 16px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 .sectionTitle {
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0;
 }
 
@@ -471,7 +471,7 @@
   height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #2563eb;
+  border: 2px solid #ea580c;
 }
 
 .avatarActionBtns {
@@ -482,9 +482,9 @@
 }
 
 .uploadPhotoBtn {
-  background: #eff6ff;
-  border: 1.5px solid #bfdbfe;
-  color: #2563eb;
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  color: #ea580c;
   padding: 9px 16px;
   border-radius: 10px;
   font-size: 13px;
@@ -497,14 +497,14 @@
 }
 
 .uploadPhotoBtn:hover {
-  background: #dbeafe;
-  border-color: #93c5fd;
+  background: #ffedd5;
+  border-color: #fdba74;
 }
 
 .removePhotoBtn {
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  color: #64748b;
+  border: 1.5px solid #e7e5e4;
+  color: #78716c;
   padding: 9px 14px;
   border-radius: 10px;
   font-size: 13px;
@@ -534,7 +534,7 @@
 .presetGalleryTitle {
   font-size: 12px;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   margin-bottom: 10px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -551,21 +551,21 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #e7e5e4;
   cursor: pointer;
   overflow: hidden;
   transition: all 0.2s ease;
-  background: #f1f5f9;
+  background: #f5f5f4;
 }
 
 .presetItem:hover {
   transform: scale(1.1);
-  border-color: #2563eb;
+  border-color: #ea580c;
 }
 
 .presetItemActive {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
   transform: scale(1.05);
 }
 
@@ -584,7 +584,7 @@
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #1e293b;
+  color: #292524;
   margin-bottom: 8px;
 }
 
@@ -597,7 +597,7 @@
 .inputIcon {
   position: absolute;
   left: 14px;
-  color: #94a3b8;
+  color: #a8a29e;
   pointer-events: none;
 }
 
@@ -606,29 +606,29 @@
   box-sizing: border-box;
   padding: 12px 16px 12px 42px;
   border-radius: 10px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #d6d3d1;
   font-size: 14px;
-  color: #0f172a;
+  color: #1c1917;
   background: #ffffff;
   transition: all 0.2s ease;
 }
 
 .inputField:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
 }
 
 .inputFieldReadOnly {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-  color: #64748b;
+  background: #fafaf9;
+  border-color: #e7e5e4;
+  color: #78716c;
   cursor: not-allowed;
 }
 
 .fieldHelper {
   font-size: 12px;
-  color: #64748b;
+  color: #78716c;
   margin-top: 6px;
   line-height: 1.4;
 }
@@ -641,7 +641,7 @@
 }
 
 .genderCard {
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #d6d3d1;
   border-radius: 12px;
   padding: 14px 12px;
   text-align: center;
@@ -655,14 +655,14 @@
 }
 
 .genderCard:hover {
-  border-color: #93c5fd;
-  background: #f8fafc;
+  border-color: #fdba74;
+  background: #fafaf9;
 }
 
 .genderCardActive {
-  border-color: #2563eb;
-  background: #eff6ff;
-  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.15);
+  border-color: #ea580c;
+  background: #fff7ed;
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.15);
 }
 
 .genderIcon {
@@ -672,11 +672,11 @@
 .genderLabel {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .genderCardActive .genderLabel {
-  color: #2563eb;
+  color: #ea580c;
 }
 
 /* Alert Notification */
@@ -716,11 +716,11 @@
   justify-content: flex-end;
   gap: 14px;
   padding-top: 24px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f5f4;
 }
 
 .saveBtn {
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   border: none;
   padding: 12px 24px;
@@ -731,14 +731,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
   transition: all 0.2s ease;
 }
 
 .saveBtn:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #c2410c;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
 }
 
 .saveBtn:disabled {
@@ -747,9 +747,9 @@
 }
 
 .cancelBtn {
-  background: #f8fafc;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  color: #57534e;
+  border: 1px solid #e7e5e4;
   padding: 12px 20px;
   border-radius: 10px;
   font-size: 14px;
@@ -759,8 +759,8 @@
 }
 
 .cancelBtn:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: #f5f5f4;
+  color: #292524;
 }
 
 /* Logout button inside profile sidebar */
@@ -795,7 +795,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(28, 25, 23, 0.65);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -812,7 +812,7 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   padding: 32px 28px;
   text-align: center;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -831,19 +831,19 @@
 .modalTitle {
   font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 10px;
 }
 
 .modalSubtitle {
   font-size: 14px;
-  color: #64748b;
+  color: #78716c;
   margin: 0 0 28px;
   line-height: 1.55;
 }
 
 .modalSubtitle strong {
-  color: #1e293b;
+  color: #292524;
 }
 
 .modalActions {
@@ -853,9 +853,9 @@
 }
 
 .modalCancelBtn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: #475569;
+  background: #f5f5f4;
+  border: 1px solid #d6d3d1;
+  color: #57534e;
   padding: 12px 16px;
   border-radius: 12px;
   font-size: 14px;
@@ -865,8 +865,8 @@
 }
 
 .modalCancelBtn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .modalConfirmBtn {

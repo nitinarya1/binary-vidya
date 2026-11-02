@@ -7,13 +7,13 @@
   position: sticky;
   top: 0;
   background: #ffffff;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid #e7e5e4;
   display: flex;
   flex-direction: column;
   padding: 0;
   flex-shrink: 0;
   font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
-  box-shadow: 1px 0 10px rgba(37, 99, 235, 0.03);
+  box-shadow: 1px 0 10px rgba(234, 88, 12, 0.03);
   z-index: 100;
   overflow-y: auto;
 }
@@ -43,13 +43,13 @@
     height: 56px;
     padding: 0 14px;
     background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e7e5e4;
     position: sticky;
     top: 0;
     z-index: 8000;
     width: 100%;
     box-sizing: border-box;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
   }
 }
 
@@ -67,17 +67,17 @@
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  color: #0f172a;
+  background: #fafaf9;
+  border: 1px solid #d6d3d1;
+  color: #1c1917;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .mobileMenuBtn:active {
-  background: #eff6ff;
-  border-color: #3b82f6;
-  color: #2563eb;
+  background: #fff7ed;
+  border-color: #f97316;
+  color: #ea580c;
 }
 
 /* Mobile Fixed Bottom Navigation Bar */
@@ -92,13 +92,13 @@
     justify-content: space-around;
     height: 58px;
     background: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #e7e5e4;
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 8500;
-    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 -2px 12px rgba(28, 25, 23, 0.06);
     padding: 0 4px;
     box-sizing: border-box;
   }
@@ -113,7 +113,7 @@
   gap: 3px;
   font-size: 10px;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   text-decoration: none;
   padding: 6px 4px;
   border-radius: 8px;
@@ -124,18 +124,18 @@
 }
 
 .mobileBottomNavItemActive {
-  color: #2563eb !important;
+  color: #ea580c !important;
 }
 
 .mobileBottomNavItemActive svg {
-  color: #2563eb !important;
+  color: #ea580c !important;
 }
 
 /* Slide-out Mobile Drawer */
 .mobileDrawerOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(28, 25, 23, 0.6);
   backdrop-filter: blur(3px);
   z-index: 9998;
   animation: fadeIn 0.2s ease;

@@ -75,7 +75,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   const renderSidebarBody = (isDrawer = false) => (
     <>
       {/* Brand Header */}
-      <div style={{ padding: '18px 16px 14px', borderBottom: '1px solid #f1f5f9' }}>
+      <div style={{ padding: '18px 16px 14px', borderBottom: '1px solid #f5f5f4' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link
             href="/sales"
@@ -109,7 +109,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
               onClick={() => setMobileOpen(false)}
               aria-label="Close menu"
               style={{
-                background: '#f1f5f9',
+                background: '#f5f5f4',
                 border: 'none',
                 borderRadius: '8px',
                 width: '32px',
@@ -118,7 +118,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#64748b',
+                color: '#78716c',
               }}
             >
               <X size={18} />
@@ -133,13 +133,13 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: '#eff6ff',
-            border: '1px solid #bfdbfe',
+            background: '#fff7ed',
+            border: '1px solid #fed7aa',
             padding: '3px 8px',
             borderRadius: '6px',
           }}
         >
-          <span style={{ fontSize: '10px', fontWeight: 800, color: '#1d4ed8', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '10px', fontWeight: 800, color: '#c2410c', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
             CRM Portal
           </span>
           <span style={{ fontSize: '9px', fontWeight: 700, color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -151,11 +151,11 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
 
       {/* Agent Info */}
       {crmUser && (
-        <div style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
+        <div style={{ padding: '12px 14px', borderBottom: '1px solid #f5f5f4' }}>
           <div
             style={{
-              background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
-              border: '1px solid #dbeafe',
+              background: 'linear-gradient(135deg, #fff7ed 0%, #f0fdf4 100%)',
+              border: '1px solid #ffedd5',
               borderRadius: '10px',
               padding: '9px 11px',
               display: 'flex',
@@ -168,7 +168,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 width: '30px',
                 height: '30px',
                 borderRadius: '8px',
-                background: '#2563eb',
+                background: '#ea580c',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
@@ -183,7 +183,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 style={{
                   fontSize: '12px',
                   fontWeight: 700,
-                  color: '#0f172a',
+                  color: '#1c1917',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
@@ -197,12 +197,12 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                   fontWeight: 700,
                   color:
                     crmUser.role === 'super_admin'
-                      ? '#2563eb'
+                      ? '#ea580c'
                       : crmUser.department === 'CSM' || crmUser.salesTeam === 'CSM'
                       ? '#7c3aed'
                       : crmUser.department === 'Lead Generation' || crmUser.salesTeam === 'Lead Generation'
                       ? '#059669'
-                      : '#2563eb',
+                      : '#ea580c',
                 }}
               >
                 {crmUser.role === 'super_admin'
@@ -224,7 +224,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           style={{
             fontSize: '10px',
             fontWeight: 700,
-            color: '#94a3b8',
+            color: '#a8a29e',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
             padding: '0 8px 8px',
@@ -251,16 +251,16 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 padding: '9px 11px',
                 borderRadius: '8px',
                 marginBottom: '4px',
-                background: active ? '#eff6ff' : 'transparent',
-                color: active ? '#2563eb' : '#475569',
-                borderLeft: active ? '3px solid #2563eb' : '3px solid transparent',
+                background: active ? '#fff7ed' : 'transparent',
+                color: active ? '#ea580c' : '#57534e',
+                borderLeft: active ? '3px solid #ea580c' : '3px solid transparent',
                 textDecoration: 'none',
                 fontSize: '13px',
                 fontWeight: active ? 700 : 500,
                 transition: 'all 0.15s ease',
               }}
             >
-              <item.icon size={15} color={active ? '#2563eb' : '#64748b'} />
+              <item.icon size={15} color={active ? '#ea580c' : '#78716c'} />
               <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {item.label}
               </span>
@@ -271,9 +271,9 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                     fontWeight: 700,
                     padding: '1px 6px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    color: '#2563eb',
-                    border: '1px solid #bfdbfe',
+                    background: '#fff7ed',
+                    color: '#ea580c',
+                    border: '1px solid #fed7aa',
                     letterSpacing: '0.02em',
                     textTransform: 'uppercase',
                   }}
@@ -282,9 +282,9 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 </span>
               )}
               {item.target === '_blank' ? (
-                <ExternalLink size={12} color="#94a3b8" />
+                <ExternalLink size={12} color="#a8a29e" />
               ) : (
-                active && <ChevronRight size={13} color="#2563eb" />
+                active && <ChevronRight size={13} color="#ea580c" />
               )}
             </Link>
           );
@@ -292,7 +292,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       </nav>
 
       {/* Logout */}
-      <div style={{ padding: '12px 14px', borderTop: '1px solid #f1f5f9' }}>
+      <div style={{ padding: '12px 14px', borderTop: '1px solid #f5f5f4' }}>
         <button
           type="button"
           onClick={handleLogout}
@@ -356,9 +356,9 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
                 fontWeight: 700,
                 padding: '3px 8px',
                 borderRadius: '6px',
-                background: '#eff6ff',
-                color: '#2563eb',
-                border: '1px solid #bfdbfe',
+                background: '#fff7ed',
+                color: '#ea580c',
+                border: '1px solid #fed7aa',
                 maxWidth: '120px',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',

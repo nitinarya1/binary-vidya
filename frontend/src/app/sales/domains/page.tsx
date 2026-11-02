@@ -223,8 +223,8 @@ export default function CounsellingDomainsManagementPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
               <span style={{
-                backgroundColor: '#eff6ff',
-                color: '#2563eb',
+                backgroundColor: '#fff7ed',
+                color: '#ea580c',
                 padding: '4px 10px',
                 borderRadius: '8px',
                 fontSize: '12px',
@@ -236,16 +236,16 @@ export default function CounsellingDomainsManagementPage() {
                 <Sparkles size={13} />
                 Lead Gen &amp; CRM Admin
               </span>
-              <span style={{ fontSize: '13px', color: '#64748b' }}>
+              <span style={{ fontSize: '13px', color: '#78716c' }}>
                 {domains.length} Total Domains
               </span>
             </div>
-            <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+            <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
               Internship Domains Management
             </h1>
-            <p style={{ fontSize: '14px', color: '#64748b', marginTop: '4px', maxWidth: '640px' }}>
+            <p style={{ fontSize: '14px', color: '#78716c', marginTop: '4px', maxWidth: '640px' }}>
               Create, edit, or delete verified internship domains. Every update here automatically reflects on the public{' '}
-              <Link href="/get-counselling" target="_blank" style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}>
+              <Link href="/get-counselling" target="_blank" style={{ color: '#ea580c', fontWeight: 600, textDecoration: 'underline' }}>
                 Apply for Internship form (/get-counselling)
               </Link>{' '}
               and across the CRM system in real time.
@@ -263,16 +263,16 @@ export default function CounsellingDomainsManagementPage() {
                 padding: '10px 16px',
                 borderRadius: '10px',
                 backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
-                color: '#334155',
+                border: '1px solid #d6d3d1',
+                color: '#44403c',
                 fontSize: '13.5px',
                 fontWeight: 600,
                 textDecoration: 'none',
               }}
             >
-              <Globe size={15} color="#2563eb" />
+              <Globe size={15} color="#ea580c" />
               View Live Form
-              <ExternalLink size={13} color="#94a3b8" />
+              <ExternalLink size={13} color="#a8a29e" />
             </Link>
 
             <button
@@ -283,13 +283,13 @@ export default function CounsellingDomainsManagementPage() {
                 gap: '8px',
                 padding: '10px 18px',
                 borderRadius: '10px',
-                backgroundColor: '#2563eb',
+                backgroundColor: '#ea580c',
                 color: '#ffffff',
                 border: 'none',
                 fontSize: '13.5px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+                boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
               }}
             >
               <Plus size={16} />
@@ -331,7 +331,7 @@ export default function CounsellingDomainsManagementPage() {
           backgroundColor: '#ffffff',
           borderRadius: '16px',
           padding: '16px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #e7e5e4',
           marginBottom: '20px',
           display: 'flex',
           justifyContent: 'space-between',
@@ -340,7 +340,7 @@ export default function CounsellingDomainsManagementPage() {
           gap: '12px',
         }}>
           <div style={{ position: 'relative', width: '320px', maxWidth: '100%' }}>
-            <Search size={16} color="#94a3b8" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+            <Search size={16} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
               placeholder="Search domains..."
@@ -350,7 +350,7 @@ export default function CounsellingDomainsManagementPage() {
                 width: '100%',
                 padding: '9px 12px 9px 36px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #d6d3d1',
                 fontSize: '13.5px',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -366,9 +366,9 @@ export default function CounsellingDomainsManagementPage() {
               gap: '6px',
               padding: '8px 14px',
               borderRadius: '8px',
-              backgroundColor: '#f1f5f9',
-              border: '1px solid #cbd5e1',
-              color: '#475569',
+              backgroundColor: '#f5f5f4',
+              border: '1px solid #d6d3d1',
+              color: '#57534e',
               fontSize: '13px',
               fontWeight: 600,
               cursor: 'pointer',
@@ -383,17 +383,17 @@ export default function CounsellingDomainsManagementPage() {
         <div style={{
           backgroundColor: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #e7e5e4',
           overflow: 'hidden',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
         }}>
           {loading ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#64748b' }}>
+            <div style={{ padding: '48px', textAlign: 'center', color: '#78716c' }}>
               <div style={{
                 width: '28px',
                 height: '28px',
-                border: '3px solid #bfdbfe',
-                borderTopColor: '#2563eb',
+                border: '3px solid #fed7aa',
+                borderTopColor: '#ea580c',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 12px',
@@ -401,9 +401,9 @@ export default function CounsellingDomainsManagementPage() {
               Loading counselling domains...
             </div>
           ) : filteredDomains.length === 0 ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#64748b' }}>
-              <Layers size={36} color="#cbd5e1" style={{ margin: '0 auto 12px' }} />
-              <div style={{ fontSize: '16px', fontWeight: 700, color: '#334155' }}>No domains found</div>
+            <div style={{ padding: '48px', textAlign: 'center', color: '#78716c' }}>
+              <Layers size={36} color="#d6d3d1" style={{ margin: '0 auto 12px' }} />
+              <div style={{ fontSize: '16px', fontWeight: 700, color: '#44403c' }}>No domains found</div>
               <div style={{ fontSize: '13.5px', marginTop: '4px' }}>
                 {search ? 'Try clearing your search term.' : 'Click "Add New Domain" above to create your first domain.'}
               </div>
@@ -412,7 +412,7 @@ export default function CounsellingDomainsManagementPage() {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13.5px' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', fontWeight: 700 }}>
+                  <tr style={{ backgroundColor: '#fafaf9', borderBottom: '1px solid #e7e5e4', color: '#57534e', fontWeight: 700 }}>
                     <th style={{ padding: '14px 16px' }}>Domain Name</th>
                     <th style={{ padding: '14px 16px' }}>Slug / Key</th>
                     <th style={{ padding: '14px 16px' }}>Display Order</th>
@@ -422,34 +422,34 @@ export default function CounsellingDomainsManagementPage() {
                 </thead>
                 <tbody>
                   {filteredDomains.map((dom) => (
-                    <tr key={dom.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={dom.id} style={{ borderBottom: '1px solid #f5f5f4' }}>
                       {/* Name */}
-                      <td style={{ padding: '14px 16px', fontWeight: 700, color: '#0f172a' }}>
+                      <td style={{ padding: '14px 16px', fontWeight: 700, color: '#1c1917' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span style={{
                             width: '8px',
                             height: '8px',
                             borderRadius: '50%',
-                            backgroundColor: dom.isActive ? '#059669' : '#94a3b8',
+                            backgroundColor: dom.isActive ? '#059669' : '#a8a29e',
                           }} />
                           {dom.name}
                         </div>
                         {dom.description && (
-                          <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 400, marginTop: '2px' }}>
+                          <div style={{ fontSize: '12px', color: '#78716c', fontWeight: 400, marginTop: '2px' }}>
                             {dom.description}
                           </div>
                         )}
                       </td>
 
                       {/* Slug */}
-                      <td style={{ padding: '14px 16px', color: '#64748b', fontFamily: 'monospace', fontSize: '12px' }}>
+                      <td style={{ padding: '14px 16px', color: '#78716c', fontFamily: 'monospace', fontSize: '12px' }}>
                         {dom.slug || dom.name.toLowerCase().replace(/\s+/g, '-')}
                       </td>
 
                       {/* Order */}
-                      <td style={{ padding: '14px 16px', color: '#475569' }}>
+                      <td style={{ padding: '14px 16px', color: '#57534e' }}>
                         <span style={{
-                          backgroundColor: '#f1f5f9',
+                          backgroundColor: '#f5f5f4',
                           padding: '3px 8px',
                           borderRadius: '6px',
                           fontWeight: 700,
@@ -474,8 +474,8 @@ export default function CounsellingDomainsManagementPage() {
                             fontWeight: 700,
                             border: 'none',
                             cursor: 'pointer',
-                            backgroundColor: dom.isActive ? '#ecfdf5' : '#f1f5f9',
-                            color: dom.isActive ? '#059669' : '#64748b',
+                            backgroundColor: dom.isActive ? '#ecfdf5' : '#f5f5f4',
+                            color: dom.isActive ? '#059669' : '#78716c',
                             transition: 'all 0.15s',
                           }}
                         >
@@ -492,9 +492,9 @@ export default function CounsellingDomainsManagementPage() {
                             style={{
                               padding: '6px 12px',
                               borderRadius: '8px',
-                              backgroundColor: '#eff6ff',
-                              border: '1px solid #bfdbfe',
-                              color: '#2563eb',
+                              backgroundColor: '#fff7ed',
+                              border: '1px solid #fed7aa',
+                              color: '#ea580c',
                               fontSize: '12.5px',
                               fontWeight: 700,
                               cursor: 'pointer',
@@ -541,7 +541,7 @@ export default function CounsellingDomainsManagementPage() {
           <div style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.5)',
+            backgroundColor: 'rgba(28, 25, 23, 0.5)',
             backdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
@@ -559,12 +559,12 @@ export default function CounsellingDomainsManagementPage() {
               boxSizing: 'border-box',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                   {editingDomain ? 'Edit Counselling Domain' : 'Add New Counselling Domain'}
                 </h3>
                 <button
                   onClick={() => setModalOpen(false)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e' }}
                 >
                   <X size={20} />
                 </button>
@@ -573,7 +573,7 @@ export default function CounsellingDomainsManagementPage() {
               <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {/* Domain Name */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                     Domain Name <span style={{ color: '#ef4444' }}>*</span>
                   </label>
                   <input
@@ -586,7 +586,7 @@ export default function CounsellingDomainsManagementPage() {
                       width: '100%',
                       padding: '11px 14px',
                       borderRadius: '10px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid #d6d3d1',
                       fontSize: '14px',
                       boxSizing: 'border-box',
                       outline: 'none',
@@ -596,7 +596,7 @@ export default function CounsellingDomainsManagementPage() {
 
                 {/* Description (Optional) */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                     Brief Description (Optional)
                   </label>
                   <input
@@ -608,7 +608,7 @@ export default function CounsellingDomainsManagementPage() {
                       width: '100%',
                       padding: '11px 14px',
                       borderRadius: '10px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid #d6d3d1',
                       fontSize: '14px',
                       boxSizing: 'border-box',
                       outline: 'none',
@@ -619,7 +619,7 @@ export default function CounsellingDomainsManagementPage() {
                 {/* Display Order & Active Status */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Sort Order
                     </label>
                     <input
@@ -630,7 +630,7 @@ export default function CounsellingDomainsManagementPage() {
                         width: '100%',
                         padding: '11px 14px',
                         borderRadius: '10px',
-                        border: '1.5px solid #cbd5e1',
+                        border: '1.5px solid #d6d3d1',
                         fontSize: '14px',
                         boxSizing: 'border-box',
                         outline: 'none',
@@ -639,7 +639,7 @@ export default function CounsellingDomainsManagementPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                       Status
                     </label>
                     <select
@@ -649,7 +649,7 @@ export default function CounsellingDomainsManagementPage() {
                         width: '100%',
                         padding: '11px 14px',
                         borderRadius: '10px',
-                        border: '1.5px solid #cbd5e1',
+                        border: '1.5px solid #d6d3d1',
                         fontSize: '14px',
                         boxSizing: 'border-box',
                         outline: 'none',
@@ -671,9 +671,9 @@ export default function CounsellingDomainsManagementPage() {
                       flex: 1,
                       padding: '12px',
                       borderRadius: '10px',
-                      backgroundColor: '#f1f5f9',
-                      border: '1px solid #cbd5e1',
-                      color: '#475569',
+                      backgroundColor: '#f5f5f4',
+                      border: '1px solid #d6d3d1',
+                      color: '#57534e',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -688,12 +688,12 @@ export default function CounsellingDomainsManagementPage() {
                       flex: 1,
                       padding: '12px',
                       borderRadius: '10px',
-                      backgroundColor: '#2563eb',
+                      backgroundColor: '#ea580c',
                       color: '#ffffff',
                       border: 'none',
                       fontWeight: 700,
                       cursor: saving ? 'not-allowed' : 'pointer',
-                      boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)',
+                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.3)',
                     }}
                   >
                     {saving ? 'Saving...' : editingDomain ? 'Save Changes' : 'Create Domain'}
@@ -709,7 +709,7 @@ export default function CounsellingDomainsManagementPage() {
           <div style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.5)',
+            backgroundColor: 'rgba(28, 25, 23, 0.5)',
             backdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
@@ -739,10 +739,10 @@ export default function CounsellingDomainsManagementPage() {
                 <Trash2 size={28} />
               </div>
 
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>
                 Delete Domain?
               </h3>
-              <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '20px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '14px', color: '#78716c', marginBottom: '20px', lineHeight: 1.5 }}>
                 Are you sure you want to remove this domain from the counselling options? This will remove it from the public form immediately.
               </p>
 
@@ -754,9 +754,9 @@ export default function CounsellingDomainsManagementPage() {
                     flex: 1,
                     padding: '11px',
                     borderRadius: '10px',
-                    backgroundColor: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
-                    color: '#475569',
+                    backgroundColor: '#f5f5f4',
+                    border: '1px solid #d6d3d1',
+                    color: '#57534e',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}

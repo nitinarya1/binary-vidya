@@ -93,7 +93,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.72)',
+        backgroundColor: 'rgba(28, 25, 23, 0.72)',
         backdropFilter: 'blur(6px)',
         zIndex: 99999,
         display: 'flex',
@@ -111,7 +111,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
           maxHeight: '90vh',
           backgroundColor: '#ffffff',
           borderRadius: '20px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(231, 229, 228, 0.8)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -123,7 +123,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
         <div
           style={{
             padding: '20px 24px',
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+            background: 'linear-gradient(135deg, #1c1917 0%, #292524 100%)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -137,11 +137,11 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                 width: '40px',
                 height: '40px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)',
+                background: 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.4)',
+                boxShadow: '0 4px 12px rgba(234, 88, 12, 0.4)',
               }}
             >
               <Tag size={20} color="#ffffff" />
@@ -150,7 +150,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
               <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, letterSpacing: '-0.02em' }}>
                 Apply Coupon Code
               </h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#a8a29e' }}>
                 Save more on your learning with verified promo discounts
               </p>
             </div>
@@ -167,7 +167,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#94a3b8',
+              color: '#a8a29e',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
@@ -186,7 +186,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                 display: 'block',
                 fontSize: '12px',
                 fontWeight: 700,
-                color: '#475569',
+                color: '#57534e',
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginBottom: '8px',
@@ -214,11 +214,11 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                     width: '100%',
                     padding: '12px 14px',
                     borderRadius: '12px',
-                    border: errorMsg ? '1.5px solid #ef4444' : '1.5px solid #cbd5e1',
+                    border: errorMsg ? '1.5px solid #ef4444' : '1.5px solid #d6d3d1',
                     fontSize: '14px',
                     fontWeight: 700,
                     letterSpacing: '0.05em',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     outline: 'none',
                     boxSizing: 'border-box',
                     textTransform: 'uppercase',
@@ -233,7 +233,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                 style={{
                   padding: '0 20px',
                   borderRadius: '12px',
-                  background: !inputCode.trim() || Boolean(applyingCode) ? '#94a3b8' : '#2563eb',
+                  background: !inputCode.trim() || Boolean(applyingCode) ? '#a8a29e' : '#ea580c',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '13px',
@@ -276,28 +276,28 @@ export const CouponModal: React.FC<CouponModalProps> = ({
               margin: '20px 0 16px 0',
             }}
           >
-            <div style={{ flex: 1, height: '1px', backgroundColor: '#e2e8f0' }} />
+            <div style={{ flex: 1, height: '1px', backgroundColor: '#e7e5e4' }} />
             <span
               style={{
                 fontSize: '11px',
                 fontWeight: 700,
-                color: '#64748b',
+                color: '#78716c',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
               }}
             >
               Available Verified Offers
             </span>
-            <div style={{ flex: 1, height: '1px', backgroundColor: '#e2e8f0' }} />
+            <div style={{ flex: 1, height: '1px', backgroundColor: '#e7e5e4' }} />
           </div>
 
           {/* Available Coupons List */}
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '30px 0', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '30px 0', color: '#78716c', fontSize: '13px' }}>
               Finding best promotional discounts...
             </div>
           ) : coupons.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '24px 0', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ textAlign: 'center', padding: '24px 0', color: '#78716c', fontSize: '13px' }}>
               No promo codes active currently.
             </div>
           ) : (
@@ -316,10 +316,10 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                     style={{
                       border: isCurrentlyApplied
                         ? '2px solid #10b981'
-                        : '1.5px dashed #cbd5e1',
+                        : '1.5px dashed #d6d3d1',
                       borderRadius: '14px',
                       padding: '14px 16px',
-                      backgroundColor: isCurrentlyApplied ? '#f0fdf4' : '#f8fafc',
+                      backgroundColor: isCurrentlyApplied ? '#f0fdf4' : '#fafaf9',
                       transition: 'all 0.2s ease',
                       position: 'relative',
                     }}
@@ -342,8 +342,8 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                             padding: '4px 10px',
                             borderRadius: '8px',
                             backgroundColor: isCurrentlyApplied ? '#dcfce7' : '#ffffff',
-                            color: isCurrentlyApplied ? '#15803d' : '#1e3a8a',
-                            border: '1px solid #cbd5e1',
+                            color: isCurrentlyApplied ? '#15803d' : '#7c2d12',
+                            border: '1px solid #d6d3d1',
                           }}
                         >
                           {coupon.code}
@@ -354,7 +354,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                             fontSize: '11px',
                             fontWeight: 800,
                             color: '#ffffff',
-                            backgroundColor: isCurrentlyApplied ? '#10b981' : '#2563eb',
+                            backgroundColor: isCurrentlyApplied ? '#10b981' : '#ea580c',
                             padding: '3px 8px',
                             borderRadius: '6px',
                             textTransform: 'uppercase',
@@ -388,7 +388,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                             borderRadius: '8px',
                             fontSize: '12px',
                             fontWeight: 700,
-                            backgroundColor: meetsMinOrder ? '#2563eb' : '#cbd5e1',
+                            backgroundColor: meetsMinOrder ? '#ea580c' : '#d6d3d1',
                             color: '#ffffff',
                             border: 'none',
                             cursor: meetsMinOrder ? 'pointer' : 'not-allowed',
@@ -400,7 +400,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                       )}
                     </div>
 
-                    <p style={{ margin: '0 0 6px 0', fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>
+                    <p style={{ margin: '0 0 6px 0', fontSize: '12.5px', color: '#57534e', lineHeight: 1.45 }}>
                       {coupon.description}
                     </p>
 
@@ -410,7 +410,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         fontSize: '11px',
-                        color: '#64748b',
+                        color: '#78716c',
                       }}
                     >
                       <span>
@@ -425,7 +425,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: copiedCode === coupon.code ? '#10b981' : '#2563eb',
+                          color: copiedCode === coupon.code ? '#10b981' : '#ea580c',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -457,13 +457,13 @@ export const CouponModal: React.FC<CouponModalProps> = ({
         <div
           style={{
             padding: '14px 24px',
-            backgroundColor: '#f8fafc',
-            borderTop: '1px solid #e2e8f0',
+            backgroundColor: '#fafaf9',
+            borderTop: '1px solid #e7e5e4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             fontSize: '12px',
-            color: '#64748b',
+            color: '#78716c',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -476,7 +476,7 @@ export const CouponModal: React.FC<CouponModalProps> = ({
             style={{
               background: 'none',
               border: 'none',
-              color: '#475569',
+              color: '#57534e',
               fontWeight: 600,
               fontSize: '12px',
               cursor: 'pointer',

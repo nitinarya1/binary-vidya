@@ -36,11 +36,11 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 3.5px solid rgba(37, 99, 235, 0.15);
-  border-top-color: #2563eb;
-  border-right-color: #38bdf8;
+  border: 3.5px solid rgba(234, 88, 12, 0.15);
+  border-top-color: #ea580c;
+  border-right-color: #fbbf24;
   animation: fastSpin 0.75s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
-  box-shadow: 0 0 16px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.12);
   transform: translateZ(0);
   will-change: transform;
 }
@@ -60,7 +60,7 @@
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: #1e40af;
+  color: #9a3412;
   margin: 0;
   display: flex;
   align-items: center;

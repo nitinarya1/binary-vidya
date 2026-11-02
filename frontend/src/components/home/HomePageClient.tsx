@@ -282,7 +282,7 @@ export default function HomePageClient({
         <div className={styles.heroCurvedBottom} />
         <div className={styles.heroCurvedDivider}>
           <svg viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" className={styles.heroCurveSvg}>
-            <path d="M0,0 C360,90 1080,90 1440,0 L1440,90 L0,90 Z" fill="#f8fafc" />
+            <path d="M0,0 C360,90 1080,90 1440,0 L1440,90 L0,90 Z" fill="#fafaf9" />
           </svg>
         </div>
 
@@ -359,7 +359,7 @@ export default function HomePageClient({
                 <span>24+ Global Tech Partners</span>
               </div>
               <div className={styles.hiredStatPill}>
-                <span className={styles.hiredStatDot} style={{ background: '#2563eb' }} />
+                <span className={styles.hiredStatDot} style={{ background: '#ea580c' }} />
                 <span>₹12.5 LPA Average Package</span>
               </div>
               <div className={styles.hiredStatPill}>
@@ -478,14 +478,14 @@ export default function HomePageClient({
                         <span>{prog.schedule?.badge || 'Weekend Live Classes'}</span>
                       </div>
                       <div className={styles.homeProgMetaItem}>
-                        <Clock size={14} color="#2563eb" />
+                        <Clock size={14} color="#ea580c" />
                         <span>{prog.rawDuration || prog.duration?.total || '2 Months Internship + Training'}</span>
                       </div>
                     </div>
 
                     <div className={styles.homeProgPriceBlock}>
                       <div>
-                        <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>
+                        <div style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>
                           Tuition Bundle
                         </div>
                         <span className={styles.homeProgPriceVal}>
@@ -570,15 +570,15 @@ export default function HomePageClient({
             </p>
             <ul className={styles.currModulesList}>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Responsive Glassmorphism &amp; CSS Variables</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Promises, Async/Await &amp; REST API Integration</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Next.js 14 Server Components &amp; SSR Optimizations</span>
               </li>
             </ul>
@@ -598,15 +598,15 @@ export default function HomePageClient({
             </p>
             <ul className={styles.currModulesList}>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Modular React Components with TypeScript</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Real-time Filtering, Pagination &amp; Search</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Clean Git branching &amp; pull request reviews</span>
               </li>
             </ul>
@@ -626,15 +626,15 @@ export default function HomePageClient({
             </p>
             <ul className={styles.currModulesList}>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Production Payment Gateway Integration</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Streaming Video Player with progress tracking</span>
               </li>
               <li className={styles.currModuleItem}>
-                <Check size={16} color="#2563eb" />
+                <Check size={16} color="#ea580c" />
                 <span>Vercel / AWS Cloud Production Deployment</span>
               </li>
             </ul>
@@ -684,11 +684,11 @@ export default function HomePageClient({
 
         {/* Courses Cards Grid */}
         {loadingCourses ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: '#64748b' }}>
+          <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
             Loading courses catalog...
           </div>
         ) : courses.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: '#64748b' }}>
+          <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
             No courses found in this category.
           </div>
         ) : (
@@ -729,7 +729,7 @@ export default function HomePageClient({
 
                   <div className={styles.courseMetaRow}>
                     <div className={styles.courseMetaItem}>
-                      <Clock size={13} color="#2563eb" />
+                      <Clock size={13} color="#ea580c" />
                       <span>{course.duration || 'Flexible Track'}</span>
                     </div>
                     <div className={styles.courseMetaItem}>
@@ -786,7 +786,7 @@ export default function HomePageClient({
             <div className={styles.instantVerifyHeader}>
               <div className={styles.instantVerifyTitleWrap}>
                 <div className={styles.instantVerifyIconWrap}>
-                  <ShieldCheck size={28} color="#2563eb" />
+                  <ShieldCheck size={28} color="#ea580c" />
                 </div>
                 <div>
                   <h3 className={styles.instantVerifyTitle}>Instant Credential Verification</h3>
@@ -841,7 +841,7 @@ export default function HomePageClient({
           <div className={styles.credentials4Grid}>
             <div className={styles.credCardItem}>
               <div className={styles.credCardIcon}>
-                <Award size={24} color="#2563eb" />
+                <Award size={24} color="#ea580c" />
               </div>
               <div className={styles.credCardNumber}>Credential 1</div>
               <h3>Training Completion Certificate</h3>
@@ -852,7 +852,7 @@ export default function HomePageClient({
 
             <div className={styles.credCardItem}>
               <div className={styles.credCardIcon}>
-                <Briefcase size={24} color="#0284c7" />
+                <Briefcase size={24} color="#d97706" />
               </div>
               <div className={styles.credCardNumber}>Credential 2</div>
               <h3>2-Month Internship Experience Letter</h3>
@@ -1018,15 +1018,15 @@ export default function HomePageClient({
               </p>
               <div className={styles.footerContactList}>
                 <div className={styles.footerContactItem}>
-                  <Mail size={14} color="#3b82f6" />
+                  <Mail size={14} color="#f97316" />
                   <span>support@binaryvidya.com</span>
                 </div>
                 <div className={styles.footerContactItem}>
-                  <Phone size={14} color="#3b82f6" />
+                  <Phone size={14} color="#f97316" />
                   <span>+91 98765 43210 / +91 80 4567 8900</span>
                 </div>
                 <div className={styles.footerContactItem}>
-                  <MapPin size={14} color="#3b82f6" />
+                  <MapPin size={14} color="#f97316" />
                   <span>Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103</span>
                 </div>
               </div>
@@ -1038,7 +1038,7 @@ export default function HomePageClient({
               <ul className={styles.footerLinksList}>
                 <li>
                   <Link href="/training-and-internship">
-                    <Sparkles size={12} color="#3b82f6" /> Frontend Dev (Weekend)
+                    <Sparkles size={12} color="#f97316" /> Frontend Dev (Weekend)
                   </Link>
                 </li>
                 <li>
@@ -1090,7 +1090,7 @@ export default function HomePageClient({
               <ul className={styles.footerLinksList}>
                 <li>
                   <Link href="/verify-certificate">
-                    <ShieldCheck size={12} color="#3b82f6" /> Verify Certificate Portal
+                    <ShieldCheck size={12} color="#f97316" /> Verify Certificate Portal
                   </Link>
                 </li>
                 <li>
@@ -1167,7 +1167,7 @@ export default function HomePageClient({
           {/* Trust Badges Strip */}
           <div className={styles.footerTrustStrip}>
             <div className={styles.trustBadgeItem}>
-              <ShieldCheck size={18} color="#3b82f6" />
+              <ShieldCheck size={18} color="#f97316" />
               <span>ISO 9001:2015 Educational Standard Certified</span>
             </div>
             <div className={styles.trustBadgeItem}>
@@ -1175,7 +1175,7 @@ export default function HomePageClient({
               <span>Instant &amp; Verified Secure Payments</span>
             </div>
             <div className={styles.trustBadgeItem}>
-              <Lock size={18} color="#0284c7" />
+              <Lock size={18} color="#d97706" />
               <span>Tamper-Proof QR Credential Registry</span>
             </div>
           </div>

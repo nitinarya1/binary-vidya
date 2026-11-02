@@ -157,7 +157,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           courseTitle: course.title,
         },
         theme: {
-          color: '#2563eb',
+          color: '#ea580c',
         },
         modal: {
           ondismiss: function () {
@@ -194,7 +194,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        background: 'rgba(15, 23, 42, 0.65)',
+        background: 'rgba(28, 25, 23, 0.65)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         display: 'flex',
@@ -212,8 +212,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
           borderRadius: '28px',
-          border: '1.5px solid rgba(219, 234, 254, 0.85)',
-          boxShadow: '0 25px 60px -15px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+          border: '1.5px solid rgba(255, 237, 213, 0.85)',
+          boxShadow: '0 25px 60px -15px rgba(28, 25, 23, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -225,7 +225,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         <div
           style={{
             padding: '18px 24px',
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+            background: 'linear-gradient(135deg, #1c1917 0%, #292524 100%)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -238,7 +238,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 width: '32px',
                 height: '32px',
                 borderRadius: '8px',
-                background: '#2563eb',
+                background: '#ea580c',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -263,7 +263,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#cbd5e1',
+              color: '#d6d3d1',
               cursor: 'pointer',
             }}
           >
@@ -290,18 +290,18 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               >
                 <CheckCircle2 size={38} />
               </div>
-              <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a', margin: '0 0 6px' }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#1c1917', margin: '0 0 6px' }}>
                 Payment Confirmed!
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
                 Your enrollment for <strong>{course.title}</strong> is active.
               </p>
 
               <div
                 style={{
-                  background: 'rgba(248, 250, 252, 0.85)',
+                  background: 'rgba(250, 250, 249, 0.85)',
                   backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(219, 234, 254, 0.8)',
+                  border: '1px solid rgba(255, 237, 213, 0.8)',
                   borderRadius: '16px',
                   padding: '14px 18px',
                   textAlign: 'left',
@@ -310,11 +310,11 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <span style={{ color: '#64748b' }}>Payment ID:</span>
+                  <span style={{ color: '#78716c' }}>Payment ID:</span>
                   <strong style={{ fontFamily: 'monospace' }}>{paymentSuccess.paymentId}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#64748b' }}>Amount:</span>
+                  <span style={{ color: '#78716c' }}>Amount:</span>
                   <span style={{ color: '#059669', fontWeight: 800 }}>
                     ₹{course.price.toLocaleString('en-IN')}
                   </span>
@@ -330,7 +330,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   width: '100%',
                   padding: '14px',
                   borderRadius: '12px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '14px',
                   fontWeight: 800,
@@ -348,8 +348,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   width: '60px',
                   height: '60px',
                   borderRadius: '50%',
-                  background: '#eff6ff',
-                  color: '#2563eb',
+                  background: '#fff7ed',
+                  color: '#ea580c',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -359,10 +359,10 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 <Zap size={30} />
               </div>
 
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '0 0 6px' }}>
                 Connecting to Razorpay Secure Gateway
               </h3>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
                 Paying ₹{course.price.toLocaleString('en-IN')} for <strong>{course.title}</strong>
               </p>
 
@@ -395,7 +395,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   width: '100%',
                   padding: '14px',
                   borderRadius: '12px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '14px',
                   fontWeight: 800,
@@ -411,7 +411,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 <span>{loading ? 'Opening Razorpay...' : 'Open Official Razorpay Window'}</span>
               </button>
 
-              <div style={{ marginTop: '16px', fontSize: '11px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <div style={{ marginTop: '16px', fontSize: '11px', color: '#a8a29e', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 <ShieldCheck size={14} color="#059669" />
                 <span>Verified 100% Secure Checkout</span>
               </div>

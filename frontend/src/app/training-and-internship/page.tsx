@@ -250,7 +250,7 @@ function TrainingAndInternshipContent() {
             internshipIncluded: 'Free 2-Month Industrial Internship',
           },
           theme: {
-            color: '#2563eb',
+            color: '#ea580c',
           },
           modal: {
             ondismiss: function () {
@@ -315,13 +315,13 @@ function TrainingAndInternshipContent() {
           {/* Pill Badges */}
           <div className={styles.pillGroup}>
             <span className={styles.badgeTrack}>
-              <Code size={14} color="#38bdf8" /> Industry Certified Programs
+              <Code size={14} color="#fbbf24" /> Industry Certified Programs
             </span>
             <span className={styles.badgeWeekend}>
               <Calendar size={14} color="#059669" /> Weekend Live Classes (Sat &amp; Sun)
             </span>
             <span className={styles.badgeFreeInternship}>
-              <Sparkles size={14} color="#2563eb" /> 2-Month Internship 100% Free of Cost
+              <Sparkles size={14} color="#ea580c" /> 2-Month Internship 100% Free of Cost
             </span>
           </div>
 
@@ -417,10 +417,10 @@ function TrainingAndInternshipContent() {
             <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
           </div>
         ) : filteredPrograms.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', background: '#ffffff', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
-            <GraduationCap size={44} color="#94a3b8" style={{ marginBottom: '12px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1e293b', margin: '0 0 6px' }}>No programs found</h3>
-            <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>
+          <div style={{ textAlign: 'center', padding: '60px 20px', background: '#ffffff', borderRadius: '16px', border: '1px dashed #d6d3d1' }}>
+            <GraduationCap size={44} color="#a8a29e" style={{ marginBottom: '12px' }} />
+            <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#292524', margin: '0 0 6px' }}>No programs found</h3>
+            <p style={{ fontSize: '14px', color: '#78716c', margin: 0 }}>
               Try adjusting your search query or filter selection.
             </p>
           </div>
@@ -461,7 +461,7 @@ function TrainingAndInternshipContent() {
                         <div className={styles.progThumbFallbackIcon}>
                           <Code size={22} />
                         </div>
-                        <span style={{ fontSize: '13px', fontWeight: 800, color: '#e2e8f0', letterSpacing: '-0.01em' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 800, color: '#e7e5e4', letterSpacing: '-0.01em' }}>
                           {prog.track || prog.domain || 'Engineering Track'}
                         </span>
                       </div>
@@ -484,7 +484,7 @@ function TrainingAndInternshipContent() {
                         <span>{prog.schedule?.badge || 'Weekend Live Batches'}</span>
                       </div>
                       <div className={styles.progCardMetaItem}>
-                        <Clock size={14} color="#2563eb" />
+                        <Clock size={14} color="#ea580c" />
                         <span>{prog.rawDuration || prog.duration?.total || '2 Months Internship + Training'}</span>
                       </div>
                     </div>
@@ -492,7 +492,7 @@ function TrainingAndInternshipContent() {
                     {/* Price Block */}
                     <div className={styles.progCardPriceBlock}>
                       <div>
-                        <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Tuition Bundle</div>
+                        <div style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>Tuition Bundle</div>
                         <span className={styles.progCardPriceVal}>₹{trainingPrice.toLocaleString('en-IN')}</span>
                         {originalPrice > trainingPrice && (
                           <span className={styles.progCardOrigPrice}>₹{originalPrice.toLocaleString('en-IN')}</span>
@@ -595,7 +595,7 @@ function TrainingAndInternshipContent() {
                 </span>
               </div>
               <div className={styles.priceInternshipTag}>
-                <CheckCircle2 size={16} color="#0284c7" />
+                <CheckCircle2 size={16} color="#d97706" />
                 <span>2-Month Industrial Internship is <strong>100% Free of Cost</strong></span>
               </div>
             </div>
@@ -618,7 +618,7 @@ function TrainingAndInternshipContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.viewInvoiceLink}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#2563eb' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#ea580c' }}
                 >
                   <BookOpen size={15} /> Open Official Brochure (PDF/PPT) &rarr;
                 </a>
@@ -663,7 +663,7 @@ function TrainingAndInternshipContent() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                 <span
                   style={{
-                    background: '#2563eb',
+                    background: '#ea580c',
                     color: '#ffffff',
                     fontSize: '11px',
                     fontWeight: 900,
@@ -674,15 +674,15 @@ function TrainingAndInternshipContent() {
                 >
                   Section 1
                 </span>
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#2563eb' }}>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#ea580c' }}>
                   {currentProg.sections?.[0]?.title || 'Intensive Engineering Training'}
                 </span>
               </div>
 
-              <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: '0 0 8px' }}>
+              <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#1c1917', margin: '0 0 8px' }}>
                 {currentProg.domain || 'Software Engineering Architecture'}
               </h3>
-              <p style={{ fontSize: '14px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '14px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.6 }}>
                 {currentProg.sections?.[0]?.tagline ||
                   'Deep dive into modern standards, component lifecycles, functional reactivity, state machines, strict typing, and production deployment best practices during weekend live classes.'}
               </p>
@@ -806,7 +806,7 @@ function TrainingAndInternshipContent() {
                     Production Minor Project
                   </span>
                 </div>
-                <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                <span style={{ fontSize: '13px', color: '#78716c', fontWeight: 600 }}>
                   Estimated Effort: 3 Weeks &bull; Code Reviewed by Mentors
                 </span>
               </div>
@@ -860,7 +860,7 @@ function TrainingAndInternshipContent() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span
                     style={{
-                      background: '#1d4ed8',
+                      background: '#c2410c',
                       color: '#ffffff',
                       fontSize: '11px',
                       fontWeight: 900,
@@ -875,7 +875,7 @@ function TrainingAndInternshipContent() {
                     Enterprise Major Project
                   </span>
                 </div>
-                <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>
+                <span style={{ fontSize: '13px', color: '#78716c', fontWeight: 600 }}>
                   Estimated Effort: 5 Weeks &bull; Capstone Industrial Portfolio
                 </span>
               </div>
@@ -894,7 +894,7 @@ function TrainingAndInternshipContent() {
               <div className={styles.projectSpecsGrid}>
                 <div className={styles.specsBox}>
                   <div className={styles.specsHeading}>
-                    <Boxes size={16} color="#2563eb" /> Full Stack Tech Integration
+                    <Boxes size={16} color="#ea580c" /> Full Stack Tech Integration
                   </div>
                   <div className={styles.techPillsGroup}>
                     <span className={styles.techPill}>Next.js 14 App Router</span>
@@ -909,7 +909,7 @@ function TrainingAndInternshipContent() {
 
                 <div className={styles.specsBox}>
                   <div className={styles.specsHeading}>
-                    <CheckCircle2 size={16} color="#2563eb" /> Key Project Deliverables
+                    <CheckCircle2 size={16} color="#ea580c" /> Key Project Deliverables
                   </div>
                   <ul className={styles.deliverablesList}>
                     <li>Complete user authentication flow with JWT tokens, OTP recovery &amp; guest checkout</li>
@@ -938,10 +938,10 @@ function TrainingAndInternshipContent() {
               {/* 1. LOR */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#eff6ff', color: '#2563eb' }}>
+                  <div className={styles.certIconWrap} style={{ background: '#fff7ed', color: '#ea580c' }}>
                     <FileText size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#eff6ff', color: '#1d4ed8' }}>
+                  <span className={styles.certBadge} style={{ background: '#fff7ed', color: '#c2410c' }}>
                     Recommendation
                   </span>
                   <h3 className={styles.certTitle}>Letter of Recommendation (LOR)</h3>
@@ -1021,8 +1021,8 @@ function TrainingAndInternshipContent() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  color: '#38bdf8',
+                  background: 'rgba(251, 191, 36, 0.15)',
+                  color: '#fbbf24',
                   padding: '4px 12px',
                   borderRadius: '100px',
                   fontSize: '12px',
@@ -1040,19 +1040,19 @@ function TrainingAndInternshipContent() {
 
               <div className={styles.schedulePoints}>
                 <div className={styles.scheduleItem}>
-                  <Check size={18} color="#38bdf8" />
+                  <Check size={18} color="#fbbf24" />
                   <span>{currentProg.schedule?.days || 'Live Interactive Saturday & Sunday Masterclasses'}</span>
                 </div>
                 <div className={styles.scheduleItem}>
-                  <Check size={18} color="#38bdf8" />
+                  <Check size={18} color="#fbbf24" />
                   <span>24/7 Full High-Definition Session Recordings available forever</span>
                 </div>
                 <div className={styles.scheduleItem}>
-                  <Check size={18} color="#38bdf8" />
+                  <Check size={18} color="#fbbf24" />
                   <span>Direct weekend 1-on-1 mentor code reviews &amp; debugging help</span>
                 </div>
                 <div className={styles.scheduleItem}>
-                  <Check size={18} color="#38bdf8" />
+                  <Check size={18} color="#fbbf24" />
                   <span>Dedicated Discord/WhatsApp developer community for 24/7 queries</span>
                 </div>
               </div>
@@ -1086,7 +1086,7 @@ function TrainingAndInternshipContent() {
             position: 'fixed',
             inset: 0,
             zIndex: 99999,
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: 'rgba(28, 25, 23, 0.75)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
@@ -1100,7 +1100,7 @@ function TrainingAndInternshipContent() {
               maxWidth: '540px',
               background: '#ffffff',
               borderRadius: '24px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #e7e5e4',
               boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.35)',
               overflow: 'hidden',
               textAlign: 'center',
@@ -1123,17 +1123,17 @@ function TrainingAndInternshipContent() {
               <CheckCircle2 size={38} />
             </div>
 
-            <h2 style={{ fontSize: '22px', fontWeight: 900, color: '#0f172a', margin: '0 0 6px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 900, color: '#1c1917', margin: '0 0 6px' }}>
               Enrollment Confirmed!
             </h2>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
               You are officially enrolled in the <strong>{paymentReceipt.courseTitle}</strong> (Weekend Cohort 2026).
             </p>
 
             <div
               style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                background: '#fafaf9',
+                border: '1px solid #e7e5e4',
                 borderRadius: '14px',
                 padding: '16px 20px',
                 textAlign: 'left',
@@ -1142,24 +1142,24 @@ function TrainingAndInternshipContent() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Student:</span>
+                <span style={{ color: '#78716c' }}>Student:</span>
                 <strong>{paymentReceipt.userEmail}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Amount Paid:</span>
+                <span style={{ color: '#78716c' }}>Amount Paid:</span>
                 <span style={{ color: '#059669', fontWeight: 800 }}>₹{paymentReceipt.amount.toLocaleString('en-IN')}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Internship Fee:</span>
-                <span style={{ color: '#2563eb', fontWeight: 800 }}>₹0 (100% Free)</span>
+                <span style={{ color: '#78716c' }}>Internship Fee:</span>
+                <span style={{ color: '#ea580c', fontWeight: 800 }}>₹0 (100% Free)</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Razorpay Payment ID:</span>
+                <span style={{ color: '#78716c' }}>Razorpay Payment ID:</span>
                 <span style={{ fontFamily: 'monospace', fontSize: '12px' }}>{paymentReceipt.paymentId}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Batch Schedule:</span>
-                <strong style={{ color: '#0284c7' }}>Weekend Live Classes (Sat &amp; Sun)</strong>
+                <span style={{ color: '#78716c' }}>Batch Schedule:</span>
+                <strong style={{ color: '#d97706' }}>Weekend Live Classes (Sat &amp; Sun)</strong>
               </div>
             </div>
 
@@ -1179,11 +1179,11 @@ function TrainingAndInternshipContent() {
                 style={{
                   padding: '10px',
                   background: 'none',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   borderRadius: '10px',
                   fontSize: '13px',
                   fontWeight: 600,
-                  color: '#475569',
+                  color: '#57534e',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -1214,8 +1214,8 @@ export default function TrainingAndInternshipPage() {
   return (
     <React.Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
-          <div style={{ textAlign: 'center', color: '#64748b' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafaf9' }}>
+          <div style={{ textAlign: 'center', color: '#78716c' }}>
             <p style={{ fontWeight: 700, fontSize: '16px' }}>Loading Training &amp; Internship Programs...</p>
           </div>
         </div>

@@ -400,7 +400,7 @@ export function ScheduleLiveModal({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(15, 23, 42, 0.75)',
+        background: 'rgba(28, 25, 23, 0.75)',
         backdropFilter: 'blur(5px)',
         display: 'flex',
         alignItems: 'center',
@@ -428,11 +428,11 @@ export function ScheduleLiveModal({
         <div
           style={{
             padding: '18px 24px',
-            borderBottom: '1px solid #e2e8f0',
+            borderBottom: '1px solid #e7e5e4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #f8fafc 0%, #ffffff 100%)',
+            background: 'linear-gradient(135deg, #fafaf9 0%, #ffffff 100%)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -452,10 +452,10 @@ export function ScheduleLiveModal({
               <Radio size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1c1917' }}>
                 Live Masterclass &amp; WebRTC Studio
               </h3>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b' }}>
+              <p style={{ margin: 0, fontSize: '12.5px', color: '#78716c' }}>
                 Schedule classes, select curriculum section (Training / Minor / Major), or manage broadcasts.
               </p>
             </div>
@@ -464,9 +464,9 @@ export function ScheduleLiveModal({
           <button
             onClick={onClose}
             style={{
-              background: '#f1f5f9',
+              background: '#f5f5f4',
               border: 'none',
-              color: '#64748b',
+              color: '#78716c',
               width: '32px',
               height: '32px',
               borderRadius: '8px',
@@ -487,7 +487,7 @@ export function ScheduleLiveModal({
           style={{
             padding: '12px 24px',
             background: '#ffffff',
-            borderBottom: '1px solid #f1f5f9',
+            borderBottom: '1px solid #f5f5f4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -513,8 +513,8 @@ export function ScheduleLiveModal({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '7px',
-                background: modalView === 'list' ? '#1e293b' : '#f1f5f9',
-                color: modalView === 'list' ? '#ffffff' : '#475569',
+                background: modalView === 'list' ? '#292524' : '#f5f5f4',
+                color: modalView === 'list' ? '#ffffff' : '#57534e',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -550,8 +550,8 @@ export function ScheduleLiveModal({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '7px',
-                background: modalView === 'form' && !editingSessionId ? '#2563eb' : '#f1f5f9',
-                color: modalView === 'form' && !editingSessionId ? '#ffffff' : '#475569',
+                background: modalView === 'form' && !editingSessionId ? '#ea580c' : '#f5f5f4',
+                color: modalView === 'form' && !editingSessionId ? '#ffffff' : '#57534e',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -569,9 +569,9 @@ export function ScheduleLiveModal({
               style={{
                 padding: '6px 12px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e7e5e4',
                 background: '#ffffff',
-                color: '#64748b',
+                color: '#78716c',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -622,7 +622,7 @@ export function ScheduleLiveModal({
             <div>
               {/* Filter Pills */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#64748b' }}>Filter:</span>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#78716c' }}>Filter:</span>
                 {(['all', 'live', 'scheduled', 'ended'] as const).map((f) => (
                   <button
                     key={f}
@@ -634,8 +634,8 @@ export function ScheduleLiveModal({
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      background: sessionFilter === f ? '#e2e8f0' : '#f8fafc',
-                      color: sessionFilter === f ? '#0f172a' : '#64748b',
+                      background: sessionFilter === f ? '#e7e5e4' : '#fafaf9',
+                      color: sessionFilter === f ? '#1c1917' : '#78716c',
                       textTransform: 'capitalize',
                     }}
                   >
@@ -646,7 +646,7 @@ export function ScheduleLiveModal({
 
               {/* Sessions Grid / List */}
               {loadingSessions ? (
-                <div style={{ textAlign: 'center', padding: '48px 0', color: '#64748b' }}>
+                <div style={{ textAlign: 'center', padding: '48px 0', color: '#78716c' }}>
                   <Loader2 size={28} className="animate-spin" style={{ margin: '0 auto 10px', display: 'block' }} />
                   <span>Loading scheduled and active sessions...</span>
                 </div>
@@ -655,16 +655,16 @@ export function ScheduleLiveModal({
                   style={{
                     textAlign: 'center',
                     padding: '48px 20px',
-                    background: '#f8fafc',
+                    background: '#fafaf9',
                     borderRadius: '14px',
-                    border: '1.5px dashed #cbd5e1',
+                    border: '1.5px dashed #d6d3d1',
                   }}
                 >
-                  <Radio size={36} color="#94a3b8" style={{ margin: '0 auto 12px' }} />
-                  <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 800, color: '#1e293b' }}>
+                  <Radio size={36} color="#a8a29e" style={{ margin: '0 auto 12px' }} />
+                  <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 800, color: '#292524' }}>
                     No Live Sessions Found
                   </h4>
-                  <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748b', maxWidth: '380px', marginInline: 'auto' }}>
+                  <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#78716c', maxWidth: '380px', marginInline: 'auto' }}>
                     There are no live classes matching this filter.
                   </p>
                   <button
@@ -673,7 +673,7 @@ export function ScheduleLiveModal({
                     style={{
                       padding: '9px 18px',
                       borderRadius: '9px',
-                      background: '#2563eb',
+                      background: '#ea580c',
                       color: '#ffffff',
                       fontSize: '13px',
                       fontWeight: 700,
@@ -698,7 +698,7 @@ export function ScheduleLiveModal({
                         key={session.meetingId || session._id}
                         style={{
                           background: isLive ? '#fffaf0' : '#ffffff',
-                          border: isLive ? '1.5px solid #f97316' : '1px solid #e2e8f0',
+                          border: isLive ? '1.5px solid #f97316' : '1px solid #e7e5e4',
                           borderRadius: '14px',
                           padding: '16px 18px',
                           display: 'flex',
@@ -731,7 +731,7 @@ export function ScheduleLiveModal({
                                 borderRadius: '8px',
                                 background: isLive
                                   ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
-                                  : 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
+                                  : 'linear-gradient(135deg, #292524 0%, #44403c 100%)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -766,8 +766,8 @@ export function ScheduleLiveModal({
                               ) : isScheduled ? (
                                 <span
                                   style={{
-                                    background: '#eff6ff',
-                                    color: '#2563eb',
+                                    background: '#fff7ed',
+                                    color: '#ea580c',
                                     fontSize: '11px',
                                     fontWeight: 700,
                                     padding: '2px 7px',
@@ -782,8 +782,8 @@ export function ScheduleLiveModal({
                               ) : (
                                 <span
                                   style={{
-                                    background: '#f1f5f9',
-                                    color: '#64748b',
+                                    background: '#f5f5f4',
+                                    color: '#78716c',
                                     fontSize: '11px',
                                     fontWeight: 700,
                                     padding: '2px 7px',
@@ -797,9 +797,9 @@ export function ScheduleLiveModal({
                               {/* Section Badge */}
                               <span
                                 style={{
-                                  background: '#f8fafc',
-                                  border: '1px solid #cbd5e1',
-                                  color: '#0f172a',
+                                  background: '#fafaf9',
+                                  border: '1px solid #d6d3d1',
+                                  color: '#1c1917',
                                   fontSize: '11px',
                                   fontWeight: 700,
                                   padding: '2px 8px',
@@ -809,7 +809,7 @@ export function ScheduleLiveModal({
                                   gap: '4px',
                                 }}
                               >
-                                <Layers size={10} color="#2563eb" />
+                                <Layers size={10} color="#ea580c" />
                                 {formatSectionLabel(session.section)}
                               </span>
 
@@ -817,18 +817,18 @@ export function ScheduleLiveModal({
                                 style={{
                                   fontSize: '11.5px',
                                   fontWeight: 700,
-                                  color: session.targetType === 'internship' ? '#059669' : '#2563eb',
+                                  color: session.targetType === 'internship' ? '#059669' : '#ea580c',
                                 }}
                               >
                                 {session.courseTitle}
                               </span>
                             </div>
 
-                            <h4 style={{ margin: '0 0 4px', fontSize: '14.5px', fontWeight: 800, color: '#0f172a' }}>
+                            <h4 style={{ margin: '0 0 4px', fontSize: '14.5px', fontWeight: 800, color: '#1c1917' }}>
                               {session.title}
                             </h4>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: '#64748b' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: '#78716c' }}>
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                 <Calendar size={12} />
                                 {session.scheduledAt
@@ -856,7 +856,7 @@ export function ScheduleLiveModal({
                             style={{
                               padding: '8px 14px',
                               borderRadius: '8px',
-                              background: isLive ? '#ef4444' : '#2563eb',
+                              background: isLive ? '#ef4444' : '#ea580c',
                               color: '#ffffff',
                               fontSize: '12px',
                               fontWeight: 700,
@@ -906,9 +906,9 @@ export function ScheduleLiveModal({
                               style={{
                                 padding: '8px 12px',
                                 borderRadius: '8px',
-                                background: '#f8fafc',
-                                border: '1px solid #e2e8f0',
-                                color: '#475569',
+                                background: '#fafaf9',
+                                border: '1px solid #e7e5e4',
+                                color: '#57534e',
                                 fontSize: '12px',
                                 fontWeight: 700,
                                 cursor: 'pointer',
@@ -930,9 +930,9 @@ export function ScheduleLiveModal({
                             style={{
                               padding: '8px 10px',
                               borderRadius: '8px',
-                              background: '#f1f5f9',
-                              border: '1px solid #e2e8f0',
-                              color: '#334155',
+                              background: '#f5f5f4',
+                              border: '1px solid #e7e5e4',
+                              color: '#44403c',
                               fontSize: '12px',
                               fontWeight: 700,
                               cursor: 'pointer',
@@ -979,7 +979,7 @@ export function ScheduleLiveModal({
           {modalView === 'form' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+                <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
                   {editingSessionId ? 'Edit Scheduled Live Class' : 'Configure New Live Masterclass'}
                 </h4>
                 <button
@@ -988,7 +988,7 @@ export function ScheduleLiveModal({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#2563eb',
+                    color: '#ea580c',
                     fontSize: '12.5px',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1000,7 +1000,7 @@ export function ScheduleLiveModal({
 
               {/* Target Type Selector: Courses vs Internships */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '8px' }}>
                   Select Target Program Category
                 </label>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -1010,9 +1010,9 @@ export function ScheduleLiveModal({
                     style={{
                       padding: '12px 16px',
                       borderRadius: '10px',
-                      border: targetType === 'internship' ? '2px solid #059669' : '1px solid #cbd5e1',
+                      border: targetType === 'internship' ? '2px solid #059669' : '1px solid #d6d3d1',
                       background: targetType === 'internship' ? '#ecfdf5' : '#ffffff',
-                      color: targetType === 'internship' ? '#065f46' : '#64748b',
+                      color: targetType === 'internship' ? '#065f46' : '#78716c',
                       fontSize: '13px',
                       fontWeight: 800,
                       cursor: 'pointer',
@@ -1033,9 +1033,9 @@ export function ScheduleLiveModal({
                     style={{
                       padding: '12px 16px',
                       borderRadius: '10px',
-                      border: targetType === 'course' ? '2px solid #2563eb' : '1px solid #cbd5e1',
-                      background: targetType === 'course' ? '#eff6ff' : '#ffffff',
-                      color: targetType === 'course' ? '#1e40af' : '#64748b',
+                      border: targetType === 'course' ? '2px solid #ea580c' : '1px solid #d6d3d1',
+                      background: targetType === 'course' ? '#fff7ed' : '#ffffff',
+                      color: targetType === 'course' ? '#9a3412' : '#78716c',
                       fontSize: '13px',
                       fontWeight: 800,
                       cursor: 'pointer',
@@ -1054,7 +1054,7 @@ export function ScheduleLiveModal({
 
               {/* Select Specific Course or Program */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Assign to Program / Batch <span style={{ color: '#ef4444' }}>*</span>
                 </label>
                 <select
@@ -1064,9 +1064,9 @@ export function ScheduleLiveModal({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13.5px',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     background: '#ffffff',
                     outline: 'none',
                   }}
@@ -1081,7 +1081,7 @@ export function ScheduleLiveModal({
 
               {/* Select Section (Training, Minor Project, Major Project, or Course Chapter) */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Curriculum Section <span style={{ color: '#ef4444' }}>*</span>
                 </label>
                 {targetType === 'internship' ? (
@@ -1098,9 +1098,9 @@ export function ScheduleLiveModal({
                         style={{
                           padding: '10px 12px',
                           borderRadius: '8px',
-                          border: section === sec.key ? '2px solid #059669' : '1px solid #cbd5e1',
+                          border: section === sec.key ? '2px solid #059669' : '1px solid #d6d3d1',
                           background: section === sec.key ? '#ecfdf5' : '#ffffff',
-                          color: section === sec.key ? '#065f46' : '#64748b',
+                          color: section === sec.key ? '#065f46' : '#78716c',
                           fontSize: '12.5px',
                           fontWeight: 700,
                           cursor: 'pointer',
@@ -1127,9 +1127,9 @@ export function ScheduleLiveModal({
                               width: '100%',
                               padding: '10px 14px',
                               borderRadius: '10px',
-                              border: '1px solid #cbd5e1',
+                              border: '1px solid #d6d3d1',
                               fontSize: '13.5px',
-                              color: '#0f172a',
+                              color: '#1c1917',
                               background: '#ffffff',
                               outline: 'none',
                             }}
@@ -1154,9 +1154,9 @@ export function ScheduleLiveModal({
                             width: '100%',
                             padding: '10px 14px',
                             borderRadius: '10px',
-                            border: '1px solid #cbd5e1',
+                            border: '1px solid #d6d3d1',
                             fontSize: '13.5px',
-                            color: '#0f172a',
+                            color: '#1c1917',
                             outline: 'none',
                           }}
                         />
@@ -1164,14 +1164,14 @@ export function ScheduleLiveModal({
                     })()}
                   </div>
                 )}
-                <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+                <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                   Students will see this live session under their {targetType === 'internship' ? 'selected track (Training / Minor / Major)' : 'chapter section'}.
                 </span>
               </div>
 
               {/* Session Title */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Live Session Title <span style={{ color: '#ef4444' }}>*</span>
                 </label>
                 <input
@@ -1183,9 +1183,9 @@ export function ScheduleLiveModal({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13.5px',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     outline: 'none',
                   }}
                 />
@@ -1193,7 +1193,7 @@ export function ScheduleLiveModal({
 
               {/* Scheduled Date & Time */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Scheduled Date &amp; Time
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1205,9 +1205,9 @@ export function ScheduleLiveModal({
                       flex: 1,
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #d6d3d1',
                       fontSize: '13.5px',
-                      color: '#0f172a',
+                      color: '#1c1917',
                       outline: 'none',
                     }}
                   />
@@ -1220,9 +1220,9 @@ export function ScheduleLiveModal({
                     style={{
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      border: '1px solid #cbd5e1',
-                      background: '#f8fafc',
-                      color: '#475569',
+                      border: '1px solid #d6d3d1',
+                      background: '#fafaf9',
+                      color: '#57534e',
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -1236,7 +1236,7 @@ export function ScheduleLiveModal({
 
               {/* Custom Thumbnail Upload */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Live Class Banner / Thumbnail
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -1273,14 +1273,14 @@ export function ScheduleLiveModal({
                         width: '130px',
                         height: '74px',
                         borderRadius: '10px',
-                        border: '1.5px dashed #cbd5e1',
-                        background: '#f8fafc',
+                        border: '1.5px dashed #d6d3d1',
+                        background: '#fafaf9',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '4px',
-                        color: '#64748b',
+                        color: '#78716c',
                         cursor: 'pointer',
                       }}
                     >
@@ -1305,17 +1305,17 @@ export function ScheduleLiveModal({
                       style={{
                         padding: '8px 14px',
                         borderRadius: '8px',
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid #d6d3d1',
                         background: '#ffffff',
                         fontSize: '12.5px',
                         fontWeight: 700,
                         cursor: 'pointer',
-                        color: '#1e293b',
+                        color: '#292524',
                       }}
                     >
                       {compressing ? 'Compressing...' : 'Browse Image'}
                     </button>
-                    <span style={{ fontSize: '11.5px', color: '#64748b', display: 'block', marginTop: '4px' }}>
+                    <span style={{ fontSize: '11.5px', color: '#78716c', display: 'block', marginTop: '4px' }}>
                       Recommended: 1280x720 (16:9). Auto-compressed.
                     </span>
                   </div>
@@ -1324,7 +1324,7 @@ export function ScheduleLiveModal({
 
               {/* Description */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                   Session Notes (Optional)
                 </label>
                 <textarea
@@ -1336,9 +1336,9 @@ export function ScheduleLiveModal({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13.5px',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     outline: 'none',
                     resize: 'vertical',
                   }}
@@ -1352,7 +1352,7 @@ export function ScheduleLiveModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingTop: '16px',
-                  borderTop: '1px solid #f1f5f9',
+                  borderTop: '1px solid #f5f5f4',
                   gap: '12px',
                   flexWrap: 'wrap',
                 }}
@@ -1363,9 +1363,9 @@ export function ScheduleLiveModal({
                   style={{
                     padding: '10px 18px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     background: '#ffffff',
-                    color: '#475569',
+                    color: '#57534e',
                     fontSize: '13px',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -1385,15 +1385,15 @@ export function ScheduleLiveModal({
                       gap: '6px',
                       padding: '10px 18px',
                       borderRadius: '10px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #d6d3d1',
                       background: '#ffffff',
-                      color: '#1e293b',
+                      color: '#292524',
                       fontSize: '13px',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
                   >
-                    <Calendar size={15} color="#2563eb" />
+                    <Calendar size={15} color="#ea580c" />
                     <span>{editingSessionId ? 'Save as Scheduled' : 'Schedule for Later'}</span>
                   </button>
 

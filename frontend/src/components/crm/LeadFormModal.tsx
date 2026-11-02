@@ -127,7 +127,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.7)',
+        backgroundColor: 'rgba(28, 25, 23, 0.7)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
@@ -147,7 +147,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           display: 'flex',
           flexDirection: 'column',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #e7e5e4',
           overflow: 'hidden',
         }}
       >
@@ -155,11 +155,11 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
         <div
           style={{
             padding: '20px 24px',
-            borderBottom: '1px solid #f1f5f9',
+            borderBottom: '1px solid #f5f5f4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #f8fafc 0%, #ffffff 100%)',
+            background: 'linear-gradient(135deg, #fafaf9 0%, #ffffff 100%)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -168,8 +168,8 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                 width: '40px',
                 height: '40px',
                 borderRadius: '12px',
-                background: isEdit ? '#eff6ff' : '#ecfdf5',
-                color: isEdit ? '#2563eb' : '#059669',
+                background: isEdit ? '#fff7ed' : '#ecfdf5',
+                color: isEdit ? '#ea580c' : '#059669',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -178,10 +178,10 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
               {isEdit ? <Edit3 size={20} /> : <UserPlus size={20} />}
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1c1917' }}>
                 {isEdit ? 'Edit Lead Details' : 'Add New Student Lead'}
               </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#64748b' }}>
+              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#78716c' }}>
                 {isEdit ? 'Update student information and CRM tracking' : 'Directly enter a student contact into the CRM'}
               </p>
             </div>
@@ -190,12 +190,12 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
             type="button"
             onClick={onClose}
             style={{
-              background: '#f1f5f9',
+              background: '#f5f5f4',
               border: 'none',
               borderRadius: '8px',
               padding: '8px',
               cursor: 'pointer',
-              color: '#64748b',
+              color: '#78716c',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -230,7 +230,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
             {/* Name */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Student Name *
               </label>
               <input
@@ -243,7 +243,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -253,11 +253,11 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
 
             {/* Phone */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Phone Number *
               </label>
               <div style={{ position: 'relative' }}>
-                <Phone size={14} color="#94a3b8" style={{ position: 'absolute', left: '12px', top: '13px' }} />
+                <Phone size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
                 <input
                   type="text"
                   required
@@ -268,7 +268,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                     width: '100%',
                     padding: '10px 14px 10px 34px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -281,11 +281,11 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
             {/* Email */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Email Address
               </label>
               <div style={{ position: 'relative' }}>
-                <Mail size={14} color="#94a3b8" style={{ position: 'absolute', left: '12px', top: '13px' }} />
+                <Mail size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
                 <input
                   type="email"
                   placeholder="rahul@gmail.com"
@@ -295,7 +295,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                     width: '100%',
                     padding: '10px 14px 10px 34px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -306,7 +306,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
 
             {/* Interested Course */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Course / Program
               </label>
               <input
@@ -318,7 +318,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -330,11 +330,11 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginBottom: '16px' }}>
             {/* College */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 College / University
               </label>
               <div style={{ position: 'relative' }}>
-                <School size={14} color="#94a3b8" style={{ position: 'absolute', left: '12px', top: '13px' }} />
+                <School size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
                 <input
                   type="text"
                   placeholder="e.g. IIT Delhi, MNNIT"
@@ -344,7 +344,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                     width: '100%',
                     padding: '10px 14px 10px 34px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '13px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -355,7 +355,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
 
             {/* Year */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Year of Study
               </label>
               <input
@@ -367,7 +367,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -379,7 +379,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
             {/* Status */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Calling Status
               </label>
               <select
@@ -389,7 +389,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   background: '#ffffff',
                   outline: 'none',
@@ -406,7 +406,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
 
             {/* Temperature */}
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Lead Temperature
               </label>
               <select
@@ -416,7 +416,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   background: '#ffffff',
                   outline: 'none',
@@ -433,7 +433,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
           {/* Assigned Agent (Visible if agents available) */}
           {availableAgents.length > 0 && (
             <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Assigned Counselor / BDA
               </label>
               <select
@@ -443,7 +443,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid #d6d3d1',
                   fontSize: '13px',
                   background: '#ffffff',
                   outline: 'none',
@@ -469,9 +469,9 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
               style={{
                 padding: '10px 18px',
                 borderRadius: '10px',
-                border: '1px solid #cbd5e1',
-                background: '#f8fafc',
-                color: '#475569',
+                border: '1px solid #d6d3d1',
+                background: '#fafaf9',
+                color: '#57534e',
                 fontSize: '13px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -486,7 +486,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                 padding: '10px 22px',
                 borderRadius: '10px',
                 border: 'none',
-                background: '#2563eb',
+                background: '#ea580c',
                 color: '#ffffff',
                 fontSize: '13px',
                 fontWeight: 700,
@@ -494,7 +494,7 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+                boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
               }}
             >
               {saving ? 'Saving Lead...' : isEdit ? 'Update Lead' : 'Create Lead'}

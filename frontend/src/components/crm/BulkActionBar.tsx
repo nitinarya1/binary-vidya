@@ -68,14 +68,14 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
         left: '50%',
         transform: 'translateX(-50%)',
         zIndex: 9000,
-        background: '#0f172a',
+        background: '#1c1917',
         borderRadius: '16px',
         padding: '10px 18px',
         display: 'flex',
         alignItems: 'center',
         gap: '16px',
         boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
-        border: '1px solid #334155',
+        border: '1px solid #44403c',
         color: '#ffffff',
         animation: 'slideUp 0.25s ease-out',
         maxWidth: '92vw',
@@ -86,7 +86,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <span
           style={{
-            background: '#2563eb',
+            background: '#ea580c',
             color: '#ffffff',
             fontSize: '11px',
             fontWeight: 800,
@@ -99,7 +99,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
         <span style={{ fontSize: '13px', fontWeight: 700 }}>Leads Selected</span>
       </div>
 
-      <div style={{ height: '20px', width: '1px', background: '#334155' }} />
+      <div style={{ height: '20px', width: '1px', background: '#44403c' }} />
 
       {/* Actions */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
@@ -118,15 +118,15 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
               gap: '6px',
               padding: '7px 12px',
               borderRadius: '8px',
-              border: '1px solid #334155',
-              background: '#1e293b',
+              border: '1px solid #44403c',
+              background: '#292524',
               color: '#ffffff',
               fontSize: '12px',
               fontWeight: 700,
               cursor: busy ? 'wait' : 'pointer',
             }}
           >
-            <Users size={13} color="#60a5fa" />
+            <Users size={13} color="#fb923c" />
             Assign To...
             <ChevronDown size={12} />
           </button>
@@ -140,16 +140,16 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
                 marginBottom: '8px',
                 background: '#ffffff',
                 borderRadius: '10px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #d6d3d1',
                 boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
                 minWidth: '180px',
                 maxHeight: '220px',
                 overflowY: 'auto',
                 padding: '4px',
-                color: '#0f172a',
+                color: '#1c1917',
               }}
             >
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', padding: '6px 8px', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
                 Select Agent
               </div>
               {availableAgents.map((ag) => (
@@ -162,7 +162,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
                     borderRadius: '6px',
                     border: 'none',
                     background: 'transparent',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     fontSize: '12px',
                     fontWeight: 600,
                     textAlign: 'left',
@@ -191,8 +191,8 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
               gap: '6px',
               padding: '7px 12px',
               borderRadius: '8px',
-              border: '1px solid #334155',
-              background: '#1e293b',
+              border: '1px solid #44403c',
+              background: '#292524',
               color: '#ffffff',
               fontSize: '12px',
               fontWeight: 700,
@@ -213,14 +213,14 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
                 marginBottom: '8px',
                 background: '#ffffff',
                 borderRadius: '10px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #d6d3d1',
                 boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
                 minWidth: '160px',
                 padding: '4px',
-                color: '#0f172a',
+                color: '#1c1917',
               }}
             >
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', padding: '6px 8px', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
                 Select Outcome
               </div>
               {STATUS_CHOICES.map((st) => (
@@ -233,7 +233,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
                     borderRadius: '6px',
                     border: 'none',
                     background: 'transparent',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     fontSize: '12px',
                     fontWeight: 600,
                     textAlign: 'left',
@@ -283,7 +283,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
         )}
       </div>
 
-      <div style={{ height: '20px', width: '1px', background: '#334155' }} />
+      <div style={{ height: '20px', width: '1px', background: '#44403c' }} />
 
       {/* Deselect All */}
       <button
@@ -295,7 +295,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
           gap: '4px',
           background: 'none',
           border: 'none',
-          color: '#94a3b8',
+          color: '#a8a29e',
           fontSize: '12px',
           fontWeight: 600,
           cursor: 'pointer',

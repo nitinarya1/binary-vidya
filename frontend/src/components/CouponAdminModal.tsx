@@ -163,7 +163,7 @@ export function CouponAdminModal({
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        backgroundColor: 'rgba(15, 23, 42, 0.6)',
+        backgroundColor: 'rgba(28, 25, 23, 0.6)',
         backdropFilter: 'blur(6px)',
         WebkitBackdropFilter: 'blur(6px)',
         display: 'flex',
@@ -182,13 +182,13 @@ export function CouponAdminModal({
           maxWidth: '700px',
           maxHeight: '92vh',
           backgroundColor: '#ffffff',
-          border: '1.5px solid #e2e8f0',
+          border: '1.5px solid #e7e5e4',
           borderRadius: '20px',
-          boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 1px 1px rgba(15, 23, 42, 0.05)',
+          boxShadow: '0 25px 50px -12px rgba(28, 25, 23, 0.25), 0 0 1px 1px rgba(28, 25, 23, 0.05)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          color: '#0f172a',
+          color: '#1c1917',
           fontFamily: 'inherit',
         }}
       >
@@ -196,7 +196,7 @@ export function CouponAdminModal({
         <div
           style={{
             padding: '22px 28px',
-            borderBottom: '1.5px solid #f1f5f9',
+            borderBottom: '1.5px solid #f5f5f4',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -209,22 +209,22 @@ export function CouponAdminModal({
                 width: '44px',
                 height: '44px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-                border: '1px solid #bfdbfe',
+                background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+                border: '1px solid #fed7aa',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#2563eb',
-                boxShadow: '0 2px 8px rgba(37, 99, 235, 0.12)',
+                color: '#ea580c',
+                boxShadow: '0 2px 8px rgba(234, 88, 12, 0.12)',
               }}
             >
               <Tag size={22} />
             </div>
             <div>
-              <h2 style={{ fontSize: '19px', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.01em' }}>
+              <h2 style={{ fontSize: '19px', fontWeight: 800, margin: 0, color: '#1c1917', letterSpacing: '-0.01em' }}>
                 {isEditing ? `Edit Coupon: ${couponToEdit?.code}` : 'Create New Discount Coupon'}
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '3px 0 0 0' }}>
+              <p style={{ fontSize: '13px', color: '#78716c', margin: '3px 0 0 0' }}>
                 Configure promo codes, percentage or cash discount, scope, and validity limits
               </p>
             </div>
@@ -233,11 +233,11 @@ export function CouponAdminModal({
             type="button"
             onClick={onClose}
             style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              background: '#fafaf9',
+              border: '1px solid #e7e5e4',
               borderRadius: '10px',
               padding: '8px',
-              color: '#64748b',
+              color: '#78716c',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -245,12 +245,12 @@ export function CouponAdminModal({
               transition: 'all 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#f1f5f9';
-              e.currentTarget.style.color = '#0f172a';
+              e.currentTarget.style.backgroundColor = '#f5f5f4';
+              e.currentTarget.style.color = '#1c1917';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#f8fafc';
-              e.currentTarget.style.color = '#64748b';
+              e.currentTarget.style.backgroundColor = '#fafaf9';
+              e.currentTarget.style.color = '#78716c';
             }}
             title="Close dialog"
           >
@@ -285,7 +285,7 @@ export function CouponAdminModal({
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr', gap: '16px', marginBottom: '22px' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <label style={{ fontSize: '13px', fontWeight: 700, color: '#334155' }}>
+                <label style={{ fontSize: '13px', fontWeight: 700, color: '#44403c' }}>
                   Coupon Promo Code <span style={{ color: '#ef4444' }}>*</span>
                 </label>
                 <button
@@ -294,7 +294,7 @@ export function CouponAdminModal({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#2563eb',
+                    color: '#ea580c',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -319,9 +319,9 @@ export function CouponAdminModal({
                     width: '100%',
                     padding: '11px 14px',
                     borderRadius: '10px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid #d6d3d1',
                     backgroundColor: '#ffffff',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     fontFamily: 'monospace',
                     fontSize: '15px',
                     fontWeight: 800,
@@ -330,17 +330,17 @@ export function CouponAdminModal({
                     outline: 'none',
                     transition: 'border-color 0.15s ease',
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                  onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                  onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                  onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
                 />
               </div>
-              <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                 Uppercase alphanumeric characters only (auto-converted).
               </span>
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Coupon Status
               </label>
               <button
@@ -350,9 +350,9 @@ export function CouponAdminModal({
                   width: '100%',
                   padding: '11px 14px',
                   borderRadius: '10px',
-                  border: isActive ? '1.5px solid #a7f3d0' : '1.5px solid #cbd5e1',
-                  backgroundColor: isActive ? '#ecfdf5' : '#f8fafc',
-                  color: isActive ? '#047857' : '#64748b',
+                  border: isActive ? '1.5px solid #a7f3d0' : '1.5px solid #d6d3d1',
+                  backgroundColor: isActive ? '#ecfdf5' : '#fafaf9',
+                  color: isActive ? '#047857' : '#78716c',
                   fontSize: '13px',
                   fontWeight: 800,
                   cursor: 'pointer',
@@ -369,12 +369,12 @@ export function CouponAdminModal({
                     width: '9px',
                     height: '9px',
                     borderRadius: '50%',
-                    backgroundColor: isActive ? '#10b981' : '#94a3b8',
+                    backgroundColor: isActive ? '#10b981' : '#a8a29e',
                   }}
                 />
                 <span>{isActive ? 'Active (Live)' : 'Inactive (Draft)'}</span>
               </button>
-              <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block', textAlign: 'center' }}>
+              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block', textAlign: 'center' }}>
                 Click button to toggle live status
               </span>
             </div>
@@ -382,7 +382,7 @@ export function CouponAdminModal({
 
           {/* Section 2: Discount Type Selector (Percentage vs Fixed Money Off) */}
           <div style={{ marginBottom: '22px' }}>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '8px' }}>
               Select Discount Type <span style={{ color: '#ef4444' }}>*</span>
             </label>
             <div
@@ -400,18 +400,18 @@ export function CouponAdminModal({
                   borderRadius: '14px',
                   border:
                     discountType === 'percentage'
-                      ? '2px solid #2563eb'
-                      : '1.5px solid #e2e8f0',
+                      ? '2px solid #ea580c'
+                      : '1.5px solid #e7e5e4',
                   backgroundColor:
                     discountType === 'percentage'
-                      ? '#eff6ff'
+                      ? '#fff7ed'
                       : '#ffffff',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '14px',
                   transition: 'all 0.15s ease',
-                  boxShadow: discountType === 'percentage' ? '0 4px 14px rgba(37, 99, 235, 0.1)' : 'none',
+                  boxShadow: discountType === 'percentage' ? '0 4px 14px rgba(234, 88, 12, 0.1)' : 'none',
                 }}
               >
                 <div
@@ -419,26 +419,26 @@ export function CouponAdminModal({
                     width: '40px',
                     height: '40px',
                     borderRadius: '10px',
-                    backgroundColor: discountType === 'percentage' ? '#2563eb' : '#f1f5f9',
+                    backgroundColor: discountType === 'percentage' ? '#ea580c' : '#f5f5f4',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: discountType === 'percentage' ? '#ffffff' : '#64748b',
+                    color: discountType === 'percentage' ? '#ffffff' : '#78716c',
                     flexShrink: 0,
                   }}
                 >
                   <Percent size={20} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'percentage' ? '#1d4ed8' : '#0f172a' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'percentage' ? '#c2410c' : '#1c1917' }}>
                     Percentage Off (%)
                   </div>
-                  <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
                     e.g., 10%, 20%, 30% discount off tuition
                   </div>
                 </div>
                 {discountType === 'percentage' && (
-                  <div style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: '#ea580c', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Check size={12} strokeWidth={3} />
                   </div>
                 )}
@@ -453,7 +453,7 @@ export function CouponAdminModal({
                   border:
                     discountType === 'fixed'
                       ? '2px solid #059669'
-                      : '1.5px solid #e2e8f0',
+                      : '1.5px solid #e7e5e4',
                   backgroundColor:
                     discountType === 'fixed'
                       ? '#ecfdf5'
@@ -471,21 +471,21 @@ export function CouponAdminModal({
                     width: '40px',
                     height: '40px',
                     borderRadius: '10px',
-                    backgroundColor: discountType === 'fixed' ? '#059669' : '#f1f5f9',
+                    backgroundColor: discountType === 'fixed' ? '#059669' : '#f5f5f4',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: discountType === 'fixed' ? '#ffffff' : '#64748b',
+                    color: discountType === 'fixed' ? '#ffffff' : '#78716c',
                     flexShrink: 0,
                   }}
                 >
                   <IndianRupee size={20} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'fixed' ? '#047857' : '#0f172a' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'fixed' ? '#047857' : '#1c1917' }}>
                     Fixed Money Off (₹)
                   </div>
-                  <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
                     e.g., Flat ₹500, ₹1,000, ₹2,000 off total
                   </div>
                 </div>
@@ -501,7 +501,7 @@ export function CouponAdminModal({
           {/* Section 3: Value and Applicability */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '22px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 {discountType === 'percentage' ? 'Percentage Off (%)' : 'Discount Amount (₹)'}{' '}
                 <span style={{ color: '#ef4444' }}>*</span>
               </label>
@@ -519,16 +519,16 @@ export function CouponAdminModal({
                     width: '100%',
                     padding: '11px 40px 11px 14px',
                     borderRadius: '10px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid #d6d3d1',
                     backgroundColor: '#ffffff',
-                    color: '#0f172a',
+                    color: '#1c1917',
                     fontSize: '15px',
                     fontWeight: 700,
                     boxSizing: 'border-box',
                     outline: 'none',
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                  onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                  onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                  onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
                 />
                 <span
                   style={{
@@ -537,20 +537,20 @@ export function CouponAdminModal({
                     top: '50%',
                     transform: 'translateY(-50%)',
                     fontWeight: 800,
-                    color: discountType === 'percentage' ? '#2563eb' : '#059669',
+                    color: discountType === 'percentage' ? '#ea580c' : '#059669',
                     fontSize: '15px',
                   }}
                 >
                   {discountType === 'percentage' ? '%' : '₹'}
                 </span>
               </div>
-              <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                 {discountType === 'percentage' ? 'Value between 1% and 100%' : 'Exact cash deduction amount'}
               </span>
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                 Applicable Program Scope
               </label>
               <select
@@ -560,23 +560,23 @@ export function CouponAdminModal({
                   width: '100%',
                   padding: '11px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid #d6d3d1',
                   backgroundColor: '#ffffff',
-                  color: '#0f172a',
+                  color: '#1c1917',
                   fontSize: '13.5px',
                   fontWeight: 600,
                   boxSizing: 'border-box',
                   cursor: 'pointer',
                   outline: 'none',
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
               >
                 <option value="all">All Programs (Courses &amp; Training)</option>
                 <option value="courses">Courses Only (/courses/...)</option>
                 <option value="training">Training &amp; Internship Only</option>
               </select>
-              <span style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
                 Limits coupon usage to specific platform modules
               </span>
             </div>
@@ -587,8 +587,8 @@ export function CouponAdminModal({
             style={{
               padding: '16px 20px',
               borderRadius: '14px',
-              backgroundColor: '#f8fafc',
-              border: '1.5px solid #e2e8f0',
+              backgroundColor: '#fafaf9',
+              border: '1.5px solid #e7e5e4',
               marginBottom: '22px',
               display: 'flex',
               alignItems: 'center',
@@ -602,33 +602,33 @@ export function CouponAdminModal({
                   width: '36px',
                   height: '36px',
                   borderRadius: '10px',
-                  background: '#eff6ff',
-                  border: '1px solid #bfdbfe',
+                  background: '#fff7ed',
+                  border: '1px solid #fed7aa',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#2563eb',
+                  color: '#ea580c',
                   flexShrink: 0,
                 }}
               >
                 <Sparkles size={18} />
               </div>
               <div>
-                <div style={{ fontSize: '13px', fontWeight: 800, color: '#1e293b' }}>
+                <div style={{ fontSize: '13px', fontWeight: 800, color: '#292524' }}>
                   Live Checkout Calculation Preview
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+                <div style={{ fontSize: '12.5px', color: '#78716c', marginTop: '2px' }}>
                   On a sample ₹{sampleAmount.toLocaleString('en-IN')} tuition: student saves{' '}
                   <strong style={{ color: '#047857' }}>₹{simulatedSavings.toLocaleString('en-IN')}</strong> and pays{' '}
-                  <strong style={{ color: '#0f172a' }}>₹{simulatedFinal.toLocaleString('en-IN')}</strong>
+                  <strong style={{ color: '#1c1917' }}>₹{simulatedFinal.toLocaleString('en-IN')}</strong>
                 </div>
               </div>
             </div>
             <span
               style={{
-                backgroundColor: discountType === 'percentage' ? '#eff6ff' : '#ecfdf5',
-                color: discountType === 'percentage' ? '#1d4ed8' : '#047857',
-                border: `1px solid ${discountType === 'percentage' ? '#bfdbfe' : '#a7f3d0'}`,
+                backgroundColor: discountType === 'percentage' ? '#fff7ed' : '#ecfdf5',
+                color: discountType === 'percentage' ? '#c2410c' : '#047857',
+                border: `1px solid ${discountType === 'percentage' ? '#fed7aa' : '#a7f3d0'}`,
                 padding: '6px 12px',
                 borderRadius: '8px',
                 fontSize: '12.5px',
@@ -644,7 +644,7 @@ export function CouponAdminModal({
           {/* Section 5: Conditions (Min Order, Max Cap, Expiry) */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px', marginBottom: '22px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                 Min Order Amount (₹)
               </label>
               <input
@@ -657,20 +657,20 @@ export function CouponAdminModal({
                   width: '100%',
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid #d6d3d1',
                   backgroundColor: '#ffffff',
-                  color: '#0f172a',
+                  color: '#1c1917',
                   fontSize: '13px',
                   boxSizing: 'border-box',
                   outline: 'none',
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                 Max Discount Cap (₹)
               </label>
               <input
@@ -684,20 +684,20 @@ export function CouponAdminModal({
                   width: '100%',
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
-                  backgroundColor: discountType === 'fixed' ? '#f1f5f9' : '#ffffff',
-                  color: discountType === 'fixed' ? '#94a3b8' : '#0f172a',
+                  border: '1.5px solid #d6d3d1',
+                  backgroundColor: discountType === 'fixed' ? '#f5f5f4' : '#ffffff',
+                  color: discountType === 'fixed' ? '#a8a29e' : '#1c1917',
                   fontSize: '13px',
                   boxSizing: 'border-box',
                   outline: 'none',
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
                 Expiry Date (Optional)
               </label>
               <input
@@ -708,22 +708,22 @@ export function CouponAdminModal({
                   width: '100%',
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid #d6d3d1',
                   backgroundColor: '#ffffff',
-                  color: '#0f172a',
+                  color: '#1c1917',
                   fontSize: '13px',
                   boxSizing: 'border-box',
                   outline: 'none',
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-                onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
               />
             </div>
           </div>
 
           {/* Section 6: Description */}
           <div style={{ marginBottom: '24px' }}>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
               Offer Description / Promotional Tagline
             </label>
             <textarea
@@ -735,16 +735,16 @@ export function CouponAdminModal({
                 width: '100%',
                 padding: '11px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #cbd5e1',
+                border: '1.5px solid #d6d3d1',
                 backgroundColor: '#ffffff',
-                color: '#0f172a',
+                color: '#1c1917',
                 fontSize: '13.5px',
                 boxSizing: 'border-box',
                 resize: 'none',
                 outline: 'none',
               }}
-              onFocus={(e) => (e.target.style.borderColor = '#2563eb')}
-              onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
+              onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
+              onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
             />
           </div>
 
@@ -756,7 +756,7 @@ export function CouponAdminModal({
               justifyContent: 'flex-end',
               gap: '12px',
               paddingTop: '18px',
-              borderTop: '1.5px solid #f1f5f9',
+              borderTop: '1.5px solid #f5f5f4',
               backgroundColor: '#ffffff',
             }}
           >
@@ -767,21 +767,21 @@ export function CouponAdminModal({
               style={{
                 padding: '11px 20px',
                 borderRadius: '10px',
-                border: '1.5px solid #e2e8f0',
+                border: '1.5px solid #e7e5e4',
                 backgroundColor: '#ffffff',
-                color: '#475569',
+                color: '#57534e',
                 fontSize: '13.5px',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#f8fafc';
-                e.currentTarget.style.borderColor = '#cbd5e1';
+                e.currentTarget.style.backgroundColor = '#fafaf9';
+                e.currentTarget.style.borderColor = '#d6d3d1';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = '#ffffff';
-                e.currentTarget.style.borderColor = '#e2e8f0';
+                e.currentTarget.style.borderColor = '#e7e5e4';
               }}
             >
               Cancel
@@ -793,7 +793,7 @@ export function CouponAdminModal({
                 padding: '11px 24px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
                 color: '#ffffff',
                 fontSize: '13.5px',
                 fontWeight: 800,
@@ -801,7 +801,7 @@ export function CouponAdminModal({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
+                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
                 transition: 'all 0.15s ease',
               }}
             >

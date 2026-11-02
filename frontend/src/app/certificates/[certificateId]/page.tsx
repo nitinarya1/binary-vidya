@@ -112,7 +112,7 @@ export default function CertificateDetailPage() {
         width: 140,
         margin: 1,
         color: {
-          dark: '#0f172a',
+          dark: '#1c1917',
           light: '#ffffff',
         },
       },
@@ -208,12 +208,12 @@ export default function CertificateDetailPage() {
   if (loading) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#0f172a' }}>
+        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#1c1917' }}>
           <div
             style={{
               width: '44px',
               height: '44px',
-              border: '3px solid #0071e3',
+              border: '3px solid #ea580c',
               borderTopColor: 'transparent',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite',
@@ -221,7 +221,7 @@ export default function CertificateDetailPage() {
             }}
           />
           <h3 style={{ fontSize: '18px', fontWeight: 800 }}>Loading Official Credential...</h3>
-          <p style={{ fontSize: '13px', color: '#64748b' }}>Verifying Certificate ID: {certificateId}</p>
+          <p style={{ fontSize: '13px', color: '#78716c' }}>Verifying Certificate ID: {certificateId}</p>
         </div>
       </div>
     );
@@ -230,10 +230,10 @@ export default function CertificateDetailPage() {
   if (errorMsg || !cert) {
     return (
       <div className={styles.pageContainer} style={{ justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#ffffff', borderRadius: '20px', color: '#0f172a', border: '1px solid rgba(15, 23, 42, 0.08)', boxShadow: '0 20px 40px -10px rgba(15, 23, 42, 0.1)' }}>
+        <div style={{ textAlign: 'center', maxWidth: '480px', padding: '40px 24px', background: '#ffffff', borderRadius: '20px', color: '#1c1917', border: '1px solid rgba(28, 25, 23, 0.08)', boxShadow: '0 20px 40px -10px rgba(28, 25, 23, 0.1)' }}>
           <ShieldCheck size={44} color="#ef4444" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>Certificate Not Found</h2>
-          <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: '0 0 24px' }}>
+          <p style={{ fontSize: '14px', color: '#78716c', lineHeight: 1.6, margin: '0 0 24px' }}>
             {errorMsg || 'The requested certificate could not be located in our verified credential registry.'}
           </p>
           <Link href="/my-learning" className={styles.printBtn}>
@@ -344,17 +344,17 @@ export default function CertificateDetailPage() {
           {/* Top-Right Angled Geometric Polygons */}
           <svg className={styles.topRightAccent} viewBox="0 0 260 200" fill="none" preserveAspectRatio="none">
             {/* Deep Royal Blue Main Polygon */}
-            <path d="M70 0L260 160V0H70Z" fill="#1e40af" />
+            <path d="M70 0L260 160V0H70Z" fill="#9a3412" />
             {/* Cyan Accent Polygon */}
-            <path d="M0 0L260 200V160L70 0H0Z" fill="#0284c7" />
+            <path d="M0 0L260 200V160L70 0H0Z" fill="#d97706" />
           </svg>
 
           {/* Bottom-Left Angled Geometric Polygons */}
           <svg className={styles.bottomLeftAccent} viewBox="0 0 260 200" fill="none" preserveAspectRatio="none">
             {/* Deep Royal Blue Main Polygon */}
-            <path d="M0 40L190 200H0V40Z" fill="#1e40af" />
+            <path d="M0 40L190 200H0V40Z" fill="#9a3412" />
             {/* Cyan Accent Polygon */}
-            <path d="M0 0L260 200H190L0 40V0Z" fill="#0284c7" />
+            <path d="M0 0L260 200H190L0 40V0Z" fill="#d97706" />
           </svg>
 
           {/* Background Security Watermark */}
@@ -436,7 +436,7 @@ export default function CertificateDetailPage() {
                 {qrDataUrl ? (
                   <img src={qrDataUrl} alt="Verify Certificate QR Code" className={styles.qrImage} />
                 ) : (
-                  <div style={{ width: 62, height: 62, background: '#f1f5f9' }} />
+                  <div style={{ width: 62, height: 62, background: '#f5f5f4' }} />
                 )}
               </div>
             </div>

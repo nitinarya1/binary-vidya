@@ -11,7 +11,7 @@ const LIGHT_COLORS = [
   { name: 'rose', color: '#f43f5e', glow: 'rgba(244, 63, 94, 0.95)', anim: styles.twinkle2 },
   { name: 'gold', color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.95)', anim: styles.twinkle3 },
   { name: 'magenta', color: '#ec4899', glow: 'rgba(236, 72, 153, 0.95)', anim: styles.twinkle1 },
-  { name: 'cyan', color: '#06b6d4', glow: 'rgba(6, 182, 212, 0.95)', anim: styles.twinkle2 },
+  { name: 'cyan', color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.95)', anim: styles.twinkle2 },
   { name: 'emerald', color: '#10b981', glow: 'rgba(16, 185, 129, 0.95)', anim: styles.twinkle3 },
   { name: 'orange', color: '#f97316', glow: 'rgba(249, 115, 22, 0.95)', anim: styles.twinkle1 },
   { name: 'violet', color: '#a855f7', glow: 'rgba(168, 85, 247, 0.95)', anim: styles.twinkle2 },

@@ -77,13 +77,13 @@ interface Lead {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  new: '#2563eb',
-  contacted: '#0284c7',
+  new: '#ea580c',
+  contacted: '#d97706',
   interested: '#059669',
   follow_up: '#d97706',
   converted: '#7c3aed',
   not_interested: '#dc2626',
-  no_answer: '#64748b',
+  no_answer: '#78716c',
   invalid: '#9ca3af',
 };
 
@@ -568,7 +568,7 @@ export default function LeadsPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f1f6fe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
@@ -585,7 +585,7 @@ export default function LeadsPage() {
         <div className={styles.headerRow}>
           <div className={styles.headerTitleBox}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
                 Leads Calling Queue
               </h1>
               <span
@@ -593,8 +593,8 @@ export default function LeadsPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
-                  background: '#dbeafe',
-                  color: '#1d4ed8',
+                  background: '#ffedd5',
+                  color: '#c2410c',
                   fontSize: '11px',
                   fontWeight: 700,
                   padding: '3px 9px',
@@ -605,9 +605,9 @@ export default function LeadsPage() {
                 Global Access (All Leads Visible)
               </span>
             </div>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0' }}>
-              Showing <strong style={{ color: '#0f172a' }}>{leads.length}</strong> of{' '}
-              <strong style={{ color: '#0f172a' }}>{total}</strong> leads across all counselors and teams.
+            <p style={{ fontSize: '13px', color: '#78716c', margin: '4px 0 0' }}>
+              Showing <strong style={{ color: '#1c1917' }}>{leads.length}</strong> of{' '}
+              <strong style={{ color: '#1c1917' }}>{total}</strong> leads across all counselors and teams.
             </p>
           </div>
 
@@ -694,13 +694,13 @@ export default function LeadsPage() {
             onClick={() => setFiltersOpen(!filtersOpen)}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Filter size={15} color="#2563eb" />
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>Filter Leads</span>
+              <Filter size={15} color="#ea580c" />
+              <span style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917' }}>Filter Leads</span>
               {hasActiveFilters && (
                 <span
                   style={{
-                    background: '#eff6ff',
-                    color: '#2563eb',
+                    background: '#fff7ed',
+                    color: '#ea580c',
                     fontSize: '11px',
                     fontWeight: 700,
                     padding: '2px 8px',
@@ -713,10 +713,10 @@ export default function LeadsPage() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#64748b' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#78716c' }}>
                 {filtersOpen ? 'Hide' : 'Expand'}
               </span>
-              {filtersOpen ? <ChevronUp size={14} color="#64748b" /> : <ChevronDown size={14} color="#64748b" />}
+              {filtersOpen ? <ChevronUp size={14} color="#78716c" /> : <ChevronDown size={14} color="#78716c" />}
             </div>
           </div>
 
@@ -728,7 +728,7 @@ export default function LeadsPage() {
           >
             {/* Search Input */}
             <div style={{ position: 'relative' }}>
-              <Search size={14} color="#94a3b8" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+              <Search size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
                 placeholder="Search name, phone, email..."
@@ -738,10 +738,10 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 12px 9px 34px',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  background: '#f8fafc',
+                  border: '1px solid #d6d3d1',
+                  background: '#fafaf9',
                   fontSize: '13px',
-                  color: '#0f172a',
+                  color: '#1c1917',
                   outline: 'none',
                   boxSizing: 'border-box',
                 }}
@@ -757,7 +757,7 @@ export default function LeadsPage() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#94a3b8',
+                    color: '#a8a29e',
                     padding: 0,
                   }}
                 >
@@ -775,11 +775,11 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 32px 9px 12px',
                   borderRadius: '8px',
-                  border: statusFilter !== 'all' ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                  background: statusFilter !== 'all' ? '#eff6ff' : '#f8fafc',
+                  border: statusFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
+                  background: statusFilter !== 'all' ? '#fff7ed' : '#fafaf9',
                   fontSize: '13px',
                   fontWeight: statusFilter !== 'all' ? 600 : 500,
-                  color: statusFilter !== 'all' ? '#1d4ed8' : '#0f172a',
+                  color: statusFilter !== 'all' ? '#c2410c' : '#1c1917',
                   outline: 'none',
                   cursor: 'pointer',
                   appearance: 'none',
@@ -795,7 +795,7 @@ export default function LeadsPage() {
               </select>
               <ChevronDown
                 size={14}
-                color={statusFilter !== 'all' ? '#1d4ed8' : '#94a3b8'}
+                color={statusFilter !== 'all' ? '#c2410c' : '#a8a29e'}
                 style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
             </div>
@@ -803,7 +803,7 @@ export default function LeadsPage() {
             {/* Course Filter */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <BookOpen size={13} color={courseFilter !== 'all' ? '#1d4ed8' : '#94a3b8'} />
+                <BookOpen size={13} color={courseFilter !== 'all' ? '#c2410c' : '#a8a29e'} />
               </div>
               <select
                 value={courseFilter}
@@ -812,11 +812,11 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 32px 9px 30px',
                   borderRadius: '8px',
-                  border: courseFilter !== 'all' ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                  background: courseFilter !== 'all' ? '#eff6ff' : '#f8fafc',
+                  border: courseFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
+                  background: courseFilter !== 'all' ? '#fff7ed' : '#fafaf9',
                   fontSize: '13px',
                   fontWeight: courseFilter !== 'all' ? 600 : 500,
-                  color: courseFilter !== 'all' ? '#1d4ed8' : '#0f172a',
+                  color: courseFilter !== 'all' ? '#c2410c' : '#1c1917',
                   outline: 'none',
                   cursor: 'pointer',
                   appearance: 'none',
@@ -832,7 +832,7 @@ export default function LeadsPage() {
               </select>
               <ChevronDown
                 size={14}
-                color={courseFilter !== 'all' ? '#1d4ed8' : '#94a3b8'}
+                color={courseFilter !== 'all' ? '#c2410c' : '#a8a29e'}
                 style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
             </div>
@@ -840,7 +840,7 @@ export default function LeadsPage() {
             {/* Year Wise Filter */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <GraduationCap size={14} color={yearFilter !== 'all' ? '#1d4ed8' : '#94a3b8'} />
+                <GraduationCap size={14} color={yearFilter !== 'all' ? '#c2410c' : '#a8a29e'} />
               </div>
               <select
                 value={yearFilter}
@@ -849,11 +849,11 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 32px 9px 30px',
                   borderRadius: '8px',
-                  border: yearFilter !== 'all' ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                  background: yearFilter !== 'all' ? '#eff6ff' : '#f8fafc',
+                  border: yearFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
+                  background: yearFilter !== 'all' ? '#fff7ed' : '#fafaf9',
                   fontSize: '13px',
                   fontWeight: yearFilter !== 'all' ? 600 : 500,
-                  color: yearFilter !== 'all' ? '#1d4ed8' : '#0f172a',
+                  color: yearFilter !== 'all' ? '#c2410c' : '#1c1917',
                   outline: 'none',
                   cursor: 'pointer',
                   appearance: 'none',
@@ -869,7 +869,7 @@ export default function LeadsPage() {
               </select>
               <ChevronDown
                 size={14}
-                color={yearFilter !== 'all' ? '#1d4ed8' : '#94a3b8'}
+                color={yearFilter !== 'all' ? '#c2410c' : '#a8a29e'}
                 style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
             </div>
@@ -877,7 +877,7 @@ export default function LeadsPage() {
             {/* College Filter */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <School size={14} color={collegeFilter ? '#1d4ed8' : '#94a3b8'} />
+                <School size={14} color={collegeFilter ? '#c2410c' : '#a8a29e'} />
               </div>
               <input
                 list="college-options"
@@ -889,11 +889,11 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 30px 9px 30px',
                   borderRadius: '8px',
-                  border: collegeFilter.trim() ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                  background: collegeFilter.trim() ? '#eff6ff' : '#f8fafc',
+                  border: collegeFilter.trim() ? '1px solid #ea580c' : '1px solid #d6d3d1',
+                  background: collegeFilter.trim() ? '#fff7ed' : '#fafaf9',
                   fontSize: '13px',
                   fontWeight: collegeFilter.trim() ? 600 : 500,
-                  color: collegeFilter.trim() ? '#1d4ed8' : '#0f172a',
+                  color: collegeFilter.trim() ? '#c2410c' : '#1c1917',
                   outline: 'none',
                   boxSizing: 'border-box',
                 }}
@@ -914,7 +914,7 @@ export default function LeadsPage() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#94a3b8',
+                    color: '#a8a29e',
                     padding: 0,
                   }}
                 >
@@ -926,7 +926,7 @@ export default function LeadsPage() {
             {/* Date Preset Filter */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <Calendar size={14} color={datePreset !== 'all' ? '#1d4ed8' : '#94a3b8'} />
+                <Calendar size={14} color={datePreset !== 'all' ? '#c2410c' : '#a8a29e'} />
               </div>
               <select
                 value={datePreset}
@@ -935,11 +935,11 @@ export default function LeadsPage() {
                   width: '100%',
                   padding: '9px 32px 9px 30px',
                   borderRadius: '8px',
-                  border: datePreset !== 'all' ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                  background: datePreset !== 'all' ? '#eff6ff' : '#f8fafc',
+                  border: datePreset !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
+                  background: datePreset !== 'all' ? '#fff7ed' : '#fafaf9',
                   fontSize: '13px',
                   fontWeight: datePreset !== 'all' ? 600 : 500,
-                  color: datePreset !== 'all' ? '#1d4ed8' : '#0f172a',
+                  color: datePreset !== 'all' ? '#c2410c' : '#1c1917',
                   outline: 'none',
                   cursor: 'pointer',
                   appearance: 'none',
@@ -956,7 +956,7 @@ export default function LeadsPage() {
               </select>
               <ChevronDown
                 size={14}
-                color={datePreset !== 'all' ? '#1d4ed8' : '#94a3b8'}
+                color={datePreset !== 'all' ? '#c2410c' : '#a8a29e'}
                 style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
             </div>
@@ -971,13 +971,13 @@ export default function LeadsPage() {
                 gap: '12px',
                 marginTop: '12px',
                 paddingTop: '12px',
-                borderTop: '1px dashed #e2e8f0',
+                borderTop: '1px dashed #e7e5e4',
                 flexWrap: 'wrap',
               }}
             >
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#475569' }}>Date Range:</span>
+              <span style={{ fontSize: '12px', fontWeight: 600, color: '#57534e' }}>Date Range:</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>From:</span>
+                <span style={{ fontSize: '11px', color: '#78716c' }}>From:</span>
                 <input
                   type="date"
                   value={startDate}
@@ -988,15 +988,15 @@ export default function LeadsPage() {
                   style={{
                     padding: '6px 10px',
                     borderRadius: '6px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '12px',
                     background: '#fff',
-                    color: '#0f172a',
+                    color: '#1c1917',
                   }}
                 />
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>To:</span>
+                <span style={{ fontSize: '11px', color: '#78716c' }}>To:</span>
                 <input
                   type="date"
                   value={endDate}
@@ -1007,10 +1007,10 @@ export default function LeadsPage() {
                   style={{
                     padding: '6px 10px',
                     borderRadius: '6px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     fontSize: '12px',
                     background: '#fff',
-                    color: '#0f172a',
+                    color: '#1c1917',
                   }}
                 />
               </div>
@@ -1026,11 +1026,11 @@ export default function LeadsPage() {
                     alignItems: 'center',
                     gap: '4px',
                     padding: '5px 10px',
-                    background: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
+                    background: '#f5f5f4',
+                    border: '1px solid #d6d3d1',
                     borderRadius: '6px',
                     fontSize: '11px',
-                    color: '#475569',
+                    color: '#57534e',
                     cursor: 'pointer',
                   }}
                 >
@@ -1043,7 +1043,7 @@ export default function LeadsPage() {
           {/* Active Filter Chips */}
           {hasActiveFilters && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '14px', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Active:</span>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Active:</span>
 
               {isCallbacksDueToday && (
                 <span
@@ -1073,9 +1073,9 @@ export default function LeadsPage() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
@@ -1093,9 +1093,9 @@ export default function LeadsPage() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
@@ -1113,9 +1113,9 @@ export default function LeadsPage() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
@@ -1133,9 +1133,9 @@ export default function LeadsPage() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
@@ -1153,9 +1153,9 @@ export default function LeadsPage() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
@@ -1168,27 +1168,27 @@ export default function LeadsPage() {
           )}
         </div>        {/* Leads Content: Loading / Empty / Cards View / Table View */}
         {fetching ? (
-          <div style={{ padding: '60px 20px', display: 'flex', justifyContent: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+          <div style={{ padding: '60px 20px', display: 'flex', justifyContent: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e7e5e4' }}>
             <BinaryLoadingCircle fullscreen={false} size={40} text="Loading..." />
           </div>
         ) : leads.length === 0 ? (
-          <div style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+          <div style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e7e5e4' }}>
             <div
               style={{
                 width: '48px',
                 height: '48px',
                 borderRadius: '50%',
-                background: '#eff6ff',
+                background: '#fff7ed',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 12px',
               }}
             >
-              <Search size={22} color="#2563eb" />
+              <Search size={22} color="#ea580c" />
             </div>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>No leads found</h3>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#1c1917', margin: '0 0 6px' }}>No leads found</h3>
+            <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 16px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
               {hasActiveFilters
                 ? 'No leads match your current combination of filters. Try changing or resetting the filters.'
                 : 'There are currently no leads in the database.'}
@@ -1198,7 +1198,7 @@ export default function LeadsPage() {
                 onClick={handleResetFilters}
                 style={{
                   padding: '8px 16px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#fff',
                   border: 'none',
                   borderRadius: '8px',
@@ -1235,7 +1235,7 @@ export default function LeadsPage() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
-                          style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#2563eb' }}
+                          style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#ea580c' }}
                         />
                       </div>
                       <div style={{ minWidth: 0, flex: 1 }}>
@@ -1248,7 +1248,7 @@ export default function LeadsPage() {
                             {lead.source?.replace('_', ' ') || 'Website'}
                           </span>
                           {lead.email && (
-                            <span style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
+                            <span style={{ fontSize: '11px', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
                               · {lead.email}
                             </span>
                           )}
@@ -1263,9 +1263,9 @@ export default function LeadsPage() {
                         fontWeight: 700,
                         padding: '3px 8px',
                         borderRadius: '99px',
-                        background: `${STATUS_COLORS[lead.status] || '#64748b'}18`,
-                        color: STATUS_COLORS[lead.status] || '#64748b',
-                        border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}35`,
+                        background: `${STATUS_COLORS[lead.status] || '#78716c'}18`,
+                        color: STATUS_COLORS[lead.status] || '#78716c',
+                        border: `1px solid ${STATUS_COLORS[lead.status] || '#78716c'}35`,
                         whiteSpace: 'nowrap',
                         flexShrink: 0,
                       }}
@@ -1309,16 +1309,16 @@ export default function LeadsPage() {
                   <div className={styles.leadCardDetailsBox}>
                     {lead.course && (
                       <div className={styles.leadCardDetailItem}>
-                        <BookOpen size={13} color="#2563eb" style={{ flexShrink: 0 }} />
+                        <BookOpen size={13} color="#ea580c" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          Course: <strong style={{ color: '#0f172a' }}>{lead.course}</strong>
+                          Course: <strong style={{ color: '#1c1917' }}>{lead.course}</strong>
                         </span>
                       </div>
                     )}
 
                     {lead.collegeName && (
                       <div className={styles.leadCardDetailItem}>
-                        <School size={13} color="#64748b" style={{ flexShrink: 0 }} />
+                        <School size={13} color="#78716c" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {lead.collegeName} {lead.year ? `(${lead.year})` : ''} {lead.branch ? `· ${lead.branch}` : ''}
                         </span>
@@ -1327,8 +1327,8 @@ export default function LeadsPage() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                       <div className={styles.leadCardDetailItem}>
-                        <Calendar size={12} color="#94a3b8" style={{ flexShrink: 0 }} />
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>Added: {formatDate(lead.createdAt)}</span>
+                        <Calendar size={12} color="#a8a29e" style={{ flexShrink: 0 }} />
+                        <span style={{ fontSize: '11px', color: '#78716c' }}>Added: {formatDate(lead.createdAt)}</span>
                       </div>
 
                       {lead.followUpAt && (
@@ -1362,7 +1362,7 @@ export default function LeadsPage() {
                         onClick={() => setDrawerLeadId(lead._id)}
                         className={styles.iconActionBtn}
                       >
-                        <Eye size={13} color="#2563eb" />
+                        <Eye size={13} color="#ea580c" />
                       </button>
 
                       <button
@@ -1371,7 +1371,7 @@ export default function LeadsPage() {
                         onClick={() => setSendLinkLead(lead)}
                         className={styles.iconActionBtn}
                       >
-                        <LinkIcon size={13} color="#475569" />
+                        <LinkIcon size={13} color="#57534e" />
                       </button>
 
                       <button
@@ -1380,7 +1380,7 @@ export default function LeadsPage() {
                         onClick={(e) => handleOpenEditModal(lead, e)}
                         className={styles.iconActionBtn}
                       >
-                        <Edit3 size={13} color="#2563eb" />
+                        <Edit3 size={13} color="#ea580c" />
                       </button>
 
                       <button
@@ -1407,8 +1407,8 @@ export default function LeadsPage() {
                   display: 'grid',
                   gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
                   padding: '14px 18px',
-                  background: '#f8fafc',
-                  borderBottom: '1px solid #e2e8f0',
+                  background: '#fafaf9',
+                  borderBottom: '1px solid #e7e5e4',
                   gap: '12px',
                   alignItems: 'center',
                 }}
@@ -1419,28 +1419,28 @@ export default function LeadsPage() {
                     type="checkbox"
                     checked={leads.length > 0 && selectedIds.length === leads.length}
                     onChange={handleToggleSelectAll}
-                    style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
+                    style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#ea580c' }}
                   />
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Student &amp; Temperature
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   College &amp; Year
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Target Course
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Date &amp; Follow-up
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Status &amp; Updated By
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Counselor Assignment
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
                   Actions
                 </div>
               </div>
@@ -1462,10 +1462,10 @@ export default function LeadsPage() {
                       display: 'grid',
                       gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
                       padding: '14px 18px',
-                      borderBottom: idx < leads.length - 1 ? '1px solid #f1f5f9' : 'none',
+                      borderBottom: idx < leads.length - 1 ? '1px solid #f5f5f4' : 'none',
                       alignItems: 'center',
                       gap: '12px',
-                      background: isSelected ? '#eff6ff' : '#ffffff',
+                      background: isSelected ? '#fff7ed' : '#ffffff',
                       cursor: 'pointer',
                       transition: 'background 0.15s ease',
                     }}
@@ -1476,14 +1476,14 @@ export default function LeadsPage() {
                         type="checkbox"
                         checked={isSelected}
                         onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
-                        style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
+                        style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#ea580c' }}
                       />
                     </div>
 
                     {/* 1. Student Name & Contact + Temperature */}
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', lineHeight: 1.3 }}>{lead.name}</span>
+                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917', lineHeight: 1.3 }}>{lead.name}</span>
                         <TemperatureBadge createdAt={lead.createdAt} />
                       </div>
                       <div style={{ marginTop: '2px' }}>
@@ -1492,7 +1492,7 @@ export default function LeadsPage() {
                           onClick={(e) => e.stopPropagation()}
                           style={{
                             fontSize: '12px',
-                            color: '#2563eb',
+                            color: '#ea580c',
                             fontWeight: 700,
                             textDecoration: 'none',
                           }}
@@ -1501,7 +1501,7 @@ export default function LeadsPage() {
                         </a>
                       </div>
                       {lead.email && (
-                        <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontSize: '11px', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {lead.email}
                         </div>
                       )}
@@ -1510,8 +1510,8 @@ export default function LeadsPage() {
                           style={{
                             fontSize: '10px',
                             fontWeight: 600,
-                            background: '#f1f5f9',
-                            color: '#475569',
+                            background: '#f5f5f4',
+                            color: '#57534e',
                             padding: '1px 6px',
                             borderRadius: '4px',
                             textTransform: 'capitalize',
@@ -1528,25 +1528,25 @@ export default function LeadsPage() {
                         style={{
                           fontSize: '12px',
                           fontWeight: 600,
-                          color: '#1e293b',
+                          color: '#292524',
                           lineHeight: 1.3,
                           display: 'flex',
                           alignItems: 'center',
                           gap: '4px',
                         }}
                       >
-                        <School size={12} color="#64748b" style={{ flexShrink: 0 }} />
+                        <School size={12} color="#78716c" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {lead.collegeName || '—'}
                         </span>
                       </div>
                       {lead.year && (
-                        <div style={{ fontSize: '11px', color: '#475569', marginTop: '2px', fontWeight: 500 }}>
+                        <div style={{ fontSize: '11px', color: '#57534e', marginTop: '2px', fontWeight: 500 }}>
                           {lead.year}
                         </div>
                       )}
                       {lead.branch && (
-                        <div style={{ fontSize: '10px', color: '#64748b', marginTop: '1px' }}>
+                        <div style={{ fontSize: '10px', color: '#78716c', marginTop: '1px' }}>
                           Branch: {lead.branch}
                         </div>
                       )}
@@ -1557,7 +1557,7 @@ export default function LeadsPage() {
                       <div
                         style={{
                           fontSize: '12px',
-                          color: '#0f172a',
+                          color: '#1c1917',
                           fontWeight: 600,
                           lineHeight: 1.3,
                         }}
@@ -1568,7 +1568,7 @@ export default function LeadsPage() {
 
                     {/* 4. Date & Follow-up */}
                     <div>
-                      <div style={{ fontSize: '11px', color: '#334155', fontWeight: 600 }}>
+                      <div style={{ fontSize: '11px', color: '#44403c', fontWeight: 600 }}>
                         {formatDate(lead.createdAt)}
                       </div>
                       {lead.followUpAt && (
@@ -1599,9 +1599,9 @@ export default function LeadsPage() {
                           fontWeight: 700,
                           padding: '3px 8px',
                           borderRadius: '99px',
-                          background: `${STATUS_COLORS[lead.status] || '#64748b'}18`,
-                          color: STATUS_COLORS[lead.status] || '#64748b',
-                          border: `1px solid ${STATUS_COLORS[lead.status] || '#64748b'}30`,
+                          background: `${STATUS_COLORS[lead.status] || '#78716c'}18`,
+                          color: STATUS_COLORS[lead.status] || '#78716c',
+                          border: `1px solid ${STATUS_COLORS[lead.status] || '#78716c'}30`,
                           whiteSpace: 'nowrap',
                         }}
                       >
@@ -1617,15 +1617,15 @@ export default function LeadsPage() {
                             gap: '3px',
                             marginTop: '4px',
                             fontSize: '11px',
-                            color: '#475569',
+                            color: '#57534e',
                             fontWeight: 500,
                             lineHeight: 1.2,
                           }}
                           title={`Status updated by ${updaterName}`}
                         >
-                          <User size={10} color="#64748b" style={{ flexShrink: 0 }} />
+                          <User size={10} color="#78716c" style={{ flexShrink: 0 }} />
                           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            <strong style={{ color: '#0f172a', fontWeight: 600 }}>{updaterName}</strong>
+                            <strong style={{ color: '#1c1917', fontWeight: 600 }}>{updaterName}</strong>
                           </span>
                         </div>
                       )}
@@ -1658,8 +1658,8 @@ export default function LeadsPage() {
                           width: '30px',
                           height: '30px',
                           borderRadius: '7px',
-                          border: '1px solid #bfdbfe',
-                          background: '#eff6ff',
+                          border: '1px solid #fed7aa',
+                          background: '#fff7ed',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -1667,7 +1667,7 @@ export default function LeadsPage() {
                           transition: 'all 0.15s ease',
                         }}
                       >
-                        <Phone size={13} color="#2563eb" />
+                        <Phone size={13} color="#ea580c" />
                       </button>
 
                       {/* WhatsApp 1-Click */}
@@ -1698,8 +1698,8 @@ export default function LeadsPage() {
                           width: '30px',
                           height: '30px',
                           borderRadius: '7px',
-                          border: '1px solid #e2e8f0',
-                          background: '#f8fafc',
+                          border: '1px solid #e7e5e4',
+                          background: '#fafaf9',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -1707,7 +1707,7 @@ export default function LeadsPage() {
                           transition: 'all 0.15s ease',
                         }}
                       >
-                        <LinkIcon size={13} color="#475569" />
+                        <LinkIcon size={13} color="#57534e" />
                       </button>
 
                       {/* Edit Lead */}
@@ -1718,7 +1718,7 @@ export default function LeadsPage() {
                           width: '30px',
                           height: '30px',
                           borderRadius: '7px',
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid #d6d3d1',
                           background: '#ffffff',
                           cursor: 'pointer',
                           display: 'flex',
@@ -1727,7 +1727,7 @@ export default function LeadsPage() {
                           transition: 'all 0.15s ease',
                         }}
                       >
-                        <Edit3 size={13} color="#2563eb" />
+                        <Edit3 size={13} color="#ea580c" />
                       </button>
 
                       {/* Delete Lead */}

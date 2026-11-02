@@ -158,7 +158,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             </Link>
 
             {isLoading ? (
-              <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(59,130,246,0.2)', borderTopColor: '#2563eb', animation: 'spin 1s linear infinite' }} />
+              <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(249,115,22,0.2)', borderTopColor: '#ea580c', animation: 'spin 1s linear infinite' }} />
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Link href="/my-learning" className={`${styles.myLearningBtn} ${styles.desktopOnly}`}>
@@ -273,7 +273,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 className={`${styles.drawerItem} ${active ? styles.drawerActiveItem : ''}`}
                 onClick={() => setMobileOpen(false)}
               >
-                <Icon size={18} color={active ? '#2563eb' : '#64748b'} strokeWidth={active ? 2.4 : 1.9} />
+                <Icon size={18} color={active ? '#ea580c' : '#78716c'} strokeWidth={active ? 2.4 : 1.9} />
                 <span>{link.label}</span>
               </Link>
             );
@@ -288,7 +288,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 className={styles.drawerItem}
                 onClick={() => setMobileOpen(false)}
               >
-                <PlayCircle size={18} color="#2563eb" />
+                <PlayCircle size={18} color="#ea580c" />
                 <span>My Learning Workspace</span>
               </Link>
               <Link
@@ -296,7 +296,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 className={styles.drawerItem}
                 onClick={() => setMobileOpen(false)}
               >
-                <UserIcon size={18} color="#64748b" />
+                <UserIcon size={18} color="#78716c" />
                 <span>Account Profile</span>
               </Link>
               {isAdmin && (

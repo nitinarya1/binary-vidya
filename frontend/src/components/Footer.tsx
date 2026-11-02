@@ -38,15 +38,15 @@ export default function Footer() {
             </p>
             <div className={styles.footerContactList}>
               <div className={styles.footerContactItem}>
-                <Mail size={14} color="#2563eb" />
+                <Mail size={14} color="#ea580c" />
                 <span>support@binaryvidya.com</span>
               </div>
               <div className={styles.footerContactItem}>
-                <Phone size={14} color="#2563eb" />
+                <Phone size={14} color="#ea580c" />
                 <span>+91 98765 43210 / +91 80 4567 8900</span>
               </div>
               <div className={styles.footerContactItem}>
-                <MapPin size={14} color="#2563eb" />
+                <MapPin size={14} color="#ea580c" />
                 <span>Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103</span>
               </div>
             </div>
@@ -58,7 +58,7 @@ export default function Footer() {
             <ul className={styles.footerLinksList}>
               <li>
                 <Link href="/training-and-internship">
-                  <Sparkles size={12} color="#2563eb" /> Frontend Dev (Weekend)
+                  <Sparkles size={12} color="#ea580c" /> Frontend Dev (Weekend)
                 </Link>
               </li>
               <li>
@@ -110,7 +110,7 @@ export default function Footer() {
             <ul className={styles.footerLinksList}>
               <li>
                 <Link href="/verify-certificate">
-                  <ShieldCheck size={12} color="#2563eb" /> Verify Certificate Portal
+                  <ShieldCheck size={12} color="#ea580c" /> Verify Certificate Portal
                 </Link>
               </li>
               <li>
@@ -187,7 +187,7 @@ export default function Footer() {
         {/* Trust Badges Strip */}
         <div className={styles.footerTrustStrip}>
           <div className={styles.trustBadgeItem}>
-            <ShieldCheck size={18} color="#2563eb" />
+            <ShieldCheck size={18} color="#ea580c" />
             <span>ISO 9001:2015 Educational Standard Certified</span>
           </div>
           <div className={styles.trustBadgeItem}>
@@ -195,7 +195,7 @@ export default function Footer() {
             <span>Instant &amp; Verified Secure Payments</span>
           </div>
           <div className={styles.trustBadgeItem}>
-            <Lock size={18} color="#0284c7" />
+            <Lock size={18} color="#d97706" />
             <span>Tamper-Proof QR Credential Registry</span>
           </div>
         </div>

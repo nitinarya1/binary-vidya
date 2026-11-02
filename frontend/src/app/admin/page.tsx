@@ -17,8 +17,8 @@ export default function AdminRedirectPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#f8fafc',
-        color: '#64748b',
+        background: '#fafaf9',
+        color: '#78716c',
         fontSize: '14px',
         fontWeight: 600,
       }}

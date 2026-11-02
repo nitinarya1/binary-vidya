@@ -26,9 +26,9 @@ const TEAM_OPTIONS = [
     name: 'BDA',
     fullName: 'Business Development Associate',
     description: 'Handles student admissions, counseling calls & direct course enrollments.',
-    color: '#2563eb',
-    bg: '#eff6ff',
-    border: '#bfdbfe',
+    color: '#ea580c',
+    bg: '#fff7ed',
+    border: '#fed7aa',
   },
   {
     id: 'Lead Generation',
@@ -148,8 +148,8 @@ export default function TeamPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#f1f6fe', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-        <div style={{ color: '#2563eb', fontWeight: 600 }}>Loading Team...</div>
+      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        <div style={{ color: '#ea580c', fontWeight: 600 }}>Loading Team...</div>
       </div>
     );
   }
@@ -158,11 +158,11 @@ export default function TeamPage() {
     width: '100%',
     padding: '11px 14px',
     borderRadius: '10px',
-    border: '1px solid #cbd5e1',
-    background: '#f8fafc',
+    border: '1px solid #d6d3d1',
+    background: '#fafaf9',
     fontSize: '13px',
     fontWeight: 500,
-    color: '#0f172a',
+    color: '#1c1917',
     outline: 'none',
     boxSizing: 'border-box' as const,
     transition: 'all 0.2s ease',
@@ -183,11 +183,11 @@ export default function TeamPage() {
           gap: '14px',
         }}>
           <div>
-            <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '0 0 4px', letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#1c1917', margin: '0 0 4px', letterSpacing: '-0.02em' }}>
               Sales Team
             </h1>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
-              <strong style={{ color: '#0f172a' }}>{agents.length}</strong> team member{agents.length !== 1 ? 's' : ''} across BDA, Lead Gen &amp; CSM
+            <p style={{ fontSize: '13px', color: '#78716c', margin: 0 }}>
+              <strong style={{ color: '#1c1917' }}>{agents.length}</strong> team member{agents.length !== 1 ? 's' : ''} across BDA, Lead Gen &amp; CSM
             </p>
           </div>
 
@@ -200,9 +200,9 @@ export default function TeamPage() {
                 gap: '8px',
                 padding: '9px 14px',
                 background: '#ffffff',
-                border: '1px solid #bfdbfe',
+                border: '1px solid #fed7aa',
                 borderRadius: '10px',
-                color: '#2563eb',
+                color: '#ea580c',
                 fontSize: '13px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -217,14 +217,14 @@ export default function TeamPage() {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '9px 18px',
-                background: 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)',
+                background: 'linear-gradient(135deg, #ea580c 0%, #d97706 100%)',
                 border: 'none',
                 borderRadius: '10px',
                 color: '#ffffff',
                 fontSize: '13px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
+                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
               }}
             >
               <UserPlus size={15} />
@@ -258,17 +258,17 @@ export default function TeamPage() {
             background: '#ffffff',
             borderRadius: '16px',
             padding: '24px',
-            border: '1px solid #dbeafe',
-            boxShadow: '0 10px 30px -5px rgba(37, 99, 235, 0.08)',
+            border: '1px solid #ffedd5',
+            boxShadow: '0 10px 30px -5px rgba(234, 88, 12, 0.08)',
             marginBottom: '24px',
           }}>
-            <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: '0 0 16px' }}>
+            <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917', margin: '0 0 16px' }}>
               Add Team Member (BDA / Lead Gen / CSM)
             </h3>
             <form onSubmit={handleAddAgent}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase' }}>
                     Full Name *
                   </label>
                   <input
@@ -281,7 +281,7 @@ export default function TeamPage() {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase' }}>
                     Email *
                   </label>
                   <input
@@ -294,7 +294,7 @@ export default function TeamPage() {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase' }}>
                     Phone Number
                   </label>
                   <input
@@ -307,7 +307,7 @@ export default function TeamPage() {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#57534e', marginBottom: '6px', textTransform: 'uppercase' }}>
                     Password *
                   </label>
                   <input
@@ -329,13 +329,13 @@ export default function TeamPage() {
                   justifyContent: 'space-between',
                   fontSize: '11px',
                   fontWeight: 700,
-                  color: '#475569',
+                  color: '#57534e',
                   marginBottom: '8px',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                 }}>
                   <span>Select Sales Team / Role *</span>
-                  <span style={{ fontSize: '11px', color: form.team === 'CSM' ? '#7c3aed' : '#2563eb', textTransform: 'none', fontWeight: 700 }}>
+                  <span style={{ fontSize: '11px', color: form.team === 'CSM' ? '#7c3aed' : '#ea580c', textTransform: 'none', fontWeight: 700 }}>
                     {form.team === 'CSM' ? '⭐ Senior Sales Specialist Track' : `${form.team} Track`}
                   </span>
                 </label>
@@ -351,7 +351,7 @@ export default function TeamPage() {
                           cursor: 'pointer',
                           padding: '14px',
                           borderRadius: '12px',
-                          border: `2px solid ${isSelected ? t.color : '#e2e8f0'}`,
+                          border: `2px solid ${isSelected ? t.color : '#e7e5e4'}`,
                           background: isSelected ? t.bg : '#ffffff',
                           transition: 'all 0.18s ease',
                           boxShadow: isSelected ? `0 4px 14px ${t.color}25` : 'none',
@@ -359,7 +359,7 @@ export default function TeamPage() {
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span style={{ fontSize: '14px', fontWeight: 800, color: isSelected ? t.color : '#0f172a' }}>
+                            <span style={{ fontSize: '14px', fontWeight: 800, color: isSelected ? t.color : '#1c1917' }}>
                               {t.id}
                             </span>
                             {t.badge && (
@@ -380,7 +380,7 @@ export default function TeamPage() {
                             width: '18px',
                             height: '18px',
                             borderRadius: '50%',
-                            border: `2px solid ${isSelected ? t.color : '#cbd5e1'}`,
+                            border: `2px solid ${isSelected ? t.color : '#d6d3d1'}`,
                             background: isSelected ? t.color : '#ffffff',
                             display: 'flex',
                             alignItems: 'center',
@@ -390,10 +390,10 @@ export default function TeamPage() {
                           </div>
                         </div>
 
-                        <div style={{ fontSize: '11px', fontWeight: 700, color: isSelected ? t.color : '#475569', marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 700, color: isSelected ? t.color : '#57534e', marginBottom: '4px' }}>
                           {t.fullName}
                         </div>
-                        <p style={{ fontSize: '11px', color: '#64748b', margin: 0, lineHeight: 1.45 }}>
+                        <p style={{ fontSize: '11px', color: '#78716c', margin: 0, lineHeight: 1.45 }}>
                           {t.description}
                         </p>
                       </div>
@@ -466,9 +466,9 @@ export default function TeamPage() {
                   style={{
                     padding: '10px 18px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d6d3d1',
                     background: '#ffffff',
-                    color: '#475569',
+                    color: '#57534e',
                     fontSize: '13px',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -483,7 +483,7 @@ export default function TeamPage() {
                     padding: '10px 24px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)',
+                    background: 'linear-gradient(135deg, #ea580c 0%, #d97706 100%)',
                     color: '#ffffff',
                     fontSize: '13px',
                     fontWeight: 700,
@@ -537,15 +537,15 @@ export default function TeamPage() {
                   fontSize: '12px',
                   fontWeight: 600,
                   border: '1px solid',
-                  borderColor: active ? '#2563eb' : '#bfdbfe',
-                  background: active ? '#2563eb' : '#ffffff',
-                  color: active ? '#ffffff' : '#1e3a8a',
+                  borderColor: active ? '#ea580c' : '#fed7aa',
+                  background: active ? '#ea580c' : '#ffffff',
+                  color: active ? '#ffffff' : '#7c2d12',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
                   transition: 'all 0.15s ease',
-                  boxShadow: active ? '0 2px 8px rgba(37,99,235,0.25)' : 'none',
+                  boxShadow: active ? '0 2px 8px rgba(234,88,12,0.25)' : 'none',
                 }}
               >
                 <span>{pill.label}</span>
@@ -555,8 +555,8 @@ export default function TeamPage() {
                     fontWeight: 700,
                     padding: '1px 6px',
                     borderRadius: '10px',
-                    background: active ? 'rgba(255,255,255,0.25)' : '#eff6ff',
-                    color: active ? '#ffffff' : '#2563eb',
+                    background: active ? 'rgba(255,255,255,0.25)' : '#fff7ed',
+                    color: active ? '#ffffff' : '#ea580c',
                   }}
                 >
                   {pill.count}
@@ -570,26 +570,26 @@ export default function TeamPage() {
         <div style={{
           background: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid #dbeafe',
-          boxShadow: '0 4px 20px -4px rgba(37, 99, 235, 0.06)',
+          border: '1px solid #ffedd5',
+          boxShadow: '0 4px 20px -4px rgba(234, 88, 12, 0.06)',
           overflow: 'hidden',
         }}>
           <div style={{
             padding: '16px 20px',
-            borderBottom: '1px solid #f1f5f9',
-            background: 'linear-gradient(180deg, #ffffff 0%, #f8faff 100%)',
+            borderBottom: '1px solid #f5f5f4',
+            background: 'linear-gradient(180deg, #ffffff 0%, #fffaf5 100%)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-            <h3 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+            <h3 style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
               Active Agents ({agents.filter((a) => {
                 if (teamFilter === 'all') return true;
                 const t = a.department || a.salesTeam || (a.role === 'super_admin' ? 'super_admin' : 'BDA');
                 return t === teamFilter;
               }).length})
             </h3>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>
+            <span style={{ fontSize: '11px', color: '#78716c' }}>
               Full CRM disposition &amp; link generation rights
             </span>
           </div>
@@ -597,25 +597,25 @@ export default function TeamPage() {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid #f1f5f9', background: '#f8fafc' }}>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Member</th>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Contact</th>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Team</th>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Role</th>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Joined</th>
-                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                <tr style={{ borderBottom: '1px solid #f5f5f4', background: '#fafaf9' }}>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Member</th>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Contact</th>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Team</th>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Role</th>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Joined</th>
+                  <th style={{ padding: '12px 18px', fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {fetching ? (
                   <tr>
-                    <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
+                    <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#78716c', fontSize: '13px' }}>
                       Loading team members...
                     </td>
                   </tr>
                 ) : agents.length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
+                    <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#78716c', fontSize: '13px' }}>
                       No agents found. Click "Add Agent" to register one.
                     </td>
                   </tr>
@@ -640,15 +640,15 @@ export default function TeamPage() {
                       const isLeadGen = currentTeam === 'Lead Generation';
 
                       return (
-                        <tr key={agent._id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.15s ease' }}>
+                        <tr key={agent._id} style={{ borderBottom: '1px solid #f5f5f4', transition: 'background 0.15s ease' }}>
                           <td style={{ padding: '14px 18px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                               <div style={{
                                 width: '34px',
                                 height: '34px',
                                 borderRadius: '10px',
-                                background: agent.role === 'super_admin' ? '#eff6ff' : isCsm ? '#faf5ff' : '#f1f5f9',
-                                color: agent.role === 'super_admin' ? '#2563eb' : isCsm ? '#7c3aed' : '#64748b',
+                                background: agent.role === 'super_admin' ? '#fff7ed' : isCsm ? '#faf5ff' : '#f5f5f4',
+                                color: agent.role === 'super_admin' ? '#ea580c' : isCsm ? '#7c3aed' : '#78716c',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -656,12 +656,12 @@ export default function TeamPage() {
                                 {agent.role === 'super_admin' ? <Shield size={16} /> : <User size={16} />}
                               </div>
                               <div>
-                                <div style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{agent.name}</div>
-                                <div style={{ fontSize: '11px', color: '#64748b' }}>{agent.email}</div>
+                                <div style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917' }}>{agent.name}</div>
+                                <div style={{ fontSize: '11px', color: '#78716c' }}>{agent.email}</div>
                               </div>
                             </div>
                           </td>
-                          <td style={{ padding: '14px 18px', fontSize: '12px', color: '#2563eb', fontWeight: 600 }}>
+                          <td style={{ padding: '14px 18px', fontSize: '12px', color: '#ea580c', fontWeight: 600 }}>
                             {agent.phone || '—'}
                           </td>
                           <td style={{ padding: '14px 18px' }}>
@@ -671,9 +671,9 @@ export default function TeamPage() {
                                 fontWeight: 700,
                                 padding: '3px 10px',
                                 borderRadius: '99px',
-                                background: '#eff6ff',
-                                color: '#2563eb',
-                                border: '1px solid #bfdbfe',
+                                background: '#fff7ed',
+                                color: '#ea580c',
+                                border: '1px solid #fed7aa',
                               }}>
                                 Executive
                               </span>
@@ -691,9 +691,9 @@ export default function TeamPage() {
                                     cursor: 'pointer',
                                     outline: 'none',
                                     border: '1px solid',
-                                    borderColor: isCsm ? '#ddd6fe' : isLeadGen ? '#a7f3d0' : '#bfdbfe',
-                                    background: isCsm ? '#faf5ff' : isLeadGen ? '#ecfdf5' : '#eff6ff',
-                                    color: isCsm ? '#7c3aed' : isLeadGen ? '#047857' : '#1d4ed8',
+                                    borderColor: isCsm ? '#ddd6fe' : isLeadGen ? '#a7f3d0' : '#fed7aa',
+                                    background: isCsm ? '#faf5ff' : isLeadGen ? '#ecfdf5' : '#fff7ed',
+                                    color: isCsm ? '#7c3aed' : isLeadGen ? '#047857' : '#c2410c',
                                   }}
                                 >
                                   <option value="BDA">BDA</option>
@@ -723,33 +723,33 @@ export default function TeamPage() {
                               padding: '3px 10px',
                               borderRadius: '99px',
                               background: agent.role === 'super_admin'
-                                ? '#eff6ff'
+                                ? '#fff7ed'
                                 : isCsm
                                 ? '#faf5ff'
                                 : isLeadGen
                                 ? '#ecfdf5'
-                                : '#eff6ff',
+                                : '#fff7ed',
                               color: agent.role === 'super_admin'
-                                ? '#2563eb'
+                                ? '#ea580c'
                                 : isCsm
                                 ? '#7c3aed'
                                 : isLeadGen
                                 ? '#047857'
-                                : '#1d4ed8',
+                                : '#c2410c',
                               border: `1px solid ${
                                 agent.role === 'super_admin'
-                                  ? '#bfdbfe'
+                                  ? '#fed7aa'
                                   : isCsm
                                   ? '#ddd6fe'
                                   : isLeadGen
                                   ? '#a7f3d0'
-                                  : '#bfdbfe'
+                                  : '#fed7aa'
                               }`,
                             }}>
                               {agent.role === 'super_admin' ? 'Super Admin' : (currentTeam || 'BDA')}
                             </span>
                           </td>
-                          <td style={{ padding: '14px 18px', fontSize: '12px', color: '#64748b' }}>
+                          <td style={{ padding: '14px 18px', fontSize: '12px', color: '#78716c' }}>
                             {agent.createdAt ? new Date(agent.createdAt).toLocaleDateString() : '—'}
                           </td>
                           <td style={{ padding: '14px 18px', textAlign: 'right' }}>
@@ -786,9 +786,9 @@ export default function TeamPage() {
 
       <style>{`
         .agent-input:focus {
-          border-color: #2563eb !important;
+          border-color: #ea580c !important;
           background: #ffffff !important;
-          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+          box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15) !important;
         }
       `}</style>
     </div>

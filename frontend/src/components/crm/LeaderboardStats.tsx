@@ -44,18 +44,18 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
         {topCounselor ? (
           <div
             style={{
-              background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
+              background: 'linear-gradient(135deg, #c2410c 0%, #ea580c 100%)',
               borderRadius: '16px',
               padding: '22px',
               color: '#ffffff',
-              boxShadow: '0 8px 24px rgba(37, 99, 235, 0.25)',
+              boxShadow: '0 8px 24px rgba(234, 88, 12, 0.25)',
               position: 'relative',
               overflow: 'hidden',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
               <Trophy size={18} color="#facc15" />
-              <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#93c5fd' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#fdba74' }}>
                 Today&apos;s Top Counselor
               </span>
             </div>
@@ -79,7 +79,7 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
               </div>
               <div>
                 <div style={{ fontSize: '18px', fontWeight: 800 }}>{topCounselor.name}</div>
-                <div style={{ fontSize: '12px', color: '#bfdbfe', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: '#fed7aa', marginTop: '2px' }}>
                   {topCounselor.team} · {topCounselor.email}
                 </div>
               </div>
@@ -88,16 +88,16 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
             <div style={{ display: 'flex', gap: '20px', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
               <div>
                 <div style={{ fontSize: '20px', fontWeight: 800, color: '#facc15' }}>{topCounselor.callsToday}</div>
-                <div style={{ fontSize: '11px', color: '#93c5fd' }}>Calls Made Today</div>
+                <div style={{ fontSize: '11px', color: '#fdba74' }}>Calls Made Today</div>
               </div>
               <div>
                 <div style={{ fontSize: '20px', fontWeight: 800, color: '#4ade80' }}>{topCounselor.conversions}</div>
-                <div style={{ fontSize: '11px', color: '#93c5fd' }}>Enrolled Conversions</div>
+                <div style={{ fontSize: '11px', color: '#fdba74' }}>Enrolled Conversions</div>
               </div>
             </div>
           </div>
         ) : (
-          <div style={{ background: '#fff', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0' }}>
+          <div style={{ background: '#fff', borderRadius: '16px', padding: '22px', border: '1px solid #e7e5e4' }}>
             No calls recorded today yet.
           </div>
         )}
@@ -108,33 +108,33 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
             background: '#ffffff',
             borderRadius: '16px',
             padding: '22px',
-            border: '1px solid #dbeafe',
-            boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
+            border: '1px solid #ffedd5',
+            boxShadow: '0 4px 16px -2px rgba(234, 88, 12, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
           }}
         >
           <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
               Daily Team Momentum
             </div>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', lineHeight: 1 }}>
+            <div style={{ fontSize: '32px', fontWeight: 800, color: '#1c1917', lineHeight: 1 }}>
               {totalCallsToday}
             </div>
-            <div style={{ fontSize: '12px', color: '#2563eb', fontWeight: 600, marginTop: '8px' }}>
+            <div style={{ fontSize: '12px', color: '#ea580c', fontWeight: 600, marginTop: '8px' }}>
               Total outbound outreach logged today
             </div>
           </div>
 
           {/* Team Breakdown Summary */}
-          <div style={{ display: 'flex', gap: '10px', marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #f1f5f9', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #f5f5f4', flexWrap: 'wrap' }}>
             {Object.entries(teamBreakdown).map(([teamName, d]) => (
               <div key={teamName} style={{ flex: 1, minWidth: '70px' }}>
-                <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '10px', color: '#78716c', fontWeight: 700, textTransform: 'uppercase' }}>
                   {teamName}
                 </div>
-                <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>{d.totalCalls} calls</div>
+                <div style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>{d.totalCalls} calls</div>
                 <div style={{ fontSize: '10px', color: '#059669', fontWeight: 600 }}>{d.conversions} enrolled</div>
               </div>
             ))}
@@ -147,8 +147,8 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
         style={{
           background: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 16px -2px rgba(37, 99, 235, 0.05)',
+          border: '1px solid #e7e5e4',
+          boxShadow: '0 4px 16px -2px rgba(234, 88, 12, 0.05)',
           overflow: 'hidden',
           width: '100%',
         }}
@@ -156,8 +156,8 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
         <div
           style={{
             padding: '16px 20px',
-            borderBottom: '1px solid #e2e8f0',
-            background: '#f8fafc',
+            borderBottom: '1px solid #e7e5e4',
+            background: '#fafaf9',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -165,10 +165,10 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
             gap: '8px',
           }}
         >
-          <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>
+          <div style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
             Counselor Performance Leaderboard
           </div>
-          <span style={{ fontSize: '12px', color: '#64748b' }}>
+          <span style={{ fontSize: '12px', color: '#78716c' }}>
             Ranked by total calls logged today
           </span>
         </div>
@@ -188,7 +188,7 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
                   gridTemplateColumns: '50px minmax(200px, 1.5fr) 120px 100px minmax(140px, 1fr)',
                   alignItems: 'center',
                   padding: '14px 20px',
-                  borderBottom: index < rankings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  borderBottom: index < rankings.length - 1 ? '1px solid #f5f5f4' : 'none',
                   gap: '12px',
                 }}
               >
@@ -201,14 +201,14 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
                   ) : index === 2 ? (
                     <span style={{ fontSize: '18px' }}>🥉</span>
                   ) : (
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#64748b' }}>#{index + 1}</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#78716c' }}>#{index + 1}</span>
                   )}
                 </div>
 
                 {/* Counselor info */}
                 <div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{agent.name}</div>
-                  <div style={{ fontSize: '11px', color: '#64748b' }}>{agent.email}</div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917' }}>{agent.name}</div>
+                  <div style={{ fontSize: '11px', color: '#78716c' }}>{agent.email}</div>
                 </div>
 
                 {/* Team Tag */}
@@ -219,9 +219,9 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
                       fontWeight: 700,
                       padding: '2px 8px',
                       borderRadius: '6px',
-                      background: agent.team === 'CSM' ? '#faf5ff' : agent.team === 'Lead Generation' ? '#ecfdf5' : '#eff6ff',
-                      color: agent.team === 'CSM' ? '#7c3aed' : agent.team === 'Lead Generation' ? '#047857' : '#1d4ed8',
-                      border: `1px solid ${agent.team === 'CSM' ? '#ddd6fe' : agent.team === 'Lead Generation' ? '#a7f3d0' : '#bfdbfe'}`,
+                      background: agent.team === 'CSM' ? '#faf5ff' : agent.team === 'Lead Generation' ? '#ecfdf5' : '#fff7ed',
+                      color: agent.team === 'CSM' ? '#7c3aed' : agent.team === 'Lead Generation' ? '#047857' : '#c2410c',
+                      border: `1px solid ${agent.team === 'CSM' ? '#ddd6fe' : agent.team === 'Lead Generation' ? '#a7f3d0' : '#fed7aa'}`,
                     }}
                   >
                     {agent.team}
@@ -230,18 +230,18 @@ export const LeaderboardStats: React.FC<LeaderboardStatsProps> = ({
 
                 {/* Stats */}
                 <div>
-                  <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>{agent.callsToday} calls</div>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>{agent.callsToday} calls</div>
                   <div style={{ fontSize: '10px', color: '#059669', fontWeight: 600 }}>{agent.conversions} enrolled</div>
                 </div>
 
                 {/* Activity Bar */}
                 <div>
-                  <div style={{ height: '7px', background: '#f1f5f9', borderRadius: '99px', overflow: 'hidden' }}>
+                  <div style={{ height: '7px', background: '#f5f5f4', borderRadius: '99px', overflow: 'hidden' }}>
                     <div
                       style={{
                         height: '100%',
                         width: `${pct}%`,
-                        background: isTop3 ? 'linear-gradient(90deg, #2563eb, #38bdf8)' : '#94a3b8',
+                        background: isTop3 ? 'linear-gradient(90deg, #ea580c, #fbbf24)' : '#a8a29e',
                         borderRadius: '99px',
                         transition: 'width 0.4s ease',
                       }}

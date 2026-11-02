@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
   background-color: transparent;
-  color: #0f172a;
+  color: #1c1917;
   font-family: inherit;
   display: flex;
   flex-direction: column;
@@ -14,8 +14,8 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  border-bottom: 1px solid rgba(255, 237, 213, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
 }
 
 .navWrapper {
@@ -140,7 +140,7 @@
 }
 
 .heroSection {
-  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
   padding: 70px 24px 60px;
   text-align: center;
 }
@@ -151,9 +151,9 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #1d4ed8;
-  background: #dbeafe;
-  border: 1px solid #bfdbfe;
+  color: #c2410c;
+  background: #ffedd5;
+  border: 1px solid #fed7aa;
   padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 20px;
@@ -163,7 +163,7 @@
   font-size: 46px;
   font-weight: 800;
   letter-spacing: -0.9px;
-  color: #0f172a;
+  color: #1c1917;
   line-height: 1.15;
   margin-bottom: 18px;
   max-width: 860px;
@@ -172,14 +172,14 @@
 }
 
 .heroGradient {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f59e0b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .heroSubtitle {
   font-size: 17px;
-  color: #475569;
+  color: #57534e;
   line-height: 1.6;
   max-width: 700px;
   margin: 0 auto 36px;
@@ -189,8 +189,8 @@
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  border: 1px solid #bfdbfe;
-  box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.1);
+  border: 1px solid #fed7aa;
+  box-shadow: 0 10px 30px -5px rgba(234, 88, 12, 0.1);
   border-radius: 16px;
   padding: 16px 36px;
   gap: 32px;
@@ -203,20 +203,20 @@
 .metricVal {
   font-size: 26px;
   font-weight: 800;
-  color: #1e40af;
+  color: #9a3412;
 }
 
 .metricLabel {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #78716c;
   margin-top: 2px;
 }
 
 .metricDivider {
   width: 1px;
   height: 36px;
-  background: #e2e8f0;
+  background: #e7e5e4;
 }
 
 .perksSection {
@@ -233,14 +233,14 @@
 .sectionTitle {
   font-size: 32px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   letter-spacing: -0.5px;
   margin-bottom: 12px;
 }
 
 .sectionSubtitle {
   font-size: 16px;
-  color: #64748b;
+  color: #78716c;
   max-width: 600px;
   margin: 0 auto;
 }
@@ -255,25 +255,25 @@
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1.5px solid rgba(219, 234, 254, 0.75);
+  border: 1.5px solid rgba(255, 237, 213, 0.75);
   border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.05);
   transition: all 0.25s ease;
 }
 
 .perkCard:hover {
   background: rgba(255, 255, 255, 0.95);
-  border-color: #60a5fa;
+  border-color: #fb923c;
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -4px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 16px 32px -4px rgba(234, 88, 12, 0.12);
 }
 
 .perkIconWrap {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: #eff6ff;
+  background: #fff7ed;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,23 +283,23 @@
 .perkCard h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1c1917;
   margin-bottom: 10px;
 }
 
 .perkCard p {
   font-size: 14px;
-  color: #64748b;
+  color: #78716c;
   line-height: 1.55;
 }
 
 .openingsSection {
-  background: rgba(240, 247, 255, 0.6);
+  background: rgba(255, 247, 237, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 80px 24px 100px;
-  border-top: 1px solid rgba(219, 234, 254, 0.8);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.8);
+  border-top: 1px solid rgba(255, 237, 213, 0.8);
+  border-bottom: 1px solid rgba(255, 237, 213, 0.8);
 }
 
 .filterBar {
@@ -314,11 +314,11 @@
 .filterBtn {
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
+  color: #57534e;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(219, 234, 254, 0.8);
+  border: 1px solid rgba(255, 237, 213, 0.8);
   padding: 8px 18px;
   border-radius: 999px;
   cursor: pointer;
@@ -326,15 +326,15 @@
 }
 
 .filterBtn:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #ea580c;
+  color: #ea580c;
 }
 
 .filterBtnActive {
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  border-color: #ea580c;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
 }
 
 .jobsList {
@@ -349,21 +349,21 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border: 1.5px solid rgba(255, 237, 213, 0.8);
   border-radius: 20px;
   padding: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.07);
+  box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.07);
   transition: all 0.25s ease;
 }
 
 .jobCard:hover {
-  border-color: #60a5fa;
+  border-color: #fb923c;
   background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 18px 36px rgba(234, 88, 12, 0.14);
   transform: translateY(-3px);
 }
 
@@ -381,9 +381,9 @@
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  color: #2563eb;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  color: #ea580c;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
   padding: 3px 10px;
   border-radius: 6px;
 }
@@ -401,13 +401,13 @@
 .jobTitle {
   font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin-bottom: 8px;
 }
 
 .jobDesc {
   font-size: 14px;
-  color: #64748b;
+  color: #78716c;
   line-height: 1.5;
   margin-bottom: 14px;
 }
@@ -424,7 +424,7 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: #57534e;
 }
 
 .applyBtn {
@@ -435,25 +435,25 @@
   font-size: 14px;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .applyBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
 }
 
 .loadingBox,
 .emptyBox {
   text-align: center;
   padding: 40px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 600;
 }
 
@@ -462,7 +462,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(28, 25, 23, 0.5);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -474,13 +474,13 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border: 1.5px solid rgba(219, 234, 254, 0.85);
+  border: 1.5px solid rgba(255, 237, 213, 0.85);
   border-radius: 24px;
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   animation: modalPop 0.2s ease-out;
 }
 
@@ -500,24 +500,24 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: 24px 28px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 .modalJobTitle {
   font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 6px 0 4px;
 }
 
 .modalMeta {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 600;
 }
 
 .modalCloseBtn {
-  background: #f1f5f9;
+  background: #f5f5f4;
   border: none;
   width: 34px;
   height: 34px;
@@ -525,14 +525,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: #78716c;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .modalCloseBtn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .modalForm {
@@ -552,13 +552,13 @@
 .formGroup label {
   font-size: 13px;
   font-weight: 700;
-  color: #334155;
+  color: #44403c;
 }
 
 .formGroup input,
 .formGroup textarea {
   padding: 10px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d6d3d1;
   border-radius: 8px;
   font-size: 14px;
   outline: none;
@@ -568,8 +568,8 @@
 
 .formGroup input:focus,
 .formGroup textarea:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
 }
 
 .formRow {
@@ -586,12 +586,12 @@
 
 .cancelBtn {
   padding: 10px 20px;
-  background: #f1f5f9;
+  background: #f5f5f4;
   border: none;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
+  color: #57534e;
   cursor: pointer;
 }
 
@@ -600,19 +600,19 @@
   align-items: center;
   gap: 8px;
   padding: 10px 24px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   border: none;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
 }
 
 .footer {
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e7e5e4;
   padding: 40px 24px 24px;
   margin-top: auto;
 }
@@ -626,7 +626,7 @@
   flex-wrap: wrap;
   gap: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 .footerBrand {
@@ -641,7 +641,7 @@
 
 .footerBrand p {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   line-height: 1.5;
 }
 
@@ -654,13 +654,13 @@
 .footerLinks a {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: #57534e;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footerLinks a:hover {
-  color: #2563eb;
+  color: #ea580c;
 }
 
 .footerBottom {
@@ -669,7 +669,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #94a3b8;
+  color: #a8a29e;
 }
 
 @media (max-width: 768px) {

@@ -70,11 +70,11 @@ export class ErrorBoundary extends Component<Props, State> {
             <AlertCircle size={32} />
           </div>
 
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917', margin: '0 0 10px' }}>
             Something went wrong while loading this page
           </h2>
 
-          <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '480px', margin: '0 0 24px', lineHeight: 1.5 }}>
+          <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '480px', margin: '0 0 24px', lineHeight: 1.5 }}>
             An unexpected client transition issue occurred. Please try reloading or navigating back to the home page.
           </p>
 
@@ -87,7 +87,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 20px',
-                background: '#2563eb',
+                background: '#ea580c',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
@@ -107,9 +107,9 @@ export class ErrorBoundary extends Component<Props, State> {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 20px',
-                background: '#f1f5f9',
-                color: '#334155',
-                border: '1px solid #cbd5e1',
+                background: '#f5f5f4',
+                color: '#44403c',
+                border: '1px solid #d6d3d1',
                 borderRadius: '10px',
                 fontSize: '14px',
                 fontWeight: 700,

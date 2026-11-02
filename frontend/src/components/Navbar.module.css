@@ -6,8 +6,8 @@
   width: 100%;
   z-index: 9999;
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  border-bottom: 1px solid #e7e5e4;
+  box-shadow: 0 1px 4px rgba(28, 25, 23, 0.04);
   box-sizing: border-box;
 }
 
@@ -63,8 +63,8 @@
   background: #ffffff;
   border-radius: 8px;
   padding: 2px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08);
+  border: 1px solid rgba(231, 229, 228, 0.9);
 }
 
 .brandNavWordmark {
@@ -88,20 +88,20 @@
   border-radius: 9999px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #475569;
+  color: #57534e;
   text-decoration: none;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .navItem:hover {
-  color: #1e40af;
-  background: rgba(239, 246, 255, 0.75);
+  color: #9a3412;
+  background: rgba(255, 247, 237, 0.75);
 }
 
 .activeNavItem {
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: #c2410c;
+  background: #fff7ed;
   font-weight: 700;
 }
 
@@ -118,9 +118,9 @@
   align-items: center;
   gap: 5px;
   font-weight: 700;
-  color: #0284c7;
-  background: rgba(2, 132, 199, 0.08);
-  border: 1px solid rgba(2, 132, 199, 0.3);
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.3);
   padding: 6px 13px;
   border-radius: 9999px;
   font-size: 12.5px;
@@ -129,15 +129,15 @@
 }
 
 .verifyBtn:hover {
-  background: rgba(2, 132, 199, 0.16);
-  border-color: #0284c7;
+  background: rgba(217, 119, 6, 0.16);
+  border-color: #d97706;
   transform: translateY(-1px);
 }
 
 .signInBtn {
   font-size: 13.5px;
   font-weight: 600;
-  color: #334155;
+  color: #44403c;
   padding: 7px 14px;
   border-radius: 9999px;
   text-decoration: none;
@@ -145,8 +145,8 @@
 }
 
 .signInBtn:hover {
-  color: #1d4ed8;
-  background: #f1f5f9;
+  color: #c2410c;
+  background: #f5f5f4;
 }
 
 .signUpBtn {
@@ -154,19 +154,19 @@
   align-items: center;
   gap: 6px;
   padding: 7px 16px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   color: #ffffff !important;
   font-size: 13px;
   font-weight: 700;
   border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
   transition: all 0.2s ease;
 }
 
 .signUpBtn:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
   transform: translateY(-1px);
 }
 
@@ -175,9 +175,9 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
   font-size: 13px;
   font-weight: 700;
   border-radius: 9999px;
@@ -186,7 +186,7 @@
 }
 
 .myLearningBtn:hover {
-  background: #dbeafe;
+  background: #ffedd5;
 }
 
 .adminBtn {
@@ -213,26 +213,26 @@
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: #334155;
+  color: #44403c;
   font-size: 13px;
   font-weight: 600;
   padding: 4px 10px 4px 4px;
   border-radius: 9999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
   transition: all 0.2s ease;
 }
 
 .profileBtn:hover {
-  border-color: #cbd5e1;
-  background: #f1f5f9;
+  border-color: #d6d3d1;
+  background: #f5f5f4;
 }
 
 .avatar {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -256,9 +256,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   background: #ffffff;
-  color: #0f172a;
+  color: #1c1917;
   cursor: pointer;
   transition: all 0.2s ease;
   padding: 0;
@@ -266,8 +266,8 @@
 }
 
 .hamburgerBtn:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #fafaf9;
+  border-color: #d6d3d1;
 }
 
 .hamburgerIcon {
@@ -285,7 +285,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(28, 25, 23, 0.4);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 9998;
@@ -308,7 +308,7 @@
   max-width: 320px;
   height: 100%;
   background: #ffffff;
-  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.15);
+  box-shadow: -8px 0 32px rgba(28, 25, 23, 0.15);
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -326,7 +326,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 .drawerCloseBtn {
@@ -336,16 +336,16 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #64748b;
+  border: 1px solid #e7e5e4;
+  background: #fafaf9;
+  color: #78716c;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .drawerCloseBtn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #f5f5f4;
+  color: #1c1917;
 }
 
 .drawerContent {
@@ -365,31 +365,31 @@
   border-radius: 12px;
   font-size: 14.5px;
   font-weight: 600;
-  color: #334155;
+  color: #44403c;
   text-decoration: none;
   transition: all 0.15s ease;
 }
 
 .drawerItem:hover {
-  background: #f8fafc;
-  color: #1d4ed8;
+  background: #fafaf9;
+  color: #c2410c;
 }
 
 .drawerActiveItem {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #fff7ed;
+  color: #c2410c;
   font-weight: 700;
 }
 
 .drawerDivider {
   height: 1px;
-  background: #f1f5f9;
+  background: #f5f5f4;
   margin: 10px 0;
 }
 
 .drawerFooter {
   padding: 16px 20px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f5f4;
   background: #fafafa;
   display: flex;
   flex-direction: column;
@@ -408,15 +408,15 @@
 }
 
 .drawerPrimaryBtn {
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
 }
 
 .drawerSecondaryBtn {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #1e293b;
+  border: 1px solid #d6d3d1;
+  color: #292524;
 }
 
 /* Media Queries */

@@ -127,7 +127,7 @@ export default function CareersPage() {
         <div className={styles.perksGrid}>
           <div className={styles.perkCard}>
             <div className={styles.perkIconWrap}>
-              <Laptop size={24} color="#2563eb" />
+              <Laptop size={24} color="#ea580c" />
             </div>
             <h3>100% Remote Flexibility</h3>
             <p>Work from anywhere in India. Flexible working hours that respect your rhythm and deep work time.</p>
@@ -143,7 +143,7 @@ export default function CareersPage() {
 
           <div className={styles.perkCard}>
             <div className={styles.perkIconWrap}>
-              <Users size={24} color="#0284c7" />
+              <Users size={24} color="#d97706" />
             </div>
             <h3>Impactful Mentorship</h3>
             <p>Directly mentor college students and freshers, helping them transition into high-paying SDE careers.</p>

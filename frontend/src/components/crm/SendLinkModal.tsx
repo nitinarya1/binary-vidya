@@ -186,7 +186,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.65)',
+        background: 'rgba(28, 25, 23, 0.65)',
         backdropFilter: 'blur(6px)',
         zIndex: 9999,
         display: 'flex',
@@ -202,8 +202,8 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
           borderRadius: '18px',
           width: '100%',
           maxWidth: '540px',
-          boxShadow: '0 25px 60px -15px rgba(15, 23, 42, 0.3)',
-          border: '1px solid #e2e8f0',
+          boxShadow: '0 25px 60px -15px rgba(28, 25, 23, 0.3)',
+          border: '1px solid #e7e5e4',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -214,11 +214,11 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
         <div
           style={{
             padding: '18px 22px 14px',
-            borderBottom: '1px solid #f1f5f9',
+            borderBottom: '1px solid #f5f5f4',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
-            background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+            background: 'linear-gradient(180deg, #fafaf9 0%, #ffffff 100%)',
           }}
         >
           <div>
@@ -228,8 +228,8 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   width: '28px',
                   height: '28px',
                   borderRadius: '8px',
-                  background: '#eff6ff',
-                  color: '#2563eb',
+                  background: '#fff7ed',
+                  color: '#ea580c',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -237,26 +237,26 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
               >
                 <LinkIcon size={15} />
               </div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
                 Send Payment &amp; Checkout Link
               </div>
             </div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px', marginLeft: '36px' }}>
-              Lead: <strong style={{ color: '#0f172a' }}>{lead.name}</strong> •{' '}
-              <span style={{ color: '#2563eb' }}>{lead.phone}</span>
+            <div style={{ fontSize: '12px', color: '#78716c', marginTop: '4px', marginLeft: '36px' }}>
+              Lead: <strong style={{ color: '#1c1917' }}>{lead.name}</strong> •{' '}
+              <span style={{ color: '#ea580c' }}>{lead.phone}</span>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
             style={{
-              background: '#f1f5f9',
+              background: '#f5f5f4',
               border: 'none',
               borderRadius: '50%',
               width: '30px',
               height: '30px',
               cursor: 'pointer',
-              color: '#64748b',
+              color: '#78716c',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -283,14 +283,14 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 style={{
                   fontSize: '11px',
                   fontWeight: 800,
-                  color: '#475569',
+                  color: '#57534e',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                 }}
               >
                 1. Select Program or Course
               </label>
-              <span style={{ fontSize: '11px', color: '#64748b' }}>
+              <span style={{ fontSize: '11px', color: '#78716c' }}>
                 {displayedItems.length} available
               </span>
             </div>
@@ -298,7 +298,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
             <div
               style={{
                 display: 'flex',
-                background: '#f1f5f9',
+                background: '#f5f5f4',
                 padding: '3px',
                 borderRadius: '10px',
                 gap: '4px',
@@ -315,7 +315,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   fontSize: '12px',
                   fontWeight: filterType === 'all' ? 700 : 500,
                   background: filterType === 'all' ? '#ffffff' : 'transparent',
-                  color: filterType === 'all' ? '#2563eb' : '#64748b',
+                  color: filterType === 'all' ? '#ea580c' : '#78716c',
                   boxShadow: filterType === 'all' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                   cursor: 'pointer',
                 }}
@@ -333,7 +333,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   fontSize: '12px',
                   fontWeight: filterType === 'training' ? 700 : 500,
                   background: filterType === 'training' ? '#ffffff' : 'transparent',
-                  color: filterType === 'training' ? '#2563eb' : '#64748b',
+                  color: filterType === 'training' ? '#ea580c' : '#78716c',
                   boxShadow: filterType === 'training' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                   cursor: 'pointer',
                   display: 'flex',
@@ -355,7 +355,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   fontSize: '12px',
                   fontWeight: filterType === 'course' ? 700 : 500,
                   background: filterType === 'course' ? '#ffffff' : 'transparent',
-                  color: filterType === 'course' ? '#2563eb' : '#64748b',
+                  color: filterType === 'course' ? '#ea580c' : '#78716c',
                   boxShadow: filterType === 'course' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                   cursor: 'pointer',
                   display: 'flex',
@@ -375,11 +375,11 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
               <div
                 style={{
                   padding: '14px',
-                  background: '#f8fafc',
-                  border: '1.5px dashed #cbd5e1',
+                  background: '#fafaf9',
+                  border: '1.5px dashed #d6d3d1',
                   borderRadius: '10px',
                   fontSize: '13px',
-                  color: '#64748b',
+                  color: '#78716c',
                   textAlign: 'center',
                 }}
               >
@@ -393,10 +393,10 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   width: '100%',
                   padding: '11px 14px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid #d6d3d1',
                   fontSize: '13.5px',
                   fontWeight: 600,
-                  color: '#0f172a',
+                  color: '#1c1917',
                   background: '#ffffff',
                   cursor: 'pointer',
                   outline: 'none',
@@ -444,31 +444,31 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 style={{
                   marginTop: '8px',
                   padding: '8px 12px',
-                  background: '#f8fafc',
+                  background: '#fafaf9',
                   borderRadius: '8px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #e7e5e4',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   fontSize: '12px',
                 }}
               >
-                <div style={{ color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ color: '#57534e', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span
                     style={{
                       padding: '2px 8px',
                       borderRadius: '6px',
                       fontSize: '11px',
                       fontWeight: 700,
-                      background: selectedItem.type === 'training' ? '#eff6ff' : '#f0fdf4',
-                      color: selectedItem.type === 'training' ? '#1d4ed8' : '#15803d',
+                      background: selectedItem.type === 'training' ? '#fff7ed' : '#f0fdf4',
+                      color: selectedItem.type === 'training' ? '#c2410c' : '#15803d',
                     }}
                   >
                     {selectedItem.type === 'training' ? 'Industrial Internship' : 'Masterclass Course'}
                   </span>
                   <span>{selectedItem.duration}</span>
                 </div>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '13px' }}>
+                <div style={{ fontWeight: 800, color: '#1c1917', fontSize: '13px' }}>
                   Base: ₹{selectedItem.price.toLocaleString('en-IN')}
                 </div>
               </div>
@@ -482,7 +482,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 display: 'block',
                 fontSize: '11px',
                 fontWeight: 800,
-                color: '#475569',
+                color: '#57534e',
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginBottom: '8px',
@@ -496,19 +496,19 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 style={{
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: linkMode === 'direct' ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
-                  background: linkMode === 'direct' ? '#eff6ff' : '#f8fafc',
+                  border: linkMode === 'direct' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
+                  background: linkMode === 'direct' ? '#fff7ed' : '#fafaf9',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-                  <Zap size={14} color="#2563eb" />
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#1e3a8a' }}>
+                  <Zap size={14} color="#ea580c" />
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#7c2d12' }}>
                     Direct Fast Payment
                   </span>
                 </div>
-                <div style={{ fontSize: '11px', color: '#64748b', lineHeight: 1.3 }}>
+                <div style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
                   Pre-fills lead's name, phone, and coupon for instant 1-tap UPI payment.
                 </div>
               </div>
@@ -518,8 +518,8 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 style={{
                   padding: '10px 12px',
                   borderRadius: '10px',
-                  border: linkMode === 'checkout' ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
-                  background: linkMode === 'checkout' ? '#eff6ff' : '#f8fafc',
+                  border: linkMode === 'checkout' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
+                  background: linkMode === 'checkout' ? '#fff7ed' : '#fafaf9',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
@@ -530,7 +530,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                     Full Checkout Page
                   </span>
                 </div>
-                <div style={{ fontSize: '11px', color: '#64748b', lineHeight: 1.3 }}>
+                <div style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
                   Standard page with curriculum overview, batch details &amp; review.
                 </div>
               </div>
@@ -546,7 +546,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 justifyContent: 'space-between',
                 fontSize: '11px',
                 fontWeight: 800,
-                color: '#475569',
+                color: '#57534e',
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginBottom: '8px',
@@ -569,11 +569,11 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #d6d3d1',
                 fontSize: '13px',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
-                color: '#0f172a',
+                color: '#1c1917',
                 outline: 'none',
                 boxSizing: 'border-box',
                 background: '#ffffff',
@@ -588,7 +588,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 display: 'block',
                 fontSize: '11px',
                 fontWeight: 800,
-                color: '#475569',
+                color: '#57534e',
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginBottom: '8px',
@@ -605,9 +605,9 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e7e5e4',
                 fontSize: '13px',
-                color: '#0f172a',
+                color: '#1c1917',
                 outline: 'none',
                 boxSizing: 'border-box',
               }}
@@ -664,7 +664,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   style={{
                     fontSize: '11px',
                     fontWeight: 700,
-                    color: '#2563eb',
+                    color: '#ea580c',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -703,7 +703,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                     justifyContent: 'center',
                     gap: '6px',
                     padding: '9px 14px',
-                    background: copied ? '#059669' : '#2563eb',
+                    background: copied ? '#059669' : '#ea580c',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '8px',
@@ -755,8 +755,8 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
         <div
           style={{
             padding: '14px 22px',
-            borderTop: '1px solid #f1f5f9',
-            background: '#f8fafc',
+            borderTop: '1px solid #f5f5f4',
+            background: '#fafaf9',
             display: 'flex',
             gap: '10px',
           }}
@@ -768,9 +768,9 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
               flex: 1,
               padding: '11px',
               borderRadius: '10px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #d6d3d1',
               background: '#ffffff',
-              color: '#475569',
+              color: '#57534e',
               fontSize: '13px',
               fontWeight: 700,
               cursor: 'pointer',
@@ -788,7 +788,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
               padding: '11px',
               borderRadius: '10px',
               border: 'none',
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+              background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
               color: '#ffffff',
               fontSize: '13px',
               fontWeight: 700,
@@ -797,7 +797,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+              boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
             }}
           >
             <Sparkles size={15} />

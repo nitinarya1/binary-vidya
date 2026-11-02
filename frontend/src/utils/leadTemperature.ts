@@ -21,9 +21,9 @@ export function getLeadTemperature(
         temperature: 'cold',
         label: 'Cold',
         icon: '❄️',
-        color: '#64748b',
-        bgColor: '#f1f5f9',
-        borderColor: '#cbd5e1',
+        color: '#78716c',
+        bgColor: '#f5f5f4',
+        borderColor: '#d6d3d1',
         description: 'Older prospect (>24h)',
       };
     }
@@ -56,9 +56,9 @@ export function getLeadTemperature(
         temperature: 'cold',
         label: 'Cold Lead',
         icon: '❄️',
-        color: '#475569',
-        bgColor: '#f8fafc',
-        borderColor: '#e2e8f0',
+        color: '#57534e',
+        bgColor: '#fafaf9',
+        borderColor: '#e7e5e4',
         description: 'Older prospect (>24 hours). Needs follow-up re-engagement.',
       };
     }
@@ -67,9 +67,9 @@ export function getLeadTemperature(
       temperature: 'cold',
       label: 'Cold',
       icon: '❄️',
-      color: '#64748b',
-      bgColor: '#f1f5f9',
-      borderColor: '#cbd5e1',
+      color: '#78716c',
+      bgColor: '#f5f5f4',
+      borderColor: '#d6d3d1',
       description: 'Older prospect',
     };
   }

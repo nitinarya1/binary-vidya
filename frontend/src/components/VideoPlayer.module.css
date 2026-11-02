@@ -163,7 +163,7 @@
   width: 100%;
   background: transparent;
   border: none;
-  color: #e2e8f0;
+  color: #e7e5e4;
   padding: 10px 16px;
   font-size: 13px;
   font-weight: 600;
@@ -212,7 +212,7 @@
 .timeText {
   font-size: 11px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #f5f5f4;
   letter-spacing: 0.3px;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
@@ -364,7 +364,7 @@
 .menuItem {
   background: transparent;
   border: none;
-  color: #cbd5e1;
+  color: #d6d3d1;
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
@@ -453,7 +453,7 @@
 .modalCloseBtn {
   background: rgba(255, 255, 255, 0.08);
   border: none;
-  color: #94a3b8;
+  color: #a8a29e;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -484,12 +484,12 @@
 .attachmentName {
   font-size: 13px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #f5f5f4;
 }
 
 .attachmentSize {
   font-size: 11px;
-  color: #94a3b8;
+  color: #a8a29e;
 }
 
 .attachmentDownloadBtn {
@@ -519,7 +519,7 @@
 .starBtn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: #78716c;
   cursor: pointer;
   padding: 4px;
   transition: transform 0.15s ease;

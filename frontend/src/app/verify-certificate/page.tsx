@@ -53,7 +53,7 @@ export default function VerifyCertificatePage() {
             <img
               src="/images/binary-vidya-icon.png"
               alt="Binary Vidya Official Seal"
-              style={{ height: '64px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(37, 99, 235, 0.2))' }}
+              style={{ height: '64px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(234, 88, 12, 0.2))' }}
             />
           </div>
           <div className={styles.badge}>

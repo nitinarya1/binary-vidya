@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
   background-color: transparent;
-  color: #0f172a;
+  color: #1c1917;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -10,8 +10,8 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(219, 234, 254, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  border-bottom: 1px solid rgba(255, 237, 213, 0.75);
+  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
   padding: 14px 24px;
 }
 
@@ -46,7 +46,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   font-weight: 800;
   font-size: 15px;
@@ -58,7 +58,7 @@
 .brandName {
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .secureBadge {
@@ -98,11 +98,11 @@
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1.5px solid rgba(219, 234, 254, 0.8);
+  border: 1.5px solid rgba(255, 237, 213, 0.8);
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.06);
 }
 
 .cardHeader {
@@ -111,13 +111,13 @@
   gap: 10px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1.5px solid #f1f5f9;
+  border-bottom: 1.5px solid #f5f5f4;
 }
 
 .cardTitle {
   font-size: 17px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0;
 }
 
@@ -134,7 +134,7 @@
   height: 84px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0f172a;
+  background: #1c1917;
   flex-shrink: 0;
 }
 
@@ -150,7 +150,7 @@
   gap: 12px;
   flex-wrap: wrap;
   font-size: 12px;
-  color: #64748b;
+  color: #78716c;
   margin-top: 8px;
 }
 
@@ -178,14 +178,14 @@
 .validityBox {
   padding: 16px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
 }
 
 .validityLabel {
   font-size: 11px;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -216,16 +216,16 @@
   align-items: flex-start;
   padding: 14px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
 }
 
 .aboutUsIcon {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: #fff7ed;
+  color: #ea580c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -239,19 +239,19 @@
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border: 1.5px solid rgba(37, 99, 235, 0.6);
+  border: 1.5px solid rgba(234, 88, 12, 0.6);
   border-radius: 22px;
   padding: 26px;
-  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 45px -10px rgba(234, 88, 12, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 .orderTitle {
   font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 16px 0;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e5e4;
 }
 
 .summaryRow {
@@ -260,7 +260,7 @@
   justify-content: space-between;
   margin-bottom: 12px;
   font-size: 13px;
-  color: #475569;
+  color: #57534e;
 }
 
 .totalRow {
@@ -269,7 +269,7 @@
   justify-content: space-between;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1.5px dashed #cbd5e1;
+  border-top: 1.5px dashed #d6d3d1;
 }
 
 .totalAmount {
@@ -282,7 +282,7 @@
   width: 100%;
   padding: 16px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   color: #ffffff;
   font-size: 16px;
   font-weight: 800;
@@ -292,14 +292,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.3);
   margin-top: 20px;
   transition: all 0.2s;
 }
 
 .buyNowBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 10px 28px rgba(234, 88, 12, 0.4);
 }
 
 .userStatusPill {
@@ -307,7 +307,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #f1f5f9;
+  background: #f5f5f4;
   border-radius: 10px;
   margin-bottom: 16px;
   font-size: 12px;
@@ -333,7 +333,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 800;
-  color: #0284c7;
+  color: #d97706;
   font-size: 13px;
 }
 
@@ -344,7 +344,7 @@
   gap: 6px;
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f5f4;
 }
 
 .methodBadge {
@@ -352,12 +352,12 @@
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 6px;
   font-size: 11px;
   font-weight: 700;
-  color: #475569;
+  color: #57534e;
 }
 
 /* Spinner */
@@ -430,21 +430,21 @@
 .receiptTitle {
   font-size: 22px;
   font-weight: 900;
-  color: #0f172a;
+  color: #1c1917;
   margin: 0 0 6px 0;
 }
 
 .receiptSubtitle {
   font-size: 13px;
-  color: #64748b;
+  color: #78716c;
   margin: 0 auto 20px;
   max-width: 480px;
   line-height: 1.5;
 }
 
 .receiptTable {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 14px;
   padding: 16px 18px;
   margin-bottom: 24px;
@@ -457,7 +457,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 7px 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 .receiptRow:last-child {
@@ -465,12 +465,12 @@
 }
 
 .receiptLabel {
-  color: #64748b;
+  color: #78716c;
 }
 
 .receiptValue {
   font-weight: 700;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .receiptActions {
@@ -483,7 +483,7 @@
   width: 100%;
   padding: 14px;
   border-radius: 12px;
-  background: #2563eb;
+  background: #ea580c;
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;
@@ -494,12 +494,12 @@
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
   transition: all 0.2s;
 }
 
 .startCourseBtn:hover {
-  background: #1d4ed8;
+  background: #c2410c;
   transform: translateY(-1px);
 }
 
@@ -508,10 +508,10 @@
   padding: 11px;
   border-radius: 12px;
   background: #ffffff;
-  color: #475569;
+  color: #57534e;
   font-size: 13px;
   font-weight: 700;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d6d3d1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -521,8 +521,8 @@
 }
 
 .printReceiptBtn:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: #fafaf9;
+  border-color: #a8a29e;
 }
 
 /* Mobile Responsive Optimization (< 960px) */

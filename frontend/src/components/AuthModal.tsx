@@ -160,7 +160,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(15, 23, 42, 0.68)',
+        background: 'rgba(28, 25, 23, 0.68)',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         display: 'flex',
@@ -179,7 +179,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           WebkitBackdropFilter: 'blur(24px) saturate(190%)',
           borderRadius: '24px',
           border: '1px solid rgba(255, 255, 255, 0.9)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.6)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(231, 229, 228, 0.6)',
           overflow: 'hidden',
           animation: 'authPop 0.2s ease-out',
         }}
@@ -189,21 +189,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div
           style={{
             padding: '20px 24px',
-            borderBottom: '1px solid #f1f5f9',
-            background: '#f8fafc',
+            borderBottom: '1px solid #f5f5f4',
+            background: '#fafaf9',
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
           }}
         >
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', marginBottom: '4px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', marginBottom: '4px' }}>
               <ShieldCheck size={14} /> Quick Authentication
             </div>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
+            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1c1917' }}>
               {title}
             </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#64748b' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#78716c' }}>
               {subtitle}
             </p>
           </div>
@@ -211,14 +211,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             onClick={onClose}
             style={{
               background: '#ffffff',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #e7e5e4',
               borderRadius: '8px',
               width: '32px',
               height: '32px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#64748b',
+              color: '#78716c',
               cursor: 'pointer',
             }}
           >
@@ -228,7 +228,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Tab Switcher */}
         {!isOtpStep && (
-          <div style={{ display: 'flex', borderBottom: '1px solid #e2e8f0', background: '#f8fafc' }}>
+          <div style={{ display: 'flex', borderBottom: '1px solid #e7e5e4', background: '#fafaf9' }}>
             <button
               type="button"
               onClick={() => {
@@ -242,8 +242,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 background: tab === 'login' ? '#ffffff' : 'transparent',
                 fontWeight: 800,
                 fontSize: '13px',
-                color: tab === 'login' ? '#2563eb' : '#64748b',
-                borderBottom: tab === 'login' ? '2px solid #2563eb' : 'none',
+                color: tab === 'login' ? '#ea580c' : '#78716c',
+                borderBottom: tab === 'login' ? '2px solid #ea580c' : 'none',
                 cursor: 'pointer',
               }}
             >
@@ -262,8 +262,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 background: tab === 'register' ? '#ffffff' : 'transparent',
                 fontWeight: 800,
                 fontSize: '13px',
-                color: tab === 'register' ? '#2563eb' : '#64748b',
-                borderBottom: tab === 'register' ? '2px solid #2563eb' : 'none',
+                color: tab === 'register' ? '#ea580c' : '#78716c',
+                borderBottom: tab === 'register' ? '2px solid #ea580c' : 'none',
                 cursor: 'pointer',
               }}
             >
@@ -294,14 +294,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {isOtpStep ? (
             <form onSubmit={handleOtpSubmit}>
               <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                <div style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '50%', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb' }}>
+                <div style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '50%', background: '#fff7ed', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
                   <ShieldCheck size={28} />
                 </div>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800, color: '#0f172a' }}>
+                <h4 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
                   Email Verification Code
                 </h4>
-                <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: 1.4 }}>
-                  Enter the 4-digit code sent to <strong style={{ color: '#0f172a' }}>{maskedEmail || targetEmail}</strong>
+                <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.4 }}>
+                  Enter the 4-digit code sent to <strong style={{ color: '#1c1917' }}>{maskedEmail || targetEmail}</strong>
                 </p>
               </div>
 
@@ -321,11 +321,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     fontWeight: 800,
                     textAlign: 'center',
                     letterSpacing: '12px',
-                    border: '2px solid #cbd5e1',
+                    border: '2px solid #d6d3d1',
                     borderRadius: '12px',
                     outline: 'none',
-                    color: '#0f172a',
-                    background: '#f8fafc',
+                    color: '#1c1917',
+                    background: '#fafaf9',
                   }}
                 />
               </div>
@@ -337,7 +337,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   width: '100%',
                   padding: '12px',
                   borderRadius: '10px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '14px',
                   fontWeight: 700,
@@ -347,7 +347,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                  boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                   marginBottom: '12px',
                 }}
               >
@@ -359,7 +359,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={handleResendOtp}
                   disabled={loading}
-                  style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: '#ea580c', fontWeight: 700, cursor: 'pointer', padding: 0 }}
                 >
                   Resend Code
                 </button>
@@ -370,7 +370,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setOtpCode('');
                     setErrorMsg(null);
                   }}
-                  style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: '#78716c', cursor: 'pointer', padding: 0 }}
                 >
                   Back to Sign In
                 </button>
@@ -379,11 +379,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           ) : tab === 'login' ? (
             <form onSubmit={handleLoginSubmit}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                   Email or Mobile Number
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <Mail size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <Mail size={16} color="#a8a29e" />
                   <input
                     type="text"
                     required
@@ -396,11 +396,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div style={{ marginBottom: '18px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
                   Password
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <Lock size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <Lock size={16} color="#a8a29e" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
@@ -412,7 +412,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                    style={{ background: 'none', border: 'none', color: '#a8a29e', cursor: 'pointer', padding: 0 }}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -426,7 +426,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   width: '100%',
                   padding: '12px',
                   borderRadius: '10px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '14px',
                   fontWeight: 700,
@@ -436,7 +436,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                  boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                 }}
               >
                 {loading ? 'Signing in...' : 'Sign In & Proceed to Pay'} <ArrowRight size={16} />
@@ -445,11 +445,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           ) : (
             <form onSubmit={handleRegisterSubmit}>
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '4px' }}>
                   Full Name *
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <UserIcon size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <UserIcon size={16} color="#a8a29e" />
                   <input
                     type="text"
                     required
@@ -462,11 +462,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '4px' }}>
                   Email Address *
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <Mail size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <Mail size={16} color="#a8a29e" />
                   <input
                     type="email"
                     required
@@ -479,11 +479,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '4px' }}>
                   Phone Number (Optional)
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <Phone size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <Phone size={16} color="#a8a29e" />
                   <input
                     type="tel"
                     value={phone}
@@ -495,11 +495,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '4px' }}>
                   Password *
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
-                  <Lock size={16} color="#94a3b8" />
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #d6d3d1', borderRadius: '10px', padding: '0 12px', background: '#fff' }}>
+                  <Lock size={16} color="#a8a29e" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
@@ -511,7 +511,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                    style={{ background: 'none', border: 'none', color: '#a8a29e', cursor: 'pointer', padding: 0 }}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -525,7 +525,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   width: '100%',
                   padding: '12px',
                   borderRadius: '10px',
-                  background: '#2563eb',
+                  background: '#ea580c',
                   color: '#ffffff',
                   fontSize: '14px',
                   fontWeight: 700,
@@ -535,7 +535,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+                  boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                 }}
               >
                 {loading ? 'Creating account...' : 'Create Account & Continue'} <ArrowRight size={16} />
@@ -545,9 +545,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0', gap: '10px' }}>
-            <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
-            <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>OR</span>
-            <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
+            <div style={{ flex: 1, height: '1px', background: '#e7e5e4' }} />
+            <span style={{ fontSize: '12px', color: '#a8a29e', fontWeight: 600 }}>OR</span>
+            <div style={{ flex: 1, height: '1px', background: '#e7e5e4' }} />
           </div>
 
           {/* Google Sign-in */}
