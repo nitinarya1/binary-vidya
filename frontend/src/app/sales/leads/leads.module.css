@@ -4,7 +4,7 @@
   display: flex;
   min-height: 100vh;
   background: #fff8f1;
-  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-family: var(--font-jakarta), var(--font-outfit), sans-serif;
   overflow-x: hidden;
   width: 100%;
 }

@@ -329,7 +329,7 @@ export default function CareersPage() {
         <div className={styles.footerWrapper}>
           <div className={styles.footerBrand}>
             <img
-              src="/images/binary-vidya-logo.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               className={styles.footerLogoImg}
             />

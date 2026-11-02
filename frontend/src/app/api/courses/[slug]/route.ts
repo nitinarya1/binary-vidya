@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Course } from '../../../../lib/models';
+import { courseThumbnailUrl, chaptersWithThumbnailUrls } from '../../../../lib/thumbnails';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +28,7 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
       );
     }
 
-    const chapters = Array.isArray(course.chapters) ? course.chapters : [];
+    const chapters = chaptersWithThumbnailUrls(course);
     let totalLessons = 0;
     chapters.forEach((ch: any) => {
       if (Array.isArray(ch.lessons)) totalLessons += ch.lessons.length;
@@ -45,7 +46,7 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
         duration: course.duration,
         price: course.price,
         instructor: course.instructor,
-        thumbnail: course.thumbnail || '',
+        thumbnail: courseThumbnailUrl(course),
         tags: course.tags || [],
         chapters: chapters,
         chaptersCount: chapters.length,

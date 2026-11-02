@@ -148,7 +148,7 @@ export default function TeamPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+      <div style={{ minHeight: '100vh', background: '#fff8f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "var(--font-jakarta), sans-serif" }}>
         <div style={{ color: '#ea580c', fontWeight: 600 }}>Loading Team...</div>
       </div>
     );
@@ -616,7 +616,7 @@ export default function TeamPage() {
                 ) : agents.length === 0 ? (
                   <tr>
                     <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#78716c', fontSize: '13px' }}>
-                      No agents found. Click "Add Agent" to register one.
+                      No agents found. Click &quot;Add Agent&quot; to register one.
                     </td>
                   </tr>
                 ) : (

@@ -348,7 +348,7 @@ export default function LoginPage() {
         <div className={styles.brandHeader}>
           <Link href="/" className={styles.logoLink} title="Binary Vidya Home">
             <img
-              src="/images/binary-vidya-logo.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               className={styles.brandLogoImg}
             />
@@ -520,7 +520,7 @@ export default function LoginPage() {
 
             {/* Switch to Register */}
             <div className={styles.switchRow}>
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -699,7 +699,7 @@ export default function LoginPage() {
               </div>
 
               <div className={styles.resendRow}>
-                <span>Didn't receive the code?</span>
+                <span>Didn&apos;t receive the code?</span>
                 <button
                   type="button"
                   disabled={resendCooldown > 0 || loading}

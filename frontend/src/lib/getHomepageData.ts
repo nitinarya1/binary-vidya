@@ -1,5 +1,6 @@
 import { connectDB } from './db';
 import { TrainingInternship, Course } from './models';
+import { courseThumbnailUrl, programThumbnailUrl } from './thumbnails';
 
 export async function getHomepageData() {
   try {
@@ -17,7 +18,7 @@ export async function getHomepageData() {
         slug: p.slug,
         title: p.title,
         subtitle: p.subtitle,
-        thumbnail: p.thumbnail || '',
+        thumbnail: programThumbnailUrl(p),
         track: p.track || p.domain || 'Engineering',
         domain: p.domain || p.track || 'Engineering',
         type: p.type || 'internship',
@@ -32,14 +33,11 @@ export async function getHomepageData() {
           currency: 'INR',
           currencySymbol: '₹',
         },
-        sections: p.sections || [],
-        credentials: p.credentials || [],
-        highlights: p.perks || [],
         status: p.status || 'open',
       };
     });
 
-    const rawCourses = await Course.find({ isPublished: true })
+    const rawCourses = await Course.find({ status: 'active' })
       .sort({ createdAt: -1 })
       .lean();
 
@@ -53,9 +51,8 @@ export async function getHomepageData() {
       duration: c.duration || '6 Weeks',
       price: c.price || 0,
       instructor: c.instructor || 'Binary Vidya Faculty',
-      thumbnail: c.thumbnail || '',
+      thumbnail: courseThumbnailUrl(c),
       tags: c.tags || [],
-      chapters: c.chapters || [],
       chaptersCount: c.chapters?.length || 0,
       totalLessons: c.chapters?.reduce((acc: number, ch: any) => acc + (ch.lessons?.length || 0), 0) || 0,
       rating: c.rating || 4.9,

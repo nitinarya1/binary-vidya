@@ -1,22 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { GoogleOAuthProvider } from '@react-oauth/google';
+import React, { useEffect } from 'react';
 import { AuthProvider } from '../context/AuthContext';
 import { ErrorBoundary } from './ErrorBoundary';
 
 export const ClientProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [clientId, setClientId] = useState<string>(
-    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || 'dummy-google-client-id.apps.googleusercontent.com'
-  );
-
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('bv_custom_google_client_id');
-      if (stored && stored.trim().length > 10) {
-        setClientId(stored.trim());
-      }
-
       // Intercept chunk loading errors and dynamic import failures across all pages
       const handleWindowError = (e: ErrorEvent | PromiseRejectionEvent) => {
         const error = 'error' in e ? e.error : (e as PromiseRejectionEvent).reason;
@@ -45,10 +35,8 @@ export const ClientProviders: React.FC<{ children: React.ReactNode }> = ({ child
   }, []);
 
   return (
-    <GoogleOAuthProvider clientId={clientId}>
-      <AuthProvider>
-        <ErrorBoundary>{children}</ErrorBoundary>
-      </AuthProvider>
-    </GoogleOAuthProvider>
+    <AuthProvider>
+      <ErrorBoundary>{children}</ErrorBoundary>
+    </AuthProvider>
   );
 };

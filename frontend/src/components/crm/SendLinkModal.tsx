@@ -509,7 +509,7 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                   </span>
                 </div>
                 <div style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
-                  Pre-fills lead's name, phone, and coupon for instant 1-tap UPI payment.
+                  Pre-fills lead&apos;s name, phone, and coupon for instant 1-tap UPI payment.
                 </div>
               </div>
 

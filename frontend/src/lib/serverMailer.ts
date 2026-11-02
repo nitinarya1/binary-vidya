@@ -338,7 +338,7 @@ You received this email because an account was created on Binary Vidya for ${use
         <div style="margin-bottom: 12px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.com/images/binary-vidya-logo.png?v=3" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png?v=4" 
               alt="Binary Vidya" 
               width="70" 
               style="display: block; width: 70px; max-width: 70px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none; text-decoration: none;" 
@@ -587,7 +587,7 @@ ${portalBase}`;
         <div style="margin-bottom: 10px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
-              src="https://binaryvidya.com/images/binary-vidya-logo.png?v=3" 
+              src="https://binaryvidya.com/images/binary-vidya-logo.png?v=4" 
               alt="Binary Vidya" 
               width="65" 
               style="display: block; width: 65px; max-width: 65px; height: auto; margin: 0 auto; opacity: 0.85; border: 0; outline: none;" 

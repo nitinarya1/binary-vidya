@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../lib/db';
 import { TrainingInternship } from '../../../lib/models';
+import { programThumbnailUrl } from '../../../lib/thumbnails';
 import { FRONTEND_INTERNSHIP_PROGRAM } from '../../../lib/trainingProgramData';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ function formatSingleProgram(p: any, defaultSlug?: string) {
     slug,
     title: p.title || FRONTEND_INTERNSHIP_PROGRAM.title,
     subtitle: p.subtitle || FRONTEND_INTERNSHIP_PROGRAM.subtitle,
-    thumbnail: p.thumbnail || '',
+    thumbnail: programThumbnailUrl(p),
     brochureUrl: p.brochureUrl || '',
     brochureName: p.brochureName || '',
     track: p.track || p.domain || 'Software Engineer',

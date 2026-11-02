@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from '../../app/home.module.css';
 import Navbar from '../Navbar';
-import NavratriHeroSpotlight from '../navratri/NavratriHeroSpotlight';
 import {
   Sparkles,
   ArrowRight,
@@ -160,7 +159,9 @@ export default function HomePageClient({
   const [courses, setCourses] = useState<CourseItem[]>(initialCourses);
   const [loadingCourses, setLoadingCourses] = useState<boolean>(initialCourses.length === 0);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [categories, setCategories] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>(() =>
+    Array.from(new Set(initialCourses.map((c) => c.category).filter(Boolean)))
+  );
   const [previewCourse, setPreviewCourse] = useState<CourseItem | null>(null);
 
   // Verification Search State
@@ -177,21 +178,29 @@ export default function HomePageClient({
   const [isVideoReady, setIsVideoReady] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  // Background refresh to guarantee fresh client updates
+  // The server already renders fresh programs and courses (the page is force-dynamic),
+  // so the client only fetches what the server didn't provide or a category filter needs.
+  const isFirstLoad = useRef(true);
   useEffect(() => {
+    const firstLoad = isFirstLoad.current;
+    isFirstLoad.current = false;
+
     async function loadClientData() {
-      // 1. Fetch live training programs if not preloaded or to revalidate
-      try {
-        const res = await fetch('/api/training-internship', { cache: 'no-store' });
-        const data = await res.json();
-        if (data.success && Array.isArray(data.programs) && data.programs.length > 0) {
-          setTrainingPrograms(data.programs);
+      // 1. Training programs: only when the server returned none
+      if (firstLoad && initialPrograms.length === 0) {
+        try {
+          const res = await fetch('/api/training-internship', { cache: 'no-store' });
+          const data = await res.json();
+          if (data.success && Array.isArray(data.programs) && data.programs.length > 0) {
+            setTrainingPrograms(data.programs);
+          }
+        } catch (err) {
+          console.warn('Background check for training programs:', err);
         }
-      } catch (err) {
-        console.warn('Background check for training programs:', err);
       }
 
-      // 2. Fetch Courses
+      // 2. Courses: skip the initial "all" fetch when the server already sent them
+      if (firstLoad && selectedCategory === 'all' && initialCourses.length > 0) return;
       try {
         if (selectedCategory !== 'all' || courses.length === 0) {
           setLoadingCourses(true);
@@ -258,18 +267,15 @@ export default function HomePageClient({
         </div>
 
         {/* Fullscreen Background Video (Smooth fade-in on load, no loading flicker) */}
-        {/* @ts-ignore - fetchpriority is a valid HTML attribute */}
         <video
           ref={videoRef}
-          src="/homepage-video.mp4"
+          src="/homepage-hero.mp4"
           className={`${styles.heroVideoBg} ${isVideoReady ? styles.heroVideoReady : ''}`}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          // @ts-ignore
-          fetchpriority="high"
+          preload="metadata"
           onLoadedData={() => setIsVideoReady(true)}
           onCanPlay={() => setIsVideoReady(true)}
           onPlaying={() => setIsVideoReady(true)}
@@ -299,9 +305,6 @@ export default function HomePageClient({
           <p className={styles.heroSubtitle}>
             Empowering future engineers with industry-aligned tech education, hands-on masterclasses &amp; accredited industrial internships.
           </p>
-
-          {/* Navratri Special Offer Spotlight Card with Garba Lights */}
-          <NavratriHeroSpotlight />
 
           {/* Action Buttons */}
           <div className={styles.heroCtaGroup}>
@@ -452,6 +455,8 @@ export default function HomePageClient({
                     <div className={styles.homeProgThumbBox}>
                       <img
                         src={prog.thumbnail}
+                        loading="lazy"
+                        decoding="async"
                         alt={prog.title}
                         className={styles.homeProgThumbImg}
                         onError={(e) => {
@@ -706,13 +711,15 @@ export default function HomePageClient({
                   {course.thumbnail ? (
                     <img
                       src={course.thumbnail}
+                      loading="lazy"
+                      decoding="async"
                       alt={course.title}
                       className={styles.courseThumbImg}
                     />
                   ) : (
                     <div className={styles.courseThumbPlaceholder}>
                       <img
-                        src="/images/binary-vidya-icon.png?v=3"
+                        src="/images/binary-vidya-icon-192.png?v=4"
                         alt="Binary Vidya"
                         style={{ height: '44px', width: 'auto', objectFit: 'contain', marginBottom: '4px' }}
                       />
@@ -1009,7 +1016,7 @@ export default function HomePageClient({
             {/* Brand Column */}
             <div className={styles.footerBrandCol}>
               <img
-                src="/images/binary-vidya-logo.png?v=3"
+                src="/images/binary-vidya-icon-192.png?v=4"
                 alt="Binary Vidya Academy"
                 className={styles.footerLogoImg}
               />

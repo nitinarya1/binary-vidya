@@ -359,7 +359,7 @@ export default function CertificateDetailPage() {
 
           {/* Background Security Watermark */}
           <div className={styles.watermark}>
-            <img src="/images/binary-vidya-icon.png?v=3" alt="Binary Vidya Watermark" className={styles.watermarkImg} />
+            <img src="/images/binary-vidya-icon.png?v=4" alt="Binary Vidya Watermark" className={styles.watermarkImg} />
           </div>
 
           {/* Top Metadata Header Row */}
@@ -379,7 +379,7 @@ export default function CertificateDetailPage() {
             {/* Binary Vidya Emblem with Cap */}
             <div className={styles.brandLogoBox}>
               <img
-                src="/images/binary-vidya-icon.png?v=3"
+                src="/images/binary-vidya-icon.png?v=4"
                 alt="Binary Vidya"
                 className={styles.brandLogoImg}
               />

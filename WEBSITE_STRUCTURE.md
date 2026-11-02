@@ -169,7 +169,6 @@ binary-vidya/
 │       │   ├── ScheduleLiveModal.tsx # Schedule a live class
 │       │   ├── ErrorBoundary.tsx  # Client-side error fallback
 │       │   ├── home/              # Landing page client component
-│       │   ├── navratri/          # Seasonal Navratri offer banner & hero card
 │       │   └── crm/               # CRM Specific UI Components
 │       │       ├── BulkActionBar.tsx
 │       │       ├── CallbacksBadgeTab.tsx
@@ -742,15 +741,21 @@ The site uses a **light mode, orange theme** taken from the Binary Vidya logo (a
 ### 14.1 Logo assets
 | File | Used for |
 |---|---|
-| `frontend/public/images/binary-vidya-icon.png` (+ `-32`, `-48`, `-96`, `-192`) | Navbar mark, favicons, PWA icons, certificate watermark |
+| `frontend/public/images/binary-vidya-icon.png` (+ `-32`, `-48`, `-96`, `-192`) | 512px master (PWA, link previews, certificate watermark). On-screen UI uses the 192px file; `-32`/`-48`/`-96` are favicons |
 | `frontend/public/images/binary-vidya-logo.png` | Footer, login card, admin screens, Open Graph image, email header |
 | `frontend/public/images/binary-vidya-wordmark.png` | Orange "BinaryVidya" text logo beside the mark |
 | `frontend/public/favicon.ico`, `apple-touch-icon.png`, `src/app/icon.png`, `src/app/apple-icon.png` | Browser tab and home-screen icons |
 | `backend/src/assets/binary-vidya-logo.png` | Stacked logo attached to backend emails |
 
-**Replacing a logo:** overwrite the file with the same name and size, then bump the cache-buster on every logo URL (currently `?v=3`, e.g. `/images/binary-vidya-icon.png?v=3`) and purge Cloudflare. Static images are cached for up to 7 days, so without the bump visitors keep seeing the old logo.
+**Replacing a logo:** overwrite the file with the same name and size, then bump the cache-buster on every logo URL (currently `?v=4`, e.g. `/images/binary-vidya-icon-192.png?v=4`) and purge Cloudflare. Static images are cached for up to 7 days, so without the bump visitors keep seeing the old logo.
 
-### 14.2 Colour tokens (`frontend/src/app/globals.css`)
+### 14.2 Performance rules
+- **Thumbnails**: admin uploads are stored in MongoDB as base64 data URIs. Public responses (homepage, `/api/courses`, `/api/courses/[slug]`, `/api/training-internship`) must never embed them; use the helpers in `src/lib/thumbnails.ts`, which swap them for cacheable `/api/thumbnail/[kind]/[id]` URLs. Admin APIs keep the raw data URIs for editing.
+- **Fonts**: Outfit and Plus Jakarta Sans are self-hosted with `next/font` in `layout.tsx` (CSS variables `--font-outfit`, `--font-jakarta`). Don't add Google Fonts `<link>` tags.
+- **Hero video**: `public/homepage-hero.mp4` (854px, ~0.9 MB, no audio). It is not preloaded globally; only the homepage `<video>` loads it.
+- **Google sign-in**: `GoogleOAuthProvider` lives inside `GoogleLoginBtn`, so Google's script loads only where the button renders.
+
+### 14.3 Colour tokens (`frontend/src/app/globals.css`)
 | Token | Value | Use |
 |---|---|---|
 | `--brand-primary` | `#ea580c` | Buttons, links, active states |

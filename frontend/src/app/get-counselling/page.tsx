@@ -205,7 +205,7 @@ export default function GetCounsellingPage() {
       color: '#1c1917',
       display: 'flex',
       flexDirection: 'column',
-      fontFamily: "'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif",
+      fontFamily: "var(--font-jakarta), var(--font-outfit), -apple-system, sans-serif",
       overflowX: 'hidden',
       maxWidth: '100vw',
       width: '100%',

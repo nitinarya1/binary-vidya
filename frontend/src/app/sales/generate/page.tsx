@@ -235,7 +235,7 @@ export default function GenerateLeadPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: "'Plus Jakarta Sans', sans-serif"
+        fontFamily: "var(--font-jakarta), sans-serif"
       }}>
         <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>

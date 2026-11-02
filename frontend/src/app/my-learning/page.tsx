@@ -283,7 +283,7 @@ export default function MyLearningDashboardPage() {
         <div className={styles.emptyState}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
             <img
-              src="/images/binary-vidya-icon.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               style={{ height: '60px', width: 'auto', objectFit: 'contain' }}
             />
@@ -347,7 +347,7 @@ export default function MyLearningDashboardPage() {
               <div className={styles.emptyState}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
                   <img
-                    src="/images/binary-vidya-icon.png?v=3"
+                    src="/images/binary-vidya-icon-192.png?v=4"
                     alt="Binary Vidya"
                     style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
                   />
@@ -368,7 +368,7 @@ export default function MyLearningDashboardPage() {
                     {/* Banner & Thumbnail */}
                     <div className={styles.cardBanner}>
                       {enrolled.thumbnail ? (
-                        <img src={enrolled.thumbnail} alt={enrolled.title} className={styles.thumbnailImg} />
+                        <img src={enrolled.thumbnail} loading="lazy" decoding="async" alt={enrolled.title} className={styles.thumbnailImg} />
                       ) : (
                         <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #c2410c 0%, #ea580c 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
                           <PlayCircle size={48} opacity={0.8} />

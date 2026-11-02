@@ -429,8 +429,8 @@ export default function LiveClassroomPage() {
       <header className={styles.topNav}>
         <div className={styles.navLeft}>
           <Link href="/lms" className={styles.brandLink} title="Return to LMS">
-            <img src="/images/binary-vidya-icon.png?v=3" alt="Binary Vidya" className={styles.brandIcon} />
-            <img src="/images/binary-vidya-wordmark.png?v=3" alt="Binary Vidya" className={styles.brandWordmark} />
+            <img src="/images/binary-vidya-icon-192.png?v=4" alt="Binary Vidya" className={styles.brandIcon} />
+            <img src="/images/binary-vidya-wordmark.png?v=4" alt="Binary Vidya" className={styles.brandWordmark} />
           </Link>
 
           <div className={styles.divider} />

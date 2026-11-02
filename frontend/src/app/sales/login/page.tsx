@@ -245,7 +245,7 @@ export default function SalesLoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: "'Plus Jakarta Sans', sans-serif"
+        fontFamily: "var(--font-jakarta), sans-serif"
       }}>
         <div style={{ color: '#ea580c', fontSize: '14px', fontWeight: 600 }}>Loading Portal...</div>
       </div>
@@ -260,7 +260,7 @@ export default function SalesLoginPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '24px 20px',
-      fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif",
+      fontFamily: "var(--font-jakarta), var(--font-outfit), sans-serif",
       position: 'relative',
     }}>
       <div style={{ width: '100%', maxWidth: '420px' }}>
@@ -275,7 +275,7 @@ export default function SalesLoginPage() {
               filter: 'drop-shadow(0 6px 14px rgba(234, 88, 12, 0.25))',
             }}>
               <Image
-                src="/images/binary-vidya-icon.png?v=3"
+                src="/images/binary-vidya-icon-192.png?v=4"
                 alt="Binary Vidya Icon"
                 width={52}
                 height={52}
@@ -286,7 +286,7 @@ export default function SalesLoginPage() {
 
             {/* Logo 2: Wordmark */}
             <Image
-              src="/images/binary-vidya-wordmark.png?v=3"
+              src="/images/binary-vidya-wordmark.png?v=4"
               alt="Binary Vidya"
               width={160}
               height={36}

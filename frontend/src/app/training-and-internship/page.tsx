@@ -453,6 +453,8 @@ function TrainingAndInternshipContent() {
                     {prog.thumbnail ? (
                       <img
                         src={prog.thumbnail}
+                        loading="lazy"
+                        decoding="async"
                         alt={prog.title}
                         className={styles.progThumbImg}
                       />
@@ -917,7 +919,7 @@ function TrainingAndInternshipContent() {
                     <li>Custom responsive video player with chapter navigation and progress synchronization</li>
                     <li>Official Razorpay payment gateway integration supporting UPI QR, Cards &amp; NetBanking</li>
                     <li>Digital certificate issuance engine generating verifiable credential IDs &amp; printable receipts</li>
-                    <li>Personalized "LMS" dashboard showing progress percentages and course playback</li>
+                    <li>Personalized &quot;LMS&quot; dashboard showing progress percentages and course playback</li>
                   </ul>
                 </div>
               </div>

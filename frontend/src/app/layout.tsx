@@ -1,7 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { ClientProviders } from '../components/ClientProviders';
+
+// Self-hosted at build time: no render-blocking request to Google Fonts.
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-outfit',
+});
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -35,15 +50,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico?v=3', sizes: 'any' },
-      { url: '/images/binary-vidya-icon-48.png?v=3', sizes: '48x48', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-96.png?v=3', sizes: '96x96', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
-      { url: '/images/binary-vidya-icon.png?v=3', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico?v=4', sizes: 'any' },
+      { url: '/images/binary-vidya-icon-48.png?v=4', sizes: '48x48', type: 'image/png' },
+      { url: '/images/binary-vidya-icon-96.png?v=4', sizes: '96x96', type: 'image/png' },
+      { url: '/images/binary-vidya-icon-192.png?v=4', sizes: '192x192', type: 'image/png' },
+      { url: '/images/binary-vidya-icon.png?v=4', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico?v=3',
+    shortcut: '/favicon.ico?v=4',
     apple: [
-      { url: '/apple-touch-icon.png?v=3', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon.png?v=4', sizes: '180x180', type: 'image/png' },
     ],
   },
   manifest: '/site.webmanifest',
@@ -56,7 +71,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=3',
+        url: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
         width: 1200,
         height: 630,
         alt: 'Binary Vidya Academy',
@@ -67,7 +82,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Binary Vidya | Premier Learning, Courses & Training',
     description: 'Master full-stack development, AI, and software engineering with certified courses and mentorship.',
-    images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=3'],
+    images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=4'],
   },
   robots: {
     index: true,
@@ -95,19 +110,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${outfit.variable} ${jakarta.variable}`}>
       <body>
-        {/* Preload hero video for faster playback */}
-        <link rel="preload" href="/homepage-video.mp4" as="video" type="video/mp4" />
-
-        {/* Google Fonts (Preconnect and Stylesheet hoisted safely by React 18) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-
         {/* Official Razorpay Checkout SDK */}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
@@ -203,8 +207,8 @@ export default function RootLayout({
               name: 'Binary Vidya',
               legalName: 'Binary Vidya Technologies Pvt. Ltd.',
               url: 'https://binaryvidya.com',
-              logo: 'https://binaryvidya.com/images/binary-vidya-icon.png?v=3',
-              image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=3',
+              logo: 'https://binaryvidya.com/images/binary-vidya-icon.png?v=4',
+              image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
               description: 'India\'s premier modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.',
               address: {
                 '@type': 'PostalAddress',

@@ -76,23 +76,25 @@ export const DEFAULT_COUPONS = [
   },
 ];
 
-export async function ensureSeedCoupons() {
-  try {
-    await connectDB();
-    for (const def of DEFAULT_COUPONS) {
-      const exists = await Coupon.findOne({ code: def.code });
-      if (!exists) {
-        await Coupon.create(def);
-      } else if (def.code === 'NAVRATRI100') {
-        await Coupon.updateOne(
-          { code: 'NAVRATRI100' },
-          { $set: { discountValue: 2500, discountType: 'fixed', isActive: true, description: def.description } }
-        );
-      }
-    }
-  } catch (err) {
-    console.error('[Ensure Seed Coupons Error]:', err);
+// Seed missing default coupons once per server process. Existing coupons are never
+// modified here, so admin changes (deactivation, new values) are respected.
+let seedPromise: Promise<void> | null = null;
+
+export function ensureSeedCoupons(): Promise<void> {
+  if (!seedPromise) {
+    seedPromise = (async () => {
+      await connectDB();
+      const codes = DEFAULT_COUPONS.map((c) => c.code);
+      const existing = await Coupon.find({ code: { $in: codes } }).select('code').lean();
+      const have = new Set(existing.map((c: any) => c.code));
+      const missing = DEFAULT_COUPONS.filter((c) => !have.has(c.code));
+      if (missing.length) await Coupon.insertMany(missing, { ordered: false });
+    })().catch((err) => {
+      console.error('[Ensure Seed Coupons Error]:', err);
+      seedPromise = null; // retry on the next request
+    });
   }
+  return seedPromise;
 }
 
 export async function validateAndApplyCoupon(
@@ -108,12 +110,9 @@ export async function validateAndApplyCoupon(
   await connectDB();
   await ensureSeedCoupons();
 
-  let couponDoc: any = await Coupon.findOne({ code }).lean();
-
-  // Fallback to in-memory default list if database is still seeding
-  if (!couponDoc) {
-    couponDoc = DEFAULT_COUPONS.find((c) => c.code === code);
-  }
+  // Defaults are seeded above, so the database is the single source of truth:
+  // a coupon an admin deleted stays invalid.
+  const couponDoc: any = await Coupon.findOne({ code }).lean();
 
   if (!couponDoc) {
     return {

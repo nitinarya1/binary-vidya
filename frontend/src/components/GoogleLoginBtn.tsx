@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { GoogleLogin, useGoogleLogin } from '@react-oauth/google';
+import React, { useState, useEffect } from 'react';
+import { GoogleLogin, GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import { ExternalLink, AlertCircle } from 'lucide-react';
 
@@ -10,7 +10,30 @@ interface GoogleLoginBtnProps {
   onError?: (msg: string) => void;
 }
 
-export const GoogleLoginBtn: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError }) => {
+// The Google Identity script is loaded only where this button renders,
+// instead of on every page of the site.
+export const GoogleLoginBtn: React.FC<GoogleLoginBtnProps> = (props) => {
+  const [clientId, setClientId] = useState<string>(
+    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || 'dummy-google-client-id.apps.googleusercontent.com'
+  );
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('bv_custom_google_client_id');
+      if (stored && stored.trim().length > 10) setClientId(stored.trim());
+    } catch {
+      // localStorage can be unavailable (private mode); keep the env client ID
+    }
+  }, []);
+
+  return (
+    <GoogleOAuthProvider clientId={clientId}>
+      <GoogleLoginBtnInner {...props} />
+    </GoogleOAuthProvider>
+  );
+};
+
+const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError }) => {
   const { googleAuth } = useAuth();
   const [isProcessing, setIsProcessing] = useState(false);
 

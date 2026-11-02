@@ -250,7 +250,7 @@ export default function CoursesCatalogPage() {
                 {/* Course Thumbnail */}
                 {course.thumbnail ? (
                   <div className={styles.thumbnailWrapper}>
-                    <img src={course.thumbnail} alt={course.title} className={styles.thumbnailImg} />
+                    <img src={course.thumbnail} loading="lazy" decoding="async" alt={course.title} className={styles.thumbnailImg} />
                   </div>
                 ) : (
                   <div className={styles.courseBanner}>

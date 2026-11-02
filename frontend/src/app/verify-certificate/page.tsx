@@ -51,7 +51,7 @@ export default function VerifyCertificatePage() {
         <div className={styles.heroSection}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img
-              src="/images/binary-vidya-icon.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya Official Seal"
               style={{ height: '64px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(234, 88, 12, 0.2))' }}
             />
@@ -113,7 +113,7 @@ export default function VerifyCertificatePage() {
         <div className={styles.footerWrapper}>
           <div className={styles.footerBrand}>
             <img
-              src="/images/binary-vidya-logo.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               className={styles.footerLogoImg}
             />

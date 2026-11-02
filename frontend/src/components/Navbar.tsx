@@ -16,7 +16,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import NavratriTopBanner from './navratri/NavratriTopBanner';
 import styles from './Navbar.module.css';
 
 interface NavbarProps {
@@ -27,7 +26,6 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   const pathname = usePathname() || '';
   const { user, isLoading, isAdmin } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [bannerVisible, setBannerVisible] = useState(true);
 
   // Close mobile drawer on route change (unconditional hook)
   useEffect(() => {
@@ -45,32 +43,6 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
-
-  // Check Navratri banner dismissed state (unconditional hook)
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const dismissed = sessionStorage.getItem('navratri_banner_dismissed') === 'true';
-        if (dismissed) {
-          setBannerVisible(false);
-        }
-      } catch (e) {
-        // Ignore sessionStorage restrictions in incognito mode
-      }
-    }
-  }, []);
-
-  const handleDismissBanner = () => {
-    setBannerVisible(false);
-    try {
-      sessionStorage.setItem('navratri_banner_dismissed', 'true');
-    } catch (e) {
-      // Ignore sessionStorage restrictions
-    }
-  };
-
-  const isHomePage = pathname === '/';
-  const showBanner = isHomePage && bannerVisible;
 
   // Do not render public Navbar on specialized admin/sales/crm, get-counselling, or fullscreen LMS player pages
   const isExcluded =
@@ -101,12 +73,11 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   return (
     <>
       <header className={styles.header} id="site-global-header" aria-label="Main Navigation">
-        {showBanner && <NavratriTopBanner onDismiss={handleDismissBanner} />}
         <nav className={styles.navWrapper} id="site-global-navbar">
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
             <img
-              src="/images/binary-vidya-icon.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               width={32}
               height={32}
@@ -114,7 +85,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               className={styles.brandNavIcon}
             />
             <img
-              src="/images/binary-vidya-wordmark.png?v=3"
+              src="/images/binary-vidya-wordmark.png?v=4"
               alt="Binary Vidya"
               width={130}
               height={18}
@@ -218,7 +189,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
       </header>
 
       {/* Stable spacer so all page layouts sit perfectly below the fixed white header */}
-      <div className={showBanner ? styles.headerSpacerWithBanner : styles.headerSpacer} />
+      <div className={styles.headerSpacer} />
 
       {/* Mobile Drawer Backdrop */}
       <div
@@ -235,7 +206,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
         <div className={styles.drawerHeader}>
           <Link href="/" className={styles.brandLink} onClick={() => setMobileOpen(false)}>
             <img
-              src="/images/binary-vidya-icon.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               width={32}
               height={32}
@@ -243,7 +214,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               className={styles.brandNavIcon}
             />
             <img
-              src="/images/binary-vidya-wordmark.png?v=3"
+              src="/images/binary-vidya-wordmark.png?v=4"
               alt="Binary Vidya"
               width={130}
               height={18}

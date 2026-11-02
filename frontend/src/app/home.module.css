@@ -519,7 +519,7 @@
 }
 
 .heroBrandText {
-  font-family: var(--font-outfit), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-outfit), var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 56px;
   font-weight: 900;
   letter-spacing: -0.035em;

@@ -335,7 +335,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
           currency: orderData.currency || 'INR',
           name: 'Binary Vidya',
           description: programTitle,
-          image: '/images/binary-vidya-icon.png?v=3',
+          image: '/images/binary-vidya-icon.png?v=4',
           order_id: orderData.orderId,
           handler: async function (response: any) {
             setPaymentStep('verifying');
@@ -448,12 +448,12 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
         <div className={styles.navWrapper}>
           <Link href="/training-and-internship" className={styles.brandLink}>
             <img
-              src="/images/binary-vidya-icon.png?v=3"
+              src="/images/binary-vidya-icon-192.png?v=4"
               alt="Binary Vidya"
               className={styles.brandNavIcon}
             />
             <img
-              src="/images/binary-vidya-wordmark.png?v=3"
+              src="/images/binary-vidya-wordmark.png?v=4"
               alt="Binary Vidya"
               className={styles.brandNavWordmark}
             />

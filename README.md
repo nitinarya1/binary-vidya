@@ -66,7 +66,7 @@ A full-stack, enterprise-grade educational platform built with Next.js 14, Node.
 
 - **Logo files** live in `frontend/public/images/` (`binary-vidya-icon*.png`, `binary-vidya-logo.png`, `binary-vidya-wordmark.png`). The favicon and app icons are `frontend/public/favicon.ico`, `frontend/src/app/icon.png` and `apple-icon.png`. Emails use `backend/src/assets/binary-vidya-logo.png`.
 - **Theme tokens** are in `frontend/src/app/globals.css`: `--brand-primary` (`#ea580c`), `--brand-primary-hover` (`#c2410c`), `--brand-primary-light` (`#fff7ed`) and `--accent-amber` (`#d97706`). Text uses warm stone greys (`#1c1917` / `#78716c`).
-- **Changing a logo image?** Logo URLs carry a cache-buster (currently `?v=3`). Bump it everywhere when you replace a logo file, otherwise browsers and Cloudflare keep serving the old image for up to a week.
+- **Changing a logo image?** Logo URLs carry a cache-buster (currently `?v=4`). Bump it everywhere when you replace a logo file, otherwise browsers and Cloudflare keep serving the old image for up to a week.
 
 ---
 
