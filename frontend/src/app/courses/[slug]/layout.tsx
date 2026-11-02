@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const thumb = courseThumbnailUrl(course);
   const images = [thumb ? absolute(thumb) : `${SITE}/images/binary-vidya-logo.png?v=4`];
   return {
-    title: `${course.title} Course`,
+    title: { absolute: `${course.title} Course | Binary Vidya` },
     description,
     alternates: { canonical: url },
     openGraph: { title: `${course.title} | Binary Vidya`, description, url, type: 'website', siteName: 'Binary Vidya', images },
