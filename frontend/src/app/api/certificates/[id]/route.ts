@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Certificate } from '../../../../lib/models';
+import { escapeRegex } from '../../../../lib/server-auth';
+
+const SAMPLE_CERT_IDS = new Set(['BV-CERT-FRONTEND-2026', 'BV-CERT-FULLSTACK-9842', 'BV-CERT-DEVOPS-5120', 'BV-CERT-AI-3301']);
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
@@ -21,7 +24,7 @@ export async function GET(
       $or: [
         { certificateId: cleanId },
         { certificateCode: cleanId },
-        { certificateId: { $regex: new RegExp(`^${cleanId}$`, 'i') } },
+        { certificateId: { $regex: new RegExp(`^${escapeRegex(cleanId)}$`, 'i') } },
       ],
     }).lean();
 
@@ -37,7 +40,6 @@ export async function GET(
           certificateId: (certDoc as any).certificateId,
           certificateCode: (certDoc as any).certificateCode || (certDoc as any).certificateId,
           studentName: (certDoc as any).studentName,
-          userEmail: (certDoc as any).userEmail,
           courseId: (certDoc as any).courseId,
           courseTitle: (certDoc as any).courseTitle,
           courseSlug: (certDoc as any).courseSlug,
@@ -51,15 +53,16 @@ export async function GET(
       });
     }
 
-    // If ID starts with BV-CERT or sample IDs, provide valid mock for preview/testing
-    if (cleanId.toUpperCase().includes('BV-CERT') || cleanId.toUpperCase().includes('SAMPLE')) {
+    // Demo certificates for the sample IDs shown on the homepage only. Any other unknown
+    // ID is reported as not found, so made-up IDs can't pass as "verified".
+    if (SAMPLE_CERT_IDS.has(cleanId.toUpperCase())) {
       return NextResponse.json({
         success: true,
         certificate: {
           certificateId: cleanId,
           certificateCode: cleanId,
           studentName: 'Aarav Sharma',
-          userEmail: 'aarav.sharma@example.com',
+          isSample: true,
           courseId: 'frontend-developer-training-internship',
           courseTitle: 'Frontend Web Development & Industrial Internship',
           courseSlug: 'frontend-developer-training-internship',

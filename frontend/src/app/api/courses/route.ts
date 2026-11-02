@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '../../../lib/db';
 import { Course } from '../../../lib/models';
 import { formatCourseListItem } from '../../../lib/courses';
+import { escapeRegex } from '../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,15 +20,15 @@ export async function GET(req: Request) {
     const query: any = {};
     if (status !== 'all') query.status = status;
     if (category && category !== 'all') {
-      query.category = { $regex: new RegExp(`^${category}$`, 'i') };
+      query.category = { $regex: new RegExp(`^${escapeRegex(category)}$`, 'i') };
     }
     if (level && level !== 'all') query.level = level;
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } },
-        { instructor: { $regex: search, $options: 'i' } },
-        { tags: { $regex: search, $options: 'i' } },
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { description: { $regex: escapeRegex(search), $options: 'i' } },
+        { instructor: { $regex: escapeRegex(search), $options: 'i' } },
+        { tags: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
 

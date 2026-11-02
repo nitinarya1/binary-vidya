@@ -3,10 +3,11 @@ import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { User, Coupon } from '../../../../lib/models';
 import { DEFAULT_COUPONS } from '../../../../lib/coupon-helpers';
+import { escapeRegex } from '../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 async function authenticateAdmin(req: Request) {
   const authHeader = req.headers.get('authorization');
@@ -63,8 +64,8 @@ export async function GET(req: Request) {
 
     if (search) {
       query.$or = [
-        { code: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } },
+        { code: { $regex: escapeRegex(search), $options: 'i' } },
+        { description: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
 

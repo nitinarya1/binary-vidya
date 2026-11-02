@@ -58,9 +58,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, message: 'No file provided' }, { status: 400 });
     }
 
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || 'dcqgca3p4';
-    const apiKey = process.env.CLOUDINARY_API_KEY || '859622467181683';
-    const apiSecret = process.env.CLOUDINARY_API_SECRET || 'v3V44AtCU0JlB-TwyEsAl_fL1gE';
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME as string;
+    const apiKey = process.env.CLOUDINARY_API_KEY as string;
+    const apiSecret = process.env.CLOUDINARY_API_SECRET as string;
 
     const fileName = file.name || 'file';
     const ext = fileName.split('.').pop()?.toLowerCase() || '';

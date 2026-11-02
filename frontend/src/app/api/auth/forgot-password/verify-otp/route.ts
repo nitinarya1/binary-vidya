@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
-import { Otp } from '../../../../../lib/models';
+import { checkOtp } from '../../../../../lib/otp';
 
 export async function POST(req: Request) {
   try {
@@ -16,27 +16,10 @@ export async function POST(req: Request) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const cleanOtp = otp.toString().trim();
-
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: 'FORGOT_PASSWORD',
-    });
-
-    if (!otpRecord) {
-      return NextResponse.json(
-        { success: false, message: 'Invalid or expired OTP code' },
-        { status: 400 }
-      );
-    }
-
-    if (new Date() > otpRecord.expiresAt) {
-      await Otp.deleteOne({ _id: otpRecord._id });
-      return NextResponse.json(
-        { success: false, message: 'OTP has expired. Please request a new one.' },
-        { status: 400 }
-      );
+    // Counts wrong guesses and rejects expired codes; the code stays valid for the reset step.
+    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', otp);
+    if (!check.ok) {
+      return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
 
     return NextResponse.json({

@@ -28,3 +28,15 @@ export const isDefaultAdminEmail = (email?: string | null): boolean => {
   return DEFAULT_ADMIN_EMAILS.includes(normalized);
 };
 
+
+const PANEL_PERMISSIONS = ['manageCourses', 'manageTraining', 'manageCareers', 'manageTeam', 'viewAnalytics'];
+
+/**
+ * True for super admins and staff granted at least one admin-panel permission.
+ * Sales/CRM agents (department only) are NOT admins: they use the CRM, not the admin panel.
+ */
+export const hasAdminPanelAccess = (user: any): boolean => {
+  if (!user || user.teamStatus === 'suspended') return false;
+  if (isSuperAdminEmail(user.email) || isDefaultAdminEmail(user.email)) return true;
+  return PANEL_PERMISSIONS.some((p) => Boolean(user.permissions?.[p]));
+};

@@ -5,7 +5,8 @@ import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { User, Otp } from '../../../../lib/models';
 import { sendOtpEmail } from '../../../../lib/serverMailer';
-import { isSuperAdminEmail, isDefaultAdminEmail } from '../../../../lib/auth-helpers';
+import { isSuperAdminEmail, isDefaultAdminEmail, hasAdminPanelAccess } from '../../../../lib/auth-helpers';
+import { generateOtp } from '../../../../lib/otp';
 
 const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
@@ -87,7 +88,9 @@ export async function POST(req: Request) {
     );
 
     // Only save if role upgrade is actually needed (not on every admin login)
-    if ((isSuperAdmin || isTeamMember) && user.role !== 'admin') {
+    // Only super admins and staff with admin-panel permissions are admins; sales agents
+    // (department only) stay as they are and use the CRM.
+    if (hasAdminPanelAccess(user) && user.role !== 'admin') {
       user.role = 'admin';
       user.isTeamMember = true;
       await user.save();
@@ -110,7 +113,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+    const otpCode = generateOtp();
     const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : isTeamMember ? 'ADMIN_LOGIN' : 'STUDENT_LOGIN';
 
     const emailSubject = isSuperAdmin
@@ -125,6 +128,7 @@ export async function POST(req: Request) {
       {
         email: normalizedEmail,
         otp: otpCode,
+        attempts: 0,
         purpose: otpPurpose,
         expiresAt: new Date(Date.now() + 10 * 60 * 1000),
       },
@@ -152,8 +156,8 @@ export async function POST(req: Request) {
       isSuperAdmin: isSuperAdmin,
       isTeamMember: isTeamMember,
       message: isSuperAdmin
-        ? `Super Admin Verification: A 4-digit OTP has been sent to ${normalizedEmail}!`
-        : `A 4-digit verification code has been sent to your registered email (${maskedEmail})!`,
+        ? `Super Admin Verification: A 6-digit OTP has been sent to ${normalizedEmail}!`
+        : `A 6-digit verification code has been sent to your registered email (${maskedEmail})!`,
     });
   } catch (error: any) {
     console.error('[API Login Error]:', error);

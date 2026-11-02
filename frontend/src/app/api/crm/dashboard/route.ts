@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Lead } from '../../../../lib/models';
+import { requireCrmUser } from '../../../../lib/crm-auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
+  const auth = await requireCrmUser(req);
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const url = new URL(req.url);

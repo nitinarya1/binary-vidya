@@ -3,10 +3,11 @@ import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { User, TrainingInternship } from '../../../../lib/models';
 import { FRONTEND_INTERNSHIP_PROGRAM } from '../../../../lib/trainingProgramData';
+import { escapeRegex } from '../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 async function authenticateAdmin(req: Request) {
   const authHeader = req.headers.get('authorization');
@@ -61,10 +62,10 @@ export async function GET(req: Request) {
     if (status && status !== 'all') query.status = status;
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { domain: { $regex: search, $options: 'i' } },
-        { track: { $regex: search, $options: 'i' } },
-        { eligibility: { $regex: search, $options: 'i' } },
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { domain: { $regex: escapeRegex(search), $options: 'i' } },
+        { track: { $regex: escapeRegex(search), $options: 'i' } },
+        { eligibility: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
 

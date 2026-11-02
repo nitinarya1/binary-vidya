@@ -137,7 +137,10 @@ function WatchContent() {
       if (!foundTarget && courseIdParam) {
         // 2a. Try fetching course by ID or slug from /api/courses/${courseIdParam}
         try {
-          const courseRes = await fetch(`/api/courses/${courseIdParam}`);
+          const token = typeof window !== 'undefined' ? localStorage.getItem('bv_token') : null;
+          const courseRes = await fetch(`/api/courses/${courseIdParam}`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+          });
           if (courseRes.ok) {
             const courseData = await courseRes.json();
             if (courseData.success && courseData.course) {

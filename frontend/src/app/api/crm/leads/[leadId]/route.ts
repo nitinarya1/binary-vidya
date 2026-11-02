@@ -1,16 +1,30 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
 import { Lead } from '../../../../../lib/models';
+import { requireCrmUser } from '../../../../../lib/crm-auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function PUT(req: Request, { params }: { params: { leadId: string } }) {
+  const auth = await requireCrmUser(req);
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const { leadId } = params;
     const body = await req.json();
 
-    const updated = await Lead.findByIdAndUpdate(leadId, { $set: body }, { new: true }).lean();
+    // Only plain lead fields may be edited: no Mongo operators, ids or audit fields.
+    const PROTECTED = new Set(['_id', '__v', 'createdAt', 'updatedAt', 'history', 'activityLog']);
+    const update: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(body || {})) {
+      if (key.startsWith('$') || key.includes('.') || PROTECTED.has(key)) continue;
+      // Reassigning goes through the Super Admin-only reassign route.
+      if (!auth.isSuperAdmin && (key === 'assignedTo' || key === 'assignedAgentName')) continue;
+      update[key] = value;
+    }
+
+    const updated = await Lead.findByIdAndUpdate(leadId, { $set: update }, { new: true, runValidators: true }).lean();
     if (!updated) {
       return NextResponse.json({ success: false, message: 'Lead not found' }, { status: 404 });
     }
@@ -22,6 +36,9 @@ export async function PUT(req: Request, { params }: { params: { leadId: string }
 }
 
 export async function DELETE(req: Request, { params }: { params: { leadId: string } }) {
+  const auth = await requireCrmUser(req, { superAdmin: true });
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const { leadId } = params;

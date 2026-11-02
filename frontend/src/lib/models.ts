@@ -132,6 +132,7 @@ export interface IOtp extends Document {
   email?: string;
   phone?: string;
   otp: string;
+  attempts?: number;
   purpose: 'FORGOT_PASSWORD' | 'EMAIL_VERIFICATION' | 'SUPER_ADMIN_LOGIN' | 'ADMIN_LOGIN' | 'CRM_AGENT_LOGIN' | string;
   expiresAt: Date;
   createdAt: Date;
@@ -159,6 +160,10 @@ const otpSchema = new Schema<IOtp>(
     purpose: {
       type: String,
       default: 'FORGOT_PASSWORD',
+    },
+    attempts: {
+      type: Number,
+      default: 0,
     },
     expiresAt: {
       type: Date,

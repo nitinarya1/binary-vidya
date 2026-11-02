@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { connectDB } from './db';
 import { User } from './models';
-import { isSuperAdminEmail } from './auth-helpers';
+import { hasAdminPanelAccess } from './auth-helpers';
 
 /**
  * Verify the Bearer token (signature checked, never just decoded) and load the user.
@@ -23,8 +23,10 @@ export async function getAuthUser(req: Request): Promise<any | null> {
   }
 }
 
+// Based on super-admin email or admin-panel permissions, never on role alone
+// (sales agents were historically given role 'admin').
 export function isAdminUser(user: any): boolean {
-  return Boolean(user && (user.role === 'admin' || isSuperAdminEmail(user.email)));
+  return hasAdminPanelAccess(user);
 }
 
 export function isStaffUser(user: any): boolean {

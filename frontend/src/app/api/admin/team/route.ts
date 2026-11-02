@@ -7,7 +7,7 @@ import { isSuperAdminEmail, SUPER_ADMIN_EMAILS } from '../../../../lib/auth-help
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 // Super Administrator or HR Team member authentication guard
 async function authenticateTeamAdmin(req: Request) {

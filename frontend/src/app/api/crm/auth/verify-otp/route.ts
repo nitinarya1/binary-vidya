@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
+import { checkOtp } from '../../../../../lib/otp';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 export async function POST(req: Request) {
   try {
@@ -19,34 +20,14 @@ export async function POST(req: Request) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const cleanOtp = otp.toString().trim();
-
     await connectDB();
 
-    // 1. Verify OTP record
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: { $in: ['CRM_AGENT_LOGIN', 'SUPER_ADMIN_LOGIN', 'ADMIN_LOGIN'] },
-    }).lean();
-
-    if (!otpRecord) {
-      return NextResponse.json(
-        { success: false, message: 'Invalid or incorrect verification code. Please check and try again.' },
-        { status: 400 }
-      );
+    // 1. Verify the code (wrong guesses counted, max 5; expired codes rejected), then consume it.
+    const check = await checkOtp(normalizedEmail, ['CRM_AGENT_LOGIN', 'SUPER_ADMIN_LOGIN', 'ADMIN_LOGIN'], otp);
+    if (!check.ok) {
+      return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
-
-    if (new Date() > (otpRecord as any).expiresAt) {
-      await Otp.deleteOne({ _id: (otpRecord as any)._id });
-      return NextResponse.json(
-        { success: false, message: 'Verification code has expired. Please request a new code.' },
-        { status: 400 }
-      );
-    }
-
-    // Delete used OTP
-    await Otp.deleteOne({ _id: (otpRecord as any)._id });
+    await Otp.deleteOne({ _id: check.record._id });
 
     // 2. Fetch User and issue session (lean query)
     const user = await User.findOne({ email: normalizedEmail }).lean();

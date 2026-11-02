@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
 import { User } from '../../../../../lib/models';
+import { requireCrmUser } from '../../../../../lib/crm-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,9 @@ export async function DELETE(
   req: Request,
   { params }: { params: { agentId: string } }
 ) {
+  const auth = await requireCrmUser(req, { superAdmin: true });
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     await User.findByIdAndUpdate(params.agentId, {
@@ -23,6 +27,9 @@ export async function PATCH(
   req: Request,
   { params }: { params: { agentId: string } }
 ) {
+  const auth = await requireCrmUser(req, { superAdmin: true });
+  if (auth instanceof NextResponse) return auth;
+
   try {
     const body = await req.json();
     const { team, department } = body;

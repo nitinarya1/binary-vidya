@@ -6,7 +6,7 @@ import { User } from '../../../../lib/models';
 import { sendWelcomeEmail } from '../../../../lib/serverMailer';
 import { isSuperAdminEmail } from '../../../../lib/auth-helpers';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 const formatPhoneNumber = (input: string): string => {
   let cleaned = input.replace(/[^0-9+]/g, '');

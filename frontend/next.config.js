@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: false,
   swcMinify: true,
   poweredByHeader: false,
+  // The built-in image optimizer (/_next/image) is disabled: Next 14 has unpatched
+  // remote-code-execution bugs in it, and the site only uses it for a few small logos.
+  images: { unoptimized: true },
   async headers() {
     return [
       {

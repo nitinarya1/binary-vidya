@@ -2,11 +2,12 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
 import { getJwtSecret } from '../config/env';
+import { User } from '../models/User';
 
 /**
  * CRM JWT middleware — reads from cookie or Bearer header
  */
-export const crmProtect = (req: Request, res: Response, next: NextFunction) => {
+export const crmProtect = async (req: Request, res: Response, next: NextFunction) => {
   try {
     let token: string | undefined;
 
@@ -25,6 +26,15 @@ export const crmProtect = (req: Request, res: Response, next: NextFunction) => {
     }
 
     const payload = jwt.verify(token, getJwtSecret()) as any;
+    // Only tokens issued by the CRM login carry these roles; a student's site token is rejected.
+    if (!payload?.id || !['agent', 'super_admin'].includes(payload.role)) {
+      return res.status(403).json({ success: false, message: 'CRM access denied.' });
+    }
+    // Re-check the account so suspended or deleted agents lose access immediately.
+    const user: any = await User.findById(payload.id).select('teamStatus').lean();
+    if (!user || user.teamStatus === 'suspended') {
+      return res.status(403).json({ success: false, message: 'CRM access denied.' });
+    }
     (req as any).crmUser = payload;
     return next();
   } catch {

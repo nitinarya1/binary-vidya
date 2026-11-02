@@ -6,10 +6,11 @@ import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
 import { isSuperAdminEmail } from '../../../../../lib/auth-helpers';
+import { generateOtp } from '../../../../../lib/otp';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 export async function POST(req: Request) {
   try {
@@ -61,7 +62,6 @@ export async function POST(req: Request) {
       user.email === 'aryar0779@gmail.com' ||
       user.email === 'binaryvidyaadmin@gmail.com' ||
       isSuperAdminEmail(user.email) ||
-      user.role === 'admin' ||
       Boolean((user as any).isSuperAdmin);
 
     const isAuthorizedAgent =
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
     // 1. SUPER ADMIN 2FA OTP REQUIREMENT (aryar0779@gmail.com)
     // ──────────────────────────────────────────────────────────────────────────
     if (user.email === 'aryar0779@gmail.com') {
-      const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+      const otpCode = generateOtp();
       const otpPurpose = 'SUPER_ADMIN_LOGIN';
 
       await Otp.findOneAndUpdate(
@@ -89,6 +89,7 @@ export async function POST(req: Request) {
         {
           email: normalizedEmail,
           otp: otpCode,
+          attempts: 0,
           purpose: otpPurpose,
           expiresAt: new Date(Date.now() + 10 * 60 * 1000),
         },
@@ -111,7 +112,7 @@ export async function POST(req: Request) {
         email: normalizedEmail,
         maskedEmail,
         isSuperAdmin: true,
-        message: `Super Admin Verification: A 4-digit code has been sent to ${normalizedEmail}.`,
+        message: `Super Admin Verification: A 6-digit code has been sent to ${normalizedEmail}.`,
       });
     }
 

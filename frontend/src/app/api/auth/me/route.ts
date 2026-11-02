@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { User } from '../../../../lib/models';
-import { isDefaultAdminEmail } from '../../../../lib/auth-helpers';
+import { isDefaultAdminEmail, hasAdminPanelAccess } from '../../../../lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,7 +52,8 @@ export async function GET(req: Request) {
     );
 
     // Only write to DB when role upgrade is actually needed — not on every session check
-    if ((isDefaultAdminEmail(user.email) || isTeamMember) && user.role !== 'admin') {
+    // Only super admins and staff with admin-panel permissions are promoted (not sales agents).
+    if (hasAdminPanelAccess(user) && user.role !== 'admin') {
       // Fire-and-forget the role update so we don't block the response
       User.findByIdAndUpdate(user._id, { role: 'admin', isTeamMember: true }).exec().catch(() => {});
     }

@@ -46,7 +46,7 @@ export default function SalesLoginPage() {
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
 
   // Super Admin 2FA State
-  const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '']);
+  const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [maskedEmail, setMaskedEmail] = useState('');
   const otpInputsRef = useRef<(HTMLInputElement | null)[]>([]);
@@ -97,9 +97,9 @@ export default function SalesLoginPage() {
       if (res.requireOtp) {
         setMode('superadmin-otp');
         setMaskedEmail(res.maskedEmail || cleanEmail);
-        setSuccessMsg(res.message || `A 4-digit verification code has been sent to ${cleanEmail}`);
+        setSuccessMsg(res.message || `A 6-digit verification code has been sent to ${cleanEmail}`);
         setResendCooldown(20);
-        setOtpDigits(['', '', '', '']);
+        setOtpDigits(['', '', '', '', '', '']);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
         return;
       }
@@ -164,8 +164,8 @@ export default function SalesLoginPage() {
   const handleVerifySuperAdminOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanOtp = otpDigits.join('').trim();
-    if (cleanOtp.length !== 4) {
-      setError('Please enter the complete 4-digit verification code.');
+    if (cleanOtp.length !== 6) {
+      setError('Please enter the complete 6-digit verification code.');
       return;
     }
 
@@ -190,13 +190,13 @@ export default function SalesLoginPage() {
   // Super Admin OTP digit change handler
   const handleOtpDigitChange = (index: number, val: string) => {
     if (val.length > 1) {
-      const pasted = val.replace(/\D/g, '').slice(0, 4).split('');
+      const pasted = val.replace(/\D/g, '').slice(0, 6).split('');
       const updated = [...otpDigits];
       pasted.forEach((char, idx) => {
-        if (index + idx < 4) updated[index + idx] = char;
+        if (index + idx < 6) updated[index + idx] = char;
       });
       setOtpDigits(updated);
-      const nextIdx = Math.min(index + pasted.length, 3);
+      const nextIdx = Math.min(index + pasted.length, 5);
       otpInputsRef.current[nextIdx]?.focus();
       return;
     }
@@ -206,7 +206,7 @@ export default function SalesLoginPage() {
     updated[index] = cleanChar;
     setOtpDigits(updated);
 
-    if (cleanChar && index < 3) {
+    if (cleanChar && index < 5) {
       otpInputsRef.current[index + 1]?.focus();
     }
   };
@@ -225,9 +225,9 @@ export default function SalesLoginPage() {
       setSubmitting(true);
       const res = await login(email.trim(), password);
       if (res.requireOtp) {
-        setSuccessMsg('A new 4-digit OTP has been sent to your email.');
+        setSuccessMsg('A new 6-digit OTP has been sent to your email.');
         setResendCooldown(20);
-        setOtpDigits(['', '', '', '']);
+        setOtpDigits(['', '', '', '', '', '']);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
       }
     } catch (err: any) {
@@ -705,11 +705,11 @@ export default function SalesLoginPage() {
                 Two-Factor Verification
               </h2>
               <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
-                A 4-digit security code was dispatched to <strong>{maskedEmail || email}</strong>. Enter it below to authorize sign-in.
+                A 6-digit security code was dispatched to <strong>{maskedEmail || email}</strong>. Enter it below to authorize sign-in.
               </p>
 
               <form onSubmit={handleVerifySuperAdminOtp}>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '20px' }}>
                   {otpDigits.map((digit, idx) => (
                     <input
                       key={idx}
@@ -724,7 +724,9 @@ export default function SalesLoginPage() {
                       onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                       autoFocus={idx === 0}
                       style={{
-                        width: '56px',
+                        flex: '1 1 0',
+                        minWidth: 0,
+                        maxWidth: '52px',
                         height: '56px',
                         textAlign: 'center',
                         fontSize: '24px',
@@ -742,7 +744,7 @@ export default function SalesLoginPage() {
 
                 <button
                   type="submit"
-                  disabled={submitting || otpDigits.join('').length < 4}
+                  disabled={submitting || otpDigits.join('').length < 6}
                   className="crm-login-btn"
                   style={{
                     width: '100%',
@@ -753,7 +755,7 @@ export default function SalesLoginPage() {
                     color: '#ffffff',
                     fontSize: '14px',
                     fontWeight: 700,
-                    cursor: submitting || otpDigits.join('').length < 4 ? 'not-allowed' : 'pointer',
+                    cursor: submitting || otpDigits.join('').length < 6 ? 'not-allowed' : 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

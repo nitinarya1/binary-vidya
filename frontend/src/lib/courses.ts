@@ -4,7 +4,7 @@ import { courseThumbnailUrl, chaptersWithThumbnailUrls } from './thumbnails';
 
 // Shape shared by /api/courses and the server-rendered courses page.
 export function formatCourseListItem(c: any) {
-  const chapters = chaptersWithThumbnailUrls(c);
+  const chapters = withoutLessonMedia(chaptersWithThumbnailUrls(c));
   let totalLessons = 0;
   chapters.forEach((ch: any) => {
     if (Array.isArray(ch.lessons)) totalLessons += ch.lessons.length;
@@ -50,4 +50,13 @@ export async function getPublicCourses(): Promise<{ courses: any[]; categories: 
     console.warn('[getPublicCourses] MongoDB query error:', err);
     return { courses: [], categories: [] };
   }
+}
+
+// Lesson media links are only for enrolled students and staff. Public responses keep
+// the syllabus (titles, durations, thumbnails) but drop the video and slide URLs.
+export function withoutLessonMedia(chapters: any[]): any[] {
+  return (chapters || []).map((ch: any) => ({
+    ...ch,
+    lessons: (ch?.lessons || []).map(({ videoUrl, pptUrl, ...lesson }: any) => ({ ...lesson, videoUrl: '', pptUrl: '' })),
+  }));
 }

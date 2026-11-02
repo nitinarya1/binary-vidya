@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Lead } from '../../../../lib/models';
+import { requireCrmUser } from '../../../../lib/crm-auth';
+import { escapeRegex } from '../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
+  const auth = await requireCrmUser(req);
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const url = new URL(req.url);
@@ -26,15 +31,15 @@ export async function GET(req: Request) {
     }
 
     if (course && course !== 'all') {
-      query.course = { $regex: String(course).trim(), $options: 'i' };
+      query.course = { $regex: escapeRegex(String(course).trim()), $options: 'i' };
     }
 
     if (year && year !== 'all') {
-      query.year = { $regex: String(year).trim(), $options: 'i' };
+      query.year = { $regex: escapeRegex(String(year).trim()), $options: 'i' };
     }
 
     if (college && college !== 'all') {
-      query.collegeName = { $regex: String(college).trim(), $options: 'i' };
+      query.collegeName = { $regex: escapeRegex(String(college).trim()), $options: 'i' };
     }
 
     if (startDate || endDate) {
@@ -73,11 +78,11 @@ export async function GET(req: Request) {
     if (search && search.trim()) {
       const s = search.trim();
       query.$or = [
-        { name: { $regex: s, $options: 'i' } },
-        { phone: { $regex: s, $options: 'i' } },
-        { email: { $regex: s, $options: 'i' } },
-        { collegeName: { $regex: s, $options: 'i' } },
-        { course: { $regex: s, $options: 'i' } },
+        { name: { $regex: escapeRegex(s), $options: 'i' } },
+        { phone: { $regex: escapeRegex(s), $options: 'i' } },
+        { email: { $regex: escapeRegex(s), $options: 'i' } },
+        { collegeName: { $regex: escapeRegex(s), $options: 'i' } },
+        { course: { $regex: escapeRegex(s), $options: 'i' } },
       ];
     }
 
@@ -104,6 +109,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireCrmUser(req);
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const body = await req.json();

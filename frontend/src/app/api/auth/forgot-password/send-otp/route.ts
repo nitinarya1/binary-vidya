@@ -3,6 +3,7 @@ import { waitUntil } from '@vercel/functions';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
+import { generateOtp, otpCooldownSeconds } from '../../../../../lib/otp';
 
 const formatPhoneNumber = (input: string): string => {
   let cleaned = input.replace(/[^0-9+]/g, '');
@@ -56,7 +57,15 @@ export async function POST(req: Request) {
     }
 
     const normalizedEmail = user.email.toLowerCase().trim();
-    const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+    // One code per minute per email, so codes can't be cycled or used to spam inboxes.
+    const waitSeconds = await otpCooldownSeconds(normalizedEmail, 'FORGOT_PASSWORD');
+    if (waitSeconds > 0) {
+      return NextResponse.json(
+        { success: false, message: `Please wait ${waitSeconds}s before requesting another code.` },
+        { status: 429 }
+      );
+    }
+    const otpCode = generateOtp();
 
     // Fast atomic DB upsert (<20ms)
     await Otp.findOneAndUpdate(
@@ -64,6 +73,7 @@ export async function POST(req: Request) {
       {
         email: normalizedEmail,
         otp: otpCode,
+        attempts: 0,
         purpose: 'FORGOT_PASSWORD',
         expiresAt: new Date(Date.now() + 10 * 60 * 1000),
       },
@@ -87,7 +97,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      message: `A 4-digit OTP verification code has been sent to your email (${maskedEmail})!`,
+      message: `A 6-digit OTP verification code has been sent to your email (${maskedEmail})!`,
       email: normalizedEmail,
       maskedEmail,
     });

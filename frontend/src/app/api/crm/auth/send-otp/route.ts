@@ -3,6 +3,7 @@ import { waitUntil } from '@vercel/functions';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
+import { generateOtp, otpCooldownSeconds } from '../../../../../lib/otp';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,8 +51,17 @@ export async function POST(req: Request) {
       );
     }
 
+    // One code per minute per email, so codes can't be cycled or used to spam inboxes.
+    const waitSeconds = await otpCooldownSeconds(normalizedEmail, 'CRM_AGENT_LOGIN');
+    if (waitSeconds > 0) {
+      return NextResponse.json(
+        { success: false, message: `Please wait ${waitSeconds}s before requesting another code.` },
+        { status: 429 }
+      );
+    }
+
     // 3. Generate 6-digit OTP
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const otpCode = generateOtp();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
     // 4. Save OTP in DB (<20ms)
@@ -60,6 +70,7 @@ export async function POST(req: Request) {
       {
         email: normalizedEmail,
         otp: otpCode,
+        attempts: 0,
         purpose: 'CRM_AGENT_LOGIN',
         expiresAt,
       },

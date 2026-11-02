@@ -70,8 +70,8 @@ export async function POST(req: Request) {
         prog = await TrainingInternship.findOne({
           $or: [
             { slug: cleanSlug },
-            { title: new RegExp(cleanSlug.replace(/[-_]/g, ' '), 'i') },
-            { title: new RegExp(`^${cleanSlug}$`, 'i') },
+            { title: new RegExp(escapeRegex(cleanSlug.replace(/[-_]/g, ' ')), 'i') },
+            { title: new RegExp(`^${escapeRegex(cleanSlug)}$`, 'i') },
           ],
         }).lean();
       }

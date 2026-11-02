@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
+import { checkOtp } from '../../../../../lib/otp';
 
 export async function POST(req: Request) {
   try {
@@ -24,19 +25,10 @@ export async function POST(req: Request) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const cleanOtp = otp.toString().trim();
-
-    const otpRecord = await Otp.findOne({
-      email: normalizedEmail,
-      otp: cleanOtp,
-      purpose: 'FORGOT_PASSWORD',
-    });
-
-    if (!otpRecord) {
-      return NextResponse.json(
-        { success: false, message: 'Invalid or expired OTP. Please restart verification.' },
-        { status: 400 }
-      );
+    // Re-checks the code here (with expiry and attempt limits) so the reset can't skip verification.
+    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', otp);
+    if (!check.ok) {
+      return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
 
     const user = await User.findOne({ email: normalizedEmail });

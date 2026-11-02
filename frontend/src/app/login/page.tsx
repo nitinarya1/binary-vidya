@@ -53,7 +53,7 @@ export default function LoginPage() {
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
 
   // Super Admin 2FA State
-  const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '']);
+  const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [maskedEmail, setMaskedEmail] = useState<string>('');
   const otpInputsRef = useRef<(HTMLInputElement | null)[]>([]);
@@ -119,9 +119,9 @@ export default function LoginPage() {
       if (result.requireOtp) {
         if (result.email) setEmail(result.email);
         if (result.maskedEmail) setMaskedEmail(result.maskedEmail);
-        setSuccessMsg(result.message || 'A 4-digit verification code has been sent to your registered email!');
+        setSuccessMsg(result.message || 'A 6-digit verification code has been sent to your registered email!');
         setMode('superadmin-otp');
-        setOtpDigits(['', '', '', '']);
+        setOtpDigits(['', '', '', '', '', '']);
         setResendCooldown(20);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
         return;
@@ -206,13 +206,13 @@ export default function LoginPage() {
   // =========================================================================
   const handleOtpDigitChange = (index: number, val: string) => {
     if (val.length > 1) {
-      const pasted = val.replace(/\D/g, '').slice(0, 4).split('');
+      const pasted = val.replace(/\D/g, '').slice(0, 6).split('');
       const updated = [...otpDigits];
       pasted.forEach((char, i) => {
-        if (i < 4) updated[i] = char;
+        if (i < 6) updated[i] = char;
       });
       setOtpDigits(updated);
-      const nextIdx = Math.min(pasted.length, 3);
+      const nextIdx = Math.min(pasted.length, 5);
       otpInputsRef.current[nextIdx]?.focus();
       return;
     }
@@ -221,7 +221,7 @@ export default function LoginPage() {
     updated[index] = val.replace(/\D/g, '');
     setOtpDigits(updated);
 
-    if (val && index < 3) {
+    if (val && index < 5) {
       otpInputsRef.current[index + 1]?.focus();
     }
   };
@@ -238,8 +238,8 @@ export default function LoginPage() {
     setSuccessMsg(null);
 
     const fullOtp = otpDigits.join('');
-    if (fullOtp.length < 4) {
-      setErrorMsg('Please enter the complete 4-digit verification code.');
+    if (fullOtp.length < 6) {
+      setErrorMsg('Please enter the complete 6-digit verification code.');
       return;
     }
 
@@ -322,9 +322,9 @@ export default function LoginPage() {
       setLoading(true);
       const res = await login(email, password);
       if (res.requireOtp) {
-        setSuccessMsg('A new 4-digit OTP has been sent to your email.');
+        setSuccessMsg('A new 6-digit OTP has been sent to your email.');
         setResendCooldown(20);
-        setOtpDigits(['', '', '', '']);
+        setOtpDigits(['', '', '', '', '', '']);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
       }
     } catch (err: any) {
@@ -674,7 +674,7 @@ export default function LoginPage() {
 
             <h2 className={styles.otpTitle}>Two-Factor Authentication</h2>
             <p className={styles.otpSubtitle}>
-              Please enter the 4-digit authorization code sent to{' '}
+              Please enter the 6-digit authorization code sent to{' '}
               <strong style={{ color: '#1c1917' }}>{maskedEmail || email}</strong>
             </p>
 

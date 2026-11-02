@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
 import { CounsellingDomain } from '../../../../../lib/models';
 import jwt from 'jsonwebtoken';
+import { requireCrmUser } from '../../../../../lib/crm-auth';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 function slugify(text: string): string {
   return text
@@ -17,25 +18,10 @@ function slugify(text: string): string {
     .replace(/\-\-+/g, '-');
 }
 
+// Only CRM agents (not students or anonymous users) may manage counselling domains.
 async function verifyAuth(req: Request) {
-  const cookieHeader = req.headers.get('cookie') || '';
-  const crmMatch = cookieHeader.match(/(?:^|;\s*)crm_token=([^;]*)/);
-  const userMatch = cookieHeader.match(/(?:^|;\s*)token=([^;]*)/);
-  const authHeader = req.headers.get('authorization') || '';
-  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null;
-
-  const rawToken = (crmMatch ? decodeURIComponent(crmMatch[1]) : null) ||
-                   (userMatch ? decodeURIComponent(userMatch[1]) : null) ||
-                   bearerToken;
-
-  if (!rawToken) return null;
-
-  try {
-    const decoded: any = jwt.verify(rawToken, JWT_SECRET);
-    return decoded;
-  } catch {
-    return null;
-  }
+  const auth = await requireCrmUser(req);
+  return auth instanceof NextResponse ? null : auth.user;
 }
 
 /**
@@ -44,8 +30,7 @@ async function verifyAuth(req: Request) {
  */
 export async function PUT(req: Request, { params }: { params: { id: string } }) {
   try {
-    await connectDB();
-
+    // Verify the CRM user first (this also connects to the database).
     const authUser = await verifyAuth(req);
     if (!authUser) {
       return NextResponse.json(
@@ -109,8 +94,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
  */
 export async function DELETE(req: Request, { params }: { params: { id: string } }) {
   try {
-    await connectDB();
-
+    // Verify the CRM user first (this also connects to the database).
     const authUser = await verifyAuth(req);
     if (!authUser) {
       return NextResponse.json(

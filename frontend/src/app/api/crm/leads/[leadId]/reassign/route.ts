@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../../lib/db';
 import { Lead } from '../../../../../../lib/models';
+import { requireCrmUser } from '../../../../../../lib/crm-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,9 @@ export async function POST(
   req: Request,
   { params }: { params: { leadId?: string; id?: string } }
 ) {
+  const auth = await requireCrmUser(req, { superAdmin: true });
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const leadId = params.leadId || params.id;

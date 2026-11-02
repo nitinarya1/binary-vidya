@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
-import { isSuperAdminEmail, isDefaultAdminEmail } from '../../../../../lib/auth-helpers';
+import { isSuperAdminEmail, isDefaultAdminEmail, hasAdminPanelAccess } from '../../../../../lib/auth-helpers';
+import { checkOtp } from '../../../../../lib/otp';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 export async function POST(req: Request) {
   try {
@@ -14,23 +15,13 @@ export async function POST(req: Request) {
 
     if (!email || !otp) {
       return NextResponse.json(
-        { success: false, message: 'Email and 4-digit OTP code are required' },
+        { success: false, message: 'Email and verification code are required' },
         { status: 400 }
       );
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const cleanOtp = otp.toString().trim();
-
-    // Parallel fetch: user + OTP record simultaneously
-    const [user, otpRecord] = await Promise.all([
-      User.findOne({ email: normalizedEmail }).lean() as Promise<any>,
-      Otp.findOne({
-        email: normalizedEmail,
-        otp: cleanOtp,
-        purpose: { $in: ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN', 'STUDENT_LOGIN'] },
-      }).lean() as Promise<any>,
-    ]);
+    const user: any = await User.findOne({ email: normalizedEmail }).lean();
 
     if (!user) {
       return NextResponse.json(
@@ -41,7 +32,8 @@ export async function POST(req: Request) {
 
     const isSuper = isSuperAdminEmail(normalizedEmail);
     const isDefaultAdmin = isDefaultAdminEmail(normalizedEmail);
-    const isAdminUser = Boolean(user.role === 'admin' || user.isTeamMember || isDefaultAdmin || isSuper);
+    // Admin = super admin or staff with an admin-panel permission (sales agents use the CRM instead).
+    const isAdminUser = hasAdminPanelAccess(user);
 
     if (user.teamStatus === 'suspended') {
       return NextResponse.json(
@@ -50,26 +42,16 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!otpRecord) {
-      return NextResponse.json(
-        { success: false, message: 'Invalid or incorrect OTP code. Please try again.' },
-        { status: 400 }
-      );
+    // Counts wrong guesses (max 5) and rejects expired codes.
+    const check = await checkOtp(normalizedEmail, ['ADMIN_LOGIN', 'SUPER_ADMIN_LOGIN', 'STUDENT_LOGIN'], otp);
+    if (!check.ok) {
+      return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
-
-    if (new Date() > otpRecord.expiresAt) {
-      Otp.deleteOne({ _id: otpRecord._id }).exec().catch(() => {});
-      return NextResponse.json(
-        { success: false, message: 'OTP has expired. Please request a new code.' },
-        { status: 400 }
-      );
-    }
-
-    // OTP is valid - consume it (fire-and-forget)
-    Otp.deleteOne({ _id: otpRecord._id }).exec().catch(() => {});
+    // Code is valid: consume it so it can't be reused.
+    Otp.deleteOne({ _id: check.record._id }).exec().catch(() => {});
 
     // Only update role if genuinely needed (fire-and-forget)
-    if (user.role !== 'admin' && (user.isTeamMember || isDefaultAdmin || isSuper)) {
+    if (user.role !== 'admin' && isAdminUser) {
       User.findByIdAndUpdate(user._id, { role: 'admin', isTeamMember: true }).exec().catch(() => {});
     }
 

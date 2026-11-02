@@ -448,12 +448,14 @@
 .otpInputsGroup {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
 .otpInputBox {
-  width: 56px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
   height: 60px;
   border: 2px solid rgba(214, 211, 209, 0.85);
   border-radius: 16px;

@@ -3,6 +3,8 @@ import bcrypt from 'bcryptjs';
 import { connectDB } from '../../../../lib/db';
 import { User } from '../../../../lib/models';
 import { sendTeamCredentialsEmail } from '../../../../lib/serverMailer';
+import { requireCrmUser } from '../../../../lib/crm-auth';
+import { isSuperAdminEmail } from '../../../../lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,9 @@ function buildHeaders(req: Request) {
 }
 
 export async function GET(req: Request) {
+  const auth = await requireCrmUser(req);
+  if (auth instanceof NextResponse) return auth;
+
   try {
     await connectDB();
     const agents = await User.find({
@@ -36,6 +41,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireCrmUser(req, { superAdmin: true });
+  if (auth instanceof NextResponse) return auth;
+
   try {
     const body = await req.json();
     const { name, email, phone, password, team, department } = body;
@@ -62,6 +70,13 @@ export async function POST(req: Request) {
     let savedAgent: any;
 
     if (existing) {
+      // Never let this endpoint take over a Super Admin account (or change its password).
+      if (isSuperAdminEmail(existing.email)) {
+        return NextResponse.json(
+          { success: false, message: 'This email belongs to a Super Admin and cannot be added as an agent.' },
+          { status: 403 }
+        );
+      }
       const updateData: any = {
         isTeamMember: true,
         department: chosenTeam,

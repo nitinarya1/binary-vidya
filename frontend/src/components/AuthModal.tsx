@@ -89,8 +89,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMsg(null);
 
     const cleanOtp = otpCode.trim();
-    if (cleanOtp.length < 4) {
-      setErrorMsg('Please enter the complete 4-digit code.');
+    if (cleanOtp.length < 6) {
+      setErrorMsg('Please enter the complete 6-digit code.');
       return;
     }
 
@@ -301,7 +301,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   Email Verification Code
                 </h4>
                 <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.4 }}>
-                  Enter the 4-digit code sent to <strong style={{ color: '#1c1917' }}>{maskedEmail || targetEmail}</strong>
+                  Enter the 6-digit code sent to <strong style={{ color: '#1c1917' }}>{maskedEmail || targetEmail}</strong>
                 </p>
               </div>
 
@@ -309,10 +309,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <input
                   type="text"
                   required
-                  maxLength={4}
+                  maxLength={6}
                   autoFocus
                   value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="• • • •"
                   style={{
                     width: '100%',

@@ -56,19 +56,8 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      exists: true,
-      user: {
-        id: user._id.toString(),
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        role: user.role,
-        avatar: user.avatar,
-        authProvider: user.authProvider,
-      },
-    });
+    // Only say whether the account exists; never return another user's name, email, phone or role.
+    return NextResponse.json({ success: true, exists: true });
   } catch (error: any) {
     console.error('[API Check-Email Error]:', error);
     return NextResponse.json(

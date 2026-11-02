@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../lib/db';
 import { User } from '../../../../lib/models';
+import { isSuperAdminEmail } from '../../../../lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,8 +29,13 @@ async function authenticateAdmin(req: Request) {
     return { error: 'User account not found', status: 404 };
   }
 
-  if (requester.role !== 'admin') {
-    return { error: 'Forbidden: Administrator privileges required', status: 403 };
+  // Listing, promoting and creating users is limited to super admins and staff who
+  // were explicitly given the Manage Team permission (role 'admin' alone is not enough).
+  const canManageUsers =
+    requester.teamStatus !== 'suspended' &&
+    (isSuperAdminEmail(requester.email) || Boolean((requester as any).permissions?.manageTeam));
+  if (!canManageUsers) {
+    return { error: 'Forbidden: Super Admin or Manage Team permission required', status: 403 };
   }
 
   return { requester };
