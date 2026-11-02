@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - main
+  # One-click full redeploy: GitHub → Actions → "Deploy to Oracle Cloud VPS" → Run workflow.
+  workflow_dispatch:
+
+# Never run two deploys against the server at the same time.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -17,22 +24,48 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          command_timeout: 30m
           script: |
-            echo "🚀 Updating code from GitHub..."
+            set -e
+
+            echo "🚀 Syncing code with origin/main..."
             cd /home/ubuntu/binary-vidya
-            git pull origin main
+            git fetch origin main
+            # Hard reset so server-side lockfile edits can't block the update.
+            # Untracked files such as .env / .env.local are left untouched.
+            git reset --hard origin/main
+            echo "📌 Deploying commit: $(git log --oneline -1)"
 
             echo "📦 Building & Reloading Backend..."
             cd /home/ubuntu/binary-vidya/backend
-            npm install
+            npm ci --no-audit --no-fund
             npm run build
-            pm2 restart binary-backend
+            pm2 restart binary-backend --update-env
 
             echo "🌐 Building & Reloading Frontend..."
             cd /home/ubuntu/binary-vidya/frontend
-            npm install
+            npm ci --no-audit --no-fund
             npm run build
-            pm2 restart binary-frontend
+            pm2 restart binary-frontend --update-env
 
             pm2 save
-            echo "✅ Binary Vidya deployment complete and live!"
+
+            echo "🩺 Health checks..."
+            ok_backend=""; ok_frontend=""
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              [ -z "$ok_backend" ] && curl -fsS -o /dev/null http://localhost:5000/api/health && ok_backend=1
+              [ -z "$ok_frontend" ] && curl -fsS -o /dev/null http://localhost:3000/ && ok_frontend=1
+              [ -n "$ok_backend" ] && [ -n "$ok_frontend" ] && break
+              sleep 3
+            done
+            if [ -z "$ok_backend" ]; then
+              echo "❌ Backend did not respond on port 5000"
+              pm2 logs binary-backend --lines 40 --nostream
+              exit 1
+            fi
+            if [ -z "$ok_frontend" ]; then
+              echo "❌ Frontend did not respond on port 3000"
+              pm2 logs binary-frontend --lines 40 --nostream
+              exit 1
+            fi
+            echo "✅ Binary Vidya deployment complete and live on commit $(cd /home/ubuntu/binary-vidya && git log --oneline -1)"

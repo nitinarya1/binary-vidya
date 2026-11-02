@@ -22,9 +22,10 @@ A full-stack, enterprise-grade educational platform built with Next.js 14, Node.
 
 | Layer | Service | Notes |
 |---|---|---|
-| Frontend (Next.js) | **AWS Amplify** (`ap-south-1`, Mumbai) | Builds from the `main` branch with `frontend/` as the app root |
-| DNS, SSL & CDN | **Cloudflare** (`binaryvidya.com`) | Routes the domain to Amplify and caches static assets |
-| Backend API (Express) | **Oracle Cloud VPS** | Runs under PM2 as `binary-backend`; auto-deployed by GitHub Actions |
+| DNS, SSL & CDN | **Cloudflare** (`binaryvidya.com`) | Proxies all traffic to the Oracle VPS and caches static assets |
+| Frontend (Next.js) | **Oracle Cloud VPS** | `next start` on port 3000 under PM2 as `binary-frontend` |
+| Backend API (Express) | **Oracle Cloud VPS** | Port 5000 under PM2 as `binary-backend` |
+| Deploys | **GitHub Actions** | Auto on push to `main`, plus one-click buttons (see below) |
 | Database | **MongoDB Atlas** | Shared by the frontend API routes and the backend |
 | Media uploads | **Cloudinary** | Admin image/video uploads via `backend/src/routes/upload.routes.ts` |
 
@@ -34,7 +35,8 @@ A full-stack, enterprise-grade educational platform built with Next.js 14, Node.
 
 ```
 ├── .github/workflows/
-│   └── deploy.yml            # Auto-deploy to the Oracle VPS on every push to main
+│   ├── deploy.yml            # Full deploy (backend + frontend): auto on push to main, or one click
+│   └── deploy-frontend.yml   # One-click frontend-only deploy
 ├── backend/                  # Node.js + Express API server
 │   ├── src/
 │   │   ├── assets/          # Email logo attachment (binary-vidya-logo.png)
@@ -92,20 +94,35 @@ Open `http://localhost:3000` in your browser. Without `MONGO_URI` the pages load
 
 ## 🌐 Making Changes Live
 
-Everything deploys from the `main` branch. Commit, then push:
+Everything deploys to the Oracle VPS from the `main` branch.
 
+### Automatic (on every push)
 ```bash
 git push origin main
 ```
+This runs **Deploy to Oracle Cloud VPS** (`.github/workflows/deploy.yml`). It resets the server to `origin/main`, runs `npm ci && npm run build` for the backend and frontend, restarts both PM2 processes, and health-checks ports 5000 and 3000. The run fails (red ✗) if any step fails.
 
-1. **Frontend → AWS Amplify.** The push starts a new build automatically. Watch it in the [Amplify console (ap-south-1)](https://ap-south-1.console.aws.amazon.com/amplify/apps?region=ap-south-1) → the app → `main` branch. If it didn't start, click **Redeploy this version**.
-2. **Backend → Oracle VPS.** The push runs `.github/workflows/deploy.yml` (GitHub → **Actions** → *Deploy to Oracle Cloud VPS*). It pulls `main`, runs `npm install && npm run build`, and restarts PM2. To deploy by hand over SSH:
-   ```bash
-   cd /home/ubuntu/binary-vidya && git pull origin main && cd backend && npm install && npm run build && pm2 restart binary-backend && pm2 save
-   ```
-3. **Cloudflare.** After a change to images, logos or other static files, open the `binaryvidya.com` zone → **Caching → Configuration → Purge Everything** (or purge the specific URLs).
-4. **MongoDB Atlas / Cloudinary.** Nothing to deploy for code changes. Only touch them for data or credential changes.
+### One click (no push needed)
+GitHub → **Actions** → pick a workflow → **Run workflow** → **Run workflow**:
+- **Deploy Frontend (one-click)**: rebuilds and restarts only the website (`binary-frontend`).
+- **Deploy to Oracle Cloud VPS**: redeploys backend and frontend together.
+
+Only one deploy runs at a time; a second click waits for the first to finish.
+
+### After a deploy
+1. Check the run is green and its log ends with "live on commit …" showing the commit you expect.
+2. If images, logos or static files changed: Cloudflare → `binaryvidya.com` → **Caching → Configuration → Purge Everything**.
+3. Open https://binaryvidya.com and hard refresh (Cmd/Ctrl + Shift + R).
+
+### Manual deploy over SSH (fallback)
+```bash
+cd /home/ubuntu/binary-vidya && git fetch origin main && git reset --hard origin/main
+cd frontend && npm ci && npm run build && pm2 restart binary-frontend && pm2 save
+cd ../backend && npm ci && npm run build && pm2 restart binary-backend && pm2 save
+```
+`git reset --hard` only discards changes to tracked files; untracked `.env` / `.env.local` files are kept.
 
 ### Environment variables
-- **Amplify** (frontend): set under **App settings → Environment variables**. See WEBSITE_STRUCTURE.md §12 for the list. Server-side variables (e.g. `MONGO_URI`, `JWT_SECRET`) must reach the Next.js runtime; if API routes report `MONGO_URI is not configured`, write them to `.env.production` in the Amplify build step before `npm run build`.
-- **Oracle** (backend): `/home/ubuntu/binary-vidya/backend/.env`, then `pm2 restart binary-backend`.
+- **Frontend**: `/home/ubuntu/binary-vidya/frontend/.env.local` on the server. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy the frontend after changing them.
+- **Backend**: `/home/ubuntu/binary-vidya/backend/.env`, then `pm2 restart binary-backend --update-env`.
+- **MongoDB Atlas / Cloudinary**: nothing to deploy for code changes.

@@ -1,0 +1,53 @@
+name: Deploy Frontend (one-click)
+
+# One-click frontend deploy: GitHub → Actions → "Deploy Frontend (one-click)" → Run workflow.
+on:
+  workflow_dispatch:
+
+# Never run two deploys against the server at the same time.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-frontend:
+    name: Build & Restart Frontend on Oracle VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH and Deploy Frontend
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          command_timeout: 30m
+          script: |
+            set -e
+
+            echo "🚀 Syncing code with origin/main..."
+            cd /home/ubuntu/binary-vidya
+            git fetch origin main
+            # Hard reset so server-side lockfile edits can't block the update.
+            # Untracked files such as .env / .env.local are left untouched.
+            git reset --hard origin/main
+            echo "📌 Deploying commit: $(git log --oneline -1)"
+
+            echo "🌐 Building Frontend..."
+            cd /home/ubuntu/binary-vidya/frontend
+            npm ci --no-audit --no-fund
+            npm run build
+            pm2 restart binary-frontend --update-env
+            pm2 save
+
+            echo "🩺 Health check..."
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              if curl -fsS -o /dev/null http://localhost:3000/; then
+                echo "✅ Frontend is live on commit $(git log --oneline -1)"
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "❌ Frontend did not respond on port 3000 after restart"
+            pm2 logs binary-frontend --lines 40 --nostream
+            exit 1

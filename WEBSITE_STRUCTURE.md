@@ -3,7 +3,7 @@
 > **Platform**: Binary Vidya Technical Learning & EduTech Platform  
 > **Version**: 2.0 (Production Ready)  
 > **Primary Stack**: Next.js 14 (App Router, Serverless Routes, TypeScript), Express.js Backend, MongoDB Atlas (Mongoose), Razorpay Payment Gateway, Nodemailer SMTP, Cloudinary.  
-> **Hosting**: AWS Amplify (frontend, `ap-south-1`) · Cloudflare (DNS/CDN for `binaryvidya.com`) · Oracle Cloud VPS (backend, PM2) · MongoDB Atlas (database).  
+> **Hosting**: Cloudflare (DNS/CDN proxy for `binaryvidya.com`) · Oracle Cloud VPS (Next.js frontend + Express backend, PM2) · MongoDB Atlas (database) · Cloudinary (media).  
 > **Document Last Updated**: November 2026
 
 ---
@@ -77,8 +77,8 @@
 | Component | Hosted on |
 |---|---|
 | Domain, DNS, SSL, edge cache | Cloudflare (`binaryvidya.com`) |
-| Next.js frontend + serverless API routes | AWS Amplify (`ap-south-1`, Mumbai) |
-| Express API backend + Socket.IO live classes | Oracle Cloud VPS, managed by PM2 (`binary-backend`) |
+| Next.js frontend + serverless API routes | Oracle Cloud VPS, `next start` on port 3000, PM2 `binary-frontend` |
+| Express API backend + Socket.IO live classes | Oracle Cloud VPS, port 5000, PM2 `binary-backend` |
 | Database | MongoDB Atlas |
 | Uploaded images & videos | Cloudinary |
 
@@ -90,7 +90,9 @@
 binary-vidya/
 ├── README.md                      # Project introduction, infrastructure & go-live guide
 ├── WEBSITE_STRUCTURE.md           # Master system & architecture specification
-├── .github/workflows/deploy.yml   # GitHub Actions: auto-deploy to the Oracle VPS on push to main
+├── .github/workflows/
+│   ├── deploy.yml                 # Full deploy to the Oracle VPS: on push to main, or one click
+│   └── deploy-frontend.yml        # One-click frontend-only deploy
 ├── vercel.json                    # Legacy: redirects old Vercel URLs to binaryvidya.com
 ├── run-dev.bat                    # Windows batch script to launch frontend and backend
 │
@@ -651,7 +653,7 @@ NEXT_PUBLIC_BACKEND_URL=https://<oracle-backend-domain>      # Express API on th
 NEXT_PUBLIC_SOCKET_URL=https://<oracle-backend-domain>       # Socket.IO for live classes
 ```
 
-In production these are set in **AWS Amplify → App settings → Environment variables**. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them. Server-only values (`MONGO_URI`, `JWT_SECRET`, `RAZORPAY_KEY_SECRET`, `EMAIL_PASS`) must also be available to the Next.js runtime; if API routes return `MONGO_URI is not configured`, write them to `.env.production` in the Amplify build commands before `npm run build`.
+On the Oracle VPS this file lives at `/home/ubuntu/binary-vidya/frontend/.env.local` (untracked, so deploys never overwrite it). `NEXT_PUBLIC_*` values are baked in at build time, so redeploy the frontend after changing them.
 
 ### Backend Configuration (`backend/.env`):
 ```env
@@ -675,50 +677,61 @@ On the Oracle VPS this file lives at `/home/ubuntu/binary-vidya/backend/.env`. R
 
 ## 13. Deployment & Production Setup
 
-All production deploys come from the **`main`** branch. Pushing to `main` updates the frontend and backend automatically.
+All production code runs on one **Oracle Cloud VPS** behind **Cloudflare**, and deploys from the **`main`** branch through GitHub Actions.
 
 ```
-git push origin main
-   │
-   ├──► AWS Amplify (ap-south-1) ── builds frontend/ ──► binaryvidya.com (via Cloudflare)
-   │
-   └──► GitHub Actions "Deploy to Oracle Cloud VPS" ── SSH ──► git pull → npm run build → pm2 restart
+Browser ──► Cloudflare (binaryvidya.com, DNS + SSL + cache)
+               │
+               ▼
+        Oracle Cloud VPS  /home/ubuntu/binary-vidya
+          ├── PM2 binary-frontend  → next start  :3000
+          └── PM2 binary-backend   → node dist   :5000
+               │
+               ├──► MongoDB Atlas
+               └──► Cloudinary (uploads)
 ```
 
-### 13.1 Frontend — AWS Amplify
-- **Console**: [Amplify apps, ap-south-1](https://ap-south-1.console.aws.amazon.com/amplify/apps?region=ap-south-1) → the Binary Vidya app → `main` branch.
-- **Build**: monorepo app root `frontend/`; Amplify runs `npm ci` and `npm run build` (Next.js 14 SSR). Build settings are kept in the Amplify console (there is no `amplify.yml` in the repo).
-- **Go live**: a push to `main` starts a build automatically. If it doesn't, open the branch and click **Redeploy this version**.
-- **Rollback**: in the branch's deployment history, pick an earlier successful build and redeploy it.
-- **Environment variables**: see §12.
+### 13.1 Deploy workflows (`.github/workflows/`)
+| Workflow | Trigger | What it does |
+|---|---|---|
+| **Deploy to Oracle Cloud VPS** (`deploy.yml`) | Every push to `main`, or **Run workflow** | Deploys backend + frontend |
+| **Deploy Frontend (one-click)** (`deploy-frontend.yml`) | **Run workflow** only | Deploys the frontend only |
+
+Both SSH into the server (repository secrets `SERVER_IP`, `SERVER_USER`, `SERVER_SSH_KEY`) and:
+1. `git fetch origin main && git reset --hard origin/main`. A hard reset means server-side lockfile edits can't block the update. Untracked `.env` files are kept.
+2. `npm ci` + `npm run build` for the app(s) being deployed.
+3. `pm2 restart <process> --update-env`, then `pm2 save`.
+4. Health check: `http://localhost:3000/` (frontend) and `http://localhost:5000/api/health` (backend). If a check fails, the run prints the last 40 PM2 log lines and turns red.
+
+The script runs with `set -e`, so any failed step fails the run. Both workflows share a `production-deploy` concurrency group, so deploys never overlap.
+
+**One-click deploy:** GitHub → **Actions** → choose the workflow → **Run workflow** → **Run workflow**.
 
 ### 13.2 DNS, SSL & caching — Cloudflare
-- **Dashboard**: Cloudflare → `binaryvidya.com` zone.
-- DNS records point the domain at Amplify (frontend) and at the Oracle VPS (backend API host).
-- After replacing images, logos or other static files, go to **Caching → Configuration → Purge Everything** (or purge the specific URLs). Logo URLs also carry a `?v=N` cache-buster (see §14).
+- **Dashboard**: Cloudflare → `binaryvidya.com` zone. DNS records are proxied (orange cloud) to the Oracle VPS.
+- HTML pages are not cached (`cf-cache-status: DYNAMIC`); `/images/*` is cached for 1 day with up to 7 days stale-while-revalidate.
+- After replacing images, logos or other static files, go to **Caching → Configuration → Purge Everything** (or purge specific URLs). Logo URLs also carry a `?v=N` cache-buster (see §14).
 
-### 13.3 Backend — Oracle Cloud VPS
-- **Auto-deploy**: `.github/workflows/deploy.yml` runs on every push to `main`. It SSHes into the server (secrets `SERVER_IP`, `SERVER_USER`, `SERVER_SSH_KEY`), pulls `main` into `/home/ubuntu/binary-vidya`, builds `backend/` and restarts PM2 process **`binary-backend`**. The same workflow also builds `frontend/` on the VPS and restarts **`binary-frontend`**; the public site is served by Amplify.
-- **Check a deploy**: GitHub → **Actions** → *Deploy to Oracle Cloud VPS*; the log ends with "deployment complete and live".
-- **Manual deploy** (if the workflow fails):
-  ```bash
-  cd /home/ubuntu/binary-vidya && git pull origin main
-  cd backend && npm install && npm run build && pm2 restart binary-backend && pm2 save
-  ```
-- **Logs & status**: `pm2 status`, `pm2 logs binary-backend`.
+### 13.3 Manual deploy over SSH (fallback)
+```bash
+cd /home/ubuntu/binary-vidya && git fetch origin main && git reset --hard origin/main && git log --oneline -1
+cd frontend && npm ci && npm run build && pm2 restart binary-frontend --update-env
+cd ../backend && npm ci && npm run build && pm2 restart binary-backend --update-env
+pm2 save && pm2 status
+```
+Logs: `pm2 logs binary-frontend`, `pm2 logs binary-backend`. If `npm run build` runs out of memory, prefix it with `NODE_OPTIONS=--max-old-space-size=2048`.
 
 ### 13.4 Database — MongoDB Atlas
-Code deploys need no database step. Mongoose models create collections on first write. Network access must allow the Oracle VPS IP and Amplify's outbound traffic.
+Code deploys need no database step. Mongoose models create collections on first write. Atlas network access must allow the Oracle VPS IP.
 
 ### 13.5 Media — Cloudinary
 Admin uploads go through `backend/src/routes/upload.routes.ts` to Cloudinary. Code deploys need no Cloudinary step; credentials live in the backend `.env` (§12).
 
 ### 13.6 Go-live checklist
-1. Commit to `main` and `git push origin main`.
-2. Amplify: the `main` build finishes green.
-3. GitHub Actions: *Deploy to Oracle Cloud VPS* finishes green.
-4. Cloudflare: purge cache if images or static files changed.
-5. Open https://binaryvidya.com and hard refresh (Cmd/Ctrl + Shift + R).
+1. Commit to `main` and `git push origin main` (or press **Run workflow**).
+2. GitHub Actions: the run is green and its log ends with "live on commit …" showing your commit.
+3. Cloudflare: purge cache if images or static files changed.
+4. Open https://binaryvidya.com and hard refresh (Cmd/Ctrl + Shift + R).
 
 ---
 
