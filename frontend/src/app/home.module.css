@@ -251,9 +251,10 @@
 .heroVisual { animation-delay: 0.3s; animation-duration: 1s; }
 
 @keyframes riseIn {
+  /* Starts half-visible so the hero is never hidden if animations don't run */
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    opacity: 0.5;
+    transform: translateY(16px);
   }
 }
 
