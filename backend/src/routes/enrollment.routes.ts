@@ -5,7 +5,11 @@ import {
   updateLessonProgress,
 } from '../controllers/enrollment.controller';
 
+import { protect } from '../middleware/auth.middleware';
+
 const router = Router();
+
+router.use(protect);
 
 // Student Enrolled Learning Dashboard endpoints
 router.get('/my-learning', getMyEnrolledCourses);

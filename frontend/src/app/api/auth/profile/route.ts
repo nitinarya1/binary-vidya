@@ -6,7 +6,7 @@ import { User } from '../../../../lib/models';
 
 export const dynamic = 'force-dynamic';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
 function extractUser(req: NextRequest) {
@@ -26,8 +26,7 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const decoded = extractUser(req);
-    const emailParam = searchParams.get('email');
-    const userEmail = (decoded?.email || emailParam || '').toLowerCase().trim();
+    const userEmail = '';
     const userId = decoded?.id;
 
     if (!userEmail && !userId) {
@@ -103,8 +102,8 @@ async function handleUpdate(req: NextRequest) {
   try {
     const body = await req.json();
     const decoded = extractUser(req);
-    const userEmail = (decoded?.email || body.email || body.userEmail || '').toLowerCase().trim();
-    const userId = decoded?.id || body.userId;
+    const userEmail = '';
+    const userId = decoded?.id; // identity only from the verified token
 
     if (!userEmail && !userId) {
       return NextResponse.json(

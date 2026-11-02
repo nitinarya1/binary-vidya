@@ -7,12 +7,14 @@ import {
   endLiveSession,
 } from '../controllers/live.controller';
 
+import { protect, requireStaff } from '../middleware/auth.middleware';
+
 const router = Router();
 
 router.get('/sessions', getLiveSessions);
-router.post('/sessions', createLiveSession);
-router.delete('/sessions/:id', deleteLiveSession);
-router.get('/sessions/:id', getSessionDetails);
-router.post('/sessions/:id/end', endLiveSession);
+router.post('/sessions', protect, requireStaff, createLiveSession);
+router.delete('/sessions/:id', protect, requireStaff, deleteLiveSession);
+router.get('/sessions/:id', protect, getSessionDetails);
+router.post('/sessions/:id/end', protect, requireStaff, endLiveSession);
 
 export default router;

@@ -217,7 +217,7 @@ function CourseCheckoutContent() {
         // 2. Call backend to create official Razorpay order with test keys and optional coupon
         const orderRes = await fetch('/api/payment/create-order', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${(typeof window !== 'undefined' && localStorage.getItem('bv_token')) || ''}` },
           body: JSON.stringify({
             courseId: course.slug || course.id,
             userEmail: currentUser.email,

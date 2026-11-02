@@ -283,7 +283,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
 
         const res = await fetch('/api/payment/create-order', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${(typeof window !== 'undefined' && localStorage.getItem('bv_token')) || ''}` },
           body: JSON.stringify({
             courseId: targetCourseId,
             userEmail: effectiveEmail,
@@ -418,11 +418,10 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
   );
 
   const handleCheckoutClick = () => {
+    // Payments require a signed-in account (the server identifies the buyer from the login token)
     if (!user) {
-      if (!studentEmail || !studentEmail.includes('@')) {
-        setShowAuthModal(true);
-        return;
-      }
+      setShowAuthModal(true);
+      return;
     }
     triggerRazorpayPayment(user);
   };

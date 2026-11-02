@@ -7,7 +7,7 @@ import { User } from '../../../../lib/models';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 async function authenticateAdmin(req: Request) {
   const authHeader = req.headers.get('authorization');

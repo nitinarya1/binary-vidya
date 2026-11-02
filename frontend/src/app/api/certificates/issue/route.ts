@@ -1,14 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Certificate, Enrollment } from '../../../../lib/models';
+import { getAuthUser } from '../../../../lib/server-auth';
+import crypto from 'crypto';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
     await connectDB();
+    const authUser = await getAuthUser(req);
+    if (!authUser?.email) {
+      return NextResponse.json({ success: false, message: 'Authentication required.' }, { status: 401 });
+    }
     const body = await req.json();
-    const { userEmail, studentName, courseId, courseTitle, courseSlug } = body;
+    const { studentName, courseId, courseTitle, courseSlug } = body;
+    const userEmail: string = authUser.email;
+
+    // Must be enrolled in the course to receive a certificate
+    const enrolled = await Enrollment.findOne({ userEmail: userEmail.toLowerCase().trim(), courseId }).lean();
+    if (!enrolled) {
+      return NextResponse.json({ success: false, message: 'You are not enrolled in this course.' }, { status: 403 });
+    }
 
     if (!userEmail || !studentName || !courseId) {
       return NextResponse.json(
@@ -18,7 +31,7 @@ export async function POST(req: NextRequest) {
     }
 
     const normalizedEmail = userEmail.toLowerCase().trim();
-    const certCode = `BV-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const certCode = `BV-${Date.now().toString(36).toUpperCase()}-${crypto.randomInt(1000, 10000)}`;
 
     const cert = await Certificate.create({
       certificateId: certCode,

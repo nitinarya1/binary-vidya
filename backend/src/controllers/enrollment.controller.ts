@@ -6,7 +6,6 @@ import { Course } from '../models/Course';
 import { Certificate } from '../models/Certificate';
 import { TrainingInternship } from '../models/TrainingInternship';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
 
 /**
  * Helper to build rich chapter hierarchy for training & internships
@@ -79,22 +78,10 @@ function buildInternshipChapters(internshipDoc?: any) {
 /**
  * Helper to extract email from authorization token or query parameter
  */
+/** Identity comes ONLY from the verified token (set by the `protect` middleware). */
 function extractUserEmail(req: Request): string | null {
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.split(' ')[1];
-    try {
-      const decoded: any = jwt.verify(token, JWT_SECRET);
-      if (decoded && decoded.email) return decoded.email.toLowerCase().trim();
-    } catch (e) {}
-  }
-
-  const queryEmail = (req.query.email as string) || (req.body?.userEmail as string) || (req.body?.email as string);
-  if (queryEmail && queryEmail.trim()) {
-    return queryEmail.toLowerCase().trim();
-  }
-
-  return null;
+  const email = (req as any).user?.email;
+  return email ? String(email).toLowerCase().trim() : null;
 }
 
 /**
@@ -387,10 +374,13 @@ export const getMyEnrolledCourses = async (req: Request, res: Response) => {
  */
 export const enrollFreeCourse = async (req: Request, res: Response) => {
   try {
-    const { courseId, userEmail, userName, userId } = req.body;
+    const { courseId } = req.body;
+    const userEmail = extractUserEmail(req);
+    const userName = (req as any).user?.name;
+    const userId = (req as any).user?._id?.toString();
 
     if (!courseId || !userEmail) {
-      return res.status(400).json({ success: false, message: 'Course ID and user email required.' });
+      return res.status(400).json({ success: false, message: 'Course ID is required.' });
     }
 
     let course: any = null;
@@ -405,7 +395,11 @@ export const enrollFreeCourse = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'Course not found.' });
     }
 
-    const email = userEmail.toLowerCase().trim();
+    if (Number(course.price) > 0) {
+      return res.status(402).json({ success: false, message: 'This course is paid. Please complete checkout.' });
+    }
+
+    const email = extractUserEmail(req) as string;
 
     // Upsert Enrollment
     const enrollment = await Enrollment.findOneAndUpdate(

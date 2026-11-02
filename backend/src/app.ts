@@ -12,39 +12,25 @@ import couponRoutes from './routes/coupon.routes';
 import liveRoutes from './routes/live.routes';
 import crmRoutes from './routes/crm.routes';
 import { capturePublicLead } from './controllers/crm.controller';
+import { isAllowedOrigin } from './config/env';
+import { publicLeadLimiter } from './middleware/rateLimit';
 
 export const createApp = (): Application => {
   const app = express();
 
-  // Allowed Origins for binaryvidya.com, Cloudflare Pages, and local dev
-  const allowedOrigins = [
-    process.env.FRONTEND_URL,
-    'https://binaryvidya.com',
-    'https://www.binaryvidya.com',
-    'https://binary-vidya.pages.dev',
-    'http://localhost:3000',
-  ].filter(Boolean) as string[];
-
-  // Middleware
+  // Strict CORS allow-list (see config/env.ts)
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        if (
-          allowedOrigins.includes(origin) ||
-          origin.endsWith('binaryvidya.com') ||
-          origin.endsWith('.pages.dev')
-        ) {
-          return callback(null, true);
-        }
-        return callback(null, true);
+        if (isAllowedOrigin(origin)) return callback(null, true);
+        return callback(new Error('Not allowed by CORS'));
       },
       credentials: true,
     })
   );
   app.use(cookieParser());
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
   // Health Check
   app.get('/api/health', (req: Request, res: Response) => {
@@ -70,7 +56,7 @@ export const createApp = (): Application => {
   app.use('/api/crm', crmRoutes);
 
   // Public lead capture (unauthenticated)
-  app.post('/api/public/leads', capturePublicLead);
+  app.post('/api/public/leads', publicLeadLimiter, capturePublicLead);
 
   // 404 Handler
   app.use((req: Request, res: Response) => {
@@ -82,7 +68,7 @@ export const createApp = (): Application => {
     console.error('[Unhandled Server Error]:', err);
     res.status(err.status || 500).json({
       success: false,
-      message: err.message || 'Internal Server Error',
+      message: err.status && err.status < 500 ? err.message : 'Internal Server Error',
     });
   });
 

@@ -27,14 +27,15 @@ import {
   deleteLead,
   bulkDeleteLeads,
 } from '../controllers/crm.controller';
+import { authLimiter, otpLimiter } from '../middleware/rateLimit';
 import { crmProtect, requireSuperAdmin } from '../middleware/crm.middleware';
 
 const router = Router();
 
 // ── CRM Auth ─────────────────────────────────────────────────────────────────
-router.post('/auth/send-otp', crmSendOtp);
-router.post('/auth/verify-otp', crmVerifyOtp);
-router.post('/auth/login', crmLogin);
+router.post('/auth/send-otp', otpLimiter, crmSendOtp);
+router.post('/auth/verify-otp', otpLimiter, crmVerifyOtp);
+router.post('/auth/login', authLimiter, crmLogin);
 router.post('/auth/logout', crmLogout);
 router.get('/auth/me', crmProtect, crmMe);
 

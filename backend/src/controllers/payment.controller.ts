@@ -6,9 +6,13 @@ import { Order } from '../models/Order';
 import { Enrollment } from '../models/Enrollment';
 import { Coupon } from '../models/Coupon';
 
+import { escapeRegex } from '../utils/regex';
+import { requireEnv } from '../config/env';
+
+// No fallback keys: missing env vars throw (and are caught as a 500 below).
 const getRazorpayKeys = () => ({
-  key_id: process.env.RAZORPAY_KEY_ID || 'rzp_test_Td7SsGbdScfViP',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || 'X0JhnfuzcIyffQGBclP3Q9vK',
+  key_id: requireEnv('RAZORPAY_KEY_ID'),
+  key_secret: requireEnv('RAZORPAY_KEY_SECRET'),
 });
 
 export const getRazorpayClient = () => {
@@ -22,9 +26,13 @@ export const getRazorpayClient = () => {
  */
 export const createOrder = async (req: Request, res: Response) => {
   try {
-    const { courseId, userEmail, userName, userId, couponCode } = req.body;
+    const { courseId, couponCode } = req.body;
+    const authUser: any = (req as any).user;
+    const userEmail: string = authUser?.email;
+    const userName: string = authUser?.name;
+    const userId: string = authUser?._id?.toString();
 
-    if (!courseId) {
+    if (!courseId || typeof courseId !== 'string') {
       return res.status(400).json({ success: false, message: 'Course ID is required.' });
     }
 
@@ -41,7 +49,7 @@ export const createOrder = async (req: Request, res: Response) => {
       course = await Course.findOne({ slug: courseId }).lean();
     }
     if (!course) {
-      course = await Course.findOne({ title: { $regex: new RegExp(`^${courseId}$`, 'i') } }).lean();
+      course = await Course.findOne({ title: { $regex: new RegExp(`^${escapeRegex(String(courseId))}$`, 'i') } }).lean();
     }
 
     // Check Training & Internship collection if not found in courses
@@ -57,7 +65,7 @@ export const createOrder = async (req: Request, res: Response) => {
           prog = await coll.findOne({ slug: courseId });
         }
         if (!prog) {
-          prog = await coll.findOne({ title: { $regex: new RegExp(`^${courseId}$`, 'i') } });
+          prog = await coll.findOne({ title: { $regex: new RegExp(`^${escapeRegex(String(courseId))}$`, 'i') } });
         }
         if (prog) {
           course = {
@@ -77,11 +85,7 @@ export const createOrder = async (req: Request, res: Response) => {
     // Support default Training & Internship program checkout fallback (₹2,400)
     const isTraining =
       Boolean(course?.category?.includes('Internship') || course?.category?.includes('Training')) ||
-      courseId === 'frontend-developer-training-internship' ||
-      courseId.includes('frontend') ||
-      courseId.includes('internship') ||
-      courseId.includes('training') ||
-      courseId.includes('bootcamp');
+      courseId === 'frontend-developer-training-internship';
 
     if (!course && isTraining) {
       course = {
@@ -112,8 +116,10 @@ export const createOrder = async (req: Request, res: Response) => {
         const isApplicable = foundCoupon.applicableTo === 'all' || foundCoupon.applicableTo === itemType;
         const meetsMin = !foundCoupon.minOrderAmount || originalPrice >= foundCoupon.minOrderAmount;
         const notExpired = !foundCoupon.validUntil || new Date() <= new Date(foundCoupon.validUntil);
+        const underLimit =
+          !foundCoupon.maxUsageLimit || (foundCoupon.usageCount || 0) < foundCoupon.maxUsageLimit;
 
-        if (isApplicable && meetsMin && notExpired) {
+        if (isApplicable && meetsMin && notExpired && underLimit) {
           if (foundCoupon.discountType === 'percentage') {
             discountAmount = Math.round((originalPrice * foundCoupon.discountValue) / 100);
             if (foundCoupon.maxDiscountAmount && foundCoupon.maxDiscountAmount > 0) {
@@ -130,8 +136,7 @@ export const createOrder = async (req: Request, res: Response) => {
             description: foundCoupon.description,
           };
 
-          // Increment coupon usage
-          await Coupon.updateOne({ _id: foundCoupon._id }, { $inc: { usageCount: 1 } });
+          // Usage is consumed only once the order is actually paid (see verifyPayment / free-order branch)
         }
       }
     }
@@ -165,6 +170,10 @@ export const createOrder = async (req: Request, res: Response) => {
         course.title.toLowerCase().includes('training') ||
         course._id.toString().toLowerCase().includes('internship') ||
         course._id.toString().toLowerCase().includes('training');
+
+      if (appliedCoupon?.code) {
+        await Coupon.updateOne({ code: appliedCoupon.code }, { $inc: { usageCount: 1 } });
+      }
 
       const enrollmentType = isInternship ? 'internship' : 'course';
       const batchName = isInternship ? 'Frontend Cohort 2026 - Weekend Batch' : 'Cohort 2026 - Active';
@@ -241,14 +250,12 @@ export const createOrder = async (req: Request, res: Response) => {
       console.warn('[Razorpay API Warning]:', rzpErr.message);
     }
 
-    // Fallback order ID if Razorpay test keys are simulated
+    // Never fabricate an order id: a failed Razorpay call must surface as an error.
     if (!rzpOrder || !rzpOrder.id) {
-      rzpOrder = {
-        id: `order_${Date.now()}_${Math.random().toString(36).slice(-6)}`,
-        amount: amountInPaise,
-        currency: 'INR',
-        receipt: receiptId,
-      };
+      return res.status(502).json({
+        success: false,
+        message: 'Payment gateway is unavailable right now. Please try again in a moment.',
+      });
     }
 
     // Save Order in MongoDB
@@ -291,7 +298,7 @@ export const createOrder = async (req: Request, res: Response) => {
     console.error('[Create Order Error]:', error);
     res.status(500).json({
       success: false,
-      message: error.message || 'Failed to initialize payment order',
+      message: 'Failed to initialize payment order',
     });
   }
 };
@@ -305,90 +312,94 @@ export const verifyPayment = async (req: Request, res: Response) => {
     const razorpayOrderId = req.body.razorpayOrderId || req.body.orderId;
     const razorpayPaymentId = req.body.razorpayPaymentId || req.body.paymentId;
     const razorpaySignature = req.body.razorpaySignature || req.body.signature;
-    const paymentMethod = req.body.paymentMethod || req.body.method || 'upi_qr';
+    const paymentMethod = req.body.paymentMethod || req.body.method || 'razorpay';
 
-    if (!razorpayOrderId) {
-      return res.status(400).json({ success: false, message: 'Razorpay Order ID is required.' });
+    if (
+      typeof razorpayOrderId !== 'string' ||
+      typeof razorpayPaymentId !== 'string' ||
+      typeof razorpaySignature !== 'string' ||
+      !razorpayOrderId ||
+      !razorpayPaymentId ||
+      !razorpaySignature
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Order ID, payment ID and signature are all required.',
+      });
     }
 
-    // Verify HMAC SHA256 Signature if signature provided
+    // 1. Verify HMAC-SHA256 signature (timing-safe). Reject on any mismatch.
     const { key_secret } = getRazorpayKeys();
-    let isSignatureValid = true;
-    if (razorpaySignature && key_secret && !razorpayOrderId.startsWith('order_mock_')) {
-      try {
-        const body = razorpayOrderId + '|' + razorpayPaymentId;
-        const expectedSignature = crypto
-          .createHmac('sha256', key_secret)
-          .update(body.toString())
-          .digest('hex');
-
-        if (expectedSignature !== razorpaySignature) {
-          console.warn('[Signature Mismatch]: Payment verification signature difference');
-        }
-      } catch (sigErr) {
-        console.warn('[Signature Check Warning]:', sigErr);
-      }
+    const expected = crypto
+      .createHmac('sha256', key_secret)
+      .update(`${razorpayOrderId}|${razorpayPaymentId}`)
+      .digest('hex');
+    const a = Buffer.from(expected);
+    const b = Buffer.from(razorpaySignature);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      console.warn('[Signature Mismatch] order:', razorpayOrderId);
+      return res.status(400).json({ success: false, message: 'Payment verification failed.' });
     }
 
-    // Find and update Order
+    // 2. The order must exist and belong to the signed-in user
     const order = await Order.findOne({ razorpayOrderId });
-    if (order) {
+    const authEmail = String((req as any).user?.email || '').toLowerCase().trim();
+    if (!order || order.userEmail !== authEmail) {
+      return res.status(404).json({ success: false, message: 'Order not found.' });
+    }
+
+    // 3. Idempotent: don't double-count if already processed
+    const alreadyPaid = order.status === 'paid';
+
+    if (!alreadyPaid) {
       order.status = 'paid';
-      order.razorpayPaymentId = razorpayPaymentId || `pay_${Date.now()}`;
-      order.razorpaySignature = razorpaySignature || '';
-      order.paymentMethod = paymentMethod || 'upi_qr';
+      order.razorpayPaymentId = razorpayPaymentId;
+      order.razorpaySignature = razorpaySignature;
+      order.paymentMethod = paymentMethod;
       await order.save();
 
-      // Check if this is an internship or training program
-      const isInternship =
-        order.courseId.toLowerCase().includes('internship') ||
-        order.courseId.toLowerCase().includes('training') ||
-        order.courseTitle.toLowerCase().includes('internship') ||
-        order.courseTitle.toLowerCase().includes('training');
-
-      const enrollmentType = isInternship ? 'internship' : 'course';
-      const batchName = isInternship
-        ? 'Frontend Cohort 2026 - Weekend Batch'
-        : 'Cohort 2026 - Active';
-
-      // Increment Course enrolled count if it's a valid MongoDB ObjectId
+      if (order.couponCode) {
+        await Coupon.updateOne({ code: order.couponCode }, { $inc: { usageCount: 1 } });
+      }
       if (typeof order.courseId === 'string' && order.courseId.match(/^[0-9a-fA-F]{24}$/)) {
         await Course.findByIdAndUpdate(order.courseId, { $inc: { enrolledCount: 1 } });
       }
-
-      // Upsert Enrollment record for student
-      await Enrollment.findOneAndUpdate(
-        { userEmail: order.userEmail, courseId: order.courseId },
-        {
-          $set: {
-            userId: order.userId || '',
-            userName: order.userName || 'Student',
-            courseTitle: order.courseTitle,
-            type: enrollmentType,
-            batchName: batchName,
-            enrolledAt: new Date(),
-            orderId: order.razorpayOrderId,
-            paymentId: order.razorpayPaymentId,
-            amountPaid: order.amount,
-            status: 'active',
-          },
-        },
-        { upsert: true, new: true }
-      );
     }
+
+    const isInternship =
+      order.courseId.toLowerCase().includes('internship') ||
+      order.courseId.toLowerCase().includes('training') ||
+      order.courseTitle.toLowerCase().includes('internship') ||
+      order.courseTitle.toLowerCase().includes('training');
+
+    await Enrollment.findOneAndUpdate(
+      { userEmail: order.userEmail, courseId: order.courseId },
+      {
+        $set: {
+          userId: order.userId || '',
+          userName: order.userName || 'Student',
+          courseTitle: order.courseTitle,
+          type: isInternship ? 'internship' : 'course',
+          batchName: isInternship ? 'Frontend Cohort 2026 - Weekend Batch' : 'Cohort 2026 - Active',
+          enrolledAt: new Date(),
+          orderId: order.razorpayOrderId,
+          paymentId: order.razorpayPaymentId,
+          amountPaid: order.amount,
+          status: 'active',
+        },
+      },
+      { upsert: true, new: true }
+    );
 
     res.json({
       success: true,
       message: 'Payment completed and verified successfully! You are enrolled in the program.',
       orderId: razorpayOrderId,
-      paymentId: razorpayPaymentId || `pay_${Date.now()}`,
-      courseTitle: order?.courseTitle || 'Frontend Developer Training & Internship',
+      paymentId: razorpayPaymentId,
+      courseTitle: order.courseTitle,
     });
   } catch (error: any) {
     console.error('[Verify Payment Error]:', error);
-    res.status(500).json({
-      success: false,
-      message: error.message || 'Failed to verify payment',
-    });
+    res.status(500).json({ success: false, message: 'Failed to verify payment' });
   }
 };

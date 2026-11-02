@@ -2,6 +2,9 @@ import { Server as HttpServer } from 'http';
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { LiveChatMessage } from '../models/LiveChatMessage';
 import { LiveSession } from '../models/LiveSession';
+import jwt from 'jsonwebtoken';
+import { User } from '../models/User';
+import { getJwtSecret, isAllowedOrigin } from '../config/env';
 
 interface SocketUser {
   socketId: string;
@@ -14,7 +17,8 @@ interface SocketUser {
 export const initLiveSocket = (httpServer: HttpServer) => {
   const io = new SocketIOServer(httpServer, {
     cors: {
-      origin: '*',
+      origin: (origin: string | undefined, cb: (err: Error | null, allow?: boolean) => void) =>
+        isAllowedOrigin(origin) ? cb(null, true) : cb(new Error('Not allowed by CORS')),
       methods: ['GET', 'POST'],
       credentials: true,
     },
@@ -24,7 +28,31 @@ export const initLiveSocket = (httpServer: HttpServer) => {
   // Track connected users per room: sessionId -> Map<socketId, SocketUser>
   const roomUsers = new Map<string, Map<string, SocketUser>>();
 
+  // Authenticate every socket with the same JWT used by the REST API.
+  // Client must connect with: io(url, { auth: { token } })
+  io.use(async (socket, next) => {
+    try {
+      const token = (socket.handshake.auth && (socket.handshake.auth as any).token) as string | undefined;
+      if (!token) return next(new Error('Authentication required'));
+      const decoded = jwt.verify(token, getJwtSecret()) as { id: string };
+      const user: any = await User.findById(decoded.id).select('-password').lean();
+      if (!user) return next(new Error('Authentication required'));
+      const isStaff = user.role === 'admin' || user.role === 'instructor' || user.isSuperAdmin === true;
+      socket.data.user = {
+        email: String(user.email).toLowerCase().trim(),
+        name: user.name || 'Student',
+        isStaff,
+      };
+      next();
+    } catch {
+      next(new Error('Authentication required'));
+    }
+  });
+
   io.on('connection', (socket: Socket) => {
+    const authed = socket.data.user as { email: string; name: string; isStaff: boolean };
+    const requireStaff = (): boolean => authed.isStaff;
+
     let currentSessionId: string | null = null;
     let currentUser: SocketUser | null = null;
 
@@ -35,7 +63,13 @@ export const initLiveSocket = (httpServer: HttpServer) => {
       userName: string;
       userRole?: 'instructor' | 'mentor' | 'student';
     }) => {
-      const { sessionId, userEmail, userName, userRole = 'student' } = payload;
+      const { sessionId } = payload;
+      // Identity & role come from the verified token, never from the client payload
+      const userEmail = authed.email;
+      const userName = authed.name;
+      const userRole: 'instructor' | 'mentor' | 'student' = authed.isStaff
+        ? payload.userRole === 'mentor' ? 'mentor' : 'instructor'
+        : 'student';
       currentSessionId = sessionId;
 
       socket.join(sessionId);
@@ -105,17 +139,20 @@ export const initLiveSocket = (httpServer: HttpServer) => {
       type?: 'chat' | 'question' | 'announcement';
     }) => {
       if (!data.text?.trim() && !data.codeSnippet?.code?.trim()) return;
+      if (data.text && data.text.length > 2000) return;
+      // Only staff may post announcements
+      const msgType = data.type === 'announcement' && !authed.isStaff ? 'chat' : data.type || 'chat';
 
       try {
         const savedMessage = await LiveChatMessage.create({
           sessionId: data.sessionId,
-          senderEmail: data.senderEmail,
-          senderName: data.senderName,
+          senderEmail: authed.email,
+          senderName: authed.name,
           senderAvatar: data.senderAvatar,
-          senderRole: data.senderRole || 'student',
+          senderRole: authed.isStaff ? data.senderRole || 'instructor' : 'student',
           text: data.text.trim(),
           codeSnippet: data.codeSnippet,
-          type: data.type || 'chat',
+          type: msgType,
           isPinned: false,
         });
 
@@ -129,6 +166,7 @@ export const initLiveSocket = (httpServer: HttpServer) => {
 
     // 3. Pin Message (Instructor/Mentor action)
     socket.on('pin_message', async (payload: { messageId: string; sessionId: string; isPinned: boolean }) => {
+      if (!requireStaff()) return;
       try {
         await LiveChatMessage.findByIdAndUpdate(payload.messageId, { isPinned: payload.isPinned });
         io.to(payload.sessionId).emit('message_pin_updated', payload);
@@ -141,6 +179,8 @@ export const initLiveSocket = (httpServer: HttpServer) => {
     socket.on('raise_hand', (payload: { sessionId: string; userName: string; userEmail: string }) => {
       io.to(payload.sessionId).emit('student_raised_hand', {
         ...payload,
+        userName: authed.name,
+        userEmail: authed.email,
         socketId: socket.id,
         timestamp: new Date().toISOString(),
       });
@@ -160,6 +200,8 @@ export const initLiveSocket = (httpServer: HttpServer) => {
       signal: any;
       from: { socketId: string; name: string; role: string };
     }) => {
+      // Never trust the client-declared sender
+      payload.from = { socketId: socket.id, name: authed.name, role: authed.isStaff ? 'instructor' : 'student' };
       if (payload.targetSocketId) {
         // Send directly to the specified peer
         io.to(payload.targetSocketId).emit('webrtc_signal', {
@@ -181,15 +223,18 @@ export const initLiveSocket = (httpServer: HttpServer) => {
       isStreaming: boolean;
       streamType: 'webcam' | 'screen' | 'both';
     }) => {
+      if (!requireStaff()) return;
       socket.to(payload.sessionId).emit('broadcast_state_change', payload);
     });
 
     // 6b. Instructor Starts / Ends Live Session
     socket.on('session_started', (payload: { sessionId: string }) => {
+      if (!requireStaff()) return;
       io.to(payload.sessionId).emit('session_status_changed', { sessionId: payload.sessionId, status: 'live' });
     });
 
     socket.on('session_ended', (payload: { sessionId: string }) => {
+      if (!requireStaff()) return;
       io.to(payload.sessionId).emit('session_status_changed', { sessionId: payload.sessionId, status: 'ended' });
     });
 

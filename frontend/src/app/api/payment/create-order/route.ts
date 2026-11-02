@@ -3,30 +3,32 @@ import { connectDB } from '../../../../lib/db';
 import { Course, TrainingInternship, Order, Enrollment, Coupon } from '../../../../lib/models';
 import { FRONTEND_INTERNSHIP_PROGRAM } from '../../../../lib/trainingProgramData';
 import { validateAndApplyCoupon } from '../../../../lib/coupon-helpers';
+import { getAuthUser, escapeRegex } from '../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
 function getRazorpayKeys() {
-  const key_id =
-    process.env.RAZORPAY_KEY_ID ||
-    process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
-    'rzp_live_Tfq3IKESmuLNdd';
-  const key_secret =
-    process.env.RAZORPAY_KEY_SECRET ||
-    'TtOOxIMAaPxNJewU3xcKXg40';
+  const key_id = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+  const key_secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!key_id || !key_secret) {
+    throw new Error('Razorpay keys are not configured');
+  }
   return { key_id, key_secret };
 }
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const {
-      courseId,
-      userEmail,
-      userName = 'Student',
-      userId = '',
-      couponCode,
-    } = body;
+    const { courseId, couponCode } = body;
+
+    // Identity comes from the verified token, never from the request body
+    const authUser = await getAuthUser(req);
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Please sign in to continue.' }, { status: 401 });
+    }
+    const userEmail: string = authUser.email;
+    const userName: string = authUser.name || 'Student';
+    const userId: string = String(authUser._id);
 
     if (!courseId) {
       return NextResponse.json(
@@ -53,7 +55,7 @@ export async function POST(req: Request) {
     }
     if (!course && typeof courseId === 'string') {
       course = await Course.findOne({
-        $or: [{ slug: courseId.toLowerCase().trim() }, { title: new RegExp(`^${courseId}$`, 'i') }],
+        $or: [{ slug: courseId.toLowerCase().trim() }, { title: new RegExp(`^${escapeRegex(String(courseId))}$`, 'i') }],
       }).lean();
     }
 
@@ -148,12 +150,7 @@ export async function POST(req: Request) {
         discountAmount = couponResult.discountAmount;
         appliedCoupon = couponResult.coupon;
 
-        // Increment usage count in database
-        try {
-          await Coupon.updateOne({ code: cleanCoupon }, { $inc: { usageCount: 1 } });
-        } catch (e) {
-          // ignore error
-        }
+        // Usage is consumed on payment (verify route) or below for 100% free orders
       }
     }
 
@@ -180,6 +177,10 @@ export async function POST(req: Request) {
         paymentMethod: 'coupon_free_discount',
         status: 'paid',
       });
+
+      if (appliedCoupon?.code) {
+        await Coupon.updateOne({ code: appliedCoupon.code }, { $inc: { usageCount: 1 } });
+      }
 
       const enrollmentType = isInternship ? 'internship' : 'course';
       const batchName = isInternship
@@ -273,14 +274,12 @@ export async function POST(req: Request) {
       console.warn('[Razorpay Order Call Exception]:', rzpErr.message);
     }
 
-    // Fallback order ID if Razorpay test or network warning
+    // Never fabricate an order id - a failed gateway call must be an error
     if (!rzpOrder || !rzpOrder.id) {
-      rzpOrder = {
-        id: `order_${Date.now()}_${Math.random().toString(36).slice(-6)}`,
-        amount: amountInPaise,
-        currency: 'INR',
-        receipt: receiptId,
-      };
+      return NextResponse.json(
+        { success: false, message: 'Payment gateway is unavailable right now. Please try again.' },
+        { status: 502 }
+      );
     }
 
     // Save Order in MongoDB
@@ -322,7 +321,7 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error('[Create Order Route Error]:', error);
     return NextResponse.json(
-      { success: false, message: error.message || 'Failed to initialize payment order' },
+      { success: false, message: 'Failed to initialize payment order' },
       { status: 500 }
     );
   }

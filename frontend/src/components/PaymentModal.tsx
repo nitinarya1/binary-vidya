@@ -81,7 +81,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       // Create official Razorpay Order
       const res = await fetch('/api/payment/create-order', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${(typeof window !== 'undefined' && localStorage.getItem('bv_token')) || ''}` },
         body: JSON.stringify({
           courseId: course.slug || course.id,
           userEmail: user.email,

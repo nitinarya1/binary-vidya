@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
 import { LiveSession, LiveChatMessage } from '../../../../../lib/models';
+import { getAuthUser, isStaffUser } from '../../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,6 +61,14 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     const body = await req.json();
     const { action, messageData, attendanceData } = body;
 
+    const authUser = await getAuthUser(req);
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Authentication required' }, { status: 401 });
+    }
+    if ((action === 'start_session' || action === 'end_session') && !isStaffUser(authUser)) {
+      return NextResponse.json({ success: false, message: 'Instructor or admin access required' }, { status: 403 });
+    }
+
     // Start session action (Instructor starts broadcasting)
     if (action === 'start_session') {
       const updated = await LiveSession.findOneAndUpdate(
@@ -82,7 +91,9 @@ export async function POST(req: Request, { params }: { params: { id: string } })
 
     // Attendance logging action
     if (action === 'log_attendance' && attendanceData) {
-      const { userEmail, userName, watchDurationMinutes } = attendanceData;
+      const { watchDurationMinutes } = attendanceData;
+      const userEmail = authUser.email;
+      const userName = authUser.name;
       await LiveSession.findOneAndUpdate(
         { $or: [{ meetingId: id }, { _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }] },
         {
@@ -104,10 +115,10 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     if (action === 'post_message' && messageData) {
       const savedMessage = await LiveChatMessage.create({
         sessionId: id,
-        senderEmail: messageData.senderEmail,
-        senderName: messageData.senderName,
+        senderEmail: authUser.email,
+        senderName: authUser.name,
         senderAvatar: messageData.senderAvatar,
-        senderRole: messageData.senderRole || 'student',
+        senderRole: isStaffUser(authUser) ? messageData.senderRole || 'instructor' : 'student',
         text: messageData.text,
         codeSnippet: messageData.codeSnippet,
         type: messageData.type || 'chat',

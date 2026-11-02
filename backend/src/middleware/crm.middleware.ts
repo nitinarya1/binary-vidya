@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binaryvidya_crm_secret_2024';
+import { getJwtSecret } from '../config/env';
 
 /**
  * CRM JWT middleware — reads from cookie or Bearer header
@@ -24,7 +24,7 @@ export const crmProtect = (req: Request, res: Response, next: NextFunction) => {
       return res.status(401).json({ success: false, message: 'Not authenticated.' });
     }
 
-    const payload = jwt.verify(token, JWT_SECRET) as any;
+    const payload = jwt.verify(token, getJwtSecret()) as any;
     (req as any).crmUser = payload;
     return next();
   } catch {

@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
+const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 function forwardCookie(req: Request) {
   return req.headers.get('cookie') || '';

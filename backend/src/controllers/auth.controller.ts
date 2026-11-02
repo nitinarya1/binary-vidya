@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+import { getJwtSecret } from '../config/env';
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -63,8 +65,7 @@ export const getSystemGoogleAccounts = async (req: Request, res: Response): Prom
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID || '');
 
 const generateToken = (userId: string): string => {
-  const secret = process.env.JWT_SECRET || 'fallback_secret';
-  return jwt.sign({ id: userId }, secret, { expiresIn: '7d' });
+  return jwt.sign({ id: userId }, getJwtSecret(), { expiresIn: '7d' });
 };
 
 // 1. REGISTER
@@ -228,7 +229,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
     // 2FA OTP for both Super Admin and Team Members
     if (isSuperAdmin || isTeamMember) {
-      const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+      const otpCode = crypto.randomInt(1000, 10000).toString();
       const targetEmail = isSuperAdmin ? 'aryar0779@gmail.com' : normalizedEmail;
       const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : 'ADMIN_LOGIN';
 
@@ -581,7 +582,7 @@ export const sendForgotPasswordOtp = async (req: Request, res: Response): Promis
     const normalizedEmail = user.email.toLowerCase().trim();
 
     // Generate cryptographically secure 4-digit numeric OTP
-    const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+    const otpCode = crypto.randomInt(1000, 10000).toString();
 
     // Fast atomic upsert in DB with 10-minute expiry
     await Otp.findOneAndUpdate(
@@ -770,30 +771,13 @@ export const getMe = async (req: AuthenticatedRequest, res: Response): Promise<v
 // 8. UPDATE USER PROFILE (Name, DOB, Gender, Avatar, Phone)
 export const updateProfile = async (req: Request, res: Response): Promise<void> => {
   try {
-    let userId: string | null = null;
-    let userEmail: string | null = null;
-
-    const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.split(' ')[1];
-      const secret = process.env.JWT_SECRET || 'fallback_secret';
-      try {
-        const decoded: any = jwt.verify(token, secret);
-        if (decoded && decoded.id) userId = decoded.id;
-        if (decoded && decoded.email) userEmail = decoded.email.toLowerCase().trim();
-      } catch (e) {}
-    }
-
-    if (!userEmail && req.body.email) {
-      userEmail = req.body.email.toLowerCase().trim();
-    }
-
-    if (!userId && !userEmail) {
+    const userId: string | undefined = (req as any).user?._id?.toString();
+    if (!userId) {
       res.status(401).json({ success: false, message: 'Authentication required to update profile' });
       return;
     }
 
-    const user = userId ? await User.findById(userId) : await User.findOne({ email: userEmail });
+    const user = await User.findById(userId);
     if (!user) {
       res.status(404).json({ success: false, message: 'User account not found' });
       return;

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import jwt from 'jsonwebtoken';
+import { getAuthUser } from '../../../../lib/server-auth';
 import { connectDB } from '../../../../lib/db';
 import { Enrollment, Order, Course, TrainingInternship, Certificate } from '../../../../lib/models';
 
@@ -312,18 +312,17 @@ async function queryMongoDirectly(email: string) {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  let email = searchParams.get('email');
   const authHeader = req.headers.get('authorization');
 
-  if (!email && authHeader && authHeader.startsWith('Bearer ')) {
-    try {
-      const tokenStr = authHeader.split(' ')[1];
-      const decoded: any = jwt.decode(tokenStr);
-      if (decoded?.email) {
-        email = decoded.email;
-      }
-    } catch (e) {}
+  // Identity comes ONLY from the verified token. ?email= is ignored.
+  const authUser = await getAuthUser(req);
+  if (!authUser?.email) {
+    return NextResponse.json(
+      { success: false, message: 'Authentication required.', courses: [] },
+      { status: 401 }
+    );
   }
+  const email: string = String(authUser.email).toLowerCase().trim();
 
   // Direct high-speed MongoDB execution for fastest LMS experience
   if (email) {
@@ -350,7 +349,7 @@ export async function GET(req: Request) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 1200);
 
-      const queryStr = email ? `email=${encodeURIComponent(email)}` : searchParams.toString();
+      const queryStr = '';
       const res = await fetch(`${backendUrl}/api/enrollments/my-learning?${queryStr}`, {
         headers,
         cache: 'no-store',

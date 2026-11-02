@@ -6,25 +6,12 @@ import { Enrollment } from '../models/Enrollment';
 import { Course } from '../models/Course';
 import { User } from '../models/User';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binary_vidya_super_secret_jwt_key_2025_987654321';
 const APP_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
 
+/** Identity comes ONLY from the verified token (set by the `protect` middleware). */
 function extractUserEmail(req: Request): string | null {
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.split(' ')[1];
-    try {
-      const decoded: any = jwt.verify(token, JWT_SECRET);
-      if (decoded && decoded.email) return decoded.email.toLowerCase().trim();
-    } catch (e) {}
-  }
-
-  const queryEmail = (req.query.email as string) || (req.body.userEmail as string) || (req.body.email as string);
-  if (queryEmail && queryEmail.trim()) {
-    return queryEmail.toLowerCase().trim();
-  }
-
-  return null;
+  const email = (req as any).user?.email;
+  return email ? String(email).toLowerCase().trim() : null;
 }
 
 /**

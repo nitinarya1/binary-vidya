@@ -55,6 +55,12 @@ interface Attendee {
   socketId?: string;
 }
 
+function authHeaders(): Record<string, string> {
+  let token = '';
+  try { token = localStorage.getItem('bv_token') || ''; } catch {}
+  return { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+}
+
 export default function LiveClassroomPage() {
   const params = useParams();
   const router = useRouter();
@@ -136,7 +142,10 @@ export default function LiveClassroomPage() {
     let socket: Socket | null = null;
 
     try {
+      let authToken = '';
+      try { authToken = localStorage.getItem('bv_token') || ''; } catch {}
       socket = io(socketUrl, {
+        auth: { token: authToken }, // required: socket server verifies this JWT
         transports: ['websocket', 'polling'],
         reconnectionAttempts: 4,
         timeout: 5000,
@@ -219,7 +228,7 @@ export default function LiveClassroomPage() {
         if (next % 5 === 0 && currentUserEmail) {
           fetch(`/api/live/sessions/${sessionId}`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: authHeaders(),
             body: JSON.stringify({
               action: 'log_attendance',
               attendanceData: {
@@ -243,7 +252,7 @@ export default function LiveClassroomPage() {
     try {
       const res = await fetch(`/api/live/sessions/${sessionId}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ action: 'start_session' }),
       });
       const data = await res.json();
@@ -262,7 +271,7 @@ export default function LiveClassroomPage() {
     try {
       await fetch(`/api/live/sessions/${sessionId}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ action: 'end_session' }),
       });
       setSessionData((prev: any) => ({ ...prev, status: 'ended' }));
@@ -400,7 +409,7 @@ export default function LiveClassroomPage() {
       setMessages((prev) => [...prev, payload]);
       fetch(`/api/live/sessions/${sessionId}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ action: 'post_message', messageData: payload }),
       }).catch(() => {});
     }

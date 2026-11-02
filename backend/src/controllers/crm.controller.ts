@@ -7,7 +7,9 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { Coupon } from '../models/Coupon';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'binaryvidya_crm_secret_2024';
+import { getJwtSecret } from '../config/env';
+import { escapeRegex } from '../utils/regex';
+import crypto from 'crypto';
 
 // ── CRM Auth ─────────────────────────────────────────────────────────────────
 
@@ -48,7 +50,7 @@ export const crmSendOtp = async (req: Request, res: Response) => {
     }
 
     // 3. Generate 6-digit OTP
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const otpCode = crypto.randomInt(100000, 1000000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
     // 4. Save/update OTP in collection
@@ -143,7 +145,7 @@ export const crmVerifyOtp = async (req: Request, res: Response) => {
       salesTeam: teamName,
     };
 
-    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '12h' });
+    const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '12h' });
 
     res.cookie('crm_token', token, {
       httpOnly: true,
@@ -218,7 +220,7 @@ export const crmLogin = async (req: Request, res: Response) => {
       salesTeam: teamName,
     };
 
-    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '12h' });
+    const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '12h' });
 
     res.cookie('crm_token', token, {
       httpOnly: true,
@@ -324,17 +326,17 @@ export const getLeads = async (req: Request, res: Response) => {
 
     // 2. Course Filter
     if (course && course !== 'all') {
-      query.course = { $regex: String(course).trim(), $options: 'i' };
+      query.course = { $regex: escapeRegex(String(course).trim()), $options: 'i' };
     }
 
     // 3. Year Wise Filter
     if (year && year !== 'all') {
-      query.year = { $regex: String(year).trim(), $options: 'i' };
+      query.year = { $regex: escapeRegex(String(year).trim()), $options: 'i' };
     }
 
     // 4. College Filter
     if (college && college !== 'all') {
-      query.collegeName = { $regex: String(college).trim(), $options: 'i' };
+      query.collegeName = { $regex: escapeRegex(String(college).trim()), $options: 'i' };
     }
 
     // 5. Date Filter (From Date & To Date)
@@ -373,7 +375,7 @@ export const getLeads = async (req: Request, res: Response) => {
 
     // 6. Search Query (Name, Phone, Email, College, Course)
     if (search) {
-      const s = String(search).trim();
+      const s = escapeRegex(String(search).trim());
       query.$or = [
         { name: { $regex: s, $options: 'i' } },
         { phone: { $regex: s, $options: 'i' } },

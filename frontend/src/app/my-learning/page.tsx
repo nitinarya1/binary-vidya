@@ -113,7 +113,7 @@ export default function MyLearningDashboardPage() {
       setIssuingCertLoading(true);
       const res = await fetch('/api/certificates/issue', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${(typeof window !== 'undefined' && localStorage.getItem('bv_token')) || ''}` },
         body: JSON.stringify({
           courseId: confirmingCourseForCert.id,
           studentName: confirmedName,

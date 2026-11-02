@@ -1,6 +1,14 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { LiveSession } from '../../../../lib/models';
+import { getAuthUser, isStaffUser } from '../../../../lib/server-auth';
+
+async function denyUnlessStaff(req: Request) {
+  const user = await getAuthUser(req);
+  if (!user) return NextResponse.json({ success: false, message: 'Authentication required' }, { status: 401 });
+  if (!isStaffUser(user)) return NextResponse.json({ success: false, message: 'Instructor or admin access required' }, { status: 403 });
+  return null;
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -55,6 +63,8 @@ export async function GET(req: Request) {
 // POST /api/live/sessions
 export async function POST(req: Request) {
   try {
+    const denied = await denyUnlessStaff(req);
+    if (denied) return denied;
     await connectDB();
     const body = await req.json();
     const {
@@ -107,6 +117,8 @@ export async function POST(req: Request) {
 // PUT /api/live/sessions (Update / Edit / Change status of live session)
 export async function PUT(req: Request) {
   try {
+    const denied = await denyUnlessStaff(req);
+    if (denied) return denied;
     await connectDB();
     const body = await req.json();
     const {
@@ -169,6 +181,8 @@ export async function PUT(req: Request) {
 // DELETE /api/live/sessions
 export async function DELETE(req: Request) {
   try {
+    const denied = await denyUnlessStaff(req);
+    if (denied) return denied;
     await connectDB();
     const url = new URL(req.url);
     const id = url.searchParams.get('id');

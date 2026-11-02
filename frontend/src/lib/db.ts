@@ -1,9 +1,7 @@
 import mongoose from 'mongoose';
 
-const DEFAULT_MONGO_URI =
-  'mongodb+srv://aryar0779:1%40Nitinarya@dean-rgia-webgite.vepjrc8.mongodb.net/binaryvidya?retryWrites=true&w=majority&appName=dean-rgia-webgite';
-
-const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI || DEFAULT_MONGO_URI;
+// No default connection string: it must come from the environment.
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -21,6 +19,9 @@ if (!global.mongooseCache) {
 }
 
 export async function connectDB(): Promise<typeof mongoose> {
+  if (!MONGO_URI) {
+    throw new Error('MONGO_URI is not configured');
+  }
   if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
   }

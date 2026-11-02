@@ -5,11 +5,15 @@ import http from 'http';
 import { createApp } from './app';
 import { connectDB } from './config/db';
 import { initLiveSocket } from './socket/liveSocket';
+import { validateEnv } from './config/env';
 
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
+    // 0. Fail fast if secrets / config are missing
+    validateEnv();
+
     // 1. Connect to Database
     await connectDB();
 

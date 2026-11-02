@@ -13,6 +13,7 @@ import {
   changeFirstPassword,
 } from '../controllers/auth.controller';
 import { protect } from '../middleware/auth.middleware';
+import { authLimiter, otpLimiter } from '../middleware/rateLimit';
 
 const router = Router();
 
@@ -20,22 +21,22 @@ const router = Router();
 router.get('/system-google-accounts', getSystemGoogleAccounts);
 
 // Standard & OAuth authentication
-router.post('/register', register);
-router.post('/login', login);
-router.post('/login/verify-otp', verifyLoginOtp);
-router.post('/google', googleLogin);
+router.post('/register', authLimiter, register);
+router.post('/login', authLimiter, login);
+router.post('/login/verify-otp', otpLimiter, verifyLoginOtp);
+router.post('/google', authLimiter, googleLogin);
 
 // First-time password change
 router.post('/change-first-password', protect, changeFirstPassword);
 
 // Forgot password OTP flow
-router.post('/forgot-password/send-otp', sendForgotPasswordOtp);
-router.post('/forgot-password/verify-otp', verifyForgotPasswordOtp);
-router.post('/forgot-password/reset', resetPassword);
+router.post('/forgot-password/send-otp', otpLimiter, sendForgotPasswordOtp);
+router.post('/forgot-password/verify-otp', otpLimiter, verifyForgotPasswordOtp);
+router.post('/forgot-password/reset', otpLimiter, resetPassword);
 
 // Profile
 router.get('/me', protect, getMe);
-router.put('/profile', updateProfile);
-router.post('/update-profile', updateProfile);
+router.put('/profile', protect, updateProfile);
+router.post('/update-profile', protect, updateProfile);
 
 export default router;

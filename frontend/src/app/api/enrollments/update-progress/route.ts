@@ -1,25 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Enrollment } from '../../../../lib/models';
+import { getAuthUser } from '../../../../lib/server-auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
     await connectDB();
+    const authUser = await getAuthUser(req);
+    if (!authUser?.email) {
+      return NextResponse.json({ success: false, message: 'Authentication required.' }, { status: 401 });
+    }
     const body = await req.json();
-    const { email, courseId, lessonId, progressPercentage } = body;
+    const { courseId, lessonId, progressPercentage } = body;
 
-    if (!email || !courseId) {
-      return NextResponse.json({ success: false, message: 'email and courseId are required.' }, { status: 400 });
+    if (!courseId) {
+      return NextResponse.json({ success: false, message: 'courseId is required.' }, { status: 400 });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    const normalizedEmail = String(authUser.email).toLowerCase().trim();
     const update: any = {
       $set: { updatedAt: new Date() },
     };
     if (progressPercentage !== undefined) {
-      update.$set.progressPercentage = progressPercentage;
+      update.$set.progressPercentage = Math.max(0, Math.min(100, Number(progressPercentage) || 0));
     }
     if (lessonId) {
       update.$addToSet = { completedLessons: lessonId };

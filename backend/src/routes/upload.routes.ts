@@ -1,14 +1,29 @@
 import { Router, Request, Response } from 'express';
 import multer from 'multer';
 import cloudinary from '../config/cloudinary';
+import { protect, requireStaff } from '../middleware/auth.middleware';
 
 const router = Router();
+
+// Every upload route requires an authenticated admin/instructor
+router.use(protect, requireStaff);
+
+// Only allow uploads into our own folder tree
+const safeFolder = (input: unknown, fallback: string): string => {
+  const f = String(input || fallback).trim();
+  return /^binary_vidya\/[A-Za-z0-9_\/-]{1,80}$/.test(f) ? f : fallback;
+};
 
 // Configure multer with memory storage (up to 100MB video file size for free tier)
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 100 * 1024 * 1024, // 100MB
+  },
+  fileFilter: (_req, file, cb) => {
+    const ok = /^(video|image)\//.test(file.mimetype);
+    if (ok) cb(null, true);
+    else cb(new Error('Only image and video uploads are allowed') as any, false);
   },
 });
 
@@ -24,7 +39,7 @@ router.post('/video', upload.single('video'), async (req: Request, res: Response
       return;
     }
 
-    const folder = (req.body.folder || 'binary_vidya/lectures').toString();
+    const folder = safeFolder(req.body.folder, 'binary_vidya/lectures');
 
     // Stream upload directly from memory buffer to Cloudinary Video CDN
     const uploadStream = cloudinary.uploader.upload_stream(
@@ -79,7 +94,7 @@ router.post('/image', upload.single('image'), async (req: Request, res: Response
       return;
     }
 
-    const folder = (req.body.folder || 'binary_vidya/thumbnails').toString();
+    const folder = safeFolder(req.body.folder, 'binary_vidya/thumbnails');
 
     const uploadStream = cloudinary.uploader.upload_stream(
       {
@@ -125,22 +140,22 @@ router.post('/image', upload.single('image'), async (req: Request, res: Response
 router.post('/sign', async (req: Request, res: Response): Promise<void> => {
   try {
     const timestamp = Math.round(new Date().getTime() / 1000);
-    const folder = req.body.folder || 'binary_vidya/lectures';
+    const folder = safeFolder(req.body.folder, 'binary_vidya/lectures');
 
     const signature = cloudinary.utils.api_sign_request(
       {
         timestamp,
         folder,
       },
-      process.env.CLOUDINARY_API_SECRET || 'v3V44AtCU0JlB-TwyEsAl_fL1gE'
+      process.env.CLOUDINARY_API_SECRET as string
     );
 
     res.status(200).json({
       success: true,
       timestamp,
       signature,
-      cloudName: process.env.CLOUDINARY_CLOUD_NAME || 'dcqgca3p4',
-      apiKey: process.env.CLOUDINARY_API_KEY || '859622467181683',
+      cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+      apiKey: process.env.CLOUDINARY_API_KEY,
       folder,
     });
   } catch (error: any) {
