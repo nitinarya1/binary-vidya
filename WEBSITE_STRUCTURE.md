@@ -2,8 +2,9 @@
 
 > **Platform**: Binary Vidya Technical Learning & EduTech Platform  
 > **Version**: 2.0 (Production Ready)  
-> **Primary Stack**: Next.js 14 (App Router, Serverless Routes, TypeScript), Express.js Backend, MongoDB Atlas (Mongoose), Razorpay Payment Gateway, Nodemailer SMTP.  
-> **Document Last Updated**: September 2026
+> **Primary Stack**: Next.js 14 (App Router, Serverless Routes, TypeScript), Express.js Backend, MongoDB Atlas (Mongoose), Razorpay Payment Gateway, Nodemailer SMTP, Cloudinary.  
+> **Hosting**: AWS Amplify (frontend, `ap-south-1`) · Cloudflare (DNS/CDN for `binaryvidya.com`) · Oracle Cloud VPS (backend, PM2) · MongoDB Atlas (database).  
+> **Document Last Updated**: November 2026
 
 ---
 
@@ -26,6 +27,7 @@
 11. [Email & Notification Engine (Nodemailer)](#11-email--notification-engine-nodemailer)
 12. [Environment Configuration Reference](#12-environment-configuration-reference)
 13. [Deployment & Production Setup](#13-deployment--production-setup)
+14. [Brand Identity & Theme](#14-brand-identity--theme)
 
 ---
 
@@ -70,15 +72,26 @@
             └────────────────────┘ └────────────────────┘   └───────────────────────┘
 ```
 
+**Where each box runs in production:**
+
+| Component | Hosted on |
+|---|---|
+| Domain, DNS, SSL, edge cache | Cloudflare (`binaryvidya.com`) |
+| Next.js frontend + serverless API routes | AWS Amplify (`ap-south-1`, Mumbai) |
+| Express API backend + Socket.IO live classes | Oracle Cloud VPS, managed by PM2 (`binary-backend`) |
+| Database | MongoDB Atlas |
+| Uploaded images & videos | Cloudinary |
+
 ---
 
 ## 3. Complete Repository Directory Structure
 
 ```
-d:\binary vidya\
-├── README.md                      # Project introduction and quick-start guide
+binary-vidya/
+├── README.md                      # Project introduction, infrastructure & go-live guide
 ├── WEBSITE_STRUCTURE.md           # Master system & architecture specification
-├── vercel.json                    # Vercel deployment root routing configuration
+├── .github/workflows/deploy.yml   # GitHub Actions: auto-deploy to the Oracle VPS on push to main
+├── vercel.json                    # Legacy: redirects old Vercel URLs to binaryvidya.com
 ├── run-dev.bat                    # Windows batch script to launch frontend and backend
 │
 ├── frontend/                      # Next.js 14 Frontend Application
@@ -86,14 +99,21 @@ d:\binary vidya\
 │   ├── package.json               # Frontend dependencies and scripts
 │   ├── tsconfig.json              # TypeScript compilation configuration
 │   ├── public/                    # Static assets (logos, icons, illustrations)
-│   │   ├── favicon.ico
+│   │   ├── favicon.ico            # Browser tab icon (orange "b" mark)
+│   │   ├── apple-touch-icon.png   # iOS home-screen icon
+│   │   ├── site.webmanifest       # PWA manifest (theme colour #ea580c)
 │   │   ├── images/
-│   │   └── ...
+│   │   │   ├── binary-vidya-icon.png        # Logo mark, 1024px (+ -32/-48/-96/-192 sizes)
+│   │   │   ├── binary-vidya-logo.png        # Logo mark used in footer, login & admin
+│   │   │   ├── binary-vidya-wordmark.png    # Orange "BinaryVidya" text logo (navbar)
+│   │   │   └── cert-*.png                   # Certificate seals & signature
+│   │   └── companies/             # Hiring-partner logos
 │   └── src/
 │       ├── app/                   # App Router pages and API routes
 │       │   ├── layout.tsx         # Root HTML layout with AuthProvider & Toast
 │       │   ├── page.tsx           # Home / Landing Page
-│       │   ├── globals.css        # Global CSS design tokens and variables
+│       │   ├── globals.css        # Global CSS design tokens (orange brand theme)
+│       │   ├── icon.png / apple-icon.png # App icons served by Next.js
 │       │   ├── home.module.css    # Landing page styles
 │       │   ├── robots.ts          # Search engine indexing configuration
 │       │   ├── sitemap.ts         # Dynamic XML sitemap generator
@@ -108,6 +128,7 @@ d:\binary vidya\
 │       │   ├── certificates/      # Certificate public dynamic route
 │       │   ├── courses/           # Course catalog & Course detail
 │       │   ├── get-counselling/   # Lead capture counselling page
+│       │   ├── live/              # Live class room (Socket.IO)
 │       │   ├── login/             # Unified student / staff login page
 │       │   ├── my-learning/       # Student dashboard & lecture video player
 │       │   ├── profile/           # User profile & credentials manager
@@ -125,11 +146,15 @@ d:\binary vidya\
 │       │       ├── courses/       # Course catalog & slug queries
 │       │       ├── crm/           # CRM auth, leads, stats, team
 │       │       ├── enrollments/   # Student progress & enrollments
+│       │       ├── live/          # Live session scheduling
 │       │       ├── payment/       # Razorpay orders and verification
 │       │       ├── public/        # Public lead intake
 │       │       └── training-internship/ # Training application endpoints
 │       │
 │       ├── components/            # Reusable UI Components
+│       │   ├── Navbar.tsx         # Top navigation with logo + wordmark
+│       │   ├── Footer.tsx         # Site footer with logo
+│       │   ├── AppBottomNav.tsx   # Mobile bottom tab bar
 │       │   ├── AuthModal.tsx      # Sign in / Sign up popup modal
 │       │   ├── ClientProviders.tsx # Context & notification wrapper
 │       │   ├── ConfirmNameModal.tsx # Certificate name confirmation modal
@@ -139,6 +164,10 @@ d:\binary vidya\
 │       │   ├── GoogleLoginBtn.tsx # Google OAuth button component
 │       │   ├── PaymentModal.tsx   # Razorpay checkout wrapper modal
 │       │   ├── VideoPlayer.tsx    # Custom HTML5/YouTube responsive player
+│       │   ├── ScheduleLiveModal.tsx # Schedule a live class
+│       │   ├── ErrorBoundary.tsx  # Client-side error fallback
+│       │   ├── home/              # Landing page client component
+│       │   ├── navratri/          # Seasonal Navratri offer banner & hero card
 │       │   └── crm/               # CRM Specific UI Components
 │       │       ├── BulkActionBar.tsx
 │       │       ├── CallbacksBadgeTab.tsx
@@ -172,10 +201,12 @@ d:\binary vidya\
 │   └── src/
 │       ├── app.ts                 # Express app initialization & middleware
 │       ├── server.ts              # Server startup & DB connection listener
-│       ├── assets/                # Logos & image attachments for emails
+│       ├── assets/                # binary-vidya-logo.png (logo attached to emails)
 │       ├── config/
+│       │   ├── cloudinary.ts      # Cloudinary SDK configuration for uploads
 │       │   ├── db.ts              # MongoDB Atlas connection with pool settings
-│       │   └── mailer.ts          # Pooled SMTP Nodemailer configuration
+│       │   ├── env.ts             # Environment variable loading & validation
+│       │   └── mailer.ts          # Pooled SMTP Nodemailer configuration + email template
 │       ├── controllers/           # Business Logic Handlers
 │       │   ├── auth.controller.ts # Login, Register, Google, OTP, Profile
 │       │   ├── certificate.controller.ts # Issue & verify certificates
@@ -183,18 +214,24 @@ d:\binary vidya\
 │       │   ├── course.controller.ts # Course management
 │       │   ├── crm.controller.ts  # CRM leads, team, stats, disposition
 │       │   ├── enrollment.controller.ts # Enrollments & video progress
+│       │   ├── live.controller.ts # Live class sessions
 │       │   ├── payment.controller.ts # Razorpay order creation & signature verify
 │       │   └── training.controller.ts # Training applications & status
 │       ├── middleware/
-│       │   └── auth.middleware.ts # JWT verification & role authorization
+│       │   ├── auth.middleware.ts # JWT verification & role authorization
+│       │   ├── crm.middleware.ts  # CRM staff role checks
+│       │   └── rateLimit.ts       # Request rate limiting
 │       ├── models/                # Mongoose Database Models
 │       │   ├── Certificate.ts     # Certificate schema
 │       │   ├── Coupon.ts          # Coupon discount schema
 │       │   ├── Course.ts          # Course & syllabus schema
 │       │   ├── Enrollment.ts      # Student enrolled courses schema
 │       │   ├── Lead.ts            # Sales lead & disposition schema
+│       │   ├── LiveChatMessage.ts # Live class chat messages
+│       │   ├── LiveSession.ts     # Scheduled live classes
 │       │   ├── Order.ts           # Payment order schema
 │       │   ├── Otp.ts             # 6-digit OTP verification schema (TTL)
+│       │   ├── TrainingInternship.ts # Training & internship programs
 │       │   └── User.ts            # User & staff accounts schema
 │       ├── routes/                # Express API Route Declarations
 │       │   ├── auth.routes.ts
@@ -203,11 +240,15 @@ d:\binary vidya\
 │       │   ├── course.routes.ts
 │       │   ├── crm.routes.ts
 │       │   ├── enrollment.routes.ts
+│       │   ├── live.routes.ts
 │       │   ├── payment.routes.ts
 │       │   ├── training.routes.ts
-│       │   └── upload.routes.ts
+│       │   └── upload.routes.ts   # Admin media uploads to Cloudinary
+│       ├── socket/
+│       │   └── liveSocket.ts      # Socket.IO server for live classes
 │       └── utils/
-│           └── phone.ts           # Mobile number normalization helper
+│           ├── phone.ts           # Mobile number normalization helper
+│           └── regex.ts           # Shared validation patterns
 │
 └── scripts/                       # Maintenance & Automation Scripts
     ├── send-welcome-emails.js     # Batch welcome email sender
@@ -293,7 +334,7 @@ Located in `frontend/src/components/`:
 - **`LeadFormModal.tsx`**: Modal for creating or editing lead contact details and course interests.
 - **`LeaderboardStats.tsx`**: Visual bar charts and trophies for top sales performers.
 - **`SendLinkModal.tsx`**: Generates and emails a direct Razorpay payment link with embedded coupon code to the prospect.
-- **`TemperatureBadge.tsx`**: Visual priority indicators (`HOT` - Red, `WARM` - Orange, `COLD` - Blue).
+- **`TemperatureBadge.tsx`**: Visual priority indicators (`HOT` - Red, `WARM` - Orange, `COLD` - Grey).
 
 ---
 
@@ -604,9 +645,13 @@ EMAIL_USER=binaryvidyaadmin@gmail.com
 EMAIL_PASS=your_16_char_google_app_password
 
 # Application URLs
-NEXT_PUBLIC_APP_URL=https://binaryvidya.vercel.app
-NEXT_PUBLIC_API_URL=https://binaryvidya.vercel.app/api
+NEXT_PUBLIC_APP_URL=https://binaryvidya.com
+NEXT_PUBLIC_API_URL=https://binaryvidya.com/api
+NEXT_PUBLIC_BACKEND_URL=https://<oracle-backend-domain>      # Express API on the Oracle VPS
+NEXT_PUBLIC_SOCKET_URL=https://<oracle-backend-domain>       # Socket.IO for live classes
 ```
+
+In production these are set in **AWS Amplify → App settings → Environment variables**. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them. Server-only values (`MONGO_URI`, `JWT_SECRET`, `RAZORPAY_KEY_SECRET`, `EMAIL_PASS`) must also be available to the Next.js runtime; if API routes return `MONGO_URI is not configured`, write them to `.env.production` in the Amplify build commands before `npm run build`.
 
 ### Backend Configuration (`backend/.env`):
 ```env
@@ -616,26 +661,94 @@ MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/binaryvidya?retryW
 JWT_SECRET=your_super_secret_jwt_key_2024
 EMAIL_USER=binaryvidyaadmin@gmail.com
 EMAIL_PASS=your_16_char_google_app_password
-FRONTEND_URL=https://binaryvidya.vercel.app
+FRONTEND_URL=https://binaryvidya.com
 RAZORPAY_KEY_ID=rzp_live_xxxxxxxxxxxxxx
 RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxxxxxx
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=xxxxxxxxxxxxxxx
+CLOUDINARY_API_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
+
+On the Oracle VPS this file lives at `/home/ubuntu/binary-vidya/backend/.env`. Restart with `pm2 restart binary-backend` after editing it.
 
 ---
 
 ## 13. Deployment & Production Setup
 
-### Frontend Deployment (Vercel):
-1. Connect GitHub repository to Vercel.
-2. Set **Root Directory** to `frontend`.
-3. Vercel automatically detects Next.js 14.
-4. Input Environment Variables under **Settings > Environment Variables**.
-5. Deploy.
+All production deploys come from the **`main`** branch. Pushing to `main` updates the frontend and backend automatically.
 
-### Backend Deployment (VPS / Railway / Render):
-1. Navigate to `/backend`.
-2. Run `npm install` followed by `npm run build`.
-3. Start production daemon: `npm start` (or managed via PM2: `pm2 start dist/server.js --name "bv-backend"`).
+```
+git push origin main
+   │
+   ├──► AWS Amplify (ap-south-1) ── builds frontend/ ──► binaryvidya.com (via Cloudflare)
+   │
+   └──► GitHub Actions "Deploy to Oracle Cloud VPS" ── SSH ──► git pull → npm run build → pm2 restart
+```
+
+### 13.1 Frontend — AWS Amplify
+- **Console**: [Amplify apps, ap-south-1](https://ap-south-1.console.aws.amazon.com/amplify/apps?region=ap-south-1) → the Binary Vidya app → `main` branch.
+- **Build**: monorepo app root `frontend/`; Amplify runs `npm ci` and `npm run build` (Next.js 14 SSR). Build settings are kept in the Amplify console (there is no `amplify.yml` in the repo).
+- **Go live**: a push to `main` starts a build automatically. If it doesn't, open the branch and click **Redeploy this version**.
+- **Rollback**: in the branch's deployment history, pick an earlier successful build and redeploy it.
+- **Environment variables**: see §12.
+
+### 13.2 DNS, SSL & caching — Cloudflare
+- **Dashboard**: Cloudflare → `binaryvidya.com` zone.
+- DNS records point the domain at Amplify (frontend) and at the Oracle VPS (backend API host).
+- After replacing images, logos or other static files, go to **Caching → Configuration → Purge Everything** (or purge the specific URLs). Logo URLs also carry a `?v=N` cache-buster (see §14).
+
+### 13.3 Backend — Oracle Cloud VPS
+- **Auto-deploy**: `.github/workflows/deploy.yml` runs on every push to `main`. It SSHes into the server (secrets `SERVER_IP`, `SERVER_USER`, `SERVER_SSH_KEY`), pulls `main` into `/home/ubuntu/binary-vidya`, builds `backend/` and restarts PM2 process **`binary-backend`**. The same workflow also builds `frontend/` on the VPS and restarts **`binary-frontend`**; the public site is served by Amplify.
+- **Check a deploy**: GitHub → **Actions** → *Deploy to Oracle Cloud VPS*; the log ends with "deployment complete and live".
+- **Manual deploy** (if the workflow fails):
+  ```bash
+  cd /home/ubuntu/binary-vidya && git pull origin main
+  cd backend && npm install && npm run build && pm2 restart binary-backend && pm2 save
+  ```
+- **Logs & status**: `pm2 status`, `pm2 logs binary-backend`.
+
+### 13.4 Database — MongoDB Atlas
+Code deploys need no database step. Mongoose models create collections on first write. Network access must allow the Oracle VPS IP and Amplify's outbound traffic.
+
+### 13.5 Media — Cloudinary
+Admin uploads go through `backend/src/routes/upload.routes.ts` to Cloudinary. Code deploys need no Cloudinary step; credentials live in the backend `.env` (§12).
+
+### 13.6 Go-live checklist
+1. Commit to `main` and `git push origin main`.
+2. Amplify: the `main` build finishes green.
+3. GitHub Actions: *Deploy to Oracle Cloud VPS* finishes green.
+4. Cloudflare: purge cache if images or static files changed.
+5. Open https://binaryvidya.com and hard refresh (Cmd/Ctrl + Shift + R).
+
+---
+
+## 14. Brand Identity & Theme
+
+The site uses a **light mode, orange theme** taken from the Binary Vidya logo (an orange "b" with a graduation cap).
+
+### 14.1 Logo assets
+| File | Used for |
+|---|---|
+| `frontend/public/images/binary-vidya-icon.png` (+ `-32`, `-48`, `-96`, `-192`) | Navbar mark, favicons, PWA icons, certificate watermark |
+| `frontend/public/images/binary-vidya-logo.png` | Footer, login card, admin screens, Open Graph image, email header |
+| `frontend/public/images/binary-vidya-wordmark.png` | Orange "BinaryVidya" text logo beside the mark |
+| `frontend/public/favicon.ico`, `apple-touch-icon.png`, `src/app/icon.png`, `src/app/apple-icon.png` | Browser tab and home-screen icons |
+| `backend/src/assets/binary-vidya-logo.png` | Stacked logo attached to backend emails |
+
+**Replacing a logo:** overwrite the file with the same name and size, then bump the cache-buster on every logo URL (currently `?v=3`, e.g. `/images/binary-vidya-icon.png?v=3`) and purge Cloudflare. Static images are cached for up to 7 days, so without the bump visitors keep seeing the old logo.
+
+### 14.2 Colour tokens (`frontend/src/app/globals.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--brand-primary` | `#ea580c` | Buttons, links, active states |
+| `--brand-primary-hover` | `#c2410c` | Hover/pressed, text on light orange |
+| `--brand-primary-light` | `#fff7ed` | Tinted backgrounds, pills |
+| `--border-brand` | `#fed7aa` | Brand-tinted borders |
+| `--accent-amber` / `--accent-gold` | `#d97706` / `#f59e0b` | Secondary accents, gradients |
+| `--bg-main` | `#fff8f1` | Page background |
+| `--text-main` / `--text-muted` | `#1c1917` / `#78716c` | Body and secondary text (warm stone greys) |
+
+Most component stylesheets use these hex values directly, not the variables. Keep new styles on the orange (`#fff7ed` → `#7c2d12`) and stone (`#fafaf9` → `#1c1917`) scales. Status colours stay semantic: green for success, red for errors. The theme colour in `layout.tsx`, `manifest.ts` and `site.webmanifest` is `#ea580c`.
 
 ---
 
