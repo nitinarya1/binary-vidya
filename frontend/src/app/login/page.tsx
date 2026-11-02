@@ -348,7 +348,7 @@ export default function LoginPage() {
         <div className={styles.brandHeader}>
           <Link href="/" className={styles.logoLink} title="Binary Vidya Home">
             <img
-              src="/images/binary-vidya-logo.png"
+              src="/images/binary-vidya-logo.png?v=3"
               alt="Binary Vidya"
               className={styles.brandLogoImg}
             />

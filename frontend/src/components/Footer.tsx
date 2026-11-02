@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className={styles.footerBrandCol}>
             <img
-              src="/images/binary-vidya-logo.png"
+              src="/images/binary-vidya-logo.png?v=3"
               alt="Binary Vidya Academy"
               className={styles.footerLogoImg}
             />

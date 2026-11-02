@@ -67,16 +67,16 @@ ${replyTo}`;
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>${otp} is your Binary Vidya verification code</title>
       </head>
-      <body style="margin: 0; padding: 28px 12px; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #0f172a;">
-        <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 500px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #cbd5e1; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);">
+      <body style="margin: 0; padding: 28px 12px; background-color: #f5f5f4; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #1c1917;">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 500px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #d6d3d1; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);">
           
           <!-- Clean Header -->
           <tr>
-            <td align="center" style="background-color: #ffffff; padding: 26px 24px 18px; text-align: center; border-bottom: 1px solid #f1f5f9;">
-              <div style="font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.4px; text-transform: uppercase;">
+            <td align="center" style="background-color: #ffffff; padding: 26px 24px 18px; text-align: center; border-bottom: 1px solid #f5f5f4;">
+              <div style="font-size: 20px; font-weight: 800; color: #7c2d12; letter-spacing: -0.4px; text-transform: uppercase;">
                 Binary Vidya
               </div>
-              <div style="font-size: 11px; font-weight: 600; color: #64748b; letter-spacing: 0.8px; margin-top: 3px; text-transform: uppercase;">
+              <div style="font-size: 11px; font-weight: 600; color: #78716c; letter-spacing: 0.8px; margin-top: 3px; text-transform: uppercase;">
                 Verification Service
               </div>
             </td>
@@ -84,7 +84,7 @@ ${replyTo}`;
 
           <!-- Sub-Header -->
           <tr>
-            <td style="background-color: #1e3a8a; padding: 10px 24px; text-align: center;">
+            <td style="background-color: #7c2d12; padding: 10px 24px; text-align: center;">
               <div style="font-size: 11px; font-weight: 700; color: #ffffff; letter-spacing: 1px; text-transform: uppercase;">
                 Official Security Verification
               </div>
@@ -94,39 +94,39 @@ ${replyTo}`;
           <!-- Main Body -->
           <tr>
             <td style="padding: 32px 28px 24px; text-align: center;">
-              <div style="display: inline-block; padding: 4px 12px; background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 14px;">
+              <div style="display: inline-block; padding: 4px 12px; background-color: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 14px;">
                 One-Time Passcode
               </div>
               
-              <h1 style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 0 0 10px 0;">
+              <h1 style="font-size: 20px; font-weight: 700; color: #1c1917; margin: 0 0 10px 0;">
                 Authorization Code
               </h1>
               
-              <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0 0 20px 0;">
+              <p style="font-size: 14px; line-height: 1.6; color: #57534e; margin: 0 0 20px 0;">
                 Use the verification code below to authorize your sign-in for <strong>${purpose}</strong>:
               </p>
 
               <!-- Copyable OTP Box -->
               <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 20px 0;">
                 <tr>
-                  <td align="center" style="background-color: #f8fafc; border: 2px dashed #2563eb; border-radius: 10px; padding: 20px 16px;">
+                  <td align="center" style="background-color: #fafaf9; border: 2px dashed #ea580c; border-radius: 10px; padding: 20px 16px;">
                     
-                    <div style="font-family: 'SF Mono', Consolas, 'Courier New', monospace; font-size: 38px; font-weight: 800; letter-spacing: 8px; color: #1e40af; text-align: center; user-select: all; -webkit-user-select: all; padding-left: 8px;">
+                    <div style="font-family: 'SF Mono', Consolas, 'Courier New', monospace; font-size: 38px; font-weight: 800; letter-spacing: 8px; color: #9a3412; text-align: center; user-select: all; -webkit-user-select: all; padding-left: 8px;">
                       ${otp}
                     </div>
 
-                    <div style="font-size: 11px; color: #64748b; margin-top: 10px;">
+                    <div style="font-size: 11px; color: #78716c; margin-top: 10px;">
                       Valid for 10 minutes
                     </div>
                   </td>
                 </tr>
               </table>
 
-              <p style="font-size: 13px; line-height: 1.6; color: #334155; margin: 0 0 12px 0;">
+              <p style="font-size: 13px; line-height: 1.6; color: #44403c; margin: 0 0 12px 0;">
                 Enter this 6-digit code on the sign-in screen to proceed.
               </p>
 
-              <p style="font-size: 12px; line-height: 1.5; color: #94a3b8; margin: 0;">
+              <p style="font-size: 12px; line-height: 1.5; color: #a8a29e; margin: 0;">
                 If you did not initiate this request, you can safely disregard this email. Never share your authorization code with anyone.
               </p>
             </td>
@@ -134,7 +134,7 @@ ${replyTo}`;
 
           <!-- Clean Footer -->
           <tr>
-            <td style="background-color: #f8fafc; padding: 16px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.5;">
+            <td style="background-color: #fafaf9; padding: 16px 24px; border-top: 1px solid #e7e5e4; font-size: 11px; color: #78716c; text-align: center; line-height: 1.5;">
               Sent securely by <strong>Binary Vidya</strong> &bull; Bengaluru, Karnataka, India - 560001<br />
               &copy; ${new Date().getFullYear()} Binary Vidya. All rights reserved.
             </td>
@@ -245,13 +245,13 @@ You received this email because an account was created on Binary Vidya for ${use
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to Binary Vidya</title>
 </head>
-<body style="margin: 0; padding: 24px 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased; line-height: 1.6;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);">
+<body style="margin: 0; padding: 24px 0; background-color: #fafaf9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #292524; -webkit-font-smoothing: antialiased; line-height: 1.6;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e7e5e4; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);">
     <!-- Clean White Brand Header (Zero Top Image) -->
     <tr>
-      <td align="center" style="background-color: #ffffff; padding: 26px 24px 20px; text-align: center; border-bottom: 2px solid #eff6ff;">
+      <td align="center" style="background-color: #ffffff; padding: 26px 24px 20px; text-align: center; border-bottom: 2px solid #fff7ed;">
         <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
-          <div style="font-size: 22px; font-weight: 800; color: #1e40af; letter-spacing: -0.3px; text-transform: uppercase;">
+          <div style="font-size: 22px; font-weight: 800; color: #9a3412; letter-spacing: -0.3px; text-transform: uppercase;">
             Binary Vidya
           </div>
         </a>
@@ -260,7 +260,7 @@ You received this email because an account was created on Binary Vidya for ${use
 
     <!-- Royal Blue Accent Sub-Header -->
     <tr>
-      <td style="background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); padding: 10px 24px; text-align: center;">
+      <td style="background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%); padding: 10px 24px; text-align: center;">
         <div style="font-size: 11px; font-weight: 800; color: #ffffff; letter-spacing: 1.2px; text-transform: uppercase;">
           Student Learning &amp; Tech Community Portal
         </div>
@@ -270,47 +270,47 @@ You received this email because an account was created on Binary Vidya for ${use
     <!-- Main Welcome Message -->
     <tr>
       <td style="padding: 36px 36px 28px;">
-        <h1 style="font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 16px 0; letter-spacing: -0.3px;">
+        <h1 style="font-size: 22px; font-weight: 700; color: #1c1917; margin: 0 0 16px 0; letter-spacing: -0.3px;">
           Welcome to Binary Vidya, ${displayName}
         </h1>
         
-        <p style="font-size: 15px; line-height: 1.65; color: #334155; margin: 0 0 16px 0;">
+        <p style="font-size: 15px; line-height: 1.65; color: #44403c; margin: 0 0 16px 0;">
           We are delighted to welcome you to our learning community. Whether you are embarking on your programming journey, sharpening your full-stack engineering skills, or aiming for verified tech credentials, you have taken a meaningful step forward.
         </p>
 
-        <p style="font-size: 15px; line-height: 1.65; color: #334155; margin: 0 0 24px 0;">
+        <p style="font-size: 15px; line-height: 1.65; color: #44403c; margin: 0 0 24px 0;">
           Our platform is designed to provide hands-on, practical education with interactive curriculums, seamless video learning, and recognized certificates that validate your dedication.
         </p>
 
         <!-- Highlights Card -->
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin: 0 0 28px 0;">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; margin: 0 0 28px 0;">
           <tr>
             <td style="padding: 20px 22px;">
-              <div style="font-size: 13px; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+              <div style="font-size: 13px; font-weight: 700; color: #7c2d12; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
                 What You Can Explore
               </div>
               <table border="0" cellpadding="0" cellspacing="0" width="100%">
                 <tr>
-                  <td style="padding: 5px 0; font-size: 14px; color: #334155; line-height: 1.5;">
-                    <span style="color: #2563eb; font-weight: bold; margin-right: 6px;">&#8226;</span>
+                  <td style="padding: 5px 0; font-size: 14px; color: #44403c; line-height: 1.5;">
+                    <span style="color: #ea580c; font-weight: bold; margin-right: 6px;">&#8226;</span>
                     <strong>Industry-Ready Curriculums:</strong> Master modern development frameworks and core concepts.
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 5px 0; font-size: 14px; color: #334155; line-height: 1.5;">
-                    <span style="color: #2563eb; font-weight: bold; margin-right: 6px;">&#8226;</span>
+                  <td style="padding: 5px 0; font-size: 14px; color: #44403c; line-height: 1.5;">
+                    <span style="color: #ea580c; font-weight: bold; margin-right: 6px;">&#8226;</span>
                     <strong>Interactive Video Player:</strong> Full-featured in-browser player with playback speed and quality controls.
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 5px 0; font-size: 14px; color: #334155; line-height: 1.5;">
-                    <span style="color: #2563eb; font-weight: bold; margin-right: 6px;">&#8226;</span>
+                  <td style="padding: 5px 0; font-size: 14px; color: #44403c; line-height: 1.5;">
+                    <span style="color: #ea580c; font-weight: bold; margin-right: 6px;">&#8226;</span>
                     <strong>Verified Certificates:</strong> Earn authentic completion certificates upon completing course video lectures.
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 5px 0; font-size: 14px; color: #334155; line-height: 1.5;">
-                    <span style="color: #2563eb; font-weight: bold; margin-right: 6px;">&#8226;</span>
+                  <td style="padding: 5px 0; font-size: 14px; color: #44403c; line-height: 1.5;">
+                    <span style="color: #ea580c; font-weight: bold; margin-right: 6px;">&#8226;</span>
                     <strong>Personalized Dashboard:</strong> Track your enrollments and learning progress anytime.
                   </td>
                 </tr>
@@ -325,7 +325,7 @@ You received this email because an account was created on Binary Vidya for ${use
             <td align="center">
               <table border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td align="center" style="background-color: #2563eb; border-radius: 8px;">
+                  <td align="center" style="background-color: #ea580c; border-radius: 8px;">
                     <a href="${coursesUrl}" target="_blank" style="display: inline-block; padding: 13px 30px; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px;">
                       Start Learning Now &rarr;
                     </a>
@@ -336,11 +336,11 @@ You received this email because an account was created on Binary Vidya for ${use
           </tr>
         </table>
 
-        <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0 0 12px 0;">
-          Have questions or need guidance getting started? Feel free to reply directly to this email or reach out to our team at <a href="mailto:${replyTo}" style="color: #2563eb; text-decoration: underline;">${replyTo}</a>.
+        <p style="font-size: 14px; line-height: 1.6; color: #57534e; margin: 0 0 12px 0;">
+          Have questions or need guidance getting started? Feel free to reply directly to this email or reach out to our team at <a href="mailto:${replyTo}" style="color: #ea580c; text-decoration: underline;">${replyTo}</a>.
         </p>
 
-        <p style="font-size: 14px; line-height: 1.6; color: #334155; margin: 20px 0 0 0;">
+        <p style="font-size: 14px; line-height: 1.6; color: #44403c; margin: 20px 0 0 0;">
           Warm regards,<br />
           <strong>The Binary Vidya Team</strong>
         </p>
@@ -349,7 +349,7 @@ You received this email because an account was created on Binary Vidya for ${use
 
     <!-- CAN-SPAM Compliant Anti-Spam Footer with Smallest Logo -->
     <tr>
-      <td align="center" style="background-color: #f8fafc; padding: 20px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6;">
+      <td align="center" style="background-color: #fafaf9; padding: 20px 24px; border-top: 1px solid #e7e5e4; font-size: 11px; color: #78716c; text-align: center; line-height: 1.6;">
         <div style="margin-bottom: 12px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
@@ -360,7 +360,7 @@ You received this email because an account was created on Binary Vidya for ${use
             />
           </a>
         </div>
-        You received this email because an account was registered for <strong>${user.email}</strong> on <a href="${portalUrl}" style="color: #2563eb; text-decoration: underline;">Binary Vidya</a>.<br />
+        You received this email because an account was registered for <strong>${user.email}</strong> on <a href="${portalUrl}" style="color: #ea580c; text-decoration: underline;">Binary Vidya</a>.<br />
         Sent from Binary Vidya &bull; Bengaluru, Karnataka, India - 560001<br />
         &copy; ${new Date().getFullYear()} Binary Vidya. All rights reserved.
       </td>
@@ -492,21 +492,21 @@ ${portalBase}`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${subject}</title>
 </head>
-<body style="margin: 0; padding: 28px 12px; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #0f172a;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #cbd5e1; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);">
+<body style="margin: 0; padding: 28px 12px; background-color: #f5f5f4; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #1c1917;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #d6d3d1; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);">
     
     <!-- Clean Minimalist Header -->
     <tr>
-      <td style="padding: 24px 28px 20px; border-bottom: 1px solid #f1f5f9; background-color: #ffffff;">
+      <td style="padding: 24px 28px 20px; border-bottom: 1px solid #f5f5f4; background-color: #ffffff;">
         <table border="0" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td>
-              <div style="font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.4px; text-transform: uppercase;">
+              <div style="font-size: 20px; font-weight: 800; color: #7c2d12; letter-spacing: -0.4px; text-transform: uppercase;">
                 Binary Vidya
               </div>
             </td>
             <td align="right">
-              <span style="display: inline-block; background-color: #eff6ff; color: #2563eb; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; border: 1px solid #bfdbfe;">
+              <span style="display: inline-block; background-color: #fff7ed; color: #ea580c; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; border: 1px solid #fed7aa;">
                 ${teamBadge}
               </span>
             </td>
@@ -518,47 +518,47 @@ ${portalBase}`;
     <!-- Main Content Area -->
     <tr>
       <td style="padding: 30px 28px 24px;">
-        <h1 style="font-size: 21px; font-weight: 700; color: #0f172a; margin: 0 0 12px 0; line-height: 1.35;">
+        <h1 style="font-size: 21px; font-weight: 700; color: #1c1917; margin: 0 0 12px 0; line-height: 1.35;">
           ${welcomeHeading}
         </h1>
 
-        <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0 0 22px 0;">
+        <p style="font-size: 14px; line-height: 1.6; color: #57534e; margin: 0 0 22px 0;">
           ${roleExplanation}
         </p>
 
         <!-- Credentials Box -->
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 22px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; margin-bottom: 22px;">
           <tr>
             <td style="padding: 20px 22px;">
-              <div style="font-size: 12px; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px;">
+              <div style="font-size: 12px; font-weight: 700; color: #7c2d12; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px;">
                 Your Login Credentials
               </div>
               
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px;">
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; width: 130px;">Assigned Team:</td>
+                  <td style="padding: 7px 0; color: #78716c; width: 130px;">Assigned Team:</td>
                   <td style="padding: 7px 0; font-weight: 700; color: #059669;">
                     ${teamRoleTitle}
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Login Portal:</td>
-                  <td style="padding: 7px 0; font-weight: 600; border-top: 1px solid #f1f5f9;">
-                    <a href="${portalUrl}" target="_blank" style="color: #2563eb; text-decoration: underline;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Login Portal:</td>
+                  <td style="padding: 7px 0; font-weight: 600; border-top: 1px solid #f5f5f4;">
+                    <a href="${portalUrl}" target="_blank" style="color: #ea580c; text-decoration: underline;">
                       ${portalUrl}
                     </a>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Login Email:</td>
-                  <td style="padding: 7px 0; font-weight: 700; color: #0f172a; border-top: 1px solid #f1f5f9;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Login Email:</td>
+                  <td style="padding: 7px 0; font-weight: 700; color: #1c1917; border-top: 1px solid #f5f5f4;">
                     ${data.email}
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Password:</td>
-                  <td style="padding: 7px 0; border-top: 1px solid #f1f5f9;">
-                    <span style="font-family: 'SF Mono', Consolas, 'Courier New', monospace; font-size: 14px; font-weight: 700; color: #1e40af; background: #e0e7ff; padding: 3px 8px; border-radius: 5px; border: 1px solid #c7d2fe;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Password:</td>
+                  <td style="padding: 7px 0; border-top: 1px solid #f5f5f4;">
+                    <span style="font-family: 'SF Mono', Consolas, 'Courier New', monospace; font-size: 14px; font-weight: 700; color: #9a3412; background: #ffedd5; padding: 3px 8px; border-radius: 5px; border: 1px solid #fed7aa;">
                       ${data.temporaryPassword}
                     </span>
                   </td>
@@ -572,7 +572,7 @@ ${portalBase}`;
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 22px;">
           <tr>
             <td align="center">
-              <a href="${portalUrl}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(37,99,235,0.2);">
+              <a href="${portalUrl}" target="_blank" style="display: inline-block; background-color: #ea580c; color: #ffffff; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(234,88,12,0.2);">
                 Log In to Sales Console &rarr;
               </a>
             </td>
@@ -580,21 +580,21 @@ ${portalBase}`;
         </table>
 
         <!-- First-Time Sign-in Note -->
-        <div style="background-color: #eff6ff; border-left: 3px solid #2563eb; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px;">
-          <p style="margin: 0; font-size: 12px; color: #1e40af; line-height: 1.5;">
+        <div style="background-color: #fff7ed; border-left: 3px solid #ea580c; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px;">
+          <p style="margin: 0; font-size: 12px; color: #9a3412; line-height: 1.5;">
             <strong>First-Time Sign-In:</strong> Log in using your email and temporary password above. On your first sign-in, you will be prompted to create your own secure permanent password before accessing the CRM Dashboard.
           </p>
         </div>
 
-        <p style="font-size: 12px; line-height: 1.5; color: #64748b; margin: 0;">
-          If you have questions or need assistance, please contact your Super Administrator at <a href="mailto:aryar0779@gmail.com" style="color: #2563eb; text-decoration: underline;">aryar0779@gmail.com</a>.
+        <p style="font-size: 12px; line-height: 1.5; color: #78716c; margin: 0;">
+          If you have questions or need assistance, please contact your Super Administrator at <a href="mailto:aryar0779@gmail.com" style="color: #ea580c; text-decoration: underline;">aryar0779@gmail.com</a>.
         </p>
       </td>
     </tr>
 
     <!-- Footer with Smallest Logo -->
     <tr>
-      <td align="center" style="background-color: #f8fafc; padding: 18px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6;">
+      <td align="center" style="background-color: #fafaf9; padding: 18px 24px; border-top: 1px solid #e7e5e4; font-size: 11px; color: #78716c; text-align: center; line-height: 1.6;">
         <div style="margin-bottom: 10px;">
           <a href="${portalUrl}" target="_blank" style="display: inline-block; text-decoration: none;">
             <img 
@@ -683,17 +683,17 @@ ${portalUrl}`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Enrollment Confirmed: ${data.courseTitle}</title>
 </head>
-<body style="margin: 0; padding: 28px 12px; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #0f172a;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);">
+<body style="margin: 0; padding: 28px 12px; background-color: #fafaf9; font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #1c1917;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e7e5e4; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);">
     
     <!-- Header -->
     <tr>
-      <td style="padding: 24px 28px 20px; border-bottom: 1px solid #f1f5f9; background-color: #ffffff;">
+      <td style="padding: 24px 28px 20px; border-bottom: 1px solid #f5f5f4; background-color: #ffffff;">
         <table border="0" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td>
-              <div style="font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.4px; text-transform: uppercase;">
-                Binary <span style="color: #2563eb;">Vidya</span>
+              <div style="font-size: 20px; font-weight: 800; color: #7c2d12; letter-spacing: -0.4px; text-transform: uppercase;">
+                Binary <span style="color: #ea580c;">Vidya</span>
               </div>
             </td>
             <td align="right">
@@ -709,48 +709,48 @@ ${portalUrl}`;
     <!-- Body Content -->
     <tr>
       <td style="padding: 30px 28px 24px;">
-        <div style="font-size: 12px; font-weight: 800; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;">
+        <div style="font-size: 12px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;">
           Official Enrollment Confirmation
         </div>
         
-        <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">
+        <h1 style="font-size: 22px; font-weight: 800; color: #1c1917; margin: 0 0 12px 0; line-height: 1.3;">
           Welcome to the Cohort, ${displayName}!
         </h1>
 
-        <p style="font-size: 14.5px; line-height: 1.6; color: #475569; margin: 0 0 22px 0;">
+        <p style="font-size: 14.5px; line-height: 1.6; color: #57534e; margin: 0 0 22px 0;">
           Your seat has been reserved. You now have access to your live interactive masterclasses, industry project codebases, and verified certificates.
         </p>
 
         <!-- Order & Enrollment Details Card -->
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 24px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; margin-bottom: 24px;">
           <tr>
             <td style="padding: 20px 22px;">
-              <div style="font-size: 11px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px;">
+              <div style="font-size: 11px; font-weight: 800; color: #7c2d12; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px;">
                 Enrollment Receipt
               </div>
               
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13.5px;">
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; width: 130px;">Program:</td>
-                  <td style="padding: 7px 0; font-weight: 800; color: #0f172a;">
+                  <td style="padding: 7px 0; color: #78716c; width: 130px;">Program:</td>
+                  <td style="padding: 7px 0; font-weight: 800; color: #1c1917;">
                     ${data.courseTitle}
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Batch:</td>
-                  <td style="padding: 7px 0; font-weight: 700; color: #2563eb; border-top: 1px solid #f1f5f9;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Batch:</td>
+                  <td style="padding: 7px 0; font-weight: 700; color: #ea580c; border-top: 1px solid #f5f5f4;">
                     ${data.batchName || 'Weekend Industrial Cohort 2026'}
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Amount Paid:</td>
-                  <td style="padding: 7px 0; font-weight: 800; color: #059669; border-top: 1px solid #f1f5f9;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Amount Paid:</td>
+                  <td style="padding: 7px 0; font-weight: 800; color: #059669; border-top: 1px solid #f5f5f4;">
                     ₹${data.amountPaid?.toLocaleString('en-IN') || 0}
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 0; color: #64748b; border-top: 1px solid #f1f5f9;">Payment ID:</td>
-                  <td style="padding: 7px 0; font-family: monospace; font-size: 12px; color: #475569; border-top: 1px solid #f1f5f9;">
+                  <td style="padding: 7px 0; color: #78716c; border-top: 1px solid #f5f5f4;">Payment ID:</td>
+                  <td style="padding: 7px 0; font-family: monospace; font-size: 12px; color: #57534e; border-top: 1px solid #f5f5f4;">
                     ${data.paymentId}
                   </td>
                 </tr>
@@ -763,24 +763,24 @@ ${portalUrl}`;
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 24px;">
           <tr>
             <td align="center">
-              <a href="${myLearningUrl}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; padding: 13px 32px; border-radius: 99px; font-size: 14.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(37,99,235,0.25);">
+              <a href="${myLearningUrl}" target="_blank" style="display: inline-block; background-color: #ea580c; color: #ffffff; padding: 13px 32px; border-radius: 99px; font-size: 14.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(234,88,12,0.25);">
                 Access My Learning Dashboard &rarr;
               </a>
             </td>
           </tr>
         </table>
 
-        <p style="font-size: 13px; line-height: 1.5; color: #64748b; margin: 0;">
-          Need help? Reply directly to this email or reach us anytime at <a href="mailto:${replyTo}" style="color: #2563eb; text-decoration: underline;">${replyTo}</a>.
+        <p style="font-size: 13px; line-height: 1.5; color: #78716c; margin: 0;">
+          Need help? Reply directly to this email or reach us anytime at <a href="mailto:${replyTo}" style="color: #ea580c; text-decoration: underline;">${replyTo}</a>.
         </p>
       </td>
     </tr>
 
     <!-- Footer -->
     <tr>
-      <td align="center" style="background-color: #f8fafc; padding: 18px 24px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6;">
+      <td align="center" style="background-color: #fafaf9; padding: 18px 24px; border-top: 1px solid #e7e5e4; font-size: 11px; color: #78716c; text-align: center; line-height: 1.6;">
         Sent securely by <strong>Binary Vidya</strong> &bull; Bengaluru, Karnataka, India - 560001<br />
-        You received this email because you enrolled in <strong>${data.courseTitle}</strong> on <a href="${portalUrl}" style="color: #2563eb; text-decoration: underline;">Binary Vidya</a>.<br />
+        You received this email because you enrolled in <strong>${data.courseTitle}</strong> on <a href="${portalUrl}" style="color: #ea580c; text-decoration: underline;">Binary Vidya</a>.<br />
         &copy; ${new Date().getFullYear()} Binary Vidya. All rights reserved.
       </td>
     </tr>

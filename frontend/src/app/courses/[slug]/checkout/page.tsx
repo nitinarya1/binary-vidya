@@ -475,12 +475,12 @@ function CourseCheckoutContent() {
         <div className={styles.navWrapper}>
           <Link href="/" className={styles.brandLink}>
             <img
-              src="/images/binary-vidya-icon.png"
+              src="/images/binary-vidya-icon.png?v=3"
               alt="Binary Vidya"
               className={styles.brandNavIcon}
             />
             <img
-              src="/images/binary-vidya-wordmark.png"
+              src="/images/binary-vidya-wordmark.png?v=3"
               alt="Binary Vidya"
               className={styles.brandNavWordmark}
             />

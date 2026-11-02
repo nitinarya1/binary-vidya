@@ -8,17 +8,17 @@
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/images/binary-vidya-icon.png",
+      "src": "/images/binary-vidya-icon.png?v=3",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/binary-vidya-icon.png",
+      "src": "/images/binary-vidya-icon.png?v=3",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/images/binary-vidya-icon.png",
+      "src": "/images/binary-vidya-icon.png?v=3",
       "sizes": "any",
       "type": "image/png"
     }

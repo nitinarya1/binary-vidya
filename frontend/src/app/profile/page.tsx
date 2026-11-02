@@ -342,7 +342,7 @@ export default function UserProfilePage() {
                 }`}
               >
                 <img
-                  src="/images/binary-vidya-icon.png"
+                  src="/images/binary-vidya-icon.png?v=3"
                   alt="BV"
                   style={{ width: '16px', height: '16px', objectFit: 'contain' }}
                 />

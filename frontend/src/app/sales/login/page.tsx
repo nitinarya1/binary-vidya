@@ -275,7 +275,7 @@ export default function SalesLoginPage() {
               filter: 'drop-shadow(0 6px 14px rgba(234, 88, 12, 0.25))',
             }}>
               <Image
-                src="/images/binary-vidya-icon.png"
+                src="/images/binary-vidya-icon.png?v=3"
                 alt="Binary Vidya Icon"
                 width={52}
                 height={52}
@@ -286,7 +286,7 @@ export default function SalesLoginPage() {
 
             {/* Logo 2: Wordmark */}
             <Image
-              src="/images/binary-vidya-wordmark.png"
+              src="/images/binary-vidya-wordmark.png?v=3"
               alt="Binary Vidya"
               width={160}
               height={36}

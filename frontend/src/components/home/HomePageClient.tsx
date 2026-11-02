@@ -712,7 +712,7 @@ export default function HomePageClient({
                   ) : (
                     <div className={styles.courseThumbPlaceholder}>
                       <img
-                        src="/images/binary-vidya-icon.png"
+                        src="/images/binary-vidya-icon.png?v=3"
                         alt="Binary Vidya"
                         style={{ height: '44px', width: 'auto', objectFit: 'contain', marginBottom: '4px' }}
                       />
@@ -1009,7 +1009,7 @@ export default function HomePageClient({
             {/* Brand Column */}
             <div className={styles.footerBrandCol}>
               <img
-                src="/images/binary-vidya-logo.png"
+                src="/images/binary-vidya-logo.png?v=3"
                 alt="Binary Vidya Academy"
                 className={styles.footerLogoImg}
               />

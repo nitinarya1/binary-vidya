@@ -283,7 +283,7 @@ export default function MyLearningDashboardPage() {
         <div className={styles.emptyState}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
             <img
-              src="/images/binary-vidya-icon.png"
+              src="/images/binary-vidya-icon.png?v=3"
               alt="Binary Vidya"
               style={{ height: '60px', width: 'auto', objectFit: 'contain' }}
             />
@@ -347,7 +347,7 @@ export default function MyLearningDashboardPage() {
               <div className={styles.emptyState}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
                   <img
-                    src="/images/binary-vidya-icon.png"
+                    src="/images/binary-vidya-icon.png?v=3"
                     alt="Binary Vidya"
                     style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
                   />
