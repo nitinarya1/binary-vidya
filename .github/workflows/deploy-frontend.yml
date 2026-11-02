@@ -33,11 +33,43 @@ jobs:
             git reset --hard origin/main
             echo "📌 Deploying commit: $(git log --oneline -1)"
 
+            echo "🔐 Checking server secrets..."
+            # The website (Next.js API routes: CRM, admin) must sign and verify logins with
+            # the SAME JWT_SECRET as the backend. Values are read and written on the server
+            # only and never printed.
+            BE_ENV=/home/ubuntu/binary-vidya/backend/.env
+            FE_ENV=/home/ubuntu/binary-vidya/frontend/.env.local
+            touch "$FE_ENV"
+            read_env() { grep -E "^$1=" "$2" 2>/dev/null | tail -n 1 | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//'; }
+            # Rewrites one KEY=value line in place (keeps the file's permissions; temp file is private)
+            set_env() { ( umask 077; { grep -v "^$1=" "$3" || true; printf '%s=%s\n' "$1" "$2"; } > "$3.tmp" && cat "$3.tmp" > "$3"; rm -f "$3.tmp" ); }
+            BE_SECRET=$(read_env JWT_SECRET "$BE_ENV")
+            if [ -z "$BE_SECRET" ] || [ "$BE_SECRET" = "binary_vidya_super_secret_jwt_key_2025_987654321" ]; then
+              BE_SECRET=$(openssl rand -hex 32)
+              set_env JWT_SECRET "$BE_SECRET" "$BE_ENV"
+              ROTATED=1
+              echo "   Rotated JWT_SECRET (it was missing or the public default). Everyone signs in again once."
+            fi
+            if [ "$(read_env JWT_SECRET "$FE_ENV")" != "$BE_SECRET" ]; then
+              set_env JWT_SECRET "$BE_SECRET" "$FE_ENV"
+              echo "   Synced JWT_SECRET to the website."
+            fi
+            for KEY in CLOUDINARY_CLOUD_NAME CLOUDINARY_API_KEY CLOUDINARY_API_SECRET; do
+              VAL=$(read_env "$KEY" "$BE_ENV")
+              if [ -n "$VAL" ] && [ -z "$(read_env "$KEY" "$FE_ENV")" ]; then
+                set_env "$KEY" "$VAL" "$FE_ENV"
+                echo "   Copied $KEY to the website."
+              fi
+            done
+            unset BE_SECRET VAL
+
             echo "🌐 Building Frontend..."
             cd /home/ubuntu/binary-vidya/frontend
             npm ci --no-audit --no-fund
             npm run build
             pm2 restart binary-frontend --update-env
+            # A rotated secret must reach the backend too
+            if [ -n "${ROTATED:-}" ]; then pm2 restart binary-backend --update-env; fi
             pm2 save
 
             echo "🩺 Health check..."
