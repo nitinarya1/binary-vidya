@@ -46,7 +46,7 @@ export default function GlobalError({
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px',
-        background: '#fafaf9',
+        background: 'var(--bg-soft)',
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       }}
@@ -55,11 +55,11 @@ export default function GlobalError({
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: '#ffffff',
+          background: 'var(--bg-card)',
           borderRadius: '20px',
           padding: '36px 32px',
           boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1)',
-          border: '1px solid #e7e5e4',
+          border: '1px solid var(--border-light)',
           textAlign: 'center',
         }}
       >
@@ -68,12 +68,12 @@ export default function GlobalError({
             width: '64px',
             height: '64px',
             borderRadius: '18px',
-            background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
+            background: 'linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-subtle) 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 20px',
-            border: '1px solid #e7e5e4',
+            border: '1px solid var(--border-light)',
           }}
         >
           <svg
@@ -94,7 +94,7 @@ export default function GlobalError({
           style={{
             fontSize: '22px',
             fontWeight: 700,
-            color: '#1c1917',
+            color: 'var(--text-main)',
             marginBottom: '8px',
             letterSpacing: '-0.3px',
           }}
@@ -106,7 +106,7 @@ export default function GlobalError({
           style={{
             fontSize: '14px',
             lineHeight: 1.6,
-            color: '#78716c',
+            color: 'var(--text-muted)',
             marginBottom: '28px',
           }}
         >
@@ -139,9 +139,9 @@ export default function GlobalError({
               width: '100%',
               padding: '12px 20px',
               borderRadius: '12px',
-              border: '1px solid #e7e5e4',
-              background: '#fafaf9',
-              color: '#57534e',
+              border: '1px solid var(--border-light)',
+              background: 'var(--bg-soft)',
+              color: 'var(--text-secondary)',
               fontSize: '14px',
               fontWeight: 600,
               textDecoration: 'none',

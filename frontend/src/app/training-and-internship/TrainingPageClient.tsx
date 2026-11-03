@@ -22,7 +22,6 @@ import {
   Code,
   Layers,
   Zap,
-  Laptop,
   ArrowRight,
   X,
   Printer,
@@ -30,7 +29,6 @@ import {
   Search,
   Filter,
   Check,
-  Boxes,
   GraduationCap,
   Clock,
   ChevronRight,
@@ -89,7 +87,6 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
   const [searchQuery, setSearchQuery] = useState('');
 
   // Curriculum section tab
-  const [activeSectionTab, setActiveSectionTab] = useState<'all' | '1' | '2' | '3'>('all');
 
   // Auth & Payment states
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -426,10 +423,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
             <BinaryLoadingCircle fullscreen={false} size={42} text="Loading programs…" />
           </div>
         ) : filteredPrograms.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', background: '#ffffff', borderRadius: '16px', border: '1px dashed #d6d3d1' }}>
-            <GraduationCap size={44} color="#a8a29e" style={{ marginBottom: '12px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#292524', margin: '0 0 6px' }}>No programs found</h3>
-            <p style={{ fontSize: '14px', color: '#78716c', margin: 0 }}>
+          <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--bg-card)', borderRadius: '16px', border: '1px dashed var(--border-strong)' }}>
+            <GraduationCap size={44} color="var(--text-light)" style={{ marginBottom: '12px' }} />
+            <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 6px' }}>No programs found</h3>
+            <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0 }}>
               Try a different search or filter.
             </p>
           </div>
@@ -503,7 +500,7 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
                     {/* Price Block */}
                     <div className={styles.progCardPriceBlock}>
                       <div>
-                        <div style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>Tuition bundle</div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tuition bundle</div>
                         <span className={styles.progCardPriceVal}>₹{trainingPrice.toLocaleString('en-IN')}</span>
                         {originalPrice > trainingPrice && (
                           <span className={styles.progCardOrigPrice}>₹{originalPrice.toLocaleString('en-IN')}</span>
@@ -556,11 +553,11 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
           style={{
             maxWidth: '650px',
             margin: '20px auto',
-            background: '#fef2f2',
-            border: '1px solid #fecaca',
+            background: 'var(--error-light)',
+            border: '1px solid var(--error-border)',
             borderRadius: '12px',
             padding: '12px 18px',
-            color: '#991b1b',
+            color: 'var(--error-text)',
             fontSize: '13px',
             display: 'flex',
             alignItems: 'center',
@@ -637,303 +634,130 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
             </div>
           </div>
 
-          {/* Section Navigation Tabs */}
-          <div className={styles.navTabsWrapper}>
-            <button
-              onClick={() => setActiveSectionTab('all')}
-              className={`${styles.navTabBtn} ${activeSectionTab === 'all' ? styles.navTabBtnActive : ''}`}
-            >
-              All sections
-            </button>
-            <button
-              onClick={() => setActiveSectionTab('1')}
-              className={`${styles.navTabBtn} ${activeSectionTab === '1' ? styles.navTabBtnActive : ''}`}
-            >
-              <span className={styles.tabNumberBadge}>1</span>
-              Training
-            </button>
-            <button
-              onClick={() => setActiveSectionTab('2')}
-              className={`${styles.navTabBtn} ${activeSectionTab === '2' ? styles.navTabBtnActive : ''}`}
-            >
-              <span className={styles.tabNumberBadge}>2</span>
-              Minor project
-            </button>
-            <button
-              onClick={() => setActiveSectionTab('3')}
-              className={`${styles.navTabBtn} ${activeSectionTab === '3' ? styles.navTabBtnActive : ''}`}
-            >
-              <span className={styles.tabNumberBadge}>3</span>
-              Major project
-            </button>
-          </div>
-
           {/* ================= SECTION 1: TRAINING ================= */}
-          {(activeSectionTab === 'all' || activeSectionTab === '1') && (
-            <section id="training" className={styles.trainingCard}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                <span
-                  style={{
-                    background: '#ea580c',
-                    color: '#ffffff',
-                    fontSize: '11px',
-                    fontWeight: 900,
-                    padding: '4px 10px',
-                    borderRadius: '6px',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  Section 1
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#ea580c' }}>
-                  {currentProg.sections?.[0]?.title || 'Engineering training'}
-                </span>
-              </div>
+          <section id="training" className={styles.trainingCard}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+              <span
+                style={{
+                  background: '#ea580c',
+                  color: '#ffffff',
+                  fontSize: '11px',
+                  fontWeight: 900,
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Section 1
+              </span>
+              <span style={{ fontSize: '13px', fontWeight: 800, color: '#ea580c' }}>
+                {currentProg.sections?.[0]?.title || 'Engineering training'}
+              </span>
+            </div>
 
-              <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#1c1917', margin: '0 0 8px' }}>
-                {currentProg.domain || 'Software engineering architecture'}
-              </h3>
-              <p style={{ fontSize: '14px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.6 }}>
-                {currentProg.sections?.[0]?.tagline ||
-                  'Modern standards, component lifecycles, reactivity, state machines, strict typing and production deployment, taught in live weekend classes.'}
-              </p>
+            <h3 style={{ fontSize: '24px', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 8px' }}>
+              {currentProg.domain || 'Software engineering architecture'}
+            </h3>
+            <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: '0 0 20px', lineHeight: 1.6 }}>
+              {currentProg.sections?.[0]?.tagline ||
+                'Modern standards, component lifecycles, reactivity, state machines, strict typing and production deployment, taught in live weekend classes.'}
+            </p>
 
-              {/* Modules Grid */}
-              <div className={styles.modulesGrid}>
-                {currentProg.sections?.[0]?.modules && currentProg.sections[0].modules.length > 0 ? (
-                  currentProg.sections[0].modules.map((mod: any, idx: number) => (
-                    <div key={idx} className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod {mod.moduleNumber || idx + 1}</div>
-                        <h4 className={styles.moduleTitle}>{mod.title}</h4>
-                      </div>
-                      {mod.topics && Array.isArray(mod.topics) && (
-                        <ul className={styles.moduleTopicsList}>
-                          {mod.topics.map((t: string, i: number) => (
-                            <li key={i}>{t}</li>
-                          ))}
-                        </ul>
-                      )}
+            {/* Modules Grid */}
+            <div className={styles.modulesGrid}>
+              {currentProg.sections?.[0]?.modules && currentProg.sections[0].modules.length > 0 ? (
+                currentProg.sections[0].modules.map((mod: any, idx: number) => (
+                  <div key={idx} className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod {mod.moduleNumber || idx + 1}</div>
+                      <h4 className={styles.moduleTitle}>{mod.title}</h4>
                     </div>
-                  ))
-                ) : (
-                  <>
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.1</div>
-                        <h4 className={styles.moduleTitle}>Foundations &amp; architecture</h4>
-                      </div>
+                    {mod.topics && Array.isArray(mod.topics) && (
                       <ul className={styles.moduleTopicsList}>
-                        <li>Semantic design, the box model, and fluid layouts</li>
-                        <li>Responsive layouts, CSS variables, and layout engines</li>
-                        <li>Accessibility (a11y), clean DOM structure, and Core Web Vitals</li>
+                        {mod.topics.map((t: string, i: number) => (
+                          <li key={i}>{t}</li>
+                        ))}
                       </ul>
-                    </div>
-
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.2</div>
-                        <h4 className={styles.moduleTitle}>Modern JavaScript (ES6+) &amp; async</h4>
-                      </div>
-                      <ul className={styles.moduleTopicsList}>
-                        <li>The event loop, call stack, microtask queue, and promises</li>
-                        <li>Async/await error handling, closures, scope, and functional patterns</li>
-                        <li>Modular JS, ES modules, npm, and bundling</li>
-                      </ul>
-                    </div>
-
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.3</div>
-                        <h4 className={styles.moduleTitle}>TypeScript for production systems</h4>
-                      </div>
-                      <ul className={styles.moduleTopicsList}>
-                        <li>Static vs dynamic typing, strict mode, type guards &amp; narrowing</li>
-                        <li>Interfaces, type aliases, generics, union types, and utility types</li>
-                        <li>Typing API responses, events, and component props</li>
-                      </ul>
-                    </div>
-
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.4</div>
-                        <h4 className={styles.moduleTitle}>Modern frameworks &amp; state</h4>
-                      </div>
-                      <ul className={styles.moduleTopicsList}>
-                        <li>Component lifecycles, reactive state trees, and hook dependencies</li>
-                        <li>Custom hooks for reusable logic and UI reactivity</li>
-                        <li>Global state, context, and memoization</li>
-                      </ul>
-                    </div>
-
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.5</div>
-                        <h4 className={styles.moduleTitle}>Full-stack &amp; API integration</h4>
-                      </div>
-                      <ul className={styles.moduleTopicsList}>
-                        <li>Server vs client components, streaming, and SSR</li>
-                        <li>API routes, secure authentication, and databases</li>
-                        <li>Data fetching, caching, incremental regeneration, and SEO</li>
-                      </ul>
-                    </div>
-
-                    <div className={styles.moduleBox}>
-                      <div className={styles.moduleHeader}>
-                        <div className={styles.moduleNumber}>Mod 1.6</div>
-                        <h4 className={styles.moduleTitle}>Tooling, Git &amp; cloud deployment</h4>
-                      </div>
-                      <ul className={styles.moduleTopicsList}>
-                        <li>Git workflows: branches, pull requests, and CI/CD</li>
-                        <li>Automated code quality with ESLint, Prettier, and the TypeScript compiler</li>
-                        <li>Cloud deployment, custom domains, and telemetry</li>
-                      </ul>
-                    </div>
-                  </>
-                )}
-              </div>
-            </section>
-          )}
-
-          {/* ================= SECTION 2: MINOR PROJECT ================= */}
-          {(activeSectionTab === 'all' || activeSectionTab === '2') && (
-            <section id="minor-project" className={styles.projectCard}>
-              <div className={styles.projectHeader}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      background: '#059669',
-                      color: '#ffffff',
-                      fontSize: '11px',
-                      fontWeight: 900,
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    Section 2
-                  </span>
-                  <span className={`${styles.projectBadge} ${styles.minorBadge}`}>
-                    Minor project
-                  </span>
-                </div>
-                <span style={{ fontSize: '13px', color: '#78716c', fontWeight: 600 }}>
-                  About 3 weeks &bull; Mentor code reviews
-                </span>
-              </div>
-
-              <h3 className={styles.projectTitle}>
-                {currentProg.sections?.[1]?.title || 'SaaS Pulse • Analytics & productivity dashboard'}
-              </h3>
-              <div className={styles.projectTagline}>
-                Modular architecture, real-time charts and a theme switcher
-              </div>
-              <p className={styles.projectDescription}>
-                {currentProg.sections?.[1]?.description ||
-                  'Build a responsive, production-ready SaaS admin dashboard from scratch, with modular components, fluid layouts, dark and light modes, and interactive charts.'}
-              </p>
-
-              <div className={styles.projectSpecsGrid}>
-                <div className={styles.specsBox}>
-                  <div className={styles.specsHeading}>
-                    <Laptop size={16} color="#059669" /> Tech stack
+                    )}
                   </div>
-                  <div className={styles.techPillsGroup}>
-                    <span className={styles.techPill}>React 18</span>
-                    <span className={styles.techPill}>Next.js 14</span>
-                    <span className={styles.techPill}>TypeScript</span>
-                    <span className={styles.techPill}>CSS Modules</span>
-                    <span className={styles.techPill}>Recharts</span>
-                    <span className={styles.techPill}>Lucide Icons</span>
+                ))
+              ) : (
+                <>
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.1</div>
+                      <h4 className={styles.moduleTitle}>Foundations &amp; architecture</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>Semantic design, the box model, and fluid layouts</li>
+                      <li>Responsive layouts, CSS variables, and layout engines</li>
+                      <li>Accessibility (a11y), clean DOM structure, and Core Web Vitals</li>
+                    </ul>
                   </div>
-                </div>
 
-                <div className={styles.specsBox}>
-                  <div className={styles.specsHeading}>
-                    <CheckCircle2 size={16} color="#059669" /> What you&apos;ll build
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.2</div>
+                      <h4 className={styles.moduleTitle}>Modern JavaScript (ES6+) &amp; async</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>The event loop, call stack, microtask queue, and promises</li>
+                      <li>Async/await error handling, closures, scope, and functional patterns</li>
+                      <li>Modular JS, ES modules, npm, and bundling</li>
+                    </ul>
                   </div>
-                  <ul className={styles.deliverablesList}>
-                    <li>Analytics charts for revenue, user activity, and conversion funnels</li>
-                    <li>Dark and light theme toggle, saved in local storage</li>
-                    <li>Searchable, filterable tables with sorting and pagination</li>
-                    <li>Collapsible sidebar with active-route detection and a mobile drawer</li>
-                    <li>Live Vercel deployment with a GitHub README and component docs</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          )}
 
-          {/* ================= SECTION 3: MAJOR PROJECT ================= */}
-          {(activeSectionTab === 'all' || activeSectionTab === '3') && (
-            <section id="major-project" className={styles.projectCard}>
-              <div className={styles.projectHeader}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      background: '#c2410c',
-                      color: '#ffffff',
-                      fontSize: '11px',
-                      fontWeight: 900,
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    Section 3
-                  </span>
-                  <span className={`${styles.projectBadge} ${styles.majorBadge}`}>
-                    Major project
-                  </span>
-                </div>
-                <span style={{ fontSize: '13px', color: '#78716c', fontWeight: 600 }}>
-                  About 5 weeks &bull; Capstone portfolio project
-                </span>
-              </div>
-
-              <h3 className={styles.projectTitle}>
-                {currentProg.sections?.[2]?.title || 'Binary Studio • E-learning & collaboration platform'}
-              </h3>
-              <div className={styles.projectTagline}>
-                A full commercial app with streaming, auth and Razorpay payments
-              </div>
-              <p className={styles.projectDescription}>
-                {currentProg.sections?.[2]?.description ||
-                  'Build a commercial learning platform like Udemy or Coursera from the ground up: secure authentication, catalog search and dynamic routing, a custom video player that remembers progress, Razorpay payments, and verifiable digital certificates.'}
-              </p>
-
-              <div className={styles.projectSpecsGrid}>
-                <div className={styles.specsBox}>
-                  <div className={styles.specsHeading}>
-                    <Boxes size={16} color="#ea580c" /> Tech stack
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.3</div>
+                      <h4 className={styles.moduleTitle}>TypeScript for production systems</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>Static vs dynamic typing, strict mode, type guards &amp; narrowing</li>
+                      <li>Interfaces, type aliases, generics, union types, and utility types</li>
+                      <li>Typing API responses, events, and component props</li>
+                    </ul>
                   </div>
-                  <div className={styles.techPillsGroup}>
-                    <span className={styles.techPill}>Next.js 14 App Router</span>
-                    <span className={styles.techPill}>TypeScript</span>
-                    <span className={styles.techPill}>Custom design system</span>
-                    <span className={styles.techPill}>REST API Integration</span>
-                    <span className={styles.techPill}>Razorpay SDK</span>
-                    <span className={styles.techPill}>Canvas Confetti</span>
-                    <span className={styles.techPill}>Vercel CI/CD</span>
-                  </div>
-                </div>
 
-                <div className={styles.specsBox}>
-                  <div className={styles.specsHeading}>
-                    <CheckCircle2 size={16} color="#ea580c" /> What you&apos;ll build
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.4</div>
+                      <h4 className={styles.moduleTitle}>Modern frameworks &amp; state</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>Component lifecycles, reactive state trees, and hook dependencies</li>
+                      <li>Custom hooks for reusable logic and UI reactivity</li>
+                      <li>Global state, context, and memoization</li>
+                    </ul>
                   </div>
-                  <ul className={styles.deliverablesList}>
-                    <li>Full auth flow with JWT, OTP recovery and guest checkout</li>
-                    <li>Course and internship catalog with live filtering and search</li>
-                    <li>Responsive video player with chapters and progress sync</li>
-                    <li>Razorpay payments with UPI QR, cards and NetBanking</li>
-                    <li>Certificate engine with verifiable credential IDs and printable receipts</li>
-                    <li>Personal LMS dashboard with progress tracking and course playback</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          )}
+
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.5</div>
+                      <h4 className={styles.moduleTitle}>Full-stack &amp; API integration</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>Server vs client components, streaming, and SSR</li>
+                      <li>API routes, secure authentication, and databases</li>
+                      <li>Data fetching, caching, incremental regeneration, and SEO</li>
+                    </ul>
+                  </div>
+
+                  <div className={styles.moduleBox}>
+                    <div className={styles.moduleHeader}>
+                      <div className={styles.moduleNumber}>Mod 1.6</div>
+                      <h4 className={styles.moduleTitle}>Tooling, Git &amp; cloud deployment</h4>
+                    </div>
+                    <ul className={styles.moduleTopicsList}>
+                      <li>Git workflows: branches, pull requests, and CI/CD</li>
+                      <li>Automated code quality with ESLint, Prettier, and the TypeScript compiler</li>
+                      <li>Cloud deployment, custom domains, and telemetry</li>
+                    </ul>
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
 
           {/* ================= 4 CREDENTIALS SHOWCASE ================= */}
           <div style={{ marginTop: '64px' }}>
@@ -949,10 +773,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 1. LOR */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#fafaf9', color: '#ea580c' }}>
+                  <div className={styles.certIconWrap} style={{ background: 'var(--bg-soft)', color: '#ea580c' }}>
                     <FileText size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#fafaf9', color: '#c2410c' }}>
+                  <span className={styles.certBadge} style={{ background: 'var(--bg-soft)', color: 'var(--brand-text)' }}>
                     Recommendation
                   </span>
                   <h3 className={styles.certTitle}>Letter of Recommendation (LOR)</h3>
@@ -968,10 +792,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 2. Internship Completion Certificate */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#f0fdf4', color: '#16a34a' }}>
+                  <div className={styles.certIconWrap} style={{ background: 'var(--success-light)', color: '#16a34a' }}>
                     <Briefcase size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#f0fdf4', color: '#15803d' }}>
+                  <span className={styles.certBadge} style={{ background: 'var(--success-light)', color: 'var(--success-text)' }}>
                     2-month industrial
                   </span>
                   <h3 className={styles.certTitle}>Internship Completion Certificate</h3>
@@ -987,10 +811,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 3. Training Certificate */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#faf5ff', color: '#9333ea' }}>
+                  <div className={styles.certIconWrap} style={{ background: 'var(--purple-light)', color: '#9333ea' }}>
                     <Award size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#faf5ff', color: '#7e22ce' }}>
+                  <span className={styles.certBadge} style={{ background: 'var(--purple-light)', color: '#7e22ce' }}>
                     Curriculum mastery
                   </span>
                   <h3 className={styles.certTitle}>Training Certificate</h3>
@@ -1006,10 +830,10 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               {/* 4. Outstanding & Excellence Certificate */}
               <div className={styles.certCard}>
                 <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: '#fafaf9', color: '#d97706' }}>
+                  <div className={styles.certIconWrap} style={{ background: 'var(--bg-soft)', color: '#d97706' }}>
                     <Sparkles size={26} />
                   </div>
-                  <span className={styles.certBadge} style={{ background: '#fafaf9', color: '#b45309' }}>
+                  <span className={styles.certBadge} style={{ background: 'var(--bg-soft)', color: '#b45309' }}>
                     Honors
                   </span>
                   <h3 className={styles.certTitle}>Outstanding &amp; Excellence Certificate</h3>
@@ -1109,9 +933,9 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
             style={{
               width: '100%',
               maxWidth: '540px',
-              background: '#ffffff',
+              background: 'var(--bg-card)',
               borderRadius: '24px',
-              border: '1px solid #e7e5e4',
+              border: '1px solid var(--border-light)',
               boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.35)',
               overflow: 'hidden',
               textAlign: 'center',
@@ -1123,7 +947,7 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
                 width: '64px',
                 height: '64px',
                 borderRadius: '50%',
-                background: '#ecfdf5',
+                background: 'var(--success-light)',
                 color: '#059669',
                 display: 'flex',
                 alignItems: 'center',
@@ -1134,17 +958,17 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               <CheckCircle2 size={38} />
             </div>
 
-            <h2 style={{ fontSize: '22px', fontWeight: 900, color: '#1c1917', margin: '0 0 6px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 6px' }}>
               You&apos;re enrolled
             </h2>
-            <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 20px', lineHeight: 1.5 }}>
               Welcome to <strong>{paymentReceipt.courseTitle}</strong> (Weekend Cohort 2026).
             </p>
 
             <div
               style={{
-                background: '#fafaf9',
-                border: '1px solid #e7e5e4',
+                background: 'var(--bg-soft)',
+                border: '1px solid var(--border-light)',
                 borderRadius: '14px',
                 padding: '16px 20px',
                 textAlign: 'left',
@@ -1153,23 +977,23 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#78716c' }}>Student</span>
+                <span style={{ color: 'var(--text-muted)' }}>Student</span>
                 <strong>{paymentReceipt.userEmail}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#78716c' }}>Amount paid</span>
+                <span style={{ color: 'var(--text-muted)' }}>Amount paid</span>
                 <span style={{ color: '#059669', fontWeight: 800 }}>₹{paymentReceipt.amount.toLocaleString('en-IN')}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#78716c' }}>Internship fee</span>
+                <span style={{ color: 'var(--text-muted)' }}>Internship fee</span>
                 <span style={{ color: '#ea580c', fontWeight: 800 }}>₹0 (100% free)</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#78716c' }}>Razorpay payment ID</span>
+                <span style={{ color: 'var(--text-muted)' }}>Razorpay payment ID</span>
                 <span style={{ fontFamily: 'monospace', fontSize: '12px' }}>{paymentReceipt.paymentId}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#78716c' }}>Schedule</span>
+                <span style={{ color: 'var(--text-muted)' }}>Schedule</span>
                 <strong style={{ color: '#d97706' }}>Live weekend classes (Sat &amp; Sun)</strong>
               </div>
             </div>
@@ -1190,11 +1014,11 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
                 style={{
                   padding: '10px',
                   background: 'none',
-                  border: '1px solid #d6d3d1',
+                  border: '1px solid var(--border-strong)',
                   borderRadius: '10px',
                   fontSize: '13px',
                   fontWeight: 600,
-                  color: '#57534e',
+                  color: 'var(--text-secondary)',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -1225,8 +1049,8 @@ export default function TrainingPageClient({ initialPrograms }: { initialProgram
   return (
     <React.Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafaf9' }}>
-          <div style={{ textAlign: 'center', color: '#78716c' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)' }}>
+          <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
             <p style={{ fontWeight: 700, fontSize: '16px' }}>Loading programs…</p>
           </div>
         </div>

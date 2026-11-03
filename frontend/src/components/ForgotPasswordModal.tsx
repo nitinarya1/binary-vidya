@@ -183,10 +183,10 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           maxWidth: '470px',
           padding: '32px',
           position: 'relative',
-          background: 'rgba(255, 255, 255, 0.86)',
+          background: 'rgba(var(--surface-rgb), 0.86)',
           backdropFilter: 'blur(30px) saturate(180%)',
           WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-          border: '1px solid #e7e5e4',
+          border: '1px solid var(--border-light)',
           borderRadius: '28px',
           boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08), 0 30px 60px -24px rgba(28, 25, 23, 0.35)',
         }}
@@ -212,7 +212,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                 flex: 1,
                 height: '4px',
                 borderRadius: '4px',
-                background: step >= s ? '#ea580c' : '#e7e5e4',
+                background: step >= s ? '#ea580c' : 'var(--bg-muted)',
                 transition: 'all 0.3s ease',
               }}
             />
@@ -221,13 +221,13 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
 
         {/* Header */}
         <div style={{ marginBottom: '20px' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917', marginBottom: '6px' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
             {step === 1 && 'Reset your password'}
             {step === 2 && 'Enter your code'}
             {step === 3 && 'Choose a new password'}
             {step === 4 && 'Password updated'}
           </h2>
-          <p style={{ fontSize: '13px', color: '#78716c', lineHeight: 1.5 }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {step === 1 && 'Enter your email or mobile number and we\'ll send you a 6-digit code.'}
             {step === 2 && (successMsg || `Check your email for a 6-digit code.`)}
             {step === 3 && 'Use at least 6 characters.'}
@@ -240,8 +240,8 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           <div
             id="forgot-modal-error"
             style={{
-              background: '#fef2f2',
-              border: '1px solid #fecaca',
+              background: 'var(--error-light)',
+              border: '1px solid var(--error-border)',
               color: '#dc2626',
               padding: '10px 14px',
               borderRadius: '10px',
@@ -261,21 +261,21 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {step === 1 && (
           <form onSubmit={handleSendOtp}>
             <div style={{ marginBottom: '22px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
                 Email or mobile number <span style={{ color: '#dc2626' }}>*</span>
               </label>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  background: '#fafaf9',
-                  border: '1.5px solid #e7e5e4',
+                  background: 'var(--bg-soft)',
+                  border: '1.5px solid var(--border-light)',
                   borderRadius: '12px',
                   padding: '11px 14px',
                   gap: '10px',
                 }}
               >
-                <Mail size={18} color="#78716c" />
+                <Mail size={18} color="var(--text-muted)" />
                 <input
                   type="text"
                   id="forgot-email-input"
@@ -286,7 +286,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#1c1917',
+                    color: 'var(--text-main)',
                     fontSize: '14px',
                     width: '100%',
                   }}
@@ -318,7 +318,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {step === 2 && (
           <form onSubmit={handleVerifyOtp}>
             <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '12px', textAlign: 'center' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '12px', textAlign: 'center' }}>
                 6-digit code from your email
               </label>
               <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
@@ -343,8 +343,8 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                       textAlign: 'center',
                       fontSize: '24px',
                       fontWeight: 700,
-                      background: digit ? '#fafaf9' : '#fafaf9',
-                      border: digit ? '2px solid #ea580c' : '1.5px solid #d6d3d1',
+                      background: digit ? 'var(--bg-soft)' : 'var(--bg-soft)',
+                      border: digit ? '2px solid #ea580c' : '1.5px solid var(--border-strong)',
                       borderRadius: '12px',
                       color: '#ea580c',
                     }}
@@ -391,21 +391,21 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {step === 3 && (
           <form onSubmit={handleResetPassword}>
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '8px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>
                 New password
               </label>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  background: '#fafaf9',
-                  border: '1.5px solid #e7e5e4',
+                  background: 'var(--bg-soft)',
+                  border: '1.5px solid var(--border-light)',
                   borderRadius: '12px',
                   padding: '12px 14px',
                   gap: '10px',
                 }}
               >
-                <KeyRound size={18} color="#78716c" />
+                <KeyRound size={18} color="var(--text-muted)" />
                 <input
                   type="password"
                   id="forgot-new-password"
@@ -416,7 +416,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#1c1917',
+                    color: 'var(--text-main)',
                     fontSize: '14px',
                     width: '100%',
                   }}
@@ -425,21 +425,21 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </div>
 
             <div style={{ marginBottom: '22px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#44403c', marginBottom: '8px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>
                 Confirm password
               </label>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  background: '#fafaf9',
-                  border: '1.5px solid #e7e5e4',
+                  background: 'var(--bg-soft)',
+                  border: '1.5px solid var(--border-light)',
                   borderRadius: '12px',
                   padding: '12px 14px',
                   gap: '10px',
                 }}
               >
-                <KeyRound size={18} color="#78716c" />
+                <KeyRound size={18} color="var(--text-muted)" />
                 <input
                   type="password"
                   id="forgot-confirm-password"
@@ -450,7 +450,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#1c1917',
+                    color: 'var(--text-main)',
                     fontSize: '14px',
                     width: '100%',
                   }}
@@ -486,7 +486,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: '#fafaf9',
+                background: 'var(--bg-soft)',
                 border: '2px solid #ea580c',
                 display: 'flex',
                 alignItems: 'center',
@@ -497,7 +497,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             >
               <CheckCircle size={32} />
             </div>
-            <p style={{ fontSize: '14px', color: '#44403c', marginBottom: '24px' }}>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
               You&apos;re all set. Sign in to your Binary Vidya account.
             </p>
             <button

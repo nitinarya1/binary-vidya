@@ -574,23 +574,23 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase' }}>
                     Track: {programData?.domain || programData?.track || 'Engineering track'} &bull; {programData?.rawDuration || '2-month cohort'}
                   </span>
-                  <h3 style={{ fontSize: '20px', fontWeight: 900, color: '#1c1917', margin: '6px 0 8px' }}>
+                  <h3 style={{ fontSize: '20px', fontWeight: 900, color: 'var(--text-main)', margin: '6px 0 8px' }}>
                     {programTitle}
                   </h3>
-                  <p style={{ fontSize: '13px', color: '#78716c', margin: 0, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>
                     {programData?.subtitle ||
                       'Hands-on live weekend training, 2 portfolio projects (Minor & Major), and 4 verified industry credentials.'}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', borderTop: '1px solid #f5f5f4', paddingTop: '14px' }}>
-                  <span style={{ background: '#fafaf9', color: '#c2410c', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', borderTop: '1px solid var(--border-light)', paddingTop: '14px' }}>
+                  <span style={{ background: 'var(--bg-soft)', color: 'var(--brand-text)', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
                     Live weekend batches (Sat &amp; Sun)
                   </span>
-                  <span style={{ background: '#ecfdf5', color: '#059669', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
+                  <span style={{ background: 'var(--success-light)', color: '#059669', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
                     Free 2-month industrial internship
                   </span>
-                  <span style={{ background: '#faf5ff', color: '#7e22ce', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
+                  <span style={{ background: 'var(--purple-light)', color: '#7e22ce', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 700 }}>
                     4 verified credentials + LOR
                   </span>
                 </div>
@@ -604,32 +604,32 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                  <div style={{ background: '#fafaf9', padding: '14px 16px', borderRadius: '10px', border: '1px solid #e7e5e4' }}>
-                    <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ background: 'var(--bg-soft)', padding: '14px 16px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                    <div style={{ fontWeight: 800, fontSize: '13px', color: 'var(--text-main)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Code size={15} color="#ea580c" />
                       1. {programData?.domain || 'Software'} training
                     </div>
-                    <div style={{ fontSize: '12px', color: '#78716c', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       Live weekend lectures with senior architect mentors, coding challenges, system design and practical architecture.
                     </div>
                   </div>
 
-                  <div style={{ background: '#fafaf9', padding: '14px 16px', borderRadius: '10px', border: '1px solid #e7e5e4' }}>
-                    <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ background: 'var(--bg-soft)', padding: '14px 16px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                    <div style={{ fontWeight: 800, fontSize: '13px', color: 'var(--text-main)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Layers size={15} color="#d97706" />
                       2. Minor project: {programData?.sections?.[1]?.projectTitle || 'Industry SaaS dashboard'}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#78716c', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       Build clean UI components, theme switching, state sync, responsive views and automated tests.
                     </div>
                   </div>
 
-                  <div style={{ background: '#fafaf9', padding: '14px 16px', borderRadius: '10px', border: '1px solid #e7e5e4' }}>
-                    <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ background: 'var(--bg-soft)', padding: '14px 16px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                    <div style={{ fontWeight: 800, fontSize: '13px', color: 'var(--text-main)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Zap size={15} color="#d97706" />
                       3. Major project: {programData?.sections?.[2]?.projectTitle || 'Scalable commercial platform'}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#78716c', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       Cloud deployment, payment integration, database modeling and readiness for real production traffic.
                     </div>
                   </div>
@@ -644,27 +644,27 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', fontSize: '13px' }}>
-                  <div style={{ padding: '12px', background: '#fafaf9', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
+                  <div style={{ padding: '12px', background: 'var(--bg-soft)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
                     <strong>1. Letter of Recommendation (LOR)</strong>
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#78716c' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-muted)' }}>
                       Signed by our technical architect &amp; BV founders
                     </p>
                   </div>
-                  <div style={{ padding: '12px', background: '#fafaf9', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
+                  <div style={{ padding: '12px', background: 'var(--bg-soft)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
                     <strong>2. 2-Month Internship Certificate</strong>
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#78716c' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-muted)' }}>
                       Industrial experience, QR-verified
                     </p>
                   </div>
-                  <div style={{ padding: '12px', background: '#fafaf9', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
+                  <div style={{ padding: '12px', background: 'var(--bg-soft)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
                     <strong>3. Training Certification</strong>
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#78716c' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-muted)' }}>
                       ISO 9001:2015 accredited course credential
                     </p>
                   </div>
-                  <div style={{ padding: '12px', background: '#fafaf9', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
+                  <div style={{ padding: '12px', background: 'var(--bg-soft)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
                     <strong>4. Production project badges</strong>
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#78716c' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-muted)' }}>
                       Verified Minor &amp; Major GitHub portfolio
                     </p>
                   </div>
@@ -726,7 +726,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                     <>
                       <div className={styles.summaryRow}>
                         <span>{programTitle} (regular price)</span>
-                        <span style={{ fontWeight: 600, color: '#78716c', textDecoration: 'line-through' }}>
+                        <span style={{ fontWeight: 600, color: 'var(--text-muted)', textDecoration: 'line-through' }}>
                           ₹{originalPrice.toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -740,7 +740,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
 
                       <div className={styles.summaryRow}>
                         <span>Program fee</span>
-                        <span style={{ fontWeight: 700, color: '#1c1917' }}>
+                        <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                           ₹{basePrice.toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -748,7 +748,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                   ) : (
                     <div className={styles.summaryRow}>
                       <span>{programTitle}</span>
-                      <span style={{ fontWeight: 700, color: '#1c1917' }}>
+                      <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                         ₹{basePrice.toLocaleString('en-IN')}
                       </span>
                     </div>
@@ -765,7 +765,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                   </div>
 
                   {appliedCoupon && (
-                    <div className={styles.summaryRow} style={{ color: '#059669', background: '#ecfdf5', padding: '6px 8px', borderRadius: '6px' }}>
+                    <div className={styles.summaryRow} style={{ color: '#059669', background: 'var(--success-light)', padding: '6px 8px', borderRadius: '6px' }}>
                       <span>Coupon ({appliedCoupon.code})</span>
                       <span style={{ fontWeight: 800 }}>-₹{appliedCoupon.discountAmount.toLocaleString('en-IN')}</span>
                     </div>
@@ -773,8 +773,8 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
 
                   <div className={styles.totalRow}>
                     <div>
-                      <div style={{ fontSize: '13px', fontWeight: 800, color: '#1c1917' }}>Total</div>
-                      <div style={{ fontSize: '11px', color: '#78716c' }}>Includes 18% GST &amp; live lab access</div>
+                      <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-main)' }}>Total</div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Includes 18% GST &amp; live lab access</div>
                     </div>
                     <div className={styles.totalAmount}>
                       ₹{payableAmount.toLocaleString('en-IN')}
@@ -783,13 +783,13 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 </div>
 
                 {/* Coupon Box */}
-                <div style={{ marginTop: '18px', borderTop: '1px solid #f5f5f4', paddingTop: '16px' }}>
+                <div style={{ marginTop: '18px', borderTop: '1px solid var(--border-light)', paddingTop: '16px' }}>
                   <label className={styles.fieldLabel}>Promo or referral code</label>
                   {appliedCoupon ? (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ecfdf5', border: '1px solid #a7f3d0', padding: '10px 12px', borderRadius: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--success-light)', border: '1px solid var(--success-border)', padding: '10px 12px', borderRadius: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Tag size={16} color="#059669" />
-                        <span style={{ fontWeight: 800, color: '#065f46', fontSize: '13px' }}>{appliedCoupon.code} applied</span>
+                        <span style={{ fontWeight: 800, color: 'var(--success-text)', fontSize: '13px' }}>{appliedCoupon.code} applied</span>
                       </div>
                       <button
                         type="button"
@@ -814,7 +814,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                         onClick={() => handleApplyCoupon(couponInput)}
                         disabled={couponLoading || !couponInput.trim()}
                         style={{
-                          background: couponLoading || !couponInput.trim() ? '#d6d3d1' : '#ea580c',
+                          background: couponLoading || !couponInput.trim() ? 'var(--bg-muted)' : '#ea580c',
                           color: '#ffffff',
                           border: 'none',
                           borderRadius: '10px',
@@ -844,14 +844,14 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                 </div>
 
                 {/* Payment Method Selector */}
-                <div style={{ marginTop: '18px', borderTop: '1px solid #f5f5f4', paddingTop: '16px' }}>
+                <div style={{ marginTop: '18px', borderTop: '1px solid var(--border-light)', paddingTop: '16px' }}>
                   <label className={styles.fieldLabel}>Payment method</label>
                   <div className={styles.methodGrid}>
                     <div
                       className={`${styles.methodCard} ${selectedMethod === 'upi' ? styles.methodCardActive : ''}`}
                       onClick={() => setSelectedMethod('upi')}
                     >
-                      <Smartphone size={18} color={selectedMethod === 'upi' ? '#ea580c' : '#78716c'} />
+                      <Smartphone size={18} color={selectedMethod === 'upi' ? '#ea580c' : 'var(--text-muted)'} />
                       <span>UPI / QR</span>
                     </div>
 
@@ -859,7 +859,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                       className={`${styles.methodCard} ${selectedMethod === 'cards' ? styles.methodCardActive : ''}`}
                       onClick={() => setSelectedMethod('cards')}
                     >
-                      <CreditCard size={18} color={selectedMethod === 'cards' ? '#ea580c' : '#78716c'} />
+                      <CreditCard size={18} color={selectedMethod === 'cards' ? '#ea580c' : 'var(--text-muted)'} />
                       <span>Cards / EMI</span>
                     </div>
                   </div>
@@ -867,7 +867,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
 
                 {/* Error Banner */}
                 {paymentError && (
-                  <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '10px', padding: '12px', margin: '16px 0', color: '#b91c1c', fontSize: '12px', display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <div style={{ background: 'var(--error-light)', border: '1px solid var(--error-border)', borderRadius: '10px', padding: '12px', margin: '16px 0', color: 'var(--error-text)', fontSize: '12px', display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <AlertCircle size={16} />
                     <span>{paymentError}</span>
                   </div>
@@ -938,8 +938,8 @@ export default function TrainingAndInternshipCheckoutPage() {
   return (
     <React.Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafaf9' }}>
-          <div style={{ textAlign: 'center', color: '#78716c' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)' }}>
+          <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
             <p style={{ fontWeight: 700, fontSize: '16px' }}>Loading checkout…</p>
           </div>
         </div>

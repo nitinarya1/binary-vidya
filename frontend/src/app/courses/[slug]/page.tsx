@@ -112,11 +112,11 @@ export default function CourseDetailPage() {
   if (errorMsg || !course) {
     return (
       <div className={styles.container}>
-        <div style={{ maxWidth: '600px', margin: '80px auto', padding: '40px', background: '#fff', borderRadius: '16px', border: '1px solid #e7e5e4', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1c1917', marginBottom: '8px' }}>
+        <div style={{ maxWidth: '600px', margin: '80px auto', padding: '40px', background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-light)', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '8px' }}>
             Course not found
           </h2>
-          <p style={{ color: '#78716c', marginBottom: '20px' }}>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>
             {errorMsg || "This course doesn’t exist or isn’t published yet."}
           </p>
           <Link href="/courses" style={{ padding: '10px 20px', borderRadius: '8px', background: '#ea580c', color: '#fff', textDecoration: 'none', fontWeight: 700 }}>
@@ -180,10 +180,10 @@ export default function CourseDetailPage() {
                 {course.instructor.charAt(0)}
               </div>
               <div>
-                <span style={{ fontSize: '11px', color: '#78716c', textTransform: 'uppercase', fontWeight: 700 }}>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Lead instructor
                 </span>
-                <div style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-main)' }}>
                   {course.instructor}
                 </div>
               </div>
@@ -206,7 +206,7 @@ export default function CourseDetailPage() {
                   </>
                 )}
               </div>
-              <p style={{ margin: '0 0 16px 0', fontSize: '12px', color: '#78716c' }}>
+              <p style={{ margin: '0 0 16px 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                 One-time payment. Includes lifetime access, project code and a digital certificate.
               </p>
 
@@ -278,7 +278,7 @@ export default function CourseDetailPage() {
                     <span style={{ fontSize: '11px', fontWeight: 800, background: '#ea580c', color: '#ffffff', padding: '3px 8px', borderRadius: '6px' }}>
                       Module {chIdx + 1}
                     </span>
-                    <strong style={{ fontSize: '15px', color: '#1c1917' }}>{chapter.title}</strong>
+                    <strong style={{ fontSize: '15px', color: 'var(--text-main)' }}>{chapter.title}</strong>
                   </div>
                   <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <CheckCircle2 size={13} /> Included
@@ -286,23 +286,23 @@ export default function CourseDetailPage() {
                 </div>
 
                 {chapter.description && (
-                  <p style={{ margin: '10px 20px', fontSize: '13px', color: '#78716c', lineHeight: 1.5 }}>
+                  <p style={{ margin: '10px 20px', fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                     {chapter.description}
                   </p>
                 )}
               </div>
             ))}
 
-            <div style={{ marginTop: '24px', padding: '22px 24px', background: '#fafaf9', borderRadius: '14px', border: '1.5px dashed #d6d3d1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+            <div style={{ marginTop: '24px', padding: '22px 24px', background: 'var(--bg-soft)', borderRadius: '14px', border: '1.5px dashed var(--border-strong)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fafaf9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
+                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'var(--bg-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
                   <BookOpen size={22} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
+                  <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-main)' }}>
                     Video lessons &amp; code player
                   </div>
-                  <div style={{ fontSize: '13px', color: '#78716c' }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                     Enroll to unlock every video lesson, exercise, progress tracking and downloadable repository.
                   </div>
                 </div>
@@ -313,7 +313,7 @@ export default function CourseDetailPage() {
             </div>
           </div>
         ) : (
-          <div style={{ padding: '32px', textAlign: 'center', background: '#fff', borderRadius: '12px', border: '1px solid #e7e5e4', color: '#78716c' }}>
+          <div style={{ padding: '32px', textAlign: 'center', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-light)', color: 'var(--text-muted)' }}>
             The curriculum is being finalized. All modules unlock when you enroll.
           </div>
         )}
@@ -337,10 +337,10 @@ export default function CourseDetailPage() {
               <Terminal size={22} />
             </div>
             <div>
-              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
                 Aspiring developers
               </h3>
-              <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                 Build a solid engineering foundation on real production architecture, not shallow tutorials.
               </p>
             </div>
@@ -351,10 +351,10 @@ export default function CourseDetailPage() {
               <Laptop size={22} />
             </div>
             <div>
-              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
                 CS &amp; engineering students
               </h3>
-              <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                 Bridge the gap between your textbooks and what companies expect at placements.
               </p>
             </div>
@@ -365,10 +365,10 @@ export default function CourseDetailPage() {
               <Briefcase size={22} />
             </div>
             <div>
-              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
                 Working engineers
               </h3>
-              <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                 Move to modern stacks, distributed systems, cloud containers or AI pipelines and grow your career faster.
               </p>
             </div>
@@ -379,10 +379,10 @@ export default function CourseDetailPage() {
               <UserCheck size={22} />
             </div>
             <div>
-              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
                 Product &amp; FAANG candidates
               </h3>
-              <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                 Prepare for technical interviews, system design rounds and live coding assessments.
               </p>
             </div>
@@ -407,10 +407,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <Video size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Multi-chapter video courses
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               On-demand HD lessons with bookmarks and code walkthroughs. No fluff.
             </p>
           </div>
@@ -419,10 +419,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <Code2 size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Capstone project repositories
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               Clean starter templates and complete GitHub repositories for your portfolio.
             </p>
           </div>
@@ -431,10 +431,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <Award size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Verifiable certificate
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               A shareable credential with its own verification link for LinkedIn and your resume.
             </p>
           </div>
@@ -443,10 +443,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <Clock size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Lifetime access
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               Learn at your own pace, with no deadlines. Get every future update and lesson at no extra cost.
             </p>
           </div>
@@ -455,10 +455,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <Users size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Discord community &amp; mentor Q&amp;A
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               Learn alongside 15,000+ peers, join live hack sessions and get code feedback from experienced mentors.
             </p>
           </div>
@@ -467,10 +467,10 @@ export default function CourseDetailPage() {
             <div className={styles.deliverableIcon}>
               <ShieldCheck size={22} />
             </div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
               Our guarantee
             </h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#78716c', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               Not satisfied? Get a 100% refund within 7 days.
             </p>
           </div>

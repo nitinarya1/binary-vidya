@@ -447,10 +447,10 @@ function CourseCheckoutContent() {
             maxWidth: '500px',
             margin: '80px auto',
             padding: '30px',
-            background: '#fff',
+            background: 'var(--bg-card)',
             borderRadius: '16px',
             textAlign: 'center',
-            border: '1px solid #e7e5e4',
+            border: '1px solid var(--border-light)',
           }}
         >
           <h3>{errorMsg || 'Course not found'}</h3>
@@ -492,7 +492,7 @@ function CourseCheckoutContent() {
             </div>
             <Link
               href={`/courses/${course.slug || course.id}`}
-              style={{ fontSize: '13px', color: '#78716c', textDecoration: 'none', fontWeight: 600 }}
+              style={{ fontSize: '13px', color: 'var(--text-muted)', textDecoration: 'none', fontWeight: 600 }}
             >
               Back to course
             </Link>
@@ -539,10 +539,10 @@ function CourseCheckoutContent() {
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase' }}>
                     {course.category} • {course.level}
                   </span>
-                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '4px 0 6px 0' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: '4px 0 6px 0' }}>
                     {course.title}
                   </h3>
-                  <p style={{ fontSize: '13px', color: '#78716c', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
                     {course.description}
                   </p>
 
@@ -558,7 +558,7 @@ function CourseCheckoutContent() {
                 </div>
               </div>
 
-              <div style={{ borderTop: '1px solid #f5f5f4', paddingTop: '14px', fontSize: '12px', color: '#57534e' }}>
+              <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '14px', fontSize: '12px', color: 'var(--text-secondary)' }}>
                 Instructor: <strong>{course.instructor || 'Binary Vidya Faculty'}</strong>
               </div>
             </section>
@@ -570,7 +570,7 @@ function CourseCheckoutContent() {
                 <h2 className={styles.cardTitle}>Secure payment</h2>
               </div>
 
-              <p style={{ fontSize: '13px', color: '#57534e', margin: '0 0 14px 0', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '0 0 14px 0', lineHeight: 1.5 }}>
                 Payments are end-to-end encrypted. We never store your card details, UPI PIN or banking passwords.
               </p>
 
@@ -578,7 +578,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>UPI</div>
                   <div className={styles.validityValue} style={{ color: '#d97706' }}>No extra fees</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     Google Pay, PhonePe, Paytm, BHIM, Dynamic QR
                   </span>
                 </div>
@@ -586,7 +586,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>Credit &amp; debit cards</div>
                   <div className={styles.validityValue} style={{ color: '#d97706' }}>3D Secure OTP</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     Visa, MasterCard, RuPay, Maestro, Diners
                   </span>
                 </div>
@@ -594,7 +594,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>Netbanking</div>
                   <div className={styles.validityValue} style={{ color: '#d97706' }}>50+ banks</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     HDFC, SBI, ICICI, Axis, Kotak, PNB &amp; more
                   </span>
                 </div>
@@ -602,7 +602,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>Buyer protection</div>
                   <div className={styles.validityValue} style={{ color: '#059669' }}>100% risk-free</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     7-day money-back guarantee
                   </span>
                 </div>
@@ -616,7 +616,7 @@ function CourseCheckoutContent() {
                 <h2 className={styles.cardTitle}>Access that never expires</h2>
               </div>
 
-              <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 14px 0' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 14px 0' }}>
                 Your access is permanent. Learn on your own schedule, with no expiry dates.
               </p>
 
@@ -624,7 +624,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>Course access</div>
                   <div className={styles.validityValue}>Lifetime access</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     Never expires • Rewatch any lesson, anytime
                   </span>
                 </div>
@@ -632,7 +632,7 @@ function CourseCheckoutContent() {
                 <div className={styles.validityBox}>
                   <div className={styles.validityLabel}>Certificate</div>
                   <div className={styles.validityValue}>Valid for life</div>
-                  <span style={{ fontSize: '11px', color: '#78716c' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     Verifiable link for LinkedIn &amp; your CV
                   </span>
                 </div>
@@ -652,10 +652,10 @@ function CourseCheckoutContent() {
                     <Users size={18} />
                   </div>
                   <div>
-                    <strong style={{ fontSize: '14px', color: '#1c1917', display: 'block' }}>
+                    <strong style={{ fontSize: '14px', color: 'var(--text-main)', display: 'block' }}>
                       15,000+ active engineers
                     </strong>
-                    <span style={{ fontSize: '12px', color: '#78716c' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                       A community of developers at top tech companies.
                     </span>
                   </div>
@@ -666,10 +666,10 @@ function CourseCheckoutContent() {
                     <Award size={18} />
                   </div>
                   <div>
-                    <strong style={{ fontSize: '14px', color: '#1c1917', display: 'block' }}>
+                    <strong style={{ fontSize: '14px', color: 'var(--text-main)', display: 'block' }}>
                       Verified credentials
                     </strong>
-                    <span style={{ fontSize: '12px', color: '#78716c' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                       Recognized technical assessments and verifiable badges.
                     </span>
                   </div>
@@ -768,7 +768,7 @@ function CourseCheckoutContent() {
                       </span>
                     </div>
                   ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#78716c' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)' }}>
                       <UserIcon size={16} />
                       <span>Checking out as guest. You&apos;ll sign in when you pay.</span>
                     </div>
@@ -777,7 +777,7 @@ function CourseCheckoutContent() {
 
                 <div className={styles.summaryRow}>
                   <span>Original price</span>
-                  <span style={{ textDecoration: 'line-through', color: '#a8a29e' }}>
+                  <span style={{ textDecoration: 'line-through', color: 'var(--text-light)' }}>
                     ₹{originalPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -804,16 +804,16 @@ function CourseCheckoutContent() {
                   <div
                     className={styles.summaryRow}
                     style={{
-                      backgroundColor: '#ecfdf5',
+                      backgroundColor: 'var(--success-light)',
                       padding: '10px 12px',
                       borderRadius: '10px',
-                      border: '1px solid #a7f3d0',
+                      border: '1px solid var(--success-border)',
                       margin: '10px 0',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Sparkles size={15} color="#059669" />
-                      <span style={{ color: '#047857', fontWeight: 800 }}>
+                      <span style={{ color: 'var(--success-text)', fontWeight: 800 }}>
                         Coupon ({appliedCoupon.code})
                       </span>
                     </div>
@@ -846,7 +846,7 @@ function CourseCheckoutContent() {
                   style={{
                     margin: '14px 0',
                     padding: '12px 14px',
-                    background: 'rgba(250, 250, 249, 0.75)',
+                    background: 'rgba(var(--surface-rgb), 0.75)',
                     backdropFilter: 'blur(10px)',
                     WebkitBackdropFilter: 'blur(10px)',
                     borderRadius: '14px',
@@ -860,7 +860,7 @@ function CourseCheckoutContent() {
                       gap: '6px',
                       fontSize: '12px',
                       fontWeight: 700,
-                      color: '#44403c',
+                      color: 'var(--text-secondary)',
                       marginBottom: '8px',
                     }}
                   >
@@ -895,7 +895,7 @@ function CourseCheckoutContent() {
                             letterSpacing: '0.04em',
                             textTransform: 'uppercase',
                             outline: 'none',
-                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            backgroundColor: 'rgba(var(--surface-rgb), 0.9)',
                             backdropFilter: 'blur(6px)',
                           }}
                         />
@@ -906,7 +906,7 @@ function CourseCheckoutContent() {
                           style={{
                             padding: '0 16px',
                             borderRadius: '8px',
-                            background: !couponInput.trim() || couponLoading ? '#d6d3d1' : '#ea580c',
+                            background: !couponInput.trim() || couponLoading ? 'var(--bg-muted)' : '#ea580c',
                             color: '#ffffff',
                             fontSize: '12px',
                             fontWeight: 700,
@@ -945,7 +945,7 @@ function CourseCheckoutContent() {
 
                 <div className={styles.totalRow}>
                   <div>
-                    <span style={{ fontSize: '12px', color: '#78716c', display: 'block' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>
                       Total
                     </span>
                     <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
@@ -971,7 +971,7 @@ function CourseCheckoutContent() {
                     style={{
                       fontSize: '11px',
                       fontWeight: 800,
-                      color: '#57534e',
+                      color: 'var(--text-secondary)',
                       marginBottom: '10px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
@@ -986,8 +986,8 @@ function CourseCheckoutContent() {
                     style={{
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      border: selectedMethod === 'upi_qr' ? '2px solid #d97706' : '1.5px solid #e7e5e4',
-                      background: selectedMethod === 'upi_qr' ? '#fafaf9' : '#ffffff',
+                      border: selectedMethod === 'upi_qr' ? '2px solid #d97706' : '1.5px solid var(--border-light)',
+                      background: selectedMethod === 'upi_qr' ? 'var(--bg-soft)' : 'var(--bg-card)',
                       cursor: 'pointer',
                       marginBottom: '10px',
                       transition: 'all 0.15s ease',
@@ -1002,8 +1002,8 @@ function CourseCheckoutContent() {
                           width: '34px',
                           height: '34px',
                           borderRadius: '8px',
-                          background: selectedMethod === 'upi_qr' ? '#d97706' : '#f5f5f4',
-                          color: selectedMethod === 'upi_qr' ? '#ffffff' : '#78716c',
+                          background: selectedMethod === 'upi_qr' ? '#d97706' : 'var(--bg-subtle)',
+                          color: selectedMethod === 'upi_qr' ? '#ffffff' : 'var(--text-muted)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1013,10 +1013,10 @@ function CourseCheckoutContent() {
                         <QrCode size={18} />
                       </div>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917' }}>
+                        <div style={{ fontWeight: 800, fontSize: '13px', color: 'var(--text-main)' }}>
                           UPI or QR code
                         </div>
-                        <div style={{ fontSize: '11px', color: '#78716c' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           Google Pay • PhonePe • Paytm • BHIM • Dynamic QR
                         </div>
                       </div>
@@ -1036,8 +1036,8 @@ function CourseCheckoutContent() {
                     style={{
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      border: selectedMethod === 'cards_all' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: selectedMethod === 'cards_all' ? '#fafaf9' : '#ffffff',
+                      border: selectedMethod === 'cards_all' ? '2px solid #ea580c' : '1.5px solid var(--border-light)',
+                      background: selectedMethod === 'cards_all' ? 'var(--bg-soft)' : 'var(--bg-card)',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       display: 'flex',
@@ -1051,8 +1051,8 @@ function CourseCheckoutContent() {
                           width: '34px',
                           height: '34px',
                           borderRadius: '8px',
-                          background: selectedMethod === 'cards_all' ? '#ea580c' : '#f5f5f4',
-                          color: selectedMethod === 'cards_all' ? '#ffffff' : '#78716c',
+                          background: selectedMethod === 'cards_all' ? '#ea580c' : 'var(--bg-subtle)',
+                          color: selectedMethod === 'cards_all' ? '#ffffff' : 'var(--text-muted)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1062,10 +1062,10 @@ function CourseCheckoutContent() {
                         <CreditCard size={18} />
                       </div>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917' }}>
+                        <div style={{ fontWeight: 800, fontSize: '13px', color: 'var(--text-main)' }}>
                           Cards &amp; netbanking
                         </div>
-                        <div style={{ fontSize: '11px', color: '#78716c' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           Visa, MasterCard, RuPay, 50+ banks &amp; EMI
                         </div>
                       </div>
@@ -1153,7 +1153,7 @@ function CourseCheckoutContent() {
                     marginTop: '14px',
                     textAlign: 'center',
                     fontSize: '11px',
-                    color: '#78716c',
+                    color: 'var(--text-muted)',
                     lineHeight: 1.5,
                   }}
                 >
@@ -1181,7 +1181,7 @@ export default function CourseCheckoutPage() {
   return (
     <React.Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a8a29e' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-light)' }}>
           Loading checkout…
         </div>
       }

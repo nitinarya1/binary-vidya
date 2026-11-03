@@ -303,7 +303,7 @@ export default function MyLearningDashboardPage() {
             <div className={styles.heroContent}>
               <h1 className={styles.heroTitle}>My learning</h1>
 
-              <p style={{ color: '#78716c', fontSize: '14px', marginTop: '6px' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '6px' }}>
                 Your batches, recorded classes, course materials and verifiable certificates.
               </p>
             </div>
@@ -339,7 +339,7 @@ export default function MyLearningDashboardPage() {
 
             {/* Content Display */}
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '60px', color: '#78716c' }}>
+              <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-muted)' }}>
                 Loading your programs…
               </div>
             ) : filteredCourses.length === 0 ? (
@@ -378,7 +378,7 @@ export default function MyLearningDashboardPage() {
                       <div className={styles.bannerOverlay}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div className={styles.batchBadge}>
-                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ffffff', display: 'inline-block' }} />
+                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--bg-card)', display: 'inline-block' }} />
                             {enrolled.batchName}
                           </div>
                           <span className={styles.categoryBadge}>{enrolled.category}</span>
@@ -398,10 +398,10 @@ export default function MyLearningDashboardPage() {
                       {/* Progress Section */}
                       <div className={styles.progressContainer}>
                         <div className={styles.progressMeta}>
-                          <span style={{ color: '#1c1917' }}>
+                          <span style={{ color: 'var(--text-main)' }}>
                             {enrolled.progressPercentage}% complete
                           </span>
-                          <span style={{ color: '#78716c' }}>
+                          <span style={{ color: 'var(--text-muted)' }}>
                             {enrolled.completedLessonsCount} of {enrolled.totalLessons} lectures
                           </span>
                         </div>
@@ -414,7 +414,7 @@ export default function MyLearningDashboardPage() {
                       </div>
 
                       {/* Metadata Row */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#78716c', marginBottom: '16px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
                         <span>
                           Instructor: <strong>{enrolled.instructor}</strong>
                         </span>

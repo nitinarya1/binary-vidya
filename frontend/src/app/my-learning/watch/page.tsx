@@ -383,7 +383,7 @@ function WatchContent() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafaf9', color: '#78716c' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)', color: 'var(--text-muted)' }}>
         Loading video lectures...
       </div>
     );
@@ -391,7 +391,7 @@ function WatchContent() {
 
   if (!activeCourse) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#fafaf9', padding: '20px' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)', padding: '20px' }}>
         <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: 800 }}>Program Not Found</h3>
         <Link href="/my-learning" style={{ color: '#ea580c', fontWeight: 700, textDecoration: 'none' }}>
           ← Return to LMS Dashboard
@@ -453,7 +453,7 @@ function WatchContent() {
                 onBack={() => router.push('/my-learning')}
               />
             ) : (
-              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#78716c' }}>
+              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
                 Select a video lesson to start
               </div>
             )}
@@ -600,7 +600,7 @@ function WatchContent() {
                   <div className={styles.sectionScheduledBanner}>
                     <div>
                       <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c' }}>Scheduled</span>
-                      <h5 style={{ margin: '2px 0 0', fontSize: '12.5px', fontWeight: 700, color: '#7c2d12' }}>
+                      <h5 style={{ margin: '2px 0 0', fontSize: '12.5px', fontWeight: 700, color: 'var(--brand-deep)' }}>
                         {liveInSec.title}
                       </h5>
                     </div>
@@ -629,11 +629,11 @@ function WatchContent() {
                       <div
                         style={{
                           padding: '10px 18px',
-                          background: '#fafaf9',
-                          borderBottom: '1px solid #f5f5f4',
+                          background: 'var(--bg-soft)',
+                          borderBottom: '1px solid var(--border-light)',
                           fontSize: '12px',
                           fontWeight: 800,
-                          color: '#57534e',
+                          color: 'var(--text-secondary)',
                           textTransform: 'uppercase',
                         }}
                       >

@@ -675,7 +675,7 @@ export default function LoginPage() {
             <h2 className={styles.otpTitle}>Verify it&apos;s you</h2>
             <p className={styles.otpSubtitle}>
               Enter the 6-digit code we sent to{' '}
-              <strong style={{ color: '#1c1917' }}>{maskedEmail || email}</strong>
+              <strong style={{ color: 'var(--text-main)' }}>{maskedEmail || email}</strong>
             </p>
 
             <form onSubmit={handleSuperAdminOtpSubmit}>
@@ -736,7 +736,7 @@ export default function LoginPage() {
             =================================================================== */}
         {mode === 'first-login-change-password' && (
           <div className={styles.otpCard}>
-            <div className={styles.otpShieldWrap} style={{ background: '#f5f5f4', borderColor: '#f59e0b' }}>
+            <div className={styles.otpShieldWrap} style={{ background: 'var(--bg-subtle)', borderColor: '#f59e0b' }}>
               <Lock size={30} color="#d97706" />
             </div>
 

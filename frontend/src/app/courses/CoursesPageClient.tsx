@@ -134,7 +134,7 @@ export default function CoursesPageClient({
           {/* Search & Filter Control Bar */}
           <div className={styles.searchBarWrapper}>
             <div className={styles.searchInputBox}>
-              <Search size={18} color="#a8a29e" />
+              <Search size={18} color="var(--text-light)" />
               <input
                 type="text"
                 value={search}
@@ -150,7 +150,7 @@ export default function CoursesPageClient({
             </div>
 
             <div className={styles.filterDropdownWrapper}>
-              <Filter size={16} color="#78716c" />
+              <Filter size={16} color="var(--text-muted)" />
               <select
                 value={selectedLevel}
                 onChange={(e) => setSelectedLevel(e.target.value)}
@@ -190,11 +190,11 @@ export default function CoursesPageClient({
         {/* Results Header */}
         <div className={styles.resultsMetaRow}>
           <div>
-            <span style={{ fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
+            <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-main)' }}>
               {courses.length} {courses.length === 1 ? 'course' : 'courses'}
             </span>
             {selectedCategory !== 'all' && (
-              <span style={{ fontSize: '13px', color: '#78716c', marginLeft: '6px' }}>
+              <span style={{ fontSize: '13px', color: 'var(--text-muted)', marginLeft: '6px' }}>
                 in {selectedCategory}
               </span>
             )}
@@ -219,23 +219,23 @@ export default function CoursesPageClient({
           <div className={styles.coursesGrid}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className={styles.courseCard} style={{ opacity: 0.6 }}>
-                <div style={{ height: '180px', background: '#f5f5f4' }} />
+                <div style={{ height: '180px', background: 'var(--bg-subtle)' }} />
                 <div style={{ padding: '24px' }}>
-                  <div style={{ height: '14px', width: '35%', background: '#e7e5e4', borderRadius: '4px', marginBottom: '12px' }} />
-                  <div style={{ height: '22px', width: '85%', background: '#e7e5e4', borderRadius: '4px', marginBottom: '12px' }} />
-                  <div style={{ height: '48px', width: '100%', background: '#fafaf9', borderRadius: '4px', marginBottom: '16px' }} />
-                  <div style={{ height: '18px', width: '50%', background: '#e7e5e4', borderRadius: '4px' }} />
+                  <div style={{ height: '14px', width: '35%', background: 'var(--bg-muted)', borderRadius: '4px', marginBottom: '12px' }} />
+                  <div style={{ height: '22px', width: '85%', background: 'var(--bg-muted)', borderRadius: '4px', marginBottom: '12px' }} />
+                  <div style={{ height: '48px', width: '100%', background: 'var(--bg-soft)', borderRadius: '4px', marginBottom: '16px' }} />
+                  <div style={{ height: '18px', width: '50%', background: 'var(--bg-muted)', borderRadius: '4px' }} />
                 </div>
               </div>
             ))}
           </div>
         ) : courses.length === 0 ? (
           <div className={styles.emptyStateCard}>
-            <BookOpen size={48} color="#a8a29e" style={{ marginBottom: '14px' }} />
-            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#292524', marginBottom: '6px' }}>
+            <BookOpen size={48} color="var(--text-light)" style={{ marginBottom: '14px' }} />
+            <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
               No courses found
             </h3>
-            <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '440px', margin: '0 auto 20px' }}>
+            <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '440px', margin: '0 auto 20px' }}>
               Try a different search or adjust your filters.
             </p>
             <button
@@ -281,7 +281,7 @@ export default function CoursesPageClient({
                   <div className={styles.courseRating}>
                     <Star size={15} fill="#f59e0b" color="#f59e0b" />
                     <span>{course.rating || 4.9}</span>
-                    <span style={{ color: '#a8a29e', fontSize: '12px', fontWeight: 500 }}>
+                    <span style={{ color: 'var(--text-light)', fontSize: '12px', fontWeight: 500 }}>
                       ({(course.enrolledCount || 150).toLocaleString()} students)
                     </span>
                   </div>

@@ -9,9 +9,9 @@
 
 /* ------------------------------- Button base ------------------------------- */
 .btn {
-  --ui-ink: #1c1917;
+  --ui-ink: var(--text-main);
   --ui-brand: #ea580c;
-  --ui-brand-deep: #c2410c;
+  --ui-brand-deep: var(--brand-text);
 
   display: inline-flex;
   align-items: center;
@@ -71,7 +71,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgba(var(--surface-rgb), 0.35) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   pointer-events: none;
@@ -89,7 +89,7 @@
 
 /* Glass: frosted secondary action (iOS material) */
 .glass {
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(var(--surface-rgb), 0.62);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   color: var(--ui-ink);
@@ -98,7 +98,7 @@
 }
 
 .glass:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(var(--surface-rgb), 0.82);
   color: var(--ui-brand-deep);
 }
 
@@ -146,7 +146,7 @@
   padding: 0;
   border-radius: 50%;
   background: rgba(120, 113, 108, 0.12);
-  color: #57534e;
+  color: var(--text-secondary);
 }
 
 .icon:hover:not(:disabled) {
@@ -179,7 +179,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #57534e;
+  color: var(--text-secondary);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -189,21 +189,21 @@
 }
 
 .tab:hover {
-  color: var(--ui-brand-deep, #c2410c);
-  background: rgba(255, 255, 255, 0.55);
+  color: var(--ui-brand-deep, var(--brand-text));
+  background: rgba(var(--surface-rgb), 0.55);
 }
 
 .tabActive,
 .tabActive:hover {
-  background: #fff;
-  color: #1c1917;
+  background: var(--bg-card);
+  color: var(--text-main);
   box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08), 0 4px 12px -6px rgba(28, 25, 23, 0.25), 0 0 0 0.5px rgba(28, 25, 23, 0.06);
 }
 
 /* ------------------------------ Glass surfaces ------------------------------ */
 /* Frosted bars (navbar, bottom tab bar): kept on phones too, since there are only a few. */
 .glassBar {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(var(--surface-rgb), 0.72);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow: 0 0.5px 0 rgba(28, 25, 23, 0.12);
@@ -211,7 +211,7 @@
 
 /* Floating sheets and popovers (modals, drawers) */
 .glassSheet {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(var(--surface-rgb), 0.86);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
   border-radius: 28px;
@@ -221,7 +221,7 @@
 
 /* Content cards on tinted backgrounds */
 .glassCard {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(var(--surface-rgb), 0.7);
   -webkit-backdrop-filter: blur(16px) saturate(170%);
   backdrop-filter: blur(16px) saturate(170%);
   border-radius: 22px;
@@ -241,7 +241,7 @@
   .glassBar,
   .glassSheet,
   .glassCard {
-    background: #fff;
+    background: var(--bg-card);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

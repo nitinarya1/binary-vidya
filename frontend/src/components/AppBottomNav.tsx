@@ -92,7 +92,7 @@ export default function AppBottomNav() {
                   height: '20px',
                   borderRadius: '50%',
                   objectFit: 'cover',
-                  border: isProfile ? '2px solid #ea580c' : '1.5px solid #d6d3d1'
+                  border: isProfile ? '2px solid #ea580c' : '1.5px solid var(--border-strong)'
                 }}
               />
             ) : (

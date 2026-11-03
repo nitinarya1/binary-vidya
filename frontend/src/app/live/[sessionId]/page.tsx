@@ -730,7 +730,7 @@ export default function LiveClassroomPage() {
           {/* Messages Feed */}
           {activeTab === 'attendees' ? (
             <div className={styles.messagesFeed}>
-              <div style={{ fontSize: '11px', color: '#a8a29e', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>
                 Active in Classroom
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: 'rgba(234,88,12,0.1)', borderRadius: '8px', border: '1px solid rgba(249,115,22,0.3)' }}>
@@ -744,11 +744,11 @@ export default function LiveClassroomPage() {
               </div>
 
               {attendees.map((att, idx) => (
-                <div key={att.socketId || idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '8px', background: 'rgba(255,255,255,0.03)' }}>
+                <div key={att.socketId || idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '8px', background: 'rgba(var(--surface-rgb),0.03)' }}>
                   <div className={styles.avatar}>{att.userName?.charAt(0).toUpperCase() || 'S'}</div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>{att.userName}</div>
-                    <div style={{ fontSize: '11px', color: '#78716c' }}>{att.userEmail}</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{att.userEmail}</div>
                   </div>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
                 </div>
@@ -757,7 +757,7 @@ export default function LiveClassroomPage() {
           ) : (
             <div className={styles.messagesFeed}>
               {messages.length === 0 ? (
-                <div style={{ textAlign: 'center', color: '#78716c', fontSize: '13px', marginTop: '40px' }}>
+                <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px', marginTop: '40px' }}>
                   No messages yet. Say hi to your peers and instructor!
                 </div>
               ) : (

@@ -56,13 +56,13 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '520px',
-          background: 'rgba(255, 255, 255, 0.86)',
+          background: 'rgba(var(--surface-rgb), 0.86)',
           backdropFilter: 'blur(30px) saturate(180%)',
           WebkitBackdropFilter: 'blur(30px) saturate(180%)',
           borderRadius: '28px',
           overflow: 'hidden',
           boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08), 0 30px 60px -24px rgba(28, 25, 23, 0.35)',
-          border: '1px solid #e7e5e4',
+          border: '1px solid var(--border-light)',
           animation: 'confirmScale 0.2s ease-out',
         }}
         onClick={(e) => e.stopPropagation()}
@@ -71,7 +71,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
         <div
           style={{
             padding: '24px 28px',
-            background: 'linear-gradient(135deg, #1c1917 0%, #292524 100%)',
+            background: 'linear-gradient(135deg, var(--bg-inverse) 0%, var(--bg-inverse) 100%)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -112,7 +112,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
             type="button"
             onClick={onClose}
             style={{
-              background: 'rgba(255, 255, 255, 0.1)',
+              background: 'rgba(var(--surface-rgb), 0.1)',
               border: 'none',
               borderRadius: '8px',
               width: '32px',
@@ -133,22 +133,22 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
           <div
             style={{
               padding: '14px 16px',
-              background: '#fafaf9',
-              border: '1px solid #e7e5e4',
+              background: 'var(--bg-soft)',
+              border: '1px solid var(--border-light)',
               borderRadius: '12px',
               marginBottom: '20px',
               fontSize: '13px',
-              color: '#57534e',
+              color: 'var(--text-secondary)',
               lineHeight: 1.5,
             }}
           >
-            <span style={{ color: '#1c1917', fontWeight: 700, display: 'block', marginBottom: '2px' }}>
+            <span style={{ color: 'var(--text-main)', fontWeight: 700, display: 'block', marginBottom: '2px' }}>
               Course
             </span>
             <span style={{ color: '#ea580c', fontWeight: 800 }}>{courseTitle}</span>
           </div>
 
-          <p style={{ margin: '0 0 16px', fontSize: '13.5px', color: '#78716c', lineHeight: 1.6 }}>
+          <p style={{ margin: '0 0 16px', fontSize: '13.5px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
             Enter your full legal name exactly as it should appear on your verifiable Binary Vidya certificate.
           </p>
 
@@ -159,7 +159,7 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
                 display: 'block',
                 fontSize: '13px',
                 fontWeight: 700,
-                color: '#292524',
+                color: 'var(--text-main)',
                 marginBottom: '6px',
               }}
             >
@@ -178,10 +178,10 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
                 width: '100%',
                 padding: '12px 14px',
                 borderRadius: '10px',
-                border: error ? '1.5px solid #ef4444' : '1.5px solid #d6d3d1',
+                border: error ? '1.5px solid #ef4444' : '1.5px solid var(--border-strong)',
                 fontSize: '14px',
                 fontWeight: 600,
-                color: '#1c1917',
+                color: 'var(--text-main)',
                 outline: 'none',
                 boxSizing: 'border-box',
                 transition: 'border-color 0.2s',
@@ -193,12 +193,12 @@ export const ConfirmNameModal: React.FC<ConfirmNameModalProps> = ({
                 {error}
               </span>
             )}
-            <span style={{ fontSize: '11px', color: '#a8a29e', display: 'block', marginTop: '6px' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-light)', display: 'block', marginTop: '6px' }}>
               Filled in from your profile. Edit it if anything looks off.
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'flex-end', paddingTop: '10px', borderTop: '1px solid #f5f5f4' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'flex-end', paddingTop: '10px', borderTop: '1px solid var(--border-light)' }}>
             <button
             className={`${ui.btn} ${ui.glass}`}
               type="button"

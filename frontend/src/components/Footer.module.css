@@ -2,10 +2,10 @@
    BINARY VIDYA MODERN LIGHT MODE FOOTER
    ========================================================================== */
 .footer {
-  background: #fafaf9;
-  color: #44403c;
+  background: var(--bg-soft);
+  color: var(--text-secondary);
   padding: 80px 24px 36px;
-  border-top: 1px solid #e7e5e4;
+  border-top: 1px solid var(--border-light);
   font-family: inherit;
   position: relative;
   z-index: 10;
@@ -21,7 +21,7 @@
   grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr;
   gap: 36px;
   padding-bottom: 48px;
-  border-bottom: 1px solid #e7e5e4;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .footerBrandCol {
@@ -39,7 +39,7 @@
 
 .footerBrandDesc {
   font-size: 13.5px;
-  color: #78716c;
+  color: var(--text-muted);
   line-height: 1.65;
   margin-bottom: 22px;
 }
@@ -49,7 +49,7 @@
   flex-direction: column;
   gap: 10px;
   font-size: 13px;
-  color: #57534e;
+  color: var(--text-secondary);
 }
 
 .footerContactItem {
@@ -63,7 +63,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #1c1917;
+  color: var(--text-main);
   margin-bottom: 18px;
   position: relative;
   padding-bottom: 8px;
@@ -91,7 +91,7 @@
 
 .footerLinksList li a {
   font-size: 13px;
-  color: #78716c;
+  color: var(--text-muted);
   text-decoration: none;
   transition: all 0.2s ease;
   display: inline-flex;
@@ -112,8 +112,8 @@
   flex-wrap: wrap;
   gap: 20px;
   padding: 22px 28px;
-  background: #ffffff;
-  border: 1px solid #e7e5e4;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
   border-radius: 14px;
   margin: 36px 0 28px 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -125,7 +125,7 @@
   gap: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: #44403c;
+  color: var(--text-secondary);
 }
 
 .footerBottomBar {
@@ -136,7 +136,7 @@
   gap: 16px;
   padding-top: 20px;
   font-size: 13px;
-  color: #78716c;
+  color: var(--text-muted);
 }
 
 .footerBottomLinks {
@@ -147,7 +147,7 @@
 
 .footerBottomLinks a,
 .footerBottomLinks span {
-  color: #78716c;
+  color: var(--text-muted);
   text-decoration: none;
   cursor: pointer;
   transition: color 0.15s ease;
@@ -155,7 +155,7 @@
 
 .footerBottomLinks a:hover,
 .footerBottomLinks span:hover {
-  color: #1c1917;
+  color: var(--text-main);
 }
 
 .backToTopBtn {

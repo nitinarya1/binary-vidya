@@ -45,7 +45,7 @@
     gap: 2px;
     padding: 5px 2px;
     border-radius: 14px;
-    color: #78716c;
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 10px;
     font-weight: 700;
@@ -82,7 +82,7 @@
 
   .activeItem .label {
     font-weight: 800;
-    color: #9a3412;
+    color: var(--brand-deep);
   }
 
   .navItem:active {

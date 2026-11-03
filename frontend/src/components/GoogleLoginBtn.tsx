@@ -118,9 +118,9 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
               width: '100%',
               padding: '12px 16px',
               borderRadius: '8px',
-              background: '#ffffff',
-              border: '1px solid #dadce0',
-              color: '#3c4043',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-light)',
+              color: 'var(--text-secondary)',
               fontSize: '14px',
               fontWeight: 500,
               fontFamily: "'Roboto', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -133,7 +133,7 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
               e.currentTarget.style.boxShadow = '0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#ffffff';
+              e.currentTarget.style.background = 'var(--bg-card)';
               e.currentTarget.style.boxShadow = '0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15)';
             }}
           >
@@ -164,10 +164,10 @@ const GoogleLoginBtnInner: React.FC<GoogleLoginBtnProps> = ({ onSuccess, onError
               marginTop: '10px',
               padding: '10px 12px',
               borderRadius: '8px',
-              background: '#f8faff',
-              border: '1px solid #dbeafe',
+              background: 'var(--bg-soft)',
+              border: '1px solid var(--border-light)',
               fontSize: '12px',
-              color: '#475569',
+              color: 'var(--text-secondary)',
               lineHeight: 1.5,
               display: 'flex',
               alignItems: 'flex-start',
