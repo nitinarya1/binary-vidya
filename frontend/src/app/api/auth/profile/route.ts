@@ -14,7 +14,7 @@ function extractUser(req: NextRequest) {
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.split(' ')[1];
     try {
-      const decoded: any = jwt.verify(token, JWT_SECRET);
+      const decoded: any = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
       return decoded;
     } catch (e) {}
   }

@@ -1,36 +1,35 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../../lib/db';
 import { checkOtp } from '../../../../../lib/otp';
+import { findAccountEmail } from '../../../../../lib/accountLookup';
+import { enforce, clientIp } from '../../../../../lib/rateLimit';
 
+// POST { identifier, otp } — identifier is what the person typed (email or mobile).
 export async function POST(req: Request) {
   try {
-    await connectDB();
-    const body = await req.json();
-    const { email, otp } = body;
+    const limited = await enforce([{ key: `forgot-verify:ip:${clientIp(req)}`, limit: 20, windowSeconds: 600 }]);
+    if (limited) return limited;
 
-    if (!email || !otp) {
-      return NextResponse.json(
-        { success: false, message: 'Email and OTP code are required' },
-        { status: 400 }
-      );
+    const body = await req.json().catch(() => ({}));
+    const identifier = body.identifier ?? body.email;
+    if (!identifier || !body.otp) {
+      return NextResponse.json({ success: false, message: 'Enter the 6-digit code.' }, { status: 400 });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    await connectDB();
+    const email = await findAccountEmail(identifier);
+    if (!email) {
+      return NextResponse.json({ success: false, message: 'Invalid or expired verification code.' }, { status: 400 });
+    }
+
     // Counts wrong guesses and rejects expired codes; the code stays valid for the reset step.
-    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', otp);
+    const check = await checkOtp(email, 'FORGOT_PASSWORD', body.otp);
     if (!check.ok) {
       return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
-
-    return NextResponse.json({
-      success: true,
-      message: 'OTP verified successfully. You can now reset your password.',
-    });
-  } catch (error: any) {
-    console.error('[API Verify OTP Error]:', error);
-    return NextResponse.json(
-      { success: false, message: error.message || 'Failed to verify OTP' },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: true, message: 'Code verified. Choose a new password.' });
+  } catch (error) {
+    console.error('[forgot-password/verify-otp]', error);
+    return NextResponse.json({ success: false, message: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

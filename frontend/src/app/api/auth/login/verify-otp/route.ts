@@ -4,11 +4,14 @@ import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { isSuperAdminEmail, isDefaultAdminEmail, hasAdminPanelAccess } from '../../../../../lib/auth-helpers';
 import { checkOtp } from '../../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
 const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 export async function POST(req: Request) {
   try {
+    const limited = await enforce([{ key: `login-otp:ip:${clientIp(req)}`, limit: 30, windowSeconds: 600 }]);
+    if (limited) return limited;
     await connectDB();
     const body = await req.json();
     const { email, otp } = body;

@@ -5,34 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './my-learning.module.css';
-import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
-import { VideoPlayer } from '../../components/VideoPlayer';
 import { ConfirmNameModal } from '../../components/ConfirmNameModal';
-import {
-  BookOpen,
-  GraduationCap,
-  Layers,
-  Video,
-  Clock,
-  Award,
-  CheckCircle2,
-  PlayCircle,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-  Film,
-  ArrowRight,
-  Sparkles,
-  Search,
-  ShieldCheck,
-  X,
-  LogOut,
-  User as UserIcon,
-  HelpCircle,
-  Lock,
-  Radio,
-  Calendar,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface VideoLesson {
   id?: string;
@@ -77,404 +51,310 @@ interface EnrolledCourse {
 
 export default function MyLearningDashboardPage() {
   const router = useRouter();
-  const { user, token, logout, isLoading: authLoading } = useAuth();
+  const { user, token, isLoading: authLoading } = useAuth();
 
   const [courses, setCourses] = useState<EnrolledCourse[]>([]);
   const [liveSessions, setLiveSessions] = useState<any[]>([]);
   const [filterType, setFilterType] = useState<'all' | 'course' | 'internship'>('all');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  // Certificate Issuance States
   const [confirmingCourseForCert, setConfirmingCourseForCert] = useState<EnrolledCourse | null>(null);
   const [issuingCertLoading, setIssuingCertLoading] = useState(false);
 
-  // Claim or View Certificate
-  const handleClaimOrDownloadCertificate = (course: EnrolledCourse) => {
-    if (course.certificateId) {
-      router.push(`/certificates/${course.certificateId}`);
-    } else if (course.certificateUnlocked) {
-      setConfirmingCourseForCert(course);
-    } else {
-      const remaining = Math.max(0, (course.totalLessons || 0) - (course.completedLessonsCount || 0));
-      alert(
-        `Certificate locked\n\nYou've completed ${course.completedLessonsCount || 0} of ${
-          course.totalLessons || 0
-        } videos (${course.progressPercentage || 0}%).\n\nFinish the ${
-          remaining > 0 ? remaining : 'remaining'
-        } videos left to earn your verified certificate.`
-      );
+  // Enrolments for the signed-in user. The server reads who you are from the token.
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user || !token) {
+      setLoading(false);
+      return;
     }
+    let cancelled = false;
+    (async () => {
+      try {
+        setLoading(true);
+        setLoadError(false);
+        const res = await fetch('/api/enrollments/my-learning', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const data = await res.json();
+        if (!cancelled && data.success && Array.isArray(data.courses)) setCourses(data.courses.filter(Boolean));
+        else if (!cancelled) setLoadError(true);
+      } catch {
+        if (!cancelled) setLoadError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, token, authLoading]);
+
+  // Live and upcoming classes, refreshed every 30 seconds while the page is open.
+  useEffect(() => {
+    if (!user || courses.length === 0) return;
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch('/api/live/sessions');
+        const data = await res.json();
+        if (!cancelled && data.success && Array.isArray(data.sessions)) setLiveSessions(data.sessions);
+      } catch {
+        /* the banner is optional; ignore network errors */
+      }
+    };
+    load();
+    const id = setInterval(load, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [user, courses.length]);
+
+  const sessionMatchesCourse = (session: any, course: EnrolledCourse) => {
+    const sId = String(session?.courseId || '').toLowerCase().trim();
+    const sTitle = String(session?.courseTitle || '').toLowerCase().trim();
+    const cId = String(course.id || '').toLowerCase();
+    const cSlug = String(course.slug || '').toLowerCase();
+    const cTitle = String(course.title || '').toLowerCase().trim();
+    if (sId && (sId === cId || sId === cSlug)) return true;
+    return Boolean(sTitle && cTitle && (sTitle === cTitle || sTitle.includes(cTitle) || cTitle.includes(sTitle)));
   };
 
-  // Confirm Name and Issue Certificate
+  const mySessions = liveSessions.filter((s) => courses.some((c) => sessionMatchesCourse(s, c)));
+  const liveNow = mySessions.find((s) => s?.status === 'live');
+  const nextScheduled = mySessions
+    .filter((s) => s?.status === 'scheduled' && s.scheduledAt && new Date(s.scheduledAt).getTime() > Date.now())
+    .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime())[0];
+
+  const handleCertificate = (course: EnrolledCourse) => {
+    setNotice(null);
+    if (course.certificateId) router.push(`/certificates/${encodeURIComponent(course.certificateId)}`);
+    else if (course.certificateUnlocked) setConfirmingCourseForCert(course);
+  };
+
   const handleConfirmCertificateName = async (confirmedName: string) => {
-    if (!confirmingCourseForCert || !user?.email) return;
+    if (!confirmingCourseForCert || !token) return;
     try {
       setIssuingCertLoading(true);
       const res = await fetch('/api/certificates/issue', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${(typeof window !== 'undefined' && localStorage.getItem('bv_token')) || ''}` },
-        body: JSON.stringify({
-          courseId: confirmingCourseForCert.id,
-          studentName: confirmedName,
-          userEmail: user.email,
-        }),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ courseId: confirmingCourseForCert.id, studentName: confirmedName }),
       });
       const data = await res.json();
       if (data.success && data.certificateId) {
+        const issuedFor = confirmingCourseForCert.id;
         setConfirmingCourseForCert(null);
-        // Update local courses state
         setCourses((prev) =>
-          prev.map((c) =>
-            c.id === confirmingCourseForCert.id
-              ? { ...c, certificateId: data.certificateId, certificateUnlocked: true, progressPercentage: 100 }
-              : c
-          )
+          prev.map((c) => (c.id === issuedFor ? { ...c, certificateId: data.certificateId, certificateUnlocked: true } : c))
         );
-        router.push(`/certificates/${data.certificateId}`);
+        router.push(`/certificates/${encodeURIComponent(data.certificateId)}`);
       } else {
-        alert(data.message || 'We couldn\'t issue your certificate. Try again.');
+        setConfirmingCourseForCert(null);
+        setNotice(data.message || "We couldn't issue your certificate. Try again or email support@binaryvidya.com.");
       }
-    } catch (err: any) {
-      alert(err.message || 'We couldn\'t issue your certificate. Try again.');
+    } catch {
+      setConfirmingCourseForCert(null);
+      setNotice("We couldn't reach the server. Check your connection and try again.");
     } finally {
       setIssuingCertLoading(false);
     }
   };
 
-  // Navigate to dedicated watch page
-  const handleStartLearning = (course: EnrolledCourse) => {
-    router.push(`/my-learning/watch?courseId=${course.id}`);
+  const counts = {
+    all: courses.length,
+    course: courses.filter((c) => c.type === 'course').length,
+    internship: courses.filter((c) => c.type === 'internship').length,
   };
+  const visible = filterType === 'all' ? courses : courses.filter((c) => c.type === filterType);
+  const showTabs = counts.course > 0 && counts.internship > 0;
 
+  if (authLoading) {
+    return (
+      <div className={styles.container}>
+        <p className={styles.muted}>Loading…</p>
+      </div>
+    );
+  }
 
+  if (!user) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.emptyState}>
+          <h1 className={styles.emptyTitle}>Sign in to see your learning</h1>
+          <p className={styles.emptySubtitle}>Your classes, recordings and certificates live here.</p>
+          <Link href="/login?next=/my-learning" className={styles.primaryBtn}>
+            Sign in
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
-  // Fetch enrolled courses for the logged-in user
-  useEffect(() => {
-    async function fetchEnrolledCourses() {
-      if (!user?.email) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        const headers: any = { 'Content-Type': 'application/json' };
-        if (token) headers['Authorization'] = `Bearer ${token}`;
-
-        const res = await fetch(`/api/enrollments/my-learning?email=${encodeURIComponent(user.email)}`, {
-          headers,
-        });
-        const data = await res.json();
-        if (data.success && Array.isArray(data.courses)) {
-          setCourses(data.courses);
-        }
-      } catch (err) {
-        console.error('Failed to fetch enrolled learning courses:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    if (!authLoading) {
-      fetchEnrolledCourses();
-    }
-  }, [user, token, authLoading]);
-
-  // Fetch Live and Scheduled LMS Sessions
-  useEffect(() => {
-    async function fetchLiveSessions() {
-      try {
-        const res = await fetch('/api/live/sessions');
-        const data = await res.json();
-        if (data.success && Array.isArray(data.sessions)) {
-          setLiveSessions(data.sessions);
-        }
-      } catch (err) {
-        console.error('Failed to fetch live sessions:', err);
-      }
-    }
-    fetchLiveSessions();
-    const interval = setInterval(fetchLiveSessions, 7000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Helper to check if a live session is for a specific enrolled course
-  const isSessionForSpecificCourse = (session: any, course: EnrolledCourse) => {
-    if (!session || !course) return false;
-    const sCourseId = (session.courseId || '').toString().toLowerCase().trim();
-    const sCourseTitle = (session.courseTitle || '').toString().toLowerCase().trim();
-    const sTargetType = (session.targetType || '').toLowerCase();
-
-    const cId = (course.id || '').toString().toLowerCase().trim();
-    const cSlug = (course.slug || '').toString().toLowerCase().trim();
-    const cTitle = (course.title || '').toString().toLowerCase().trim();
-    const cType = (course.type || '').toLowerCase();
-
-    // 1. Direct ID or Slug match
-    if (sCourseId && (sCourseId === cId || sCourseId === cSlug)) return true;
-
-    // 2. Direct Title exact or substring match
-    if (
-      sCourseTitle &&
-      cTitle &&
-      (sCourseTitle === cTitle || sCourseTitle.includes(cTitle) || cTitle.includes(sCourseTitle))
-    ) {
-      return true;
-    }
-
-    // 3. Internship matching
-    if (
-      (cType === 'internship' || cTitle.includes('internship') || cSlug.includes('internship')) &&
-      (sTargetType === 'internship' || sCourseTitle.includes('internship') || sCourseId.includes('internship'))
-    ) {
-      if (
-        (cSlug.includes('frontend') || cTitle.includes('frontend')) &&
-        (sCourseTitle.includes('frontend') || sCourseId.includes('frontend'))
-      ) {
-        return true;
-      }
-    }
-
-    // 4. Fuzzy title match
-    const cleanCTitle = cTitle.replace(/[^a-z0-9]/g, ' ').trim();
-    const cleanSTitle = sCourseTitle.replace(/[^a-z0-9]/g, ' ').trim();
-    if (cleanCTitle.length > 5 && cleanSTitle.includes(cleanCTitle)) return true;
-
-    return false;
-  };
-
-  // Helper to check if a live session is for ANY of the student's purchased/enrolled courses
-  const isSessionForPurchasedCourse = (session: any) => {
-    if (!Array.isArray(courses)) return false;
-    return courses.some((c) => isSessionForSpecificCourse(session, c));
-  };
-
-  // Filter live sessions strictly to those scheduled or active for courses/internships the student has purchased
-  const purchasedLiveSessions = Array.isArray(liveSessions)
-    ? liveSessions.filter(isSessionForPurchasedCourse)
-    : [];
-  const activeLiveSession = purchasedLiveSessions.find((s) => s?.status === 'live');
-  const upcomingScheduledSessions = purchasedLiveSessions.filter((s) => s?.status === 'scheduled');
-
-  const safeCourses = Array.isArray(courses) ? courses.filter(Boolean) : [];
-
-  // Filtered courses based on active tab
-  const filteredCourses = safeCourses.filter((c) => {
-    if (!c) return false;
-    if (filterType === 'all') return true;
-    return c.type === filterType;
-  });
-
-  // Calculate high-level metrics safely
-  const totalLessonsAvailable = safeCourses.reduce((acc, c) => acc + (c?.totalLessons || 0), 0);
-  const certificatesEarned = safeCourses.filter((c) => Boolean(c?.certificateUnlocked)).length;
+  const firstName = (user.name || '').trim().split(/\s+/)[0];
 
   return (
     <div className={styles.container}>
+      <header className={styles.pageHead}>
+        <h1 className={styles.pageTitle}>{firstName ? `Hi ${firstName}` : 'My learning'}</h1>
+        <p className={styles.muted}>Continue where you left off.</p>
+      </header>
 
-      {/* Main Content */}
-      {authLoading ? (
-        <div style={{ padding: '80px 24px', display: 'flex', justifyContent: 'center' }}>
-          <BinaryLoadingCircle fullscreen={false} size={42} text="Loading…" />
-        </div>
-      ) : !user ? (
-        /* Not Logged In State */
-        <div className={styles.emptyState}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-            <img
-              src="/images/binary-vidya-icon-192.png?v=4"
-              alt="Binary Vidya"
-              style={{ height: '60px', width: 'auto', objectFit: 'contain' }}
-            />
+      {liveNow ? (
+        <div className={`${styles.banner} ${styles.bannerLive}`}>
+          <div>
+            <p className={styles.bannerLabel}>
+              <span className={styles.liveDot} aria-hidden="true" /> Live now
+            </p>
+            <p className={styles.bannerTitle}>{liveNow.title}</p>
           </div>
-          <h2 className={styles.emptyTitle}>Sign in to see your learning</h2>
-          <p className={styles.emptySubtitle}>
-            Your batches, projects and certificates, all in one place.
-          </p>
-          <Link href="/login" className={styles.exploreBtn}>
-            Sign in <ArrowRight size={16} />
+          <Link href={`/live/${encodeURIComponent(liveNow.meetingId || liveNow._id)}`} className={styles.primaryBtn}>
+            Join class
           </Link>
         </div>
-      ) : (
-        <>
-          {/* Hero Welcome Header */}
-          <header className={styles.heroHeader}>
-            <div className={styles.heroContent}>
-              <h1 className={styles.heroTitle}>My learning</h1>
+      ) : nextScheduled ? (
+        <div className={styles.banner}>
+          <div>
+            <p className={styles.bannerLabel}>Next live class</p>
+            <p className={styles.bannerTitle}>{nextScheduled.title}</p>
+          </div>
+          <p className={styles.bannerTime}>
+            {new Date(nextScheduled.scheduledAt).toLocaleString('en-IN', {
+              weekday: 'short',
+              day: 'numeric',
+              month: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+            })}
+          </p>
+        </div>
+      ) : null}
 
-              <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '6px' }}>
-                Your batches, recorded classes, course materials and verifiable certificates.
-              </p>
-            </div>
-          </header>
-
-          {/* Main Dashboard Body */}
-          <main className={styles.mainLayout}>
-
-
-            {/* Filter Tabs Bar */}
-            <div className={styles.controlsBar}>
-              <div className={styles.tabButtonsRow}>
-                <button
-                  onClick={() => setFilterType('all')}
-                  className={`${styles.tabBtn} ${filterType === 'all' ? styles.tabBtnActive : ''}`}
-                >
-                  All ({safeCourses.length})
-                </button>
-                <button
-                  onClick={() => setFilterType('course')}
-                  className={`${styles.tabBtn} ${filterType === 'course' ? styles.tabBtnActive : ''}`}
-                >
-                  Courses ({safeCourses.filter((c) => c?.type === 'course').length})
-                </button>
-                <button
-                  onClick={() => setFilterType('internship')}
-                  className={`${styles.tabBtn} ${filterType === 'internship' ? styles.tabBtnActive : ''}`}
-                >
-                  Training &amp; internships ({safeCourses.filter((c) => c?.type === 'internship').length})
-                </button>
-              </div>
-            </div>
-
-            {/* Content Display */}
-            {loading ? (
-              <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-muted)' }}>
-                Loading your programs…
-              </div>
-            ) : filteredCourses.length === 0 ? (
-              /* Empty State (User has 0 enrollments) */
-              <div className={styles.emptyState}>
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-                  <img
-                    src="/images/binary-vidya-icon-192.png?v=4"
-                    alt="Binary Vidya"
-                    style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
-                  />
-                </div>
-                <h3 className={styles.emptyTitle}>Nothing here yet</h3>
-                <p className={styles.emptySubtitle}>
-                  You&apos;re not enrolled in anything in this category. Browse our courses to get started.
-                </p>
-                <Link href="/courses" className={styles.exploreBtn}>
-                  Browse courses <ArrowRight size={16} />
-                </Link>
-              </div>
-            ) : (
-              /* Enrolled Courses Grid */
-              <div className={styles.enrolledGrid}>
-                {filteredCourses.map((enrolled) => (
-                  <div key={enrolled.id} className={styles.courseCard}>
-                    {/* Banner & Thumbnail */}
-                    <div className={styles.cardBanner}>
-                      {enrolled.thumbnail ? (
-                        <img src={enrolled.thumbnail} loading="lazy" decoding="async" alt={enrolled.title} className={styles.thumbnailImg} />
-                      ) : (
-                        <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #c2410c 0%, #ea580c 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-                          <PlayCircle size={48} opacity={0.8} />
-                        </div>
-                      )}
-
-                      <div className={styles.bannerOverlay}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <div className={styles.batchBadge}>
-                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--bg-card)', display: 'inline-block' }} />
-                            {enrolled.batchName}
-                          </div>
-                          <span className={styles.categoryBadge}>{enrolled.category}</span>
-                        </div>
-
-                        <div style={{ color: '#ffffff', fontSize: '12px', fontWeight: 600 }}>
-                          {enrolled.duration} • {enrolled.totalLessons} lectures
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Body */}
-                    <div className={styles.cardBody}>
-                      <h3 className={styles.courseTitle}>{enrolled.title}</h3>
-                      <p className={styles.courseDesc}>{enrolled.description}</p>
-
-                      {/* Progress Section */}
-                      <div className={styles.progressContainer}>
-                        <div className={styles.progressMeta}>
-                          <span style={{ color: 'var(--text-main)' }}>
-                            {enrolled.progressPercentage}% complete
-                          </span>
-                          <span style={{ color: 'var(--text-muted)' }}>
-                            {enrolled.completedLessonsCount} of {enrolled.totalLessons} lectures
-                          </span>
-                        </div>
-                        <div className={styles.progressBarBg}>
-                          <div
-                            className={styles.progressBarFill}
-                            style={{ width: `${Math.max(4, enrolled.progressPercentage)}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Metadata Row */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
-                        <span>
-                          Instructor: <strong>{enrolled.instructor}</strong>
-                        </span>
-                        <span style={{ color: enrolled.certificateUnlocked ? '#059669' : '#d97706', fontWeight: 700 }}>
-                          {enrolled.certificateUnlocked ? 'Certificate unlocked' : 'Certificate in progress'}
-                        </span>
-                      </div>
-
-                      {/* Actions - Minimal Light Theme Simple Buttons Without Boxes */}
-                      <div className={styles.cardFooter} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                        <Link
-                          href={`/my-learning/watch?courseId=${enrolled.id}`}
-                          className={styles.minimalStartBtn}
-                        >
-                          <PlayCircle size={17} /> Start learning
-                        </Link>
-
-                        {enrolled.certificateId ? (
-                          <button
-                            type="button"
-                            onClick={() => handleClaimOrDownloadCertificate(enrolled)}
-                            className={styles.minimalCertBtn}
-                            title="View your verified certificate"
-                          >
-                            <Award size={15} />
-                            View certificate
-                          </button>
-                        ) : enrolled.certificateUnlocked ? (
-                          <button
-                            type="button"
-                            onClick={() => handleClaimOrDownloadCertificate(enrolled)}
-                            className={styles.minimalClaimBtn}
-                            title="Claim your verified certificate"
-                          >
-                            <Award size={15} />
-                            Claim certificate
-                          </button>
-                        ) : (
-                          <span
-                            className={styles.minimalLockedText}
-                            title={`Finish all ${enrolled.totalLessons} videos to unlock your certificate`}
-                          >
-                            <Lock size={14} />
-                            Locked ({enrolled.completedLessonsCount}/{enrolled.totalLessons})
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </main>
-        </>
+      {notice && (
+        <p className={styles.notice} role="alert">
+          {notice}
+        </p>
       )}
 
-      {/* Name Confirmation Modal Before Certificate Issuance */}
+      {showTabs && (
+        <div className={styles.tabs} role="tablist" aria-label="Filter">
+          {(
+            [
+              ['all', 'All'],
+              ['course', 'Courses'],
+              ['internship', 'Training & internships'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={filterType === key}
+              onClick={() => setFilterType(key)}
+              className={`${styles.tab} ${filterType === key ? styles.tabActive : ''}`}
+            >
+              {label} <span className={styles.tabCount}>{counts[key]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {loading ? (
+        <div className={styles.list}>
+          {[0, 1].map((i) => (
+            <div key={i} className={`${styles.row} ${styles.skeleton}`} />
+          ))}
+        </div>
+      ) : loadError ? (
+        <div className={styles.emptyState}>
+          <h2 className={styles.emptyTitle}>We couldn&apos;t load your programs</h2>
+          <p className={styles.emptySubtitle}>Refresh the page. If it keeps happening, email support@binaryvidya.com.</p>
+        </div>
+      ) : visible.length === 0 ? (
+        <div className={styles.emptyState}>
+          <h2 className={styles.emptyTitle}>You haven&apos;t enrolled in anything yet</h2>
+          <p className={styles.emptySubtitle}>Pick a weekend program or a self-paced course to get started.</p>
+          <div className={styles.emptyActions}>
+            <Link href="/training-and-internship" className={styles.primaryBtn}>
+              See programs
+            </Link>
+            <Link href="/courses" className={styles.textLink}>
+              Browse courses <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <ul className={styles.list}>
+          {visible.map((c) => {
+            const total = c.totalLessons || 0;
+            const done = Math.min(c.completedLessonsCount || 0, total || Infinity);
+            const pct = Math.max(0, Math.min(100, Math.round(c.progressPercentage || 0)));
+            const started = done > 0;
+            return (
+              <li key={c.id} className={styles.row}>
+                <Link href={`/my-learning/watch?courseId=${encodeURIComponent(c.id)}`} className={styles.thumb} tabIndex={-1}>
+                  {c.thumbnail ? (
+                    <img src={c.thumbnail} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span className={styles.thumbFallback}>{(c.title || 'B')[0]}</span>
+                  )}
+                </Link>
+
+                <div className={styles.rowBody}>
+                  <p className={styles.rowMeta}>
+                    {[c.type === 'internship' ? 'Training & internship' : 'Course', c.batchName, c.instructor]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                  <h2 className={styles.rowTitle}>
+                    <Link href={`/my-learning/watch?courseId=${encodeURIComponent(c.id)}`}>{c.title}</Link>
+                  </h2>
+
+                  <div className={styles.progress}>
+                    <div
+                      className={styles.progressTrack}
+                      role="progressbar"
+                      aria-valuenow={pct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${pct}% complete`}
+                    >
+                      <div className={styles.progressFill} style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className={styles.progressText}>
+                      {total > 0 ? `${done} of ${total} lessons` : `${pct}%`}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.rowActions}>
+                  <Link href={`/my-learning/watch?courseId=${encodeURIComponent(c.id)}`} className={styles.primaryBtn}>
+                    {pct >= 100 ? 'Review' : started ? 'Continue' : 'Start'}
+                  </Link>
+                  {c.certificateId ? (
+                    <button type="button" onClick={() => handleCertificate(c)} className={styles.textBtn}>
+                      View certificate
+                    </button>
+                  ) : c.certificateUnlocked ? (
+                    <button type="button" onClick={() => handleCertificate(c)} className={styles.textBtn}>
+                      Get certificate
+                    </button>
+                  ) : (
+                    <span className={styles.certHint}>Certificate after all lessons</span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
       {confirmingCourseForCert && (
         <ConfirmNameModal
-          isOpen={!!confirmingCourseForCert}
+          isOpen
           onClose={() => setConfirmingCourseForCert(null)}
           defaultName={user?.name || ''}
           courseTitle={confirmingCourseForCert.title}

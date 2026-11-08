@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
     let decoded: any;
     try {
-      decoded = jwt.verify(token, JWT_SECRET);
+      decoded = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
     } catch {
       return NextResponse.json(
         { success: false, message: 'Session expired. Please log in again.' },

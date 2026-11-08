@@ -13,7 +13,7 @@ export async function getAuthUser(req: Request): Promise<any | null> {
   const secret = process.env.JWT_SECRET;
   if (!secret) return null; // fail closed
   try {
-    const decoded: any = jwt.verify(header.split(' ')[1], secret);
+    const decoded: any = jwt.verify(header.split(' ')[1], secret, { algorithms: ['HS256'] });
     if (!decoded?.id) return null;
     await connectDB();
     const user: any = await User.findById(decoded.id).lean();

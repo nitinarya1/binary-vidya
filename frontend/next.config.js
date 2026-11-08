@@ -8,6 +8,21 @@ const nextConfig = {
   images: { unoptimized: true },
   async headers() {
     return [
+      // Baseline security headers on every response.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // Live classes need the camera and mic on this site; nothing else may use them.
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=(), payment=(self "https://checkout.razorpay.com")' },
+          // A narrow CSP that can't break third-party scripts (Razorpay, Google sign-in):
+          // blocks plugins, <base> hijacking and being framed by other sites.
+          { key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'" },
+        ],
+      },
       {
         source: '/((?!api|_next|favicon.ico|images|sitemap.xml|robots.txt).*)',
         headers: [
@@ -43,15 +58,16 @@ const nextConfig = {
           },
         ],
       },
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
+      // Production build files have hashed names, so they can be cached forever. In dev the
+      // names don't change between edits, so this would pin browsers to stale code.
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            {
+              source: '/_next/static/:path*',
+              headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            },
+          ]
+        : []),
       {
         source: '/images/:path*',
         headers: [

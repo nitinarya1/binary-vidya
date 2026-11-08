@@ -2,9 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Enrollment } from '../../../../lib/models';
 import { getAuthUser } from '../../../../lib/server-auth';
+import { lessonKeysFor } from '../../../../lib/courseLessons';
 
 export const dynamic = 'force-dynamic';
 
+// POST { courseId, lessonId, completed? }
+// Marks one lesson complete (or not). Only lesson ids that exist in the course are accepted,
+// and the percentage is always worked out here, never taken from the browser.
 export async function POST(req: NextRequest) {
   try {
     await connectDB();
@@ -12,36 +16,41 @@ export async function POST(req: NextRequest) {
     if (!authUser?.email) {
       return NextResponse.json({ success: false, message: 'Authentication required.' }, { status: 401 });
     }
-    const body = await req.json();
-    const { courseId, lessonId, progressPercentage } = body;
 
-    if (!courseId) {
-      return NextResponse.json({ success: false, message: 'courseId is required.' }, { status: 400 });
+    const body = await req.json().catch(() => ({}));
+    const courseId = typeof body.courseId === 'string' ? body.courseId.trim() : '';
+    const lessonId = typeof body.lessonId === 'string' ? body.lessonId : '';
+    const completed = body.completed !== false;
+    if (!courseId || !lessonId || courseId.length > 200 || lessonId.length > 400) {
+      return NextResponse.json({ success: false, message: 'courseId and lessonId are required.' }, { status: 400 });
     }
 
-    const normalizedEmail = String(authUser.email).toLowerCase().trim();
-    const update: any = {
-      $set: { updatedAt: new Date() },
-    };
-    if (progressPercentage !== undefined) {
-      update.$set.progressPercentage = Math.max(0, Math.min(100, Number(progressPercentage) || 0));
-    }
-    if (lessonId) {
-      update.$addToSet = { completedLessons: lessonId };
+    const email = String(authUser.email).toLowerCase().trim();
+    const enrollment: any = await Enrollment.findOne({ userEmail: email, courseId }).lean();
+    if (!enrollment) {
+      return NextResponse.json({ success: false, message: 'You are not enrolled in this course.' }, { status: 403 });
     }
 
-    const updated = await Enrollment.findOneAndUpdate(
-      { userEmail: normalizedEmail, courseId },
-      update,
-      { new: true }
-    ).lean();
+    const keys = await lessonKeysFor(courseId);
+    if (!keys || !keys.includes(lessonId)) {
+      return NextResponse.json({ success: false, message: 'Unknown lesson.' }, { status: 400 });
+    }
 
-    return NextResponse.json({ success: true, enrollment: updated, message: 'Lesson progress updated successfully.' });
-  } catch (error: any) {
-    console.error('[Progress Direct DB Error]:', error);
-    return NextResponse.json(
-      { success: false, message: error.message || 'Failed to update lesson progress' },
-      { status: 500 }
+    const current = new Set<string>((enrollment.completedLessons || []).filter((k: string) => keys.includes(k)));
+    if (completed) current.add(lessonId);
+    else current.delete(lessonId);
+
+    const completedLessons = Array.from(current);
+    const progressPercentage = keys.length > 0 ? Math.round((completedLessons.length / keys.length) * 100) : 0;
+
+    await Enrollment.updateOne(
+      { _id: enrollment._id },
+      { $set: { completedLessons, progressPercentage, updatedAt: new Date() } }
     );
+
+    return NextResponse.json({ success: true, completedLessons, progressPercentage, totalLessons: keys.length });
+  } catch (error) {
+    console.error('[update-progress]', error);
+    return NextResponse.json({ success: false, message: 'Could not save your progress.' }, { status: 500 });
   }
 }

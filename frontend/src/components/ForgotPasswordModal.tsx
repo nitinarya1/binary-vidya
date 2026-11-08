@@ -63,11 +63,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         }),
       });
 
-      if (res.email) {
-        setEmail(res.email);
-      }
-
-      setSuccessMsg(res.message || 'We sent a code to your registered email.');
+      setSuccessMsg(res.message || 'If an account matches, we sent a code to its email.');
       setStep(2);
       setResendCooldown(20);
       setOtpDigits(['', '', '', '', '', '']);
@@ -124,7 +120,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
       setLoading(true);
       await apiRequest('/auth/forgot-password/verify-otp', {
         method: 'POST',
-        body: JSON.stringify({ email, otp: fullOtp }),
+        body: JSON.stringify({ identifier: email.trim(), otp: fullOtp }),
       });
       setSuccessMsg('Code verified. Now choose a new password.');
       setStep(3);
@@ -140,8 +136,8 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     e.preventDefault();
     setError(null);
 
-    if (newPassword.length < 6) {
-      setError('Use at least 6 characters for your password.');
+    if (newPassword.length < 8) {
+      setError('Use at least 8 characters for your password.');
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -153,7 +149,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
       setLoading(true);
       await apiRequest('/auth/forgot-password/reset', {
         method: 'POST',
-        body: JSON.stringify({ email, otp: fullOtp, newPassword }),
+        body: JSON.stringify({ identifier: email.trim(), otp: fullOtp, newPassword }),
       });
       setStep(4);
     } catch (err: any) {
@@ -230,7 +226,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {step === 1 && 'Enter your email or mobile number and we\'ll send you a 6-digit code.'}
             {step === 2 && (successMsg || `Check your email for a 6-digit code.`)}
-            {step === 3 && 'Use at least 6 characters.'}
+            {step === 3 && 'Use at least 8 characters.'}
             {step === 4 && 'You can now sign in with your new password.'}
           </p>
         </div>
@@ -411,7 +407,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                   id="forgot-new-password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="At least 6 characters"
+                  placeholder="At least 8 characters"
                   required
                   style={{
                     background: 'transparent',

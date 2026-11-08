@@ -3,57 +3,49 @@ import bcrypt from 'bcryptjs';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { checkOtp } from '../../../../../lib/otp';
+import { findAccountEmail } from '../../../../../lib/accountLookup';
+import { enforce, clientIp } from '../../../../../lib/rateLimit';
 
+// POST { identifier, otp, newPassword }
 export async function POST(req: Request) {
   try {
+    const limited = await enforce([{ key: `forgot-reset:ip:${clientIp(req)}`, limit: 20, windowSeconds: 600 }]);
+    if (limited) return limited;
+
+    const body = await req.json().catch(() => ({}));
+    const identifier = body.identifier ?? body.email;
+    const { otp, newPassword } = body;
+    if (!identifier || !otp || typeof newPassword !== 'string') {
+      return NextResponse.json({ success: false, message: 'Code and new password are required.' }, { status: 400 });
+    }
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      return NextResponse.json({ success: false, message: 'Use a password between 8 and 128 characters.' }, { status: 400 });
+    }
+
     await connectDB();
-    const body = await req.json();
-    const { email, otp, newPassword } = body;
-
-    if (!email || !otp || !newPassword) {
-      return NextResponse.json(
-        { success: false, message: 'Email, OTP, and new password are required' },
-        { status: 400 }
-      );
+    const email = await findAccountEmail(identifier);
+    if (!email) {
+      return NextResponse.json({ success: false, message: 'Invalid or expired verification code.' }, { status: 400 });
     }
 
-    if (newPassword.length < 6) {
-      return NextResponse.json(
-        { success: false, message: 'Password must be at least 6 characters long' },
-        { status: 400 }
-      );
-    }
-
-    const normalizedEmail = email.toLowerCase().trim();
     // Re-checks the code here (with expiry and attempt limits) so the reset can't skip verification.
-    const check = await checkOtp(normalizedEmail, 'FORGOT_PASSWORD', otp);
+    const check = await checkOtp(email, 'FORGOT_PASSWORD', otp);
     if (!check.ok) {
       return NextResponse.json({ success: false, message: check.message }, { status: check.status });
     }
 
-    const user = await User.findOne({ email: normalizedEmail });
+    const user = await User.findOne({ email });
     if (!user) {
-      return NextResponse.json(
-        { success: false, message: 'User not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ success: false, message: 'Invalid or expired verification code.' }, { status: 400 });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    user.password = await bcrypt.hash(newPassword, salt);
+    user.password = await bcrypt.hash(newPassword, 10);
     await user.save();
+    await Otp.deleteMany({ email, purpose: 'FORGOT_PASSWORD' });
 
-    await Otp.deleteMany({ email: normalizedEmail, purpose: 'FORGOT_PASSWORD' });
-
-    return NextResponse.json({
-      success: true,
-      message: 'Password reset successfully. You can now sign in with your new password.',
-    });
-  } catch (error: any) {
-    console.error('[API Reset Password Error]:', error);
-    return NextResponse.json(
-      { success: false, message: error.message || 'Failed to reset password' },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: true, message: 'Password updated. You can now sign in.' });
+  } catch (error) {
+    console.error('[forgot-password/reset]', error);
+    return NextResponse.json({ success: false, message: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

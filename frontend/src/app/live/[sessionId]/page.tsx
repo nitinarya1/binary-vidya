@@ -119,7 +119,7 @@ export default function LiveClassroomPage() {
     async function fetchSession() {
       try {
         setLoading(true);
-        const res = await fetch(`/api/live/sessions/${sessionId}`);
+        const res = await fetch(`/api/live/sessions/${sessionId}`, { headers: authHeaders() });
         const data = await res.json();
         if (data.success && data.session) {
           setSessionData(data.session);

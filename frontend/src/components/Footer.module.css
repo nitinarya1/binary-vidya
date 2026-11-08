@@ -1,27 +1,22 @@
-/* ==========================================================================
-   BINARY VIDYA MODERN LIGHT MODE FOOTER
-   ========================================================================== */
 .footer {
-  background: var(--bg-soft);
+  background: var(--bg-main);
   color: var(--text-secondary);
-  padding: 80px 24px 36px;
+  padding: 56px 24px 32px;
   border-top: 1px solid var(--border-light);
-  font-family: inherit;
   position: relative;
   z-index: 10;
 }
 
 .footerWrapper {
-  max-width: 1280px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .footerTopGrid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr;
-  gap: 36px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--border-light);
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
 }
 
 .footerBrandCol {
@@ -30,54 +25,41 @@
 }
 
 .footerLogoImg {
-  height: 48px;
+  height: 22px;
   width: auto;
   object-fit: contain;
-  margin-bottom: 16px;
   align-self: flex-start;
+  margin-bottom: 14px;
+}
+
+:global([data-theme='dark']) .footerLogoImg {
+  filter: brightness(1.15);
 }
 
 .footerBrandDesc {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 22px;
-}
-
-.footerContactList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13px;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--text-secondary);
+  max-width: 320px;
 }
 
-.footerContactItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.footerContact {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.footerContact a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
 }
 
 .footerColTitle {
-  font-size: 13.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 18px;
-  position: relative;
-  padding-bottom: 8px;
-}
-
-.footerColTitle::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 24px;
-  height: 2px;
-  background: #ea580c;
-  border-radius: 2px;
+  margin-bottom: 14px;
 }
 
 .footerLinksList {
@@ -85,90 +67,33 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 0;
-  margin: 0;
 }
 
-.footerLinksList li a {
-  font-size: 13px;
+.footerLinksList a {
+  font-size: 14.5px;
   color: var(--text-muted);
-  text-decoration: none;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
-.footerLinksList li a:hover {
-  color: #ea580c;
-  transform: translateX(3px);
-  font-weight: 600;
-}
-
-.footerTrustStrip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 22px 28px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  margin: 36px 0 28px 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.trustBadgeItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
+.footerLinksList a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footerBottomBar {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-top: 20px;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
   font-size: 13px;
   color: var(--text-muted);
 }
 
-.footerBottomLinks {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.footerBottomLinks a,
-.footerBottomLinks span {
-  color: var(--text-muted);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
-
-.footerBottomLinks a:hover,
-.footerBottomLinks span:hover {
-  color: var(--text-main);
-}
-
-.backToTopBtn {
-  composes: btn glass sm from '../styles/ui.module.css';
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .footerTopGrid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
   }
   .footerBrandCol {
     grid-column: span 3;
@@ -177,22 +102,16 @@
 
 @media (max-width: 640px) {
   .footer {
-    padding: 60px 16px 28px;
+    padding: 44px 16px 24px;
   }
   .footerTopGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
   .footerBrandCol {
-    grid-column: span 1;
-  }
-  .footerTrustStrip {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-column: span 2;
   }
   .footerBottomBar {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
   }
 }

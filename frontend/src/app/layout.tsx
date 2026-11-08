@@ -39,10 +39,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ea580c' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0a09' },
-  ],
+  themeColor: '#ffffff',
 };
 
 export const metadata: Metadata = {
@@ -68,20 +65,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://binaryvidya.com',
   },
+  // New file paths (not just a ?v= bump) so Google re-fetches the orange logo instead of
+  // reusing the old blue favicon it cached. Google wants square icons, multiples of 48px.
   icons: {
     icon: [
-      { url: '/favicon.ico?v=4', sizes: 'any' },
-      { url: '/images/binary-vidya-icon-48.png?v=4', sizes: '48x48', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-96.png?v=4', sizes: '96x96', type: 'image/png' },
-      { url: '/images/binary-vidya-icon-192.png?v=4', sizes: '192x192', type: 'image/png' },
-      { url: '/images/binary-vidya-icon.png?v=4', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/icons/bv-logo-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icons/bv-logo-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icons/bv-logo-144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/icons/bv-logo-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/bv-logo-512.png', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico?v=4',
-    apple: [
-      { url: '/apple-touch-icon.png?v=4', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  manifest: '/site.webmanifest',
   openGraph: {
     title: 'Binary Vidya | Premier Learning, Courses & Training',
     description: 'Learn and advance your technical craft with certified courses, 2-month internships, and live mentorship.',
@@ -129,7 +125,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Applies the saved theme before first paint. Light is the default. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('bv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         {/* Official Razorpay Checkout SDK */}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
@@ -226,7 +230,12 @@ export default function RootLayout({
               name: 'Binary Vidya',
               legalName: 'Binary Vidya Technologies Pvt. Ltd.',
               url: 'https://binaryvidya.com',
-              logo: 'https://binaryvidya.com/images/binary-vidya-icon.png?v=4',
+              logo: {
+                '@type': 'ImageObject',
+                url: 'https://binaryvidya.com/icons/bv-logo-512.png',
+                width: 512,
+                height: 512,
+              },
               image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
               description: 'India\'s premier modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.',
               address: {
@@ -239,7 +248,6 @@ export default function RootLayout({
               },
               contactPoint: {
                 '@type': 'ContactPoint',
-                telephone: '+91-9876543210',
                 contactType: 'Customer Support',
                 email: 'support@binaryvidya.com',
                 availableLanguage: ['English', 'Hindi'],

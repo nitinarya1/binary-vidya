@@ -48,7 +48,9 @@ interface AuthContextType {
   login: (identifier: string, pass: string) => Promise<LoginResult>;
   verifySuperAdminOtp: (email: string, otp: string) => Promise<User | null>;
   changeFirstPassword: (newPassword: string) => Promise<boolean>;
-  registerUser: (name: string, email: string, pass: string, phone?: string) => Promise<User | null>;
+  /** Starts sign-up; the server emails a code. Finish with verifyRegistration. */
+  registerUser: (name: string, email: string, pass: string, phone?: string) => Promise<LoginResult>;
+  verifyRegistration: (email: string, otp: string, pass: string) => Promise<User | null>;
   googleAuth: (data: string | { credential?: string; accessToken?: string }) => Promise<User | null>;
   updateUser: (updatedData: Partial<User>) => void;
   logout: () => void;
@@ -158,12 +160,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return false;
   };
 
-  const registerUser = async (name: string, email: string, pass: string, phone?: string): Promise<User | null> => {
+  const registerUser = async (name: string, email: string, pass: string, phone?: string): Promise<LoginResult> => {
     const res = await apiRequest('/auth/register', {
       method: 'POST',
       body: JSON.stringify({ name, email, password: pass, phone }),
     });
+    return {
+      requireOtp: Boolean(res.requireOtp),
+      email: res.email,
+      maskedEmail: res.maskedEmail,
+      message: res.message,
+    };
+  };
 
+  const verifyRegistration = async (email: string, otp: string, pass: string): Promise<User | null> => {
+    const res = await apiRequest('/auth/register/verify', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp, password: pass }),
+    });
     if (res.token && res.user) {
       handleAuthSuccess(res.token, res.user);
       return res.user;
@@ -239,6 +253,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         verifySuperAdminOtp,
         changeFirstPassword,
         registerUser,
+        verifyRegistration,
         googleAuth,
         updateUser,
         logout,

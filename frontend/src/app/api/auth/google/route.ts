@@ -5,6 +5,7 @@ import { User, Otp } from '../../../../lib/models';
 import { sendOtpEmail, sendWelcomeEmail } from '../../../../lib/serverMailer';
 import { isSuperAdminEmail } from '../../../../lib/auth-helpers';
 import { generateOtp } from '../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../lib/rateLimit';
 
 const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
@@ -55,6 +56,8 @@ async function verifyGoogleIdentity(credential?: string, accessToken?: string): 
 
 export async function POST(req: Request) {
   try {
+    const limited = await enforce([{ key: `google:ip:${clientIp(req)}`, limit: 30, windowSeconds: 600 }]);
+    if (limited) return limited;
     const body = await req.json();
     const { credential, accessToken } = body;
 

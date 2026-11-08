@@ -5,8 +5,9 @@ import jwt from 'jsonwebtoken';
 import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
-import { isSuperAdminEmail } from '../../../../../lib/auth-helpers';
+import { isSuperAdminEmail, hasAdminPanelAccess } from '../../../../../lib/auth-helpers';
 import { generateOtp } from '../../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,12 +27,18 @@ export async function POST(req: Request) {
 
     const normalizedEmail = email.toLowerCase().trim();
 
+    const limited = await enforce([
+      { key: `crm-login:ip:${clientIp(req)}`, limit: 30, windowSeconds: 600 },
+      { key: `crm-login:acct:${accountKey(normalizedEmail)}`, limit: 10, windowSeconds: 600 },
+    ]);
+    if (limited) return limited;
+
     await connectDB();
 
     const user = await User.findOne({ email: normalizedEmail }).select('+password');
     if (!user) {
       return NextResponse.json(
-        { success: false, message: 'No authorized staff or agent account found with this email.' },
+        { success: false, message: 'That email and password don’t match.' },
         { status: 401 }
       );
     }
@@ -46,7 +53,7 @@ export async function POST(req: Request) {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return NextResponse.json(
-        { success: false, message: 'Invalid credentials. Incorrect password.' },
+        { success: false, message: 'That email and password don’t match.' },
         { status: 401 }
       );
     }
@@ -77,19 +84,23 @@ export async function POST(req: Request) {
       );
     }
 
-    // ──────────────────────────────────────────────────────────────────────────
-    // 1. SUPER ADMIN 2FA OTP REQUIREMENT (aryar0779@gmail.com)
-    // ──────────────────────────────────────────────────────────────────────────
-    if (user.email === 'aryar0779@gmail.com') {
+    // 1. Emailed 6-digit code for super admins and anyone with admin-panel access.
+    // A CRM session token is also accepted by the admin APIs, so it must not be weaker
+    // than the main site's sign-in.
+    if (isSuperAdmin || hasAdminPanelAccess(user)) {
       const otpCode = generateOtp();
-      const otpPurpose = 'SUPER_ADMIN_LOGIN';
+      const otpPurpose = isSuperAdmin ? 'SUPER_ADMIN_LOGIN' : 'ADMIN_LOGIN';
+
+      const previousOtp: any = await Otp.findOne({ email: normalizedEmail, purpose: otpPurpose }).lean();
+      const carriedAttempts =
+        previousOtp && new Date(previousOtp.expiresAt).getTime() > Date.now() ? previousOtp.attempts || 0 : 0;
 
       await Otp.findOneAndUpdate(
         { email: normalizedEmail, purpose: otpPurpose },
         {
           email: normalizedEmail,
           otp: otpCode,
-          attempts: 0,
+          attempts: carriedAttempts,
           purpose: otpPurpose,
           expiresAt: new Date(Date.now() + 10 * 60 * 1000),
         },
@@ -97,8 +108,8 @@ export async function POST(req: Request) {
       );
 
       waitUntil(
-        sendOtpEmail(normalizedEmail, otpCode, 'Super Admin CRM Login Verification Code').catch((err: any) => {
-          console.error('[CRM Login Super Admin OTP Error]:', err?.message || err);
+        sendOtpEmail(normalizedEmail, otpCode, 'Binary Vidya CRM Login Verification Code').catch((err: any) => {
+          console.error('[CRM Login OTP Error]:', err?.message || err);
         })
       );
 
@@ -111,13 +122,13 @@ export async function POST(req: Request) {
         requireOtp: true,
         email: normalizedEmail,
         maskedEmail,
-        isSuperAdmin: true,
-        message: `Super Admin Verification: A 6-digit code has been sent to ${normalizedEmail}.`,
+        isSuperAdmin,
+        message: `We sent a 6-digit code to ${maskedEmail}.`,
       });
     }
 
     // ──────────────────────────────────────────────────────────────────────────
-    // 2. REGULAR AGENT LOGIN (NO OTP - Direct Password Login)
+    // 2. Sales agents without admin access: password only
     // ──────────────────────────────────────────────────────────────────────────
     const teamName =
       user.department && ['CSM', 'BDA', 'Lead Generation'].includes(user.department)

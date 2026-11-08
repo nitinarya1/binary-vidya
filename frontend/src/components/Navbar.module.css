@@ -70,26 +70,44 @@
 .navItem {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 9999px;
-  font-size: 13.5px;
-  font-weight: 600;
+  padding: 8px 12px;
+  font-size: 14.5px;
+  font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease;
   white-space: nowrap;
 }
 
 .navItem:hover {
-  color: var(--brand-deep);
-  background: rgba(var(--surface-rgb), 0.75);
+  color: var(--text-main);
 }
 
 .activeNavItem {
-  color: var(--brand-text);
-  background: var(--bg-soft);
-  font-weight: 700;
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--brand-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.themeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.themeBtn:hover {
+  color: var(--text-main);
+  border-color: var(--border-strong);
 }
 
 /* Nav Actions */

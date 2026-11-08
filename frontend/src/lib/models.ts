@@ -950,3 +950,48 @@ export const Certificate: Model<ICertificate> =
   mongoose.models.Certificate || mongoose.model<ICertificate>('Certificate', certificateSchema);
 
 
+// ---------------------------------------------------------------------------
+// Rate limiting: one document per key per time window, removed automatically
+// by MongoDB when the window ends. Shared by every server instance.
+// ---------------------------------------------------------------------------
+export interface IRateLimit extends Document {
+  key: string;
+  count: number;
+  expiresAt: Date;
+}
+
+const rateLimitSchema = new Schema<IRateLimit>({
+  key: { type: String, required: true, unique: true },
+  count: { type: Number, default: 0 },
+  expiresAt: { type: Date, required: true, index: { expires: 0 } },
+});
+
+export const RateLimit: Model<IRateLimit> =
+  mongoose.models.RateLimit || mongoose.model<IRateLimit>('RateLimit', rateLimitSchema);
+
+// ---------------------------------------------------------------------------
+// Sign-ups waiting for their email code. The real User is only created once
+// the code is confirmed, so nobody can claim an email they don't own.
+// ---------------------------------------------------------------------------
+export interface IPendingRegistration extends Document {
+  email: string;
+  name: string;
+  phone?: string;
+  passwordHash: string;
+  expiresAt: Date;
+}
+
+const pendingRegistrationSchema = new Schema<IPendingRegistration>(
+  {
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    phone: { type: String, trim: true },
+    passwordHash: { type: String, required: true },
+    expiresAt: { type: Date, required: true, index: { expires: 0 } },
+  },
+  { timestamps: true }
+);
+
+export const PendingRegistration: Model<IPendingRegistration> =
+  mongoose.models.PendingRegistration ||
+  mongoose.model<IPendingRegistration>('PendingRegistration', pendingRegistrationSchema);
