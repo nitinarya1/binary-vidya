@@ -32,7 +32,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   title = 'Sign in to enroll',
   subtitle = 'Sign in or create an account to continue to payment.',
 }) => {
-  const { login, verifySuperAdminOtp, registerUser } = useAuth();
+  const { login, verifySuperAdminOtp, registerUser, verifyRegistration } = useAuth();
 
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [identifier, setIdentifier] = useState('');
@@ -44,6 +44,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [otpCode, setOtpCode] = useState('');
   const [targetEmail, setTargetEmail] = useState('');
   const [maskedEmail, setMaskedEmail] = useState('');
+  // The code step confirms either a sign-in or a new account's email.
+  const [otpFor, setOtpFor] = useState<'login' | 'register'>('login');
 
   // Registration fields
   const [name, setName] = useState('');
@@ -71,6 +73,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         onSuccess(res.user);
         onClose();
       } else if (res.requireOtp) {
+        setOtpFor('login');
         setIsOtpStep(true);
         setTargetEmail(res.email || '');
         setMaskedEmail(res.maskedEmail || res.email || '');
@@ -97,7 +100,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     try {
       setLoading(true);
-      const verified = await verifySuperAdminOtp(targetEmail, cleanOtp);
+      const verified =
+        otpFor === 'register'
+          ? await verifyRegistration(targetEmail, cleanOtp, password.trim())
+          : await verifySuperAdminOtp(targetEmail, cleanOtp);
       if (verified) {
         onSuccess(verified);
         onClose();
@@ -115,7 +121,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMsg(null);
     try {
       setLoading(true);
-      const res = await login(targetEmail || identifier, password);
+      const res =
+        otpFor === 'register'
+          ? await registerUser(name.trim(), email.trim(), password.trim(), phone.trim())
+          : await login(targetEmail || identifier, password);
       if (res.requireOtp) {
         setOtpCode('');
         setErrorMsg(null);
@@ -136,17 +145,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       return;
     }
 
-    if (password.length < 6) {
-      setErrorMsg('Use at least 6 characters for your password.');
+    if (password.length < 8) {
+      setErrorMsg('Use at least 8 characters for your password.');
       return;
     }
 
     try {
       setLoading(true);
-      const newUser = await registerUser(name.trim(), email.trim(), password.trim(), phone.trim());
-      if (newUser) {
-        onSuccess(newUser);
-        onClose();
+      const res = await registerUser(name.trim(), email.trim(), password.trim(), phone.trim());
+      if (res.requireOtp) {
+        setOtpFor('register');
+        setTargetEmail(res.email || email.trim().toLowerCase());
+        setMaskedEmail(res.maskedEmail || res.email || '');
+        setOtpCode('');
+        setIsOtpStep(true);
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'We couldn\'t create your account. Try again.');
@@ -469,7 +481,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="At least 6 characters"
+                    placeholder="At least 8 characters"
                     style={{ flex: 1, border: 'none', outline: 'none', padding: '9px 10px', fontSize: '13px' }}
                   />
                   <button

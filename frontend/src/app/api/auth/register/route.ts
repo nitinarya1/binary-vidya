@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { waitUntil } from '@vercel/functions';
 import { connectDB } from '../../../../lib/db';
-import { User } from '../../../../lib/models';
-import { sendWelcomeEmail } from '../../../../lib/serverMailer';
+import { User, Otp, PendingRegistration } from '../../../../lib/models';
+import { sendOtpEmail } from '../../../../lib/serverMailer';
 import { isSuperAdminEmail } from '../../../../lib/auth-helpers';
+import { generateOtp, otpCooldownSeconds } from '../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../lib/rateLimit';
 
-const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
+const maskEmail = (email: string) => {
+  const [local, domain] = email.split('@');
+  const masked = local.length > 2 ? `${local[0]}***${local[local.length - 1]}` : `${local[0]}***`;
+  return `${masked}@${domain}`;
+};
 
 const formatPhoneNumber = (input: string): string => {
   let cleaned = input.replace(/[^0-9+]/g, '');
@@ -22,8 +28,11 @@ const formatPhoneNumber = (input: string): string => {
 
 export async function POST(req: Request) {
   try {
+    const limitedIp = await enforce([{ key: `register:ip:${clientIp(req)}`, limit: 10, windowSeconds: 3600 }]);
+    if (limitedIp) return limitedIp;
+
     await connectDB();
-    const body = await req.json();
+    const body = await req.json().catch(() => ({}));
     const { name, email, password, phone } = body || {};
 
     if (
@@ -44,6 +53,9 @@ export async function POST(req: Request) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+
+    const limitedAcct = await enforce([{ key: `register:acct:${accountKey(normalizedEmail)}`, limit: 5, windowSeconds: 3600 }]);
+    if (limitedAcct) return limitedAcct;
 
     // Admin accounts are never created through public sign-up: that would let anyone
     // who registers the address first become an admin without proving they own it.
@@ -73,47 +85,44 @@ export async function POST(req: Request) {
       }
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const user = await User.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      phone: formattedPhone || undefined,
-      password: hashedPassword,
-      authProvider: 'local',
-      role: 'student',
-      isVerified: false,
-    });
-
-    // Send welcome email in background (fire-and-forget)
-    sendWelcomeEmail({
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email || normalizedEmail,
-      role: user.role,
-      phone: user.phone,
-    }).catch((mailErr) => {
-      console.error('[Background Send Welcome Email Error]:', mailErr);
-    });
-
-    const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, { expiresIn: '7d' });
-
-    return NextResponse.json(
+    // Nothing is created yet: the details wait until the person proves they own the email
+    // by entering the code we send to it (see register/verify).
+    await PendingRegistration.findOneAndUpdate(
+      { email: normalizedEmail },
       {
-        success: true,
-        message: 'Account created successfully',
-        token,
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          phone: user.phone,
-          role: user.role,
-          avatar: user.avatar,
-        },
+        email: normalizedEmail,
+        name: name.trim(),
+        phone: formattedPhone,
+        passwordHash: await bcrypt.hash(password, 10),
+        expiresAt: new Date(Date.now() + 15 * 60 * 1000),
       },
-      { status: 201 }
+      { upsert: true, new: true }
     );
+
+    // At most one code a minute; wrong guesses carry over while the code is still valid.
+    if ((await otpCooldownSeconds(normalizedEmail, 'REGISTER')) === 0) {
+      const previous: any = await Otp.findOne({ email: normalizedEmail, purpose: 'REGISTER' }).lean();
+      const attempts = previous && new Date(previous.expiresAt).getTime() > Date.now() ? previous.attempts || 0 : 0;
+      const otpCode = generateOtp();
+      await Otp.findOneAndUpdate(
+        { email: normalizedEmail, purpose: 'REGISTER' },
+        { email: normalizedEmail, otp: otpCode, attempts, purpose: 'REGISTER', expiresAt: new Date(Date.now() + 15 * 60 * 1000) },
+        { upsert: true, new: true }
+      );
+      waitUntil(
+        sendOtpEmail(normalizedEmail, otpCode, 'Confirm your Binary Vidya account').catch((err: any) => {
+          console.error('[Register OTP email]', err?.message || err);
+        })
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      requireOtp: true,
+      email: normalizedEmail,
+      maskedEmail: maskEmail(normalizedEmail),
+      message: `We sent a 6-digit code to ${maskEmail(normalizedEmail)}. Enter it to finish creating your account.`,
+    });
   } catch (error: any) {
     console.error('[API Register Error]:', error);
     return NextResponse.json(

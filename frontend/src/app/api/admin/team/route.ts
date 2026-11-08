@@ -325,7 +325,7 @@ export async function PUT(req: Request) {
     const body = await req.json();
     const { id, name, phone, department, permissions, teamStatus, password } = body;
 
-    if (!id) {
+    if (!id || typeof id !== 'string' || !/^[0-9a-fA-F]{24}$/.test(id)) {
       return NextResponse.json({ success: false, message: 'Member ID is required for updating' }, { status: 400 });
     }
 
@@ -352,6 +352,34 @@ export async function PUT(req: Request) {
       );
     }
 
+    const isSelf = String(member._id) === String(authResult.requester._id);
+    const isAlreadyStaff = Boolean(
+      member.isTeamMember || member.department || Object.values((member as any).permissions || {}).some(Boolean)
+    );
+
+    // HR can only manage people who are already on the team. Turning a student into
+    // staff, or setting anyone's password, is reserved for super admins.
+    if (!authResult.isSuper) {
+      if (!isAlreadyStaff) {
+        return NextResponse.json(
+          { success: false, message: 'Only a Super Administrator can add someone to the team.' },
+          { status: 403 }
+        );
+      }
+      if (password) {
+        return NextResponse.json(
+          { success: false, message: 'Only a Super Administrator can set a team member’s password.' },
+          { status: 403 }
+        );
+      }
+      if (isSelf && (permissions || department || teamStatus)) {
+        return NextResponse.json(
+          { success: false, message: 'You can’t change your own access. Ask a Super Administrator.' },
+          { status: 403 }
+        );
+      }
+    }
+
     const updateFields: any = { isTeamMember: true };
 
     if (name) updateFields.name = name.trim();
@@ -374,6 +402,8 @@ export async function PUT(req: Request) {
     if (password && password.trim().length >= 6) {
       const salt = await bcrypt.genSalt(10);
       updateFields.password = await bcrypt.hash(password.trim(), salt);
+      // A password set by someone else is temporary: the member must choose their own.
+      updateFields.mustChangePassword = true;
     }
 
     const updated = await User.findByIdAndUpdate(
@@ -457,6 +487,19 @@ export async function DELETE(req: Request) {
         { success: false, message: 'HR Team members cannot delete Super Administrator accounts.' },
         { status: 403 }
       );
+    }
+
+    // HR may only remove staff accounts (never students, never themselves).
+    if (!authResult.isSuper) {
+      const isStaff = Boolean(
+        member.isTeamMember || member.department || Object.values((member as any).permissions || {}).some(Boolean)
+      );
+      if (!isStaff || String(member._id) === String(authResult.requester._id)) {
+        return NextResponse.json(
+          { success: false, message: 'HR Team members can only remove other staff accounts.' },
+          { status: 403 }
+        );
+      }
     }
 
     // All other super admins (by super admins) and staff members (by super admins or HR) CAN be deleted

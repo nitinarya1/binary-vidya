@@ -41,7 +41,7 @@ type AuthMode = 'signin' | 'register' | 'superadmin-otp' | 'first-login-change-p
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, verifySuperAdminOtp, changeFirstPassword, registerUser, user, isLoading } = useAuth();
+  const { login, verifySuperAdminOtp, changeFirstPassword, registerUser, verifyRegistration, user, isLoading } = useAuth();
 
   // Mode: Sign In, Register, or 2FA OTP
   const [mode, setMode] = useState<AuthMode>('signin');
@@ -69,6 +69,8 @@ export default function LoginPage() {
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [maskedEmail, setMaskedEmail] = useState<string>('');
+  // The code screen serves both sign-in (2-step login) and sign-up (confirm your email).
+  const [codeFor, setCodeFor] = useState<'signin' | 'register'>('signin');
   const otpInputsRef = useRef<(HTMLInputElement | null)[]>([]);
 
   // Countdown timer for 2FA resend
@@ -119,6 +121,7 @@ export default function LoginPage() {
         if (result.email) setEmail(result.email);
         if (result.maskedEmail) setMaskedEmail(result.maskedEmail);
         setSuccessMsg(result.message || 'We sent a 6-digit code to your email.');
+        setCodeFor('signin');
         setMode('superadmin-otp');
         setOtpDigits(['', '', '', '', '', '']);
         setResendCooldown(20);
@@ -169,10 +172,16 @@ export default function LoginPage() {
     try {
       setLoading(true);
       const fullPhone = `${countryCode}${rawPhone}`;
-      const newUser = await registerUser(name.trim(), email.trim(), password, fullPhone);
-
-      setSuccessMsg('Account created. Welcome to Binary Vidya.');
-      router.replace(destinationFor(newUser));
+      const res = await registerUser(name.trim(), email.trim(), password, fullPhone);
+      if (res.requireOtp) {
+        if (res.email) setEmail(res.email);
+        setMaskedEmail(res.maskedEmail || '');
+        setCodeFor('register');
+        setMode('superadmin-otp');
+        setOtpDigits(['', '', '', '', '', '']);
+        setResendCooldown(60);
+        setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
+      }
     } catch (err: any) {
       setErrorMsg(err.message || 'We couldn\'t create your account. This email or phone may already be registered.');
     } finally {
@@ -224,7 +233,10 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
-      const verified = await verifySuperAdminOtp(email, fullOtp);
+      const verified =
+        codeFor === 'register'
+          ? await verifyRegistration(email, fullOtp, password)
+          : await verifySuperAdminOtp(email, fullOtp);
       if (verified) {
         if (verified.mustChangePassword) {
           setSuccessMsg('Verified. Now choose a new password.');
@@ -284,10 +296,14 @@ export default function LoginPage() {
     setSuccessMsg(null);
     try {
       setLoading(true);
-      const res = await login(email, password);
+      const rawPhone = phone.replace(/\D/g, '');
+      const res =
+        codeFor === 'register'
+          ? await registerUser(name.trim(), email, password, rawPhone ? `${countryCode}${rawPhone}` : undefined)
+          : await login(email, password);
       if (res.requireOtp) {
         setSuccessMsg('We sent a new 6-digit code to your email.');
-        setResendCooldown(20);
+        setResendCooldown(codeFor === 'register' ? 60 : 20);
         setOtpDigits(['', '', '', '', '', '']);
         setTimeout(() => otpInputsRef.current[0]?.focus(), 100);
       }
@@ -529,9 +545,10 @@ export default function LoginPage() {
         {mode === 'superadmin-otp' && (
           <form onSubmit={handleSuperAdminOtpSubmit} className={styles.form}>
             <header className={styles.brandHeader}>
-              <h1 className={styles.cardTitle}>Enter your code</h1>
+              <h1 className={styles.cardTitle}>{codeFor === 'register' ? 'Confirm your email' : 'Enter your code'}</h1>
               <p className={styles.cardSubtitle}>
                 We sent a 6-digit code to <strong>{maskedEmail || email}</strong>.
+                {codeFor === 'register' && ' Your account is created once you enter it.'}
               </p>
             </header>
 
@@ -561,7 +578,7 @@ export default function LoginPage() {
             </button>
 
             <div className={styles.resendRow}>
-              <button type="button" onClick={() => switchMode('signin')} className={styles.backToSignInBtn}>
+              <button type="button" onClick={() => switchMode(codeFor)} className={styles.backToSignInBtn}>
                 <ArrowLeft size={14} /> Back
               </button>
               <button

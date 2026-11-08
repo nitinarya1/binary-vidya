@@ -1,111 +1,59 @@
 import { NextResponse } from 'next/server';
 import { waitUntil } from '@vercel/functions';
 import { connectDB } from '../../../../../lib/db';
-import { User, Otp } from '../../../../../lib/models';
+import { Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
 import { generateOtp, otpCooldownSeconds } from '../../../../../lib/otp';
+import { findAccountEmail } from '../../../../../lib/accountLookup';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
-const formatPhoneNumber = (input: string): string => {
-  let cleaned = input.replace(/[^0-9+]/g, '');
-  if (!cleaned.startsWith('+')) {
-    if (cleaned.length === 10) {
-      cleaned = '+91' + cleaned;
-    } else {
-      cleaned = '+' + cleaned;
-    }
-  }
-  return cleaned;
+// Always gives the same answer, whether or not an account exists, and never reveals the
+// account's email. Otherwise anyone with a phone number could look up someone's email.
+const GENERIC_REPLY = {
+  success: true,
+  message: 'If an account matches, we’ve sent a 6-digit code to its email. It may take a minute to arrive.',
 };
 
 export async function POST(req: Request) {
   try {
-    await connectDB();
-    const body = await req.json();
-    const { email, identifier } = body;
-    const target = (identifier || email || '').toString().trim();
-
-    if (!target) {
+    const body = await req.json().catch(() => ({}));
+    const identifier = typeof (body.identifier ?? body.email) === 'string' ? String(body.identifier ?? body.email).trim() : '';
+    if (!identifier) {
       return NextResponse.json(
-        { success: false, message: 'Please provide your registered email or mobile number' },
+        { success: false, message: 'Enter your registered email or mobile number.' },
         { status: 400 }
       );
     }
 
-    let user: any;
-    if (target.includes('@')) {
-      user = await User.findOne({ email: target.toLowerCase() }).select('email').lean();
-    } else {
-      const formattedPhone = formatPhoneNumber(target);
-      const cleanDigits = target.replace(/\D/g, '');
-      const last10 = cleanDigits.slice(-10);
-      user = await User.findOne({
-        $or: [
-          { phone: formattedPhone },
-          { phone: target },
-          { phone: last10 },
-          { phone: `+91${last10}` },
-          { phone: `91${last10}` },
-        ],
-      }).select('email').lean();
-    }
+    const limited = await enforce([
+      { key: `forgot:ip:${clientIp(req)}`, limit: 5, windowSeconds: 600 },
+      { key: `forgot:acct:${accountKey(identifier)}`, limit: 3, windowSeconds: 600 },
+    ]);
+    if (limited) return limited;
 
-    if (!user || !user.email) {
-      return NextResponse.json(
-        { success: false, message: 'No account found with this email or mobile number' },
-        { status: 404 }
-      );
-    }
+    await connectDB();
+    const email = await findAccountEmail(identifier);
+    if (!email) return NextResponse.json(GENERIC_REPLY);
 
-    const normalizedEmail = user.email.toLowerCase().trim();
-    // One code per minute per email, so codes can't be cycled or used to spam inboxes.
-    const waitSeconds = await otpCooldownSeconds(normalizedEmail, 'FORGOT_PASSWORD');
-    if (waitSeconds > 0) {
-      return NextResponse.json(
-        { success: false, message: `Please wait ${waitSeconds}s before requesting another code.` },
-        { status: 429 }
-      );
-    }
+    // One code per minute per account; a repeat request inside that minute is quietly ignored.
+    if ((await otpCooldownSeconds(email, 'FORGOT_PASSWORD')) > 0) return NextResponse.json(GENERIC_REPLY);
+
     const otpCode = generateOtp();
-
-    // Fast atomic DB upsert (<20ms)
     await Otp.findOneAndUpdate(
-      { email: normalizedEmail, purpose: 'FORGOT_PASSWORD' },
-      {
-        email: normalizedEmail,
-        otp: otpCode,
-        attempts: 0,
-        purpose: 'FORGOT_PASSWORD',
-        expiresAt: new Date(Date.now() + 10 * 60 * 1000),
-      },
+      { email, purpose: 'FORGOT_PASSWORD' },
+      { email, otp: otpCode, attempts: 0, purpose: 'FORGOT_PASSWORD', expiresAt: new Date(Date.now() + 10 * 60 * 1000) },
       { upsert: true, new: true }
     );
 
-    // Extend serverless lifecycle so email sends in background without stalling HTTP response
     waitUntil(
-      sendOtpEmail(normalizedEmail, otpCode, 'Password Reset').catch((err: any) => {
-        console.error('[Send Forgot Password OTP Error]:', err?.message || err);
+      sendOtpEmail(email, otpCode, 'Password Reset').catch((err: any) => {
+        console.error('[Forgot password OTP email]', err?.message || err);
       })
     );
 
-    const emailParts = normalizedEmail.split('@');
-    const localPart = emailParts[0];
-    const maskedLocal =
-      localPart.length > 2
-        ? `${localPart[0]}***${localPart[localPart.length - 1]}`
-        : `${localPart[0]}***`;
-    const maskedEmail = `${maskedLocal}@${emailParts[1]}`;
-
-    return NextResponse.json({
-      success: true,
-      message: `A 6-digit OTP verification code has been sent to your email (${maskedEmail})!`,
-      email: normalizedEmail,
-      maskedEmail,
-    });
-  } catch (error: any) {
-    console.error('[API Send OTP Error]:', error);
-    return NextResponse.json(
-      { success: false, message: error.message || 'Failed to send OTP' },
-      { status: 500 }
-    );
+    return NextResponse.json(GENERIC_REPLY);
+  } catch (error) {
+    console.error('[forgot-password/send-otp]', error);
+    return NextResponse.json({ success: false, message: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
