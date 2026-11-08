@@ -820,7 +820,7 @@ export default function SuperAdminDashboard() {
       <div className={styles.accessScreen}>
         <div className={styles.accessCard}>
           <img
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
@@ -846,7 +846,7 @@ export default function SuperAdminDashboard() {
       <div className={styles.accessScreen}>
         <div className={styles.accessCard}>
           <img
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
@@ -900,7 +900,7 @@ export default function SuperAdminDashboard() {
       <div className={styles.accessScreen}>
         <div className={styles.accessCard}>
           <img
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
@@ -926,7 +926,7 @@ export default function SuperAdminDashboard() {
       <div className={styles.accessScreen}>
         <div className={styles.accessCard}>
           <img
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
@@ -952,7 +952,7 @@ export default function SuperAdminDashboard() {
       <div className={styles.accessScreen}>
         <div className={styles.accessCard}>
           <img
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
@@ -982,7 +982,7 @@ export default function SuperAdminDashboard() {
           <div className={styles.brandGroup}>
             <Link href="/" className={styles.brandLogoLink} title="Open the website">
               <img
-                src="/images/binary-vidya-icon-192.png?v=4"
+                src="/images/binary-vidya-icon-192.png?v=5"
                 alt="Binary Vidya"
                 className={styles.brandLogoImg}
               />

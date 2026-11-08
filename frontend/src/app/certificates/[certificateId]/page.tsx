@@ -325,7 +325,7 @@ export default function CertificateDetailPage() {
 
               <div className={styles.certBody}>
                 <div className={styles.brandLogoBox}>
-                  <img src="/images/binary-vidya-icon.png?v=4" alt="Binary Vidya" className={styles.brandLogoImg} />
+                  <img src="/images/binary-vidya-icon.png?v=5" alt="Binary Vidya" className={styles.brandLogoImg} />
                   <span className={styles.brandWordmarkText}>Binary Vidya</span>
                 </div>
 

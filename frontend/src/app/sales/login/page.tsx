@@ -241,7 +241,7 @@ export default function SalesLoginPage() {
       <div className={styles.loginWrap}>
         <Link href="/" className={styles.loginBrand}>
           <Image
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt=""
             width={32}
             height={32}
@@ -249,7 +249,7 @@ export default function SalesLoginPage() {
             priority
           />
           <Image
-            src="/images/binary-vidya-wordmark.png?v=4"
+            src="/images/binary-vidya-wordmark.png?v=5"
             alt="Binary Vidya"
             width={120}
             height={24}

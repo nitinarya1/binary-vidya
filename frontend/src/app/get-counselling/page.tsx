@@ -214,7 +214,7 @@ export default function GetCounsellingPage() {
     <div className={styles.page}>
       <header className={styles.topBar}>
         <Link href="/" className={styles.brand}>
-          <img src="/images/binary-vidya-icon-192.png?v=4" alt="" width={28} height={28} />
+          <img src="/images/binary-vidya-icon-192.png?v=5" alt="" width={28} height={28} />
           <span>Binary Vidya</span>
         </Link>
         <a href="mailto:support@binaryvidya.com" className={styles.topLink}>
@@ -512,7 +512,7 @@ export default function GetCounsellingPage() {
               <span className={styles.watermark} aria-hidden="true">Sample</span>
 
               <header className={styles.letterhead}>
-                <img src="/images/binary-vidya-wordmark.png?v=4" alt="Binary Vidya" className={styles.letterLogo} />
+                <img src="/images/binary-vidya-wordmark.png?v=5" alt="Binary Vidya" className={styles.letterLogo} />
                 <address className={styles.letterAddress}>
                   Binary Vidya Technologies Pvt. Ltd.
                   <br />

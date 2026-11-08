@@ -263,7 +263,7 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
           currency: orderData.currency || 'INR',
           name: 'Binary Vidya',
           description: targetProgram.title,
-          image: 'https://binaryvidya.com/logo.png',
+          image: 'https://binaryvidya.com/images/binary-vidya-icon.png',
           order_id: orderData.orderId,
           handler: async function (response: any) {
             setPaymentStep('verifying');

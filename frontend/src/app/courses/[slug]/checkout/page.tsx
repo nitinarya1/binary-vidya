@@ -241,7 +241,7 @@ function CourseCheckoutContent() {
           currency: orderData.currency || 'INR',
           name: 'Binary Vidya',
           description: `Enrollment: ${course.title}`,
-          image: 'https://binaryvidya.com/logo.png',
+          image: 'https://binaryvidya.com/images/binary-vidya-icon.png',
           order_id: orderData.orderId,
           config: {
             display: {
