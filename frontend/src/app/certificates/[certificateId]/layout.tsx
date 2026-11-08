@@ -1,6 +1,7 @@
 import React from 'react';
 
-// These screens use hard-coded light colors, so they stay light when the system is in dark mode.
-export default function ForceLightLayout({ children }: { children: React.ReactNode }) {
-  return <div className="force-light">{children}</div>;
+// The page chrome follows the site theme. The certificate itself uses fixed print colours
+// in certificate.module.css, so it stays a white document in dark mode too.
+export default function CertificateLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

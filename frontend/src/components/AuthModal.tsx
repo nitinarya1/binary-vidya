@@ -3,19 +3,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLoginBtn } from './GoogleLoginBtn';
-import {
-  X,
-  Lock,
-  Mail,
-  User as UserIcon,
-  Phone,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
-import ui from '../styles/ui.module.css';
+import { X, Eye, EyeOff } from 'lucide-react';
+import m from './Modal.module.css';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -167,361 +156,245 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(28, 25, 23, 0.32)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-      }}
-      onClick={onClose}
+  const switchTab = (next: 'login' | 'register') => {
+    setTab(next);
+    setErrorMsg(null);
+  };
+
+  const passwordToggle = (
+    <button
+      type="button"
+      className={m.eyeBtn}
+      onClick={() => setShowPassword(!showPassword)}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
     >
+      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+    </button>
+  );
+
+  return (
+    <div className={m.overlay} onClick={onClose}>
       <div
-        style={{
-          width: '100%',
-          maxWidth: '460px',
-          background: 'rgba(var(--surface-rgb), 0.86)',
-          backdropFilter: 'blur(30px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-          borderRadius: '28px',
-          border: 'none',
-          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(28, 25, 23, 0.08), 0 30px 60px -24px rgba(28, 25, 23, 0.35)',
-          overflow: 'hidden',
-          animation: 'authPop 0.2s ease-out',
-        }}
+        className={m.panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div
-          style={{
-            padding: '20px 24px',
-            borderBottom: '0.5px solid rgba(28, 25, 23, 0.1)',
-            background: 'transparent',
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-          }}
-        >
+        <div className={m.header}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', marginBottom: '4px' }}>
-              <ShieldCheck size={14} /> Secure sign-in
-            </div>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--text-main)' }}>
-              {title}
-            </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
-              {subtitle}
+            <h2 id="auth-modal-title" className={m.title}>
+              {isOtpStep ? 'Check your email' : title}
+            </h2>
+            <p className={m.subtitle}>
+              {isOtpStep ? (
+                <>
+                  Enter the 6-digit code we sent to <strong>{maskedEmail || targetEmail}</strong>.
+                </>
+              ) : (
+                subtitle
+              )}
             </p>
           </div>
-          <button
-            className={`${ui.btn} ${ui.icon}`}
-            onClick={onClose}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          >
+          <button type="button" className={m.closeBtn} onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
-        {/* Tab Switcher */}
         {!isOtpStep && (
-          <div style={{ display: 'flex', borderBottom: '1px solid var(--border-light)', background: 'var(--bg-soft)' }}>
+          <div className={m.tabs} role="tablist">
             <button
               type="button"
-              onClick={() => {
-                setTab('login');
-                setErrorMsg(null);
-              }}
-              style={{
-                flex: 1,
-                padding: '12px',
-                border: 'none',
-                background: tab === 'login' ? 'var(--bg-card)' : 'transparent',
-                fontWeight: 800,
-                fontSize: '13px',
-                color: tab === 'login' ? '#ea580c' : 'var(--text-muted)',
-                borderBottom: tab === 'login' ? '2px solid #ea580c' : 'none',
-                cursor: 'pointer',
-              }}
+              role="tab"
+              aria-selected={tab === 'login'}
+              className={`${m.tabBtn} ${tab === 'login' ? m.tabBtnActive : ''}`}
+              onClick={() => switchTab('login')}
             >
               Sign in
             </button>
             <button
               type="button"
-              onClick={() => {
-                setTab('register');
-                setErrorMsg(null);
-              }}
-              style={{
-                flex: 1,
-                padding: '12px',
-                border: 'none',
-                background: tab === 'register' ? 'var(--bg-card)' : 'transparent',
-                fontWeight: 800,
-                fontSize: '13px',
-                color: tab === 'register' ? '#ea580c' : 'var(--text-muted)',
-                borderBottom: tab === 'register' ? '2px solid #ea580c' : 'none',
-                cursor: 'pointer',
-              }}
+              role="tab"
+              aria-selected={tab === 'register'}
+              className={`${m.tabBtn} ${tab === 'register' ? m.tabBtnActive : ''}`}
+              onClick={() => switchTab('register')}
             >
               Create account
             </button>
           </div>
         )}
 
-        {/* Body */}
-        <div style={{ padding: '24px' }}>
+        <div className={m.body}>
           {errorMsg && (
-            <div
-              style={{
-                marginBottom: '16px',
-                padding: '10px 14px',
-                borderRadius: '10px',
-                background: 'var(--error-light)',
-                border: '1px solid var(--error-border)',
-                color: '#dc2626',
-                fontSize: '12px',
-                fontWeight: 600,
-              }}
-            >
+            <div className={m.alert} role="alert">
               {errorMsg}
             </div>
           )}
 
           {isOtpStep ? (
-            <form onSubmit={handleOtpSubmit}>
-              <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                <div style={{ width: '48px', height: '48px', margin: '0 auto 12px', borderRadius: '50%', background: 'var(--bg-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}>
-                  <ShieldCheck size={28} />
-                </div>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
-                  Check your email
-                </h4>
-                <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                  Enter the 6-digit code sent to <strong style={{ color: 'var(--text-main)' }}>{maskedEmail || targetEmail}</strong>
-                </p>
-              </div>
-
-              <div style={{ marginBottom: '20px' }}>
+            <form className={m.form} onSubmit={handleOtpSubmit}>
+              <div className={m.field}>
+                <label htmlFor="auth-otp" className={m.label}>
+                  Code
+                </label>
                 <input
+                  id="auth-otp"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   required
                   maxLength={6}
                   autoFocus
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="••••••"
-                  style={{
-                    width: '100%',
-                    padding: '12px',
-                    fontSize: '24px',
-                    fontWeight: 800,
-                    textAlign: 'center',
-                    letterSpacing: '12px',
-                    border: '2px solid var(--border-strong)',
-                    borderRadius: '12px',
-                    outline: 'none',
-                    color: 'var(--text-main)',
-                    background: 'var(--bg-soft)',
-                  }}
+                  className={`${m.input} ${m.codeInput}`}
                 />
               </div>
 
-              <button
-            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
-                type="submit"
-                disabled={loading}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '12px' }}
-              >
-                {loading ? 'Verifying…' : 'Verify code'} <ArrowRight size={16} />
+              <button className={m.submitBtn} type="submit" disabled={loading}>
+                {loading ? 'Verifying…' : 'Verify code'}
               </button>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
-                <button
-            className={`${ui.btn} ${ui.plain}`}
-                  type="button"
-                  onClick={handleResendOtp}
-                  disabled={loading}
-                  
-                >
+              <div className={m.row}>
+                <button className={m.linkBtn} type="button" onClick={handleResendOtp} disabled={loading}>
                   Resend code
                 </button>
                 <button
-            className={`${ui.btn} ${ui.plain}`}
+                  className={`${m.linkBtn} ${m.mutedLink}`}
                   type="button"
                   onClick={() => {
                     setIsOtpStep(false);
                     setOtpCode('');
                     setErrorMsg(null);
                   }}
-                  
                 >
                   Back to sign in
                 </button>
               </div>
             </form>
           ) : tab === 'login' ? (
-            <form onSubmit={handleLoginSubmit}>
-              <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+            <form className={m.form} onSubmit={handleLoginSubmit}>
+              <div className={m.field}>
+                <label htmlFor="auth-identifier" className={m.label}>
                   Email or mobile number
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <Mail size={16} color="var(--text-light)" />
-                  <input
-                    type="text"
-                    required
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="name@example.com or 9876543210"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '10px 10px', fontSize: '13px' }}
-                  />
-                </div>
+                <input
+                  id="auth-identifier"
+                  type="text"
+                  autoComplete="username"
+                  required
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="name@example.com or 9876543210"
+                  className={m.input}
+                />
               </div>
 
-              <div style={{ marginBottom: '18px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+              <div className={m.field}>
+                <label htmlFor="auth-password" className={m.label}>
                   Password
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <Lock size={16} color="var(--text-light)" />
+                <div className={m.inputWrap}>
                   <input
+                    id="auth-password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '10px 10px', fontSize: '13px' }}
+                    className={`${m.input} ${m.inputPassword}`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    style={{ background: 'none', border: 'none', color: 'var(--text-light)', cursor: 'pointer', padding: 0 }}
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
+                  {passwordToggle}
                 </div>
               </div>
 
-              <button
-            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
-                type="submit"
-                disabled={loading}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-              >
-                {loading ? 'Signing in…' : 'Sign in and pay'} <ArrowRight size={16} />
+              <button className={m.submitBtn} type="submit" disabled={loading}>
+                {loading ? 'Signing in…' : 'Sign in and pay'}
               </button>
             </form>
           ) : (
-            <form onSubmit={handleRegisterSubmit}>
-              <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                  Full name *
+            <form className={m.form} onSubmit={handleRegisterSubmit}>
+              <div className={m.field}>
+                <label htmlFor="auth-name" className={m.label}>
+                  Full name
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <UserIcon size={16} color="var(--text-light)" />
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Rahul Sharma"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '9px 10px', fontSize: '13px' }}
-                  />
-                </div>
+                <input
+                  id="auth-name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Rahul Sharma"
+                  className={m.input}
+                />
               </div>
 
-              <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                  Email *
+              <div className={m.field}>
+                <label htmlFor="auth-email" className={m.label}>
+                  Email
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <Mail size={16} color="var(--text-light)" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@example.com"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '9px 10px', fontSize: '13px' }}
-                  />
-                </div>
+                <input
+                  id="auth-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className={m.input}
+                />
               </div>
 
-              <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                  Phone number (optional)
+              <div className={m.field}>
+                <label htmlFor="auth-phone" className={m.label}>
+                  Phone number <span className={m.optional}>(optional)</span>
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <Phone size={16} color="var(--text-light)" />
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '9px 10px', fontSize: '13px' }}
-                  />
-                </div>
+                <input
+                  id="auth-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="9876543210"
+                  className={m.input}
+                />
               </div>
 
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                  Password *
+              <div className={m.field}>
+                <label htmlFor="auth-new-password" className={m.label}>
+                  Password
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid var(--border-strong)', borderRadius: '10px', padding: '0 12px', background: 'var(--bg-card)' }}>
-                  <Lock size={16} color="var(--text-light)" />
+                <div className={m.inputWrap}>
                   <input
+                    id="auth-new-password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    style={{ flex: 1, border: 'none', outline: 'none', padding: '9px 10px', fontSize: '13px' }}
+                    className={`${m.input} ${m.inputPassword}`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    style={{ background: 'none', border: 'none', color: 'var(--text-light)', cursor: 'pointer', padding: 0 }}
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
+                  {passwordToggle}
                 </div>
               </div>
 
-              <button
-            className={`${ui.btn} ${ui.primary} ${ui.lg} ${ui.block}`}
-                type="submit"
-                disabled={loading}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-              >
-                {loading ? 'Creating account…' : 'Create account'} <ArrowRight size={16} />
+              <button className={m.submitBtn} type="submit" disabled={loading}>
+                {loading ? 'Creating account…' : 'Create account'}
               </button>
             </form>
           )}
 
-          {/* Divider */}
-          <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0', gap: '10px' }}>
-            <div style={{ flex: 1, height: '1px', background: 'var(--bg-muted)' }} />
-            <span style={{ fontSize: '12px', color: 'var(--text-light)', fontWeight: 600 }}>or</span>
-            <div style={{ flex: 1, height: '1px', background: 'var(--bg-muted)' }} />
-          </div>
+          <div className={m.divider}>or</div>
 
-          {/* Google Sign-in */}
-          <div>
-            <GoogleLoginBtn
-              onSuccess={(user) => {
-                onSuccess(user);
-                onClose();
-              }}
-              onError={(err) => setErrorMsg(err)}
-            />
-          </div>
+          <GoogleLoginBtn
+            onSuccess={(user) => {
+              onSuccess(user);
+              onClose();
+            }}
+            onError={(err) => setErrorMsg(err)}
+          />
         </div>
       </div>
     </div>

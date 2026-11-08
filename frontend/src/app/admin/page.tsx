@@ -17,13 +17,12 @@ export default function AdminRedirectPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#fafaf9',
-        color: '#78716c',
+        background: 'var(--bg-soft)',
+        color: 'var(--text-muted)',
         fontSize: '14px',
-        fontWeight: 600,
       }}
     >
-      Redirecting to Super Admin Console...
+      Opening the admin console...
     </div>
   );
 }

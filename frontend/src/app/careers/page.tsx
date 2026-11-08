@@ -1,22 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import {
-  Briefcase,
-  MapPin,
-  Clock,
-  IndianRupee,
-  ArrowRight,
-  Sparkles,
-  Users,
-  Laptop,
-  Coffee,
-  X,
-  Send,
-} from 'lucide-react';
+import { X } from 'lucide-react';
 import styles from './careers.module.css';
-import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
 
 interface JobOpening {
   id: string;
@@ -31,6 +18,25 @@ interface JobOpening {
   requirements?: string[];
   status: string;
 }
+
+const PERKS = [
+  {
+    title: 'Remote',
+    desc: 'Work from anywhere in India, on flexible hours that leave room for focused work.',
+  },
+  {
+    title: 'Pay',
+    desc: 'Competitive salaries and performance bonuses. Equity options for core leadership roles.',
+  },
+  {
+    title: 'Mentoring',
+    desc: 'You help college students and freshers get ready for their first software jobs.',
+  },
+  {
+    title: 'Learning budget',
+    desc: 'A yearly allowance for books, cloud certifications (AWS/GCP), conferences and home office gear.',
+  },
+];
 
 export default function CareersPage() {
   const [jobs, setJobs] = useState<JobOpening[]>([]);
@@ -64,6 +70,15 @@ export default function CareersPage() {
     loadCareers();
   }, []);
 
+  useEffect(() => {
+    if (!activeJobModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveJobModal(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeJobModal]);
+
   const departments = ['all', ...Array.from(new Set(jobs.map((j) => j.department)))];
 
   const filteredJobs = jobs.filter((j) => {
@@ -83,165 +98,125 @@ export default function CareersPage() {
   };
 
   return (
-    <div className={styles.container}>
-
-      {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.badge}>
-          <Sparkles size={15} /> Join the Binary Vidya team
-        </div>
-        <h1 className={styles.heroTitle}>
-          Build the future of <span className={styles.heroGradient}>engineering education</span>
-        </h1>
-        <p className={styles.heroSubtitle}>
-          We help the next generation of engineers grow through hands-on mentorship, real projects and verified credentials. Join our remote-first team.
-        </p>
-
-        <div className={styles.heroMetrics}>
-          <div className={styles.metricItem}>
-            <div className={styles.metricVal}>15,000+</div>
-            <div className={styles.metricLabel}>Learners impacted</div>
-          </div>
-          <div className={styles.metricDivider} />
-          <div className={styles.metricItem}>
-            <div className={styles.metricVal}>100%</div>
-            <div className={styles.metricLabel}>Remote-first</div>
-          </div>
-          <div className={styles.metricDivider} />
-          <div className={styles.metricItem}>
-            <div className={styles.metricVal}>4.9/5</div>
-            <div className={styles.metricLabel}>Glassdoor rating</div>
-          </div>
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.wrap}>
+          <h1 className={styles.heroTitle}>Work at Binary Vidya</h1>
+          <p className={styles.heroLead}>
+            We run live weekend coding classes and internships for engineering students. The team is small and
+            fully remote. If you like teaching or building software, have a look at the open roles below.
+          </p>
         </div>
       </section>
 
-      {/* Benefits Grid */}
-      <section className={styles.perksSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Why Binary Vidya</h2>
-          <p className={styles.sectionSubtitle}>
-            Competitive pay, real autonomy and a healthy work-life balance.
-          </p>
-        </div>
-
-        <div className={styles.perksGrid}>
-          <div className={styles.perkCard}>
-            <div className={styles.perkIconWrap}>
-              <Laptop size={24} color="#ea580c" />
-            </div>
-            <h3>100% remote</h3>
-            <p>Work from anywhere in India, on flexible hours that protect your focus time.</p>
-          </div>
-
-          <div className={styles.perkCard}>
-            <div className={styles.perkIconWrap}>
-              <IndianRupee size={24} color="#059669" />
-            </div>
-            <h3>Competitive pay</h3>
-            <p>Strong salaries, performance bonuses, and equity options for core leadership roles.</p>
-          </div>
-
-          <div className={styles.perkCard}>
-            <div className={styles.perkIconWrap}>
-              <Users size={24} color="#d97706" />
-            </div>
-            <h3>Mentorship that matters</h3>
-            <p>Mentor college students and freshers as they move into high-paying SDE careers.</p>
-          </div>
-
-          <div className={styles.perkCard}>
-            <div className={styles.perkIconWrap}>
-              <Coffee size={24} color="#7c3aed" />
-            </div>
-            <h3>Learning &amp; wellness stipend</h3>
-            <p>An annual budget for books, cloud certifications (AWS/GCP), conferences, and home office gear.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Open Positions */}
-      <section id="openings" className={styles.openingsSection}>
-        <div className={styles.sectionHeader}>
-          <div className={styles.badge} style={{ margin: '0 auto 12px' }}>
-            <Briefcase size={14} /> Open roles
-          </div>
-          <h2 className={styles.sectionTitle}>Find your role</h2>
-          <p className={styles.sectionSubtitle}>
-            Do your best work and shape the careers of thousands of engineers.
-          </p>
-        </div>
-
-        {/* Filter Pills */}
-        <div className={styles.filterBar}>
-          {departments.map((dept) => (
-            <button
-              key={dept}
-              onClick={() => setSelectedDept(dept)}
-              className={`${styles.filterBtn} ${selectedDept === dept ? styles.filterBtnActive : ''}`}
-            >
-              {dept === 'all' ? 'All roles' : dept}
-            </button>
-          ))}
-        </div>
-
-        {/* Job Cards */}
-        {loading ? (
-          <div className={styles.loadingBox}>Loading roles…</div>
-        ) : filteredJobs.length === 0 ? (
-          <div className={styles.emptyBox}>No open roles here yet. Check back soon.</div>
-        ) : (
-          <div className={styles.jobsList}>
-            {filteredJobs.map((job) => (
-              <div key={job.id} className={styles.jobCard}>
-                <div className={styles.jobInfo}>
-                  <div className={styles.jobPills}>
-                    <span className={styles.deptPill}>{job.department}</span>
-                    <span className={styles.typePill}>{job.employmentType}</span>
-                  </div>
-                  <h3 className={styles.jobTitle}>{job.title}</h3>
-                  <p className={styles.jobDesc}>{job.description}</p>
-                  <div className={styles.jobMeta}>
-                    <span className={styles.metaItem}>
-                      <MapPin size={14} /> {job.location}
-                    </span>
-                    <span className={styles.metaItem}>
-                      <Clock size={14} /> {job.experience}
-                    </span>
-                    <span className={styles.metaItem}>
-                      <IndianRupee size={14} /> {job.salary}
-                    </span>
-                  </div>
-                </div>
-
-                <div className={styles.jobAction}>
-                  <button
-                    onClick={() => setActiveJobModal(job)}
-                    className={styles.applyBtn}
-                  >
-                    Apply now <ArrowRight size={15} />
-                  </button>
-                </div>
+      <section className={styles.section}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <h2 className={styles.sectionTitle}>What you get</h2>
+          <dl className={styles.perkList}>
+            {PERKS.map((p) => (
+              <div key={p.title} className={styles.perkRow}>
+                <dt>{p.title}</dt>
+                <dd>{p.desc}</dd>
               </div>
             ))}
-          </div>
-        )}
+          </dl>
+        </div>
       </section>
 
-      {/* Application Modal */}
+      <section id="openings" className={`${styles.section} ${styles.sectionAlt}`}>
+        <div className={styles.wrap}>
+          <h2 className={styles.sectionTitle}>Open roles</h2>
+
+          {departments.length > 2 && (
+            <div className={styles.filterBar} role="group" aria-label="Filter by team">
+              {departments.map((dept) => (
+                <button
+                  key={dept}
+                  type="button"
+                  onClick={() => setSelectedDept(dept)}
+                  aria-pressed={selectedDept === dept}
+                  className={`${styles.filterBtn} ${selectedDept === dept ? styles.filterBtnActive : ''}`}
+                >
+                  {dept === 'all' ? 'All' : dept}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {loading ? (
+            <p className={styles.note}>Loading roles…</p>
+          ) : filteredJobs.length === 0 ? (
+            <p className={styles.note}>
+              There are no open roles right now. You can still send your CV to{' '}
+              <a href="mailto:careers@binaryvidya.com" className={styles.inlineLink}>careers@binaryvidya.com</a>.
+            </p>
+          ) : (
+            <ul className={styles.jobsList}>
+              {filteredJobs.map((job) => (
+                <li key={job.id} className={styles.jobRow}>
+                  <div className={styles.jobInfo}>
+                    <p className={styles.jobDept}>
+                      {job.department} · {job.employmentType}
+                    </p>
+                    <h3 className={styles.jobTitle}>{job.title}</h3>
+                    <p className={styles.jobDesc}>{job.description}</p>
+                    <dl className={styles.jobFacts}>
+                      <div>
+                        <dt>Location</dt>
+                        <dd>{job.location}</dd>
+                      </div>
+                      <div>
+                        <dt>Experience</dt>
+                        <dd>{job.experience}</dd>
+                      </div>
+                      <div>
+                        <dt>Salary</dt>
+                        <dd>{job.salary}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div className={styles.jobAction}>
+                    <button type="button" onClick={() => setActiveJobModal(job)} className={styles.applyBtn}>
+                      Apply
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {!loading && filteredJobs.length > 0 && (
+            <p className={styles.footNote}>
+              Questions about a role? Write to{' '}
+              <a href="mailto:careers@binaryvidya.com" className={styles.inlineLink}>careers@binaryvidya.com</a>.
+            </p>
+          )}
+        </div>
+      </section>
+
       {activeJobModal && (
         <div className={styles.modalOverlay} onClick={() => setActiveJobModal(null)}>
-          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+          <div
+            className={styles.modalCard}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="apply-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className={styles.modalHeader}>
               <div>
-                <span className={styles.deptPill}>{activeJobModal.department}</span>
-                <h3 className={styles.modalJobTitle}>{activeJobModal.title}</h3>
-                <div className={styles.modalMeta}>
-                  <span>{activeJobModal.location}</span> • <span>{activeJobModal.salary}</span>
-                </div>
+                <h3 id="apply-title" className={styles.modalJobTitle}>
+                  Apply for {activeJobModal.title}
+                </h3>
+                <p className={styles.modalMeta}>
+                  {activeJobModal.department} · {activeJobModal.location} · {activeJobModal.salary}
+                </p>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveJobModal(null)}
                 className={styles.modalCloseBtn}
+                aria-label="Close"
               >
                 <X size={20} />
               </button>
@@ -249,8 +224,9 @@ export default function CareersPage() {
 
             <form onSubmit={handleApplySubmit} className={styles.modalForm}>
               <div className={styles.formGroup}>
-                <label>Full name *</label>
+                <label htmlFor="apply-name">Full name</label>
                 <input
+                  id="apply-name"
                   type="text"
                   required
                   placeholder="e.g. Rahul Sharma"
@@ -261,8 +237,9 @@ export default function CareersPage() {
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label>Email *</label>
+                  <label htmlFor="apply-email">Email</label>
                   <input
+                    id="apply-email"
                     type="email"
                     required
                     placeholder="you@example.com"
@@ -271,8 +248,9 @@ export default function CareersPage() {
                   />
                 </div>
                 <div className={styles.formGroup}>
-                  <label>Phone or WhatsApp *</label>
+                  <label htmlFor="apply-phone">Phone or WhatsApp</label>
                   <input
+                    id="apply-phone"
                     type="tel"
                     required
                     placeholder="+91 9876543210"
@@ -283,40 +261,36 @@ export default function CareersPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>Resume or portfolio link (Google Drive, LinkedIn or GitHub) *</label>
+                <label htmlFor="apply-resume">Resume or portfolio link</label>
                 <input
+                  id="apply-resume"
                   type="url"
                   required
-                  placeholder="https://linkedin.com/in/username or a Drive link"
+                  placeholder="Google Drive, LinkedIn or GitHub URL"
                   value={applyForm.resumeLink}
                   onChange={(e) => setApplyForm({ ...applyForm, resumeLink: e.target.value })}
                 />
               </div>
 
               <div className={styles.formGroup}>
-                <label>Why Binary Vidya? (optional)</label>
+                <label htmlFor="apply-notes">
+                  Anything you want us to know <span className={styles.optional}>(optional)</span>
+                </label>
                 <textarea
+                  id="apply-notes"
                   rows={3}
-                  placeholder="Tell us a little about your experience and what drives you."
+                  placeholder="A few lines about your experience."
                   value={applyForm.notes}
                   onChange={(e) => setApplyForm({ ...applyForm, notes: e.target.value })}
                 />
               </div>
 
               <div className={styles.modalActions}>
-                <button
-                  type="button"
-                  onClick={() => setActiveJobModal(null)}
-                  className={styles.cancelBtn}
-                >
+                <button type="button" onClick={() => setActiveJobModal(null)} className={styles.cancelBtn}>
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={applySubmitted}
-                  className={styles.submitBtn}
-                >
-                  {applySubmitted ? 'Submitting…' : 'Submit application'} <Send size={15} />
+                <button type="submit" disabled={applySubmitted} className={styles.submitBtn}>
+                  {applySubmitted ? 'Sending…' : 'Send application'}
                 </button>
               </div>
             </form>
@@ -324,32 +298,7 @@ export default function CareersPage() {
         </div>
       )}
 
-      {/* Footer */}
-      <footer className={styles.footer}>
-        <div className={styles.footerWrapper}>
-          <div className={styles.footerBrand}>
-            <img
-              src="/images/binary-vidya-icon-192.png?v=4"
-              alt="Binary Vidya"
-              className={styles.footerLogoImg}
-            />
-            <p>
-              Binary Vidya Careers • Empowering educators, engineers and student leaders across India.
-            </p>
-          </div>
-          <div className={styles.footerLinks}>
-            <Link href="/">Home</Link>
-            <Link href="/#courses">Courses</Link>
-            <Link href="/training-and-internship">Training &amp; internships</Link>
-            <Link href="/verify-certificate">Verify certificate</Link>
-            <a href="mailto:careers@binaryvidya.com">careers@binaryvidya.com</a>
-          </div>
-        </div>
-        <div className={styles.footerBottom}>
-          <div>&copy; {new Date().getFullYear()} Binary Vidya Inc. All rights reserved.</div>
-          <div>Equal opportunity employer • Remote-first culture</div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

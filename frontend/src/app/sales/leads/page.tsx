@@ -21,25 +21,11 @@ import {
   ChevronDown,
   ChevronUp,
   RefreshCw,
-  Calendar,
-  GraduationCap,
-  BookOpen,
-  School,
-  Filter,
-  RotateCcw,
   X,
-  Users,
-  User,
   MessageCircle,
-  Clock,
   Eye,
-  CheckSquare,
-  Square,
-  UserPlus,
   Edit3,
   Trash2,
-  LayoutGrid,
-  List,
 } from 'lucide-react';
 import styles from './leads.module.css';
 
@@ -75,17 +61,6 @@ interface Lead {
   paymentLinkSent?: boolean;
   createdAt: string;
 }
-
-const STATUS_COLORS: Record<string, string> = {
-  new: '#ea580c',
-  contacted: '#d97706',
-  interested: '#059669',
-  follow_up: '#d97706',
-  converted: '#7c3aed',
-  not_interested: '#dc2626',
-  no_answer: '#78716c',
-  invalid: '#9ca3af',
-};
 
 const STATUS_LABELS: Record<string, string> = {
   new: 'New',
@@ -568,13 +543,19 @@ export default function LeadsPage() {
 
   if (loading || !crmUser) {
     return (
-      <div style={{ minHeight: '100vh', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className={styles.loadingScreen}>
         <BinaryLoadingCircle fullscreen={false} size={42} text="Loading..." />
       </div>
     );
   }
 
   const isSuperAdmin = crmUser.role === 'super_admin' || crmUser.email === 'aryar0779@gmail.com';
+
+  const statusClass = (status: string) =>
+    `${styles.statusBadge} ${styles[`status_${status}`] || ''}`;
+
+  const fieldClass = (base: string, active: boolean, extra = '') =>
+    `${base} ${active ? styles.fieldActive : ''} ${extra}`;
 
   return (
     <div className={styles.pageWrapper}>
@@ -584,319 +565,152 @@ export default function LeadsPage() {
         {/* Header */}
         <div className={styles.headerRow}>
           <div className={styles.headerTitleBox}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
-                Leads Calling Queue
-              </h1>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: '#f5f5f4',
-                  color: '#c2410c',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  padding: '3px 9px',
-                  borderRadius: '999px',
-                }}
-              >
-                <Users size={12} />
-                Global Access (All Leads Visible)
-              </span>
-            </div>
-            <p style={{ fontSize: '13px', color: '#78716c', margin: '4px 0 0' }}>
-              Showing <strong style={{ color: '#1c1917' }}>{leads.length}</strong> of{' '}
-              <strong style={{ color: '#1c1917' }}>{total}</strong> leads across all counselors and teams.
+            <h1 className={styles.pageTitle}>Leads</h1>
+            <p className={styles.pageSubtitle}>
+              Showing <strong>{leads.length}</strong> of <strong>{total}</strong> leads. Leads from every counsellor are listed here.
             </p>
           </div>
 
           <div className={styles.headerActions}>
-            {/* View Mode Toggle: Cards vs Table */}
-            <div className={styles.viewSwitcher}>
+            <div className={styles.viewSwitcher} role="group" aria-label="View">
               <button
                 type="button"
                 onClick={() => setViewMode('cards')}
-                className={`${styles.viewSwitcherBtn} ${
-                  viewMode === 'cards' ? styles.viewSwitcherBtnActive : ''
-                }`}
-                title="Mobile Cards View"
+                className={`${styles.viewSwitcherBtn} ${viewMode === 'cards' ? styles.viewSwitcherBtnActive : ''}`}
+                aria-pressed={viewMode === 'cards'}
               >
-                <LayoutGrid size={13} />
-                <span>Cards</span>
+                Cards
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`${styles.viewSwitcherBtn} ${
-                  viewMode === 'table' ? styles.viewSwitcherBtnActive : ''
-                }`}
-                title="Classic Table View"
+                className={`${styles.viewSwitcherBtn} ${viewMode === 'table' ? styles.viewSwitcherBtnActive : ''}`}
+                aria-pressed={viewMode === 'table'}
               >
-                <List size={13} />
-                <span>Table</span>
+                Table
               </button>
             </div>
 
-            {/* Callbacks Due Today Quick Filter Tab */}
             <CallbacksBadgeTab
               count={callbacksCount}
               isActive={isCallbacksDueToday}
               onClick={() => setIsCallbacksDueToday(!isCallbacksDueToday)}
             />
 
-            {hasActiveFilters && (
-              <button
-                onClick={handleResetFilters}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 12px',
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '9px',
-                  color: '#dc2626',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <RotateCcw size={13} />
-                Reset ({activeFiltersCount})
-              </button>
-            )}
-
-            <button
-              onClick={loadLeads}
-              disabled={fetching}
-              className={styles.refreshBtn}
-            >
-              <RefreshCw size={14} style={{ animation: fetching ? 'spin 1s linear infinite' : 'none' }} />
+            <button type="button" onClick={loadLeads} disabled={fetching} className={styles.btnSecondary}>
+              <RefreshCw size={14} className={fetching ? styles.spin : undefined} />
               Refresh
             </button>
 
-            <button
-              onClick={handleOpenCreateModal}
-              className={styles.addLeadBtn}
-            >
-              <UserPlus size={15} />
-              + Add Lead
+            <button type="button" onClick={handleOpenCreateModal} className={styles.btnPrimary}>
+              Add lead
             </button>
           </div>
         </div>
 
-        {/* Filter Toolbar Card with Mobile Collapse */}
+        {/* Filters (collapsible on phones) */}
         <div className={styles.filterCard}>
-          <div
+          <button
+            type="button"
             className={styles.filterToggleBar}
             onClick={() => setFiltersOpen(!filtersOpen)}
+            aria-expanded={filtersOpen}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Filter size={15} color="#ea580c" />
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917' }}>Filter Leads</span>
-              {hasActiveFilters && (
-                <span
-                  style={{
-                    background: '#fafaf9',
-                    color: '#ea580c',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    padding: '2px 8px',
-                    borderRadius: '99px',
-                  }}
-                >
-                  {activeFiltersCount} applied
-                </span>
-              )}
-            </div>
+            <span className={styles.filterTitle}>
+              Filters
+              {hasActiveFilters && <span className={styles.filterCount}>({activeFiltersCount} applied)</span>}
+            </span>
+            <span className={styles.filterToggleHint}>
+              {filtersOpen ? 'Hide' : 'Show'}
+              {filtersOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </span>
+          </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#78716c' }}>
-                {filtersOpen ? 'Hide' : 'Expand'}
-              </span>
-              {filtersOpen ? <ChevronUp size={14} color="#78716c" /> : <ChevronDown size={14} color="#78716c" />}
-            </div>
-          </div>
-
-          {/* Filter Controls Grid */}
           <div
-            className={`${styles.filterControlsGrid} ${
-              !filtersOpen ? styles.filterControlsGridCollapsed : ''
-            }`}
+            className={`${styles.filterControlsGrid} ${!filtersOpen ? styles.filterControlsGridCollapsed : ''}`}
           >
-            {/* Search Input */}
-            <div style={{ position: 'relative' }}>
-              <Search size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+            {/* Search */}
+            <div className={styles.field}>
+              <Search size={14} className={styles.fieldIcon} />
               <input
                 type="text"
-                placeholder="Search name, phone, email..."
+                placeholder="Search name, phone, email"
+                aria-label="Search leads"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 12px 9px 34px',
-                  borderRadius: '8px',
-                  border: '1px solid #d6d3d1',
-                  background: '#fafaf9',
-                  fontSize: '13px',
-                  color: '#1c1917',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={fieldClass(styles.input, false, `${styles.inputWithIcon} ${styles.inputWithClear}`)}
               />
               {search && (
-                <button
-                  onClick={() => setSearch('')}
-                  style={{
-                    position: 'absolute',
-                    right: '10px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#a8a29e',
-                    padding: 0,
-                  }}
-                >
+                <button type="button" onClick={() => setSearch('')} className={styles.clearInputBtn} aria-label="Clear search">
                   <X size={13} />
                 </button>
               )}
             </div>
 
-            {/* Status Filter */}
-            <div style={{ position: 'relative' }}>
+            {/* Status */}
+            <div className={styles.field}>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 32px 9px 12px',
-                  borderRadius: '8px',
-                  border: statusFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
-                  background: statusFilter !== 'all' ? '#fafaf9' : '#fafaf9',
-                  fontSize: '13px',
-                  fontWeight: statusFilter !== 'all' ? 600 : 500,
-                  color: statusFilter !== 'all' ? '#c2410c' : '#1c1917',
-                  outline: 'none',
-                  cursor: 'pointer',
-                  appearance: 'none',
-                  boxSizing: 'border-box',
-                }}
+                aria-label="Status"
+                className={fieldClass(styles.select, statusFilter !== 'all')}
               >
-                <option value="all">All Statuses</option>
+                <option value="all">All statuses</option>
                 {Object.entries(STATUS_LABELS).map(([val, label]) => (
                   <option key={val} value={val}>
                     {label}
                   </option>
                 ))}
               </select>
-              <ChevronDown
-                size={14}
-                color={statusFilter !== 'all' ? '#c2410c' : '#a8a29e'}
-                style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
-              />
+              <ChevronDown size={14} className={styles.selectChevron} />
             </div>
 
-            {/* Course Filter */}
-            <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <BookOpen size={13} color={courseFilter !== 'all' ? '#c2410c' : '#a8a29e'} />
-              </div>
+            {/* Course */}
+            <div className={styles.field}>
               <select
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 32px 9px 30px',
-                  borderRadius: '8px',
-                  border: courseFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
-                  background: courseFilter !== 'all' ? '#fafaf9' : '#fafaf9',
-                  fontSize: '13px',
-                  fontWeight: courseFilter !== 'all' ? 600 : 500,
-                  color: courseFilter !== 'all' ? '#c2410c' : '#1c1917',
-                  outline: 'none',
-                  cursor: 'pointer',
-                  appearance: 'none',
-                  boxSizing: 'border-box',
-                }}
+                aria-label="Course"
+                className={fieldClass(styles.select, courseFilter !== 'all')}
               >
-                <option value="all">All Courses / Domains</option>
+                <option value="all">All courses</option>
                 {allCourseOptions.map((course) => (
                   <option key={course} value={course}>
                     {course}
                   </option>
                 ))}
               </select>
-              <ChevronDown
-                size={14}
-                color={courseFilter !== 'all' ? '#c2410c' : '#a8a29e'}
-                style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
-              />
+              <ChevronDown size={14} className={styles.selectChevron} />
             </div>
 
-            {/* Year Wise Filter */}
-            <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <GraduationCap size={14} color={yearFilter !== 'all' ? '#c2410c' : '#a8a29e'} />
-              </div>
+            {/* Year */}
+            <div className={styles.field}>
               <select
                 value={yearFilter}
                 onChange={(e) => setYearFilter(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 32px 9px 30px',
-                  borderRadius: '8px',
-                  border: yearFilter !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
-                  background: yearFilter !== 'all' ? '#fafaf9' : '#fafaf9',
-                  fontSize: '13px',
-                  fontWeight: yearFilter !== 'all' ? 600 : 500,
-                  color: yearFilter !== 'all' ? '#c2410c' : '#1c1917',
-                  outline: 'none',
-                  cursor: 'pointer',
-                  appearance: 'none',
-                  boxSizing: 'border-box',
-                }}
+                aria-label="Year"
+                className={fieldClass(styles.select, yearFilter !== 'all')}
               >
-                <option value="all">All Academic Years</option>
+                <option value="all">All years</option>
                 {PRESET_YEARS.map((yr) => (
                   <option key={yr} value={yr}>
                     {yr}
                   </option>
                 ))}
               </select>
-              <ChevronDown
-                size={14}
-                color={yearFilter !== 'all' ? '#c2410c' : '#a8a29e'}
-                style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
-              />
+              <ChevronDown size={14} className={styles.selectChevron} />
             </div>
 
-            {/* College Filter */}
-            <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <School size={14} color={collegeFilter ? '#c2410c' : '#a8a29e'} />
-              </div>
+            {/* College */}
+            <div className={styles.field}>
               <input
                 list="college-options"
                 type="text"
-                placeholder="College Filter..."
+                placeholder="College"
+                aria-label="College"
                 value={collegeFilter}
                 onChange={(e) => setCollegeFilter(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 30px 9px 30px',
-                  borderRadius: '8px',
-                  border: collegeFilter.trim() ? '1px solid #ea580c' : '1px solid #d6d3d1',
-                  background: collegeFilter.trim() ? '#fafaf9' : '#fafaf9',
-                  fontSize: '13px',
-                  fontWeight: collegeFilter.trim() ? 600 : 500,
-                  color: collegeFilter.trim() ? '#c2410c' : '#1c1917',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={fieldClass(styles.input, collegeFilter.trim() !== '', styles.inputWithClear)}
               />
               <datalist id="college-options">
                 {availableColleges.map((c) => (
@@ -904,80 +718,37 @@ export default function LeadsPage() {
                 ))}
               </datalist>
               {collegeFilter && (
-                <button
-                  onClick={() => setCollegeFilter('')}
-                  style={{
-                    position: 'absolute',
-                    right: '10px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#a8a29e',
-                    padding: 0,
-                  }}
-                >
+                <button type="button" onClick={() => setCollegeFilter('')} className={styles.clearInputBtn} aria-label="Clear college">
                   <X size={13} />
                 </button>
               )}
             </div>
 
-            {/* Date Preset Filter */}
-            <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-                <Calendar size={14} color={datePreset !== 'all' ? '#c2410c' : '#a8a29e'} />
-              </div>
+            {/* Date preset */}
+            <div className={styles.field}>
               <select
                 value={datePreset}
                 onChange={(e) => handleDatePresetChange(e.target.value as any)}
-                style={{
-                  width: '100%',
-                  padding: '9px 32px 9px 30px',
-                  borderRadius: '8px',
-                  border: datePreset !== 'all' ? '1px solid #ea580c' : '1px solid #d6d3d1',
-                  background: datePreset !== 'all' ? '#fafaf9' : '#fafaf9',
-                  fontSize: '13px',
-                  fontWeight: datePreset !== 'all' ? 600 : 500,
-                  color: datePreset !== 'all' ? '#c2410c' : '#1c1917',
-                  outline: 'none',
-                  cursor: 'pointer',
-                  appearance: 'none',
-                  boxSizing: 'border-box',
-                }}
+                aria-label="Date added"
+                className={fieldClass(styles.select, datePreset !== 'all')}
               >
-                <option value="all">Date: All Time</option>
-                <option value="today">Date: Today</option>
-                <option value="yesterday">Date: Yesterday</option>
-                <option value="7days">Date: Last 7 Days</option>
-                <option value="30days">Date: Last 30 Days</option>
-                <option value="this_month">Date: This Month</option>
-                <option value="custom">Date: Custom Range...</option>
+                <option value="all">Added: any time</option>
+                <option value="today">Added: today</option>
+                <option value="yesterday">Added: yesterday</option>
+                <option value="7days">Added: last 7 days</option>
+                <option value="30days">Added: last 30 days</option>
+                <option value="this_month">Added: this month</option>
+                <option value="custom">Added: custom range</option>
               </select>
-              <ChevronDown
-                size={14}
-                color={datePreset !== 'all' ? '#c2410c' : '#a8a29e'}
-                style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
-              />
+              <ChevronDown size={14} className={styles.selectChevron} />
             </div>
           </div>
 
-          {/* Custom Date Pickers */}
+          {/* Custom date range */}
           {(datePreset === 'custom' || startDate || endDate) && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                marginTop: '12px',
-                paddingTop: '12px',
-                borderTop: '1px dashed #e7e5e4',
-                flexWrap: 'wrap',
-              }}
-            >
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#57534e' }}>Date Range:</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '11px', color: '#78716c' }}>From:</span>
+            <div className={styles.dateRangeRow}>
+              <label>
+                From
                 <input
                   type="date"
                   value={startDate}
@@ -985,18 +756,11 @@ export default function LeadsPage() {
                     setStartDate(e.target.value);
                     setDatePreset('custom');
                   }}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: '6px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '12px',
-                    background: '#fff',
-                    color: '#1c1917',
-                  }}
+                  className={styles.dateInput}
                 />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '11px', color: '#78716c' }}>To:</span>
+              </label>
+              <label>
+                To
                 <input
                   type="date"
                   value={endDate}
@@ -1004,221 +768,114 @@ export default function LeadsPage() {
                     setEndDate(e.target.value);
                     setDatePreset('custom');
                   }}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: '6px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '12px',
-                    background: '#fff',
-                    color: '#1c1917',
-                  }}
+                  className={styles.dateInput}
                 />
-              </div>
+              </label>
               {(startDate || endDate) && (
                 <button
+                  type="button"
+                  className={styles.linkBtn}
                   onClick={() => {
                     setStartDate('');
                     setEndDate('');
                     setDatePreset('all');
                   }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '5px 10px',
-                    background: '#f5f5f4',
-                    border: '1px solid #d6d3d1',
-                    borderRadius: '6px',
-                    fontSize: '11px',
-                    color: '#57534e',
-                    cursor: 'pointer',
-                  }}
                 >
-                  <X size={11} /> Clear Date
+                  Clear dates
                 </button>
               )}
             </div>
           )}
 
-          {/* Active Filter Chips */}
+          {/* Applied filters */}
           {hasActiveFilters && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '14px', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase' }}>Active:</span>
+            <div className={styles.activeChipsRow}>
+              <span>Applied:</span>
 
               {isCallbacksDueToday && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#f5f5f4',
-                    border: '1px solid #e7e5e4',
-                    color: '#92400e',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                  }}
-                >
-                  Callbacks Due Today ({callbacksCount})
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setIsCallbacksDueToday(false)} />
+                <span className={styles.activeChip}>
+                  <span>Callbacks due today ({callbacksCount})</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setIsCallbacksDueToday(false)} aria-label="Remove callbacks filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
 
               {search.trim() && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                  }}
-                >
-                  Search: &ldquo;{search}&rdquo;
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setSearch('')} />
+                <span className={styles.activeChip}>
+                  <span>Search: &ldquo;{search}&rdquo;</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setSearch('')} aria-label="Remove search filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
 
               {statusFilter !== 'all' && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                  }}
-                >
-                  Status: {STATUS_LABELS[statusFilter] || statusFilter}
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setStatusFilter('all')} />
+                <span className={styles.activeChip}>
+                  <span>Status: {STATUS_LABELS[statusFilter] || statusFilter}</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setStatusFilter('all')} aria-label="Remove status filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
 
               {courseFilter !== 'all' && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                  }}
-                >
-                  Course: {courseFilter}
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setCourseFilter('all')} />
+                <span className={styles.activeChip}>
+                  <span>Course: {courseFilter}</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setCourseFilter('all')} aria-label="Remove course filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
 
               {yearFilter !== 'all' && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                  }}
-                >
-                  Year: {yearFilter}
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setYearFilter('all')} />
+                <span className={styles.activeChip}>
+                  <span>Year: {yearFilter}</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setYearFilter('all')} aria-label="Remove year filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
 
               {collegeFilter.trim() && (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                  }}
-                >
-                  College: {collegeFilter}
-                  <X size={11} style={{ cursor: 'pointer' }} onClick={() => setCollegeFilter('')} />
+                <span className={styles.activeChip}>
+                  <span>College: {collegeFilter}</span>
+                  <button type="button" className={styles.activeChipRemove} onClick={() => setCollegeFilter('')} aria-label="Remove college filter">
+                    <X size={12} />
+                  </button>
                 </span>
               )}
+
+              <button type="button" className={styles.linkBtn} onClick={handleResetFilters}>
+                Clear all ({activeFiltersCount})
+              </button>
             </div>
           )}
-        </div>        {/* Leads Content: Loading / Empty / Cards View / Table View */}
+        </div>
+
+        {/* Leads: loading / empty / cards / table */}
         {fetching ? (
-          <div style={{ padding: '60px 20px', display: 'flex', justifyContent: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e7e5e4' }}>
+          <div className={`${styles.statePanel} ${styles.statePanelCenter}`}>
             <BinaryLoadingCircle fullscreen={false} size={40} text="Loading..." />
           </div>
         ) : leads.length === 0 ? (
-          <div style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', borderRadius: '14px', border: '1px solid #e7e5e4' }}>
-            <div
-              style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '50%',
-                background: '#fafaf9',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 12px',
-              }}
-            >
-              <Search size={22} color="#ea580c" />
-            </div>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#1c1917', margin: '0 0 6px' }}>No leads found</h3>
-            <p style={{ fontSize: '13px', color: '#78716c', margin: '0 0 16px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+          <div className={styles.statePanel}>
+            <h3 className={styles.emptyTitle}>No leads found</h3>
+            <p className={styles.emptyText}>
               {hasActiveFilters
-                ? 'No leads match your current combination of filters. Try changing or resetting the filters.'
-                : 'There are currently no leads in the database.'}
+                ? 'No leads match these filters. Change or clear them to see more.'
+                : 'There are no leads yet.'}
             </p>
             {hasActiveFilters && (
-              <button
-                onClick={handleResetFilters}
-                style={{
-                  padding: '8px 16px',
-                  background: '#ea580c',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '8px',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                Reset All Filters
+              <button type="button" onClick={handleResetFilters} className={styles.btnSecondary}>
+                Clear filters
               </button>
             )}
           </div>
         ) : viewMode === 'cards' ? (
-          /* MOBILE CALLING CARDS VIEW */
+          /* Cards view (default on phones) */
           <div className={styles.mobileCardsList}>
             {leads.map((lead) => {
-              const updaterName =
-                lead.statusUpdatedByName ||
-                lead.callNotes?.[lead.callNotes.length - 1]?.agentName ||
-                (lead.source === 'public_form' ? 'Online Form' : '');
               const isSelected = selectedIds.includes(lead._id);
 
               return (
@@ -1227,122 +884,72 @@ export default function LeadsPage() {
                   className={`${styles.leadCard} ${isSelected ? styles.leadCardSelected : ''}`}
                   onClick={() => setDrawerLeadId(lead._id)}
                 >
-                  {/* Card Header: Checkbox + Name + Temp + Status */}
                   <div className={styles.leadCardHeader}>
                     <div className={styles.leadCardHeaderLeft}>
-                      <div onClick={(e) => e.stopPropagation()} style={{ paddingTop: '2px' }}>
+                      <div className={styles.leadCardCheck} onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
-                          style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#ea580c' }}
+                          className={styles.checkbox}
+                          aria-label={`Select ${lead.name}`}
                         />
                       </div>
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <div className={styles.nameLine}>
                           <span className={styles.leadCardStudentName}>{lead.name}</span>
                           <TemperatureBadge createdAt={lead.createdAt} />
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', flexWrap: 'wrap' }}>
-                          <span className={styles.leadCardSourceBadge}>
-                            {lead.source?.replace('_', ' ') || 'Website'}
-                          </span>
-                          {lead.email && (
-                            <span style={{ fontSize: '11px', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
-                              · {lead.email}
-                            </span>
-                          )}
+                        <div className={styles.leadCardMeta}>
+                          <span className={styles.sourceText}>{lead.source?.replace('_', ' ') || 'Website'}</span>
+                          {lead.email && <span className={styles.ellipsis}>· {lead.email}</span>}
                         </div>
                       </div>
                     </div>
 
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        padding: '3px 8px',
-                        borderRadius: '99px',
-                        background: `${STATUS_COLORS[lead.status] || '#78716c'}18`,
-                        color: STATUS_COLORS[lead.status] || '#78716c',
-                        border: `1px solid ${STATUS_COLORS[lead.status] || '#78716c'}35`,
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0,
-                      }}
-                    >
-                      {STATUS_LABELS[lead.status] || lead.status}
-                    </span>
+                    <span className={statusClass(lead.status)}>{STATUS_LABELS[lead.status] || lead.status}</span>
                   </div>
 
-                  {/* 1-Tap Quick Action Row: Call Now, WhatsApp, Log Call */}
+                  {/* Quick actions */}
                   <div className={styles.leadCardActionRow} onClick={(e) => e.stopPropagation()}>
-                    <a
-                      href={`tel:${lead.phone}`}
-                      className={styles.leadCardCallBtn}
-                      title="Direct Phone Call"
-                    >
-                      <Phone size={13} />
-                      <span>Call {lead.phone}</span>
+                    <a href={`tel:${lead.phone}`} className={styles.btnPrimary}>
+                      Call {lead.phone}
                     </a>
-
-                    <button
-                      type="button"
-                      onClick={(e) => handleWhatsAppClick(lead, e)}
-                      className={styles.leadCardWhatsAppBtn}
-                      title="1-Click WhatsApp"
-                    >
-                      <MessageCircle size={13} />
-                      <span>WhatsApp</span>
+                    <button type="button" onClick={(e) => handleWhatsAppClick(lead, e)} className={styles.btnSecondary}>
+                      WhatsApp
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDispositionLead(lead)}
-                      className={styles.leadCardLogCallBtn}
-                      title="Log Outcome"
-                    >
-                      <span>Log Call</span>
+                    <button type="button" onClick={() => setDispositionLead(lead)} className={styles.btnSecondary}>
+                      Log call
                     </button>
                   </div>
 
-                  {/* Academic & Target Info Box */}
-                  <div className={styles.leadCardDetailsBox}>
+                  <dl className={styles.leadCardDetails}>
                     {lead.course && (
-                      <div className={styles.leadCardDetailItem}>
-                        <BookOpen size={13} color="#ea580c" style={{ flexShrink: 0 }} />
-                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          Course: <strong style={{ color: '#1c1917' }}>{lead.course}</strong>
-                        </span>
-                      </div>
+                      <>
+                        <dt>Course</dt>
+                        <dd>{lead.course}</dd>
+                      </>
                     )}
-
                     {lead.collegeName && (
-                      <div className={styles.leadCardDetailItem}>
-                        <School size={13} color="#78716c" style={{ flexShrink: 0 }} />
-                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <>
+                        <dt>College</dt>
+                        <dd>
                           {lead.collegeName} {lead.year ? `(${lead.year})` : ''} {lead.branch ? `· ${lead.branch}` : ''}
-                        </span>
-                      </div>
+                        </dd>
+                      </>
                     )}
+                    <dt>Added</dt>
+                    <dd>{formatDate(lead.createdAt)}</dd>
+                    {lead.followUpAt && (
+                      <>
+                        <dt>Callback</dt>
+                        <dd className={styles.callbackText}>{formatDate(lead.followUpAt)}</dd>
+                      </>
+                    )}
+                  </dl>
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                      <div className={styles.leadCardDetailItem}>
-                        <Calendar size={12} color="#a8a29e" style={{ flexShrink: 0 }} />
-                        <span style={{ fontSize: '11px', color: '#78716c' }}>Added: {formatDate(lead.createdAt)}</span>
-                      </div>
-
-                      {lead.followUpAt && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#b45309', fontWeight: 700 }}>
-                          <Clock size={12} color="#d97706" style={{ flexShrink: 0 }} />
-                          <span>Callback: {formatDate(lead.followUpAt)}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Footer: Assignment & More Actions */}
                   <div className={styles.leadCardFooter} onClick={(e) => e.stopPropagation()}>
-                    <div style={{ flex: 1, minWidth: '150px' }}>
+                    <div className={styles.leadCardAssign}>
                       <ClaimOrReassignCell
                         leadId={lead._id}
                         assignedTo={lead.assignedTo}
@@ -1358,38 +965,39 @@ export default function LeadsPage() {
                     <div className={styles.leadCardActionsMini}>
                       <button
                         type="button"
-                        title="View Timeline / Activity"
+                        title="View activity"
+                        aria-label="View activity"
                         onClick={() => setDrawerLeadId(lead._id)}
                         className={styles.iconActionBtn}
                       >
-                        <Eye size={13} color="#ea580c" />
+                        <Eye size={14} />
                       </button>
-
                       <button
                         type="button"
-                        title="Send Payment Link"
+                        title="Send payment link"
+                        aria-label="Send payment link"
                         onClick={() => setSendLinkLead(lead)}
                         className={styles.iconActionBtn}
                       >
-                        <LinkIcon size={13} color="#57534e" />
+                        <LinkIcon size={14} />
                       </button>
-
                       <button
                         type="button"
-                        title="Edit Lead"
+                        title="Edit lead"
+                        aria-label="Edit lead"
                         onClick={(e) => handleOpenEditModal(lead, e)}
                         className={styles.iconActionBtn}
                       >
-                        <Edit3 size={13} color="#ea580c" />
+                        <Edit3 size={14} />
                       </button>
-
                       <button
                         type="button"
-                        title="Delete Lead"
+                        title="Delete lead"
+                        aria-label="Delete lead"
                         onClick={(e) => handleDeleteLead(lead._id, lead.name, e)}
                         className={styles.iconActionBtnDanger}
                       >
-                        <Trash2 size={13} color="#dc2626" />
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   </div>
@@ -1398,55 +1006,29 @@ export default function LeadsPage() {
             })}
           </div>
         ) : (
-          /* CLASSIC TABLE VIEW (WITH SMOOTH HORIZONTAL SCROLL) */
+          /* Table view */
           <div className={styles.desktopTableWrapper}>
-            <div className={styles.desktopTableMin}>
-              {/* Table Header */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
-                  padding: '14px 18px',
-                  background: '#fafaf9',
-                  borderBottom: '1px solid #e7e5e4',
-                  gap: '12px',
-                  alignItems: 'center',
-                }}
-              >
-                {/* Checkbox All */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className={styles.desktopTableMin} role="table" aria-label="Leads">
+              <div className={`${styles.tableGrid} ${styles.tableHead}`} role="row">
+                <div className={styles.checkCell} role="columnheader">
                   <input
                     type="checkbox"
                     checked={leads.length > 0 && selectedIds.length === leads.length}
                     onChange={handleToggleSelectAll}
-                    style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#ea580c' }}
+                    className={styles.checkbox}
+                    aria-label="Select all leads"
                   />
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Student &amp; Temperature
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  College &amp; Year
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Target Course
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Date &amp; Follow-up
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Status &amp; Updated By
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Counselor Assignment
-                </div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
-                  Actions
-                </div>
+                <div role="columnheader">Student</div>
+                <div role="columnheader">College and year</div>
+                <div role="columnheader">Course</div>
+                <div role="columnheader">Added / callback</div>
+                <div role="columnheader">Status</div>
+                <div role="columnheader">Counsellor</div>
+                <div role="columnheader" className={styles.alignRight}>Actions</div>
               </div>
 
-              {/* Table Rows */}
-              {leads.map((lead, idx) => {
+              {leads.map((lead) => {
                 const updaterName =
                   lead.statusUpdatedByName ||
                   lead.callNotes?.[lead.callNotes.length - 1]?.agentName ||
@@ -1457,182 +1039,67 @@ export default function LeadsPage() {
                 return (
                   <div
                     key={lead._id}
+                    role="row"
                     onClick={() => setDrawerLeadId(lead._id)}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '40px minmax(210px, 1.2fr) minmax(160px, 1fr) minmax(150px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) 110px 170px',
-                      padding: '14px 18px',
-                      borderBottom: idx < leads.length - 1 ? '1px solid #f5f5f4' : 'none',
-                      alignItems: 'center',
-                      gap: '12px',
-                      background: isSelected ? '#fafaf9' : '#ffffff',
-                      cursor: 'pointer',
-                      transition: 'background 0.15s ease',
-                    }}
+                    className={`${styles.tableGrid} ${styles.tableRow} ${isSelected ? styles.tableRowSelected : ''}`}
                   >
-                    {/* Row Checkbox */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={(e) => e.stopPropagation()}>
+                    <div className={styles.checkCell} role="cell" onClick={(e) => e.stopPropagation()}>
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={(e) => handleToggleSelectRow(lead._id, e as any)}
-                        style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#ea580c' }}
+                        className={styles.checkbox}
+                        aria-label={`Select ${lead.name}`}
                       />
                     </div>
 
-                    {/* 1. Student Name & Contact + Temperature */}
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#1c1917', lineHeight: 1.3 }}>{lead.name}</span>
+                    {/* Student */}
+                    <div role="cell" style={{ minWidth: 0 }}>
+                      <div className={styles.nameLine}>
+                        <span className={styles.leadName}>{lead.name}</span>
                         <TemperatureBadge createdAt={lead.createdAt} />
                       </div>
-                      <div style={{ marginTop: '2px' }}>
-                        <a
-                          href={`tel:${lead.phone}`}
-                          onClick={(e) => e.stopPropagation()}
-                          style={{
-                            fontSize: '12px',
-                            color: '#ea580c',
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                          }}
-                        >
-                          {lead.phone}
-                        </a>
-                      </div>
-                      {lead.email && (
-                        <div style={{ fontSize: '11px', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {lead.email}
-                        </div>
-                      )}
-                      <div style={{ marginTop: '3px' }}>
-                        <span
-                          style={{
-                            fontSize: '10px',
-                            fontWeight: 600,
-                            background: '#f5f5f4',
-                            color: '#57534e',
-                            padding: '1px 6px',
-                            borderRadius: '4px',
-                            textTransform: 'capitalize',
-                          }}
-                        >
-                          {lead.source?.replace('_', ' ') || 'Website'}
-                        </span>
-                      </div>
+                      <a href={`tel:${lead.phone}`} onClick={(e) => e.stopPropagation()} className={styles.phoneLink}>
+                        {lead.phone}
+                      </a>
+                      {lead.email && <div className={`${styles.mutedSmall} ${styles.ellipsis}`}>{lead.email}</div>}
+                      <div className={styles.sourceText}>{lead.source?.replace('_', ' ') || 'Website'}</div>
                     </div>
 
-                    {/* 2. College & Year */}
-                    <div>
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          fontWeight: 600,
-                          color: '#292524',
-                          lineHeight: 1.3,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                        }}
-                      >
-                        <School size={12} color="#78716c" style={{ flexShrink: 0 }} />
-                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {lead.collegeName || '—'}
-                        </span>
-                      </div>
-                      {lead.year && (
-                        <div style={{ fontSize: '11px', color: '#57534e', marginTop: '2px', fontWeight: 500 }}>
-                          {lead.year}
-                        </div>
-                      )}
-                      {lead.branch && (
-                        <div style={{ fontSize: '10px', color: '#78716c', marginTop: '1px' }}>
-                          Branch: {lead.branch}
-                        </div>
-                      )}
+                    {/* College and year */}
+                    <div role="cell" style={{ minWidth: 0 }}>
+                      <div className={`${styles.cellStrong} ${styles.ellipsis}`}>{lead.collegeName || '—'}</div>
+                      {lead.year && <div className={styles.mutedSmall}>{lead.year}</div>}
+                      {lead.branch && <div className={styles.mutedSmall}>Branch: {lead.branch}</div>}
                     </div>
 
-                    {/* 3. Course */}
-                    <div>
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          color: '#1c1917',
-                          fontWeight: 600,
-                          lineHeight: 1.3,
-                        }}
-                      >
-                        {lead.course || '—'}
-                      </div>
+                    {/* Course */}
+                    <div role="cell" className={styles.cellStrong}>
+                      {lead.course || '—'}
                     </div>
 
-                    {/* 4. Date & Follow-up */}
-                    <div>
-                      <div style={{ fontSize: '11px', color: '#44403c', fontWeight: 600 }}>
-                        {formatDate(lead.createdAt)}
-                      </div>
+                    {/* Added / callback */}
+                    <div role="cell">
+                      <div className={styles.dateText}>{formatDate(lead.createdAt)}</div>
                       {lead.followUpAt && (
-                        <div
-                          style={{
-                            marginTop: '3px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '3px',
-                            fontSize: '10px',
-                            color: '#b45309',
-                            fontWeight: 700,
-                          }}
-                          title={`Follow-up callback: ${formatDate(lead.followUpAt)}`}
-                        >
-                          <Clock size={11} color="#d97706" />
-                          <span>Callback: {formatDate(lead.followUpAt)}</span>
+                        <div className={styles.callbackText} title={`Callback: ${formatDate(lead.followUpAt)}`}>
+                          Callback: {formatDate(lead.followUpAt)}
                         </div>
                       )}
                     </div>
 
-                    {/* 5. Status & Updater */}
-                    <div>
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          padding: '3px 8px',
-                          borderRadius: '99px',
-                          background: `${STATUS_COLORS[lead.status] || '#78716c'}18`,
-                          color: STATUS_COLORS[lead.status] || '#78716c',
-                          border: `1px solid ${STATUS_COLORS[lead.status] || '#78716c'}30`,
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {STATUS_LABELS[lead.status] || lead.status}
-                      </span>
-
-                      {/* Updater Name */}
+                    {/* Status */}
+                    <div role="cell" style={{ minWidth: 0 }}>
+                      <span className={statusClass(lead.status)}>{STATUS_LABELS[lead.status] || lead.status}</span>
                       {updaterName && (
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '3px',
-                            marginTop: '4px',
-                            fontSize: '11px',
-                            color: '#57534e',
-                            fontWeight: 500,
-                            lineHeight: 1.2,
-                          }}
-                          title={`Status updated by ${updaterName}`}
-                        >
-                          <User size={10} color="#78716c" style={{ flexShrink: 0 }} />
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            <strong style={{ color: '#1c1917', fontWeight: 600 }}>{updaterName}</strong>
-                          </span>
+                        <div className={`${styles.mutedSmall} ${styles.ellipsis}`} title={`Status updated by ${updaterName}`} style={{ marginTop: 3 }}>
+                          by {updaterName}
                         </div>
                       )}
                     </div>
 
-                    {/* 6. Claim / Reassign Counselor Cell */}
-                    <div onClick={(e) => e.stopPropagation()}>
+                    {/* Counsellor */}
+                    <div role="cell" onClick={(e) => e.stopPropagation()}>
                       <ClaimOrReassignCell
                         leadId={lead._id}
                         assignedTo={lead.assignedTo}
@@ -1645,109 +1112,52 @@ export default function LeadsPage() {
                       />
                     </div>
 
-                    {/* 7. Actions */}
-                    <div
-                      style={{ display: 'flex', gap: '5px', justifyContent: 'flex-end', alignItems: 'center' }}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {/* Call & Disposition */}
+                    {/* Actions */}
+                    <div role="cell" className={styles.rowActions} onClick={(e) => e.stopPropagation()}>
                       <button
-                        title="Log Call Outcome"
+                        type="button"
+                        title="Log call outcome"
+                        aria-label="Log call outcome"
                         onClick={() => setDispositionLead(lead)}
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '7px',
-                          border: '1px solid #e7e5e4',
-                          background: '#fafaf9',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={styles.iconActionBtn}
                       >
-                        <Phone size={13} color="#ea580c" />
+                        <Phone size={14} />
                       </button>
-
-                      {/* WhatsApp 1-Click */}
                       <button
-                        title="1-Click WhatsApp Chat"
+                        type="button"
+                        title="Open WhatsApp chat"
+                        aria-label="Open WhatsApp chat"
                         onClick={(e) => handleWhatsAppClick(lead, e)}
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '7px',
-                          border: '1px solid #bbf7d0',
-                          background: '#f0fdf4',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={styles.iconActionBtn}
                       >
-                        <MessageCircle size={13} color="#16a34a" />
+                        <MessageCircle size={14} />
                       </button>
-
-                      {/* Send Payment Link */}
                       <button
-                        title="Send Payment Link"
+                        type="button"
+                        title="Send payment link"
+                        aria-label="Send payment link"
                         onClick={() => setSendLinkLead(lead)}
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '7px',
-                          border: '1px solid #e7e5e4',
-                          background: '#fafaf9',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={styles.iconActionBtn}
                       >
-                        <LinkIcon size={13} color="#57534e" />
+                        <LinkIcon size={14} />
                       </button>
-
-                      {/* Edit Lead */}
                       <button
-                        title="Edit Lead"
+                        type="button"
+                        title="Edit lead"
+                        aria-label="Edit lead"
                         onClick={(e) => handleOpenEditModal(lead, e)}
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '7px',
-                          border: '1px solid #d6d3d1',
-                          background: '#ffffff',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={styles.iconActionBtn}
                       >
-                        <Edit3 size={13} color="#ea580c" />
+                        <Edit3 size={14} />
                       </button>
-
-                      {/* Delete Lead */}
                       <button
-                        title="Delete Lead"
+                        type="button"
+                        title="Delete lead"
+                        aria-label="Delete lead"
                         onClick={(e) => handleDeleteLead(lead._id, lead.name, e)}
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '7px',
-                          border: '1px solid #fecaca',
-                          background: '#fef2f2',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={styles.iconActionBtnDanger}
                       >
-                        <Trash2 size={13} color="#dc2626" />
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   </div>

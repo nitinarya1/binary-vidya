@@ -5,21 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import styles from './profile.module.css';
-import ui from '../../styles/ui.module.css';
 import { compressAvatar, formatBytes } from '../../lib/imageCompressor';
-import {
-  Camera,
-  CheckCircle2,
-  AlertCircle,
-  BookOpen,
-  Award,
-  ShieldCheck,
-  LogOut,
-  ChevronRight,
-  Upload,
-  Trash2,
-  Mail,
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 const PRESET_AVATARS = [
   'https://api.dicebear.com/7.x/bottts/svg?seed=Felix&backgroundColor=b6e3f4',
@@ -297,12 +284,9 @@ export default function UserProfilePage() {
       <div className={styles.page}>
         <div className={styles.wrap}>
           <div className={styles.signedOut}>
-            <div className={styles.signedOutIcon}>
-              <ShieldCheck size={28} />
-            </div>
             <h1 className={styles.signedOutTitle}>Sign in to see your profile</h1>
-            <p className={styles.signedOutText}>Your courses, certificates and personal details live here.</p>
-            <Link href="/login" className={`${ui.btn} ${ui.primary} ${ui.lg}`}>
+            <p className={styles.signedOutText}>Your courses, certificates and personal details are kept here.</p>
+            <Link href="/login" className={styles.primaryBtn}>
               Sign in
             </Link>
           </div>
@@ -314,60 +298,63 @@ export default function UserProfilePage() {
   return (
     <div className={styles.page}>
       <div className={styles.wrap}>
-        {/* ── Profile header ── */}
-        <section className={styles.headerCard}>
-          <div className={styles.avatarWrap}>
-            <div className={styles.avatar}>
-              {avatar ? <img src={avatar} alt={name || 'Profile photo'} /> : <span>{initials}</span>}
-            </div>
-            <button
-              type="button"
-              className={styles.avatarCamera}
-              onClick={() => fileInputRef.current?.click()}
-              aria-label="Change photo"
-            >
-              <Camera size={16} />
-            </button>
+        <header className={styles.header}>
+          <div className={styles.avatar}>
+            {avatar ? <img src={avatar} alt={name || 'Profile photo'} /> : <span>{initials}</span>}
           </div>
           <div className={styles.identity}>
             <h1 className={styles.name}>{name || user.name || 'Your profile'}</h1>
             <p className={styles.email}>
-              <Mail size={14} /> {user.email}
+              {user.email}
+              {user.role === 'admin' && <span className={styles.roleTag}>Admin</span>}
             </p>
-            <span className={styles.roleTag}>
-              <ShieldCheck size={13} />
-              {user.role === 'admin' ? 'Admin' : 'Verified student'}
-            </span>
+            <p className={styles.summary}>
+              <Link href="/my-learning" className={styles.textLink}>
+                {stats.enrolledCount} {stats.enrolledCount === 1 ? 'course' : 'courses'}, {stats.certificatesCount}{' '}
+                {stats.certificatesCount === 1 ? 'certificate' : 'certificates'}
+              </Link>
+            </p>
           </div>
-          <div className={styles.stats}>
-            <Link href="/my-learning" className={styles.stat}>
-              <strong>{stats.enrolledCount}</strong>
-              <span>Courses</span>
-            </Link>
-            <Link href="/my-learning" className={styles.stat}>
-              <strong>{stats.certificatesCount}</strong>
-              <span>Certificates</span>
-            </Link>
-          </div>
-        </section>
+        </header>
 
-        {/* ── Feedback ── */}
         {successMessage && (
           <div className={`${styles.banner} ${styles.bannerSuccess}`} role="status">
-            <CheckCircle2 size={18} /> {successMessage}
+            {successMessage}
           </div>
         )}
         {errorMessage && (
           <div className={`${styles.banner} ${styles.bannerError}`} role="alert">
-            <AlertCircle size={18} /> {errorMessage}
+            {errorMessage}
           </div>
         )}
 
         <form onSubmit={handleSaveChanges} className={styles.form}>
-          {/* ── Photo ── */}
-          <h2 className={styles.groupTitle}>Photo</h2>
-          <div className={styles.group}>
-            <div className={styles.row}>
+          <section className={styles.panel}>
+            <h2 className={styles.panelTitle}>Photo</h2>
+            <div className={styles.photoRow}>
+              <div className={styles.photoActions}>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png, image/jpeg, image/webp, image/gif"
+                  onChange={handlePhotoSelect}
+                  hidden
+                />
+                <button type="button" className={styles.secondaryBtn} onClick={() => fileInputRef.current?.click()}>
+                  Upload photo
+                </button>
+                {avatar && (
+                  <button type="button" className={styles.dangerLink} onClick={handleRemovePhoto}>
+                    Remove
+                  </button>
+                )}
+              </div>
+              {compressionInfo && (
+                <p className={styles.fieldHint}>
+                  Resized from {compressionInfo.originalSize} to {compressionInfo.compressedSize}.
+                </p>
+              )}
+              <p className={styles.fieldHint}>PNG, JPG, WebP or GIF. Or pick one of these:</p>
               <div className={styles.presets} role="radiogroup" aria-label="Choose an avatar">
                 {PRESET_AVATARS.map((url) => (
                   <button
@@ -383,157 +370,127 @@ export default function UserProfilePage() {
                 ))}
               </div>
             </div>
-            <div className={`${styles.row} ${styles.rowActions}`}>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png, image/jpeg, image/webp, image/gif"
-                onChange={handlePhotoSelect}
-                hidden
-              />
-              <button type="button" className={`${ui.btn} ${ui.glass} ${ui.sm}`} onClick={() => fileInputRef.current?.click()}>
-                <Upload size={15} /> Upload photo
-              </button>
-              {avatar && (
-                <button type="button" className={`${ui.btn} ${ui.destructive} ${ui.sm}`} onClick={handleRemovePhoto}>
-                  <Trash2 size={15} /> Remove
-                </button>
-              )}
-              {compressionInfo && (
-                <span className={styles.hint}>
-                  Optimised {compressionInfo.originalSize} → {compressionInfo.compressedSize}
-                </span>
-              )}
-            </div>
-          </div>
+          </section>
 
-          {/* ── Personal details ── */}
-          <h2 className={styles.groupTitle}>Personal details</h2>
-          <div className={styles.group}>
-            <label className={styles.field}>
-              <span className={styles.fieldLabel}>Full name</span>
-              <input
-                className={styles.input}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="As it should appear on certificates"
-                autoComplete="name"
-              />
-            </label>
-            <p className={styles.fieldHint}>Shown on all your certificates.</p>
-            <label className={styles.field}>
-              <span className={styles.fieldLabel}>Phone</span>
-              <input
-                className={styles.input}
-                type="tel"
-                inputMode="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Add a phone number"
-                autoComplete="tel"
-              />
-            </label>
-            <label className={styles.field}>
-              <span className={styles.fieldLabel}>Date of birth</span>
-              <input
-                className={styles.input}
-                type="date"
-                value={dateOfBirth}
-                max={new Date().toISOString().split('T')[0]}
-                onChange={(e) => setDateOfBirth(e.target.value)}
-              />
-            </label>
-            {dateOfBirth && <p className={styles.fieldHint}>{formatDatePreview(dateOfBirth)}</p>}
-            <div className={styles.field}>
-              <span className={styles.fieldLabel}>Gender</span>
-              <div className={styles.segmented} role="radiogroup" aria-label="Gender">
-                {GENDERS.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={gender === g.id}
-                    className={`${ui.tab} ${gender === g.id ? ui.tabActive : ''}`}
-                    onClick={() => setGender(g.id as any)}
-                  >
-                    {g.label}
-                  </button>
-                ))}
+          <section className={styles.panel}>
+            <h2 className={styles.panelTitle}>Personal details</h2>
+            <div className={styles.fields}>
+              <label className={styles.field}>
+                <span className={styles.fieldLabel}>Full name</span>
+                <input
+                  className={styles.input}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="As it should appear on certificates"
+                  autoComplete="name"
+                />
+                <span className={styles.fieldHint}>Printed on all your certificates.</span>
+              </label>
+              <label className={styles.field}>
+                <span className={styles.fieldLabel}>Phone</span>
+                <input
+                  className={styles.input}
+                  type="tel"
+                  inputMode="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Add a phone number"
+                  autoComplete="tel"
+                />
+              </label>
+              <label className={styles.field}>
+                <span className={styles.fieldLabel}>Date of birth</span>
+                <input
+                  className={styles.input}
+                  type="date"
+                  value={dateOfBirth}
+                  max={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setDateOfBirth(e.target.value)}
+                />
+                {dateOfBirth && <span className={styles.fieldHint}>{formatDatePreview(dateOfBirth)}</span>}
+              </label>
+              <div className={styles.field}>
+                <span className={styles.fieldLabel}>Gender</span>
+                <div className={styles.choices} role="radiogroup" aria-label="Gender">
+                  {GENDERS.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={gender === g.id}
+                      className={`${styles.choice} ${gender === g.id ? styles.choiceActive : ''}`}
+                      onClick={() => setGender(g.id as any)}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.field}>
+                <span className={styles.fieldLabel}>Email</span>
+                <span className={styles.readonly}>{user.email}</span>
+                <span className={styles.fieldHint}>Your sign-in email can&apos;t be changed here.</span>
               </div>
             </div>
-          </div>
 
-          {/* ── Account ── */}
-          <h2 className={styles.groupTitle}>Account</h2>
-          <div className={styles.group}>
-            <div className={styles.field}>
-              <span className={styles.fieldLabel}>Email</span>
-              <span className={styles.readonly}>{user.email}</span>
+            <div className={styles.saveBar}>
+              <button type="submit" className={styles.primaryBtn} disabled={!isDirty || saveLoading}>
+                {saveLoading ? 'Saving…' : 'Save changes'}
+              </button>
+              <button
+                type="button"
+                className={styles.textBtn}
+                onClick={handleResetForm}
+                disabled={!isDirty || saveLoading}
+              >
+                Discard changes
+              </button>
             </div>
-          </div>
-
-          {/* ── Save bar ── */}
-          <div className={styles.saveBar}>
-            <button
-              type="button"
-              className={`${ui.btn} ${ui.glass}`}
-              onClick={handleResetForm}
-              disabled={!isDirty || saveLoading}
-            >
-              Reset
-            </button>
-            <button type="submit" className={`${ui.btn} ${ui.primary}`} disabled={!isDirty || saveLoading}>
-              {saveLoading ? 'Saving…' : 'Save changes'}
-            </button>
-          </div>
+          </section>
         </form>
 
-        {/* ── Shortcuts ── */}
-        <h2 className={styles.groupTitle}>Shortcuts</h2>
-        <nav className={styles.group} aria-label="Shortcuts">
-          <Link href="/my-learning" className={styles.linkRow}>
-            <span className={styles.linkIcon}>
-              <BookOpen size={17} />
-            </span>
-            <span className={styles.linkText}>My Learning</span>
-            <span className={styles.linkMeta}>{stats.enrolledCount}</span>
-            <ChevronRight size={18} className={styles.chevron} />
-          </Link>
-          <Link href="/verify-certificate" className={styles.linkRow}>
-            <span className={`${styles.linkIcon} ${styles.linkIconAmber}`}>
-              <Award size={17} />
-            </span>
-            <span className={styles.linkText}>Verify a certificate</span>
-            <ChevronRight size={18} className={styles.chevron} />
-          </Link>
-        </nav>
-
-        <div className={styles.group}>
-          <button type="button" className={styles.signOutRow} onClick={() => setShowLogoutConfirm(true)}>
-            <LogOut size={17} /> Sign out
-          </button>
-        </div>
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>Account</h2>
+          <ul className={styles.linkList}>
+            <li>
+              <Link href="/my-learning" className={styles.linkRow}>
+                <span>My learning</span>
+                <ChevronRight size={18} className={styles.chevron} />
+              </Link>
+            </li>
+            <li>
+              <Link href="/verify-certificate" className={styles.linkRow}>
+                <span>Verify a certificate</span>
+                <ChevronRight size={18} className={styles.chevron} />
+              </Link>
+            </li>
+            <li>
+              <button type="button" className={styles.signOutRow} onClick={() => setShowLogoutConfirm(true)}>
+                Sign out
+              </button>
+            </li>
+          </ul>
+        </section>
       </div>
 
-      {/* ── Sign-out confirmation (iOS sheet) ── */}
       {showLogoutConfirm && (
-        <div className={styles.sheetOverlay} onClick={() => setShowLogoutConfirm(false)}>
+        <div className={styles.overlay} onClick={() => setShowLogoutConfirm(false)}>
           <div
-            className={styles.sheet}
+            className={styles.dialog}
             role="dialog"
             aria-modal="true"
             aria-labelledby="signout-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="signout-title" className={styles.sheetTitle}>Sign out?</h2>
-            <p className={styles.sheetText}>You can sign back in any time with your email or Google.</p>
-            <div className={styles.sheetActions}>
-              <button type="button" className={`${ui.btn} ${ui.glass} ${ui.block}`} onClick={() => setShowLogoutConfirm(false)}>
+            <h2 id="signout-title" className={styles.dialogTitle}>Sign out?</h2>
+            <p className={styles.dialogText}>You can sign back in any time with your email or Google.</p>
+            <div className={styles.dialogActions}>
+              <button type="button" className={styles.secondaryBtn} onClick={() => setShowLogoutConfirm(false)}>
                 Cancel
               </button>
               <button
                 type="button"
-                className={`${ui.btn} ${ui.destructive} ${ui.block}`}
+                className={styles.dangerBtn}
                 onClick={() => {
                   setShowLogoutConfirm(false);
                   logout();

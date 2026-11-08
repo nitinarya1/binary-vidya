@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, UserPlus, Edit3, Phone, Mail, BookOpen, GraduationCap, School, Check, AlertCircle } from 'lucide-react';
+import { X } from 'lucide-react';
+import styles from './CrmModal.module.css';
 
 export interface LeadFormData {
   _id?: string;
@@ -27,13 +28,13 @@ interface LeadFormModalProps {
 }
 
 const STATUS_OPTIONS = [
-  { value: 'new', label: 'New Lead' },
+  { value: 'new', label: 'New' },
   { value: 'contacted', label: 'Contacted' },
   { value: 'interested', label: 'Interested' },
-  { value: 'follow_up', label: 'Follow Up' },
+  { value: 'follow_up', label: 'Follow up' },
   { value: 'converted', label: 'Converted' },
-  { value: 'not_interested', label: 'Not Interested' },
-  { value: 'no_answer', label: 'No Answer' },
+  { value: 'not_interested', label: 'Not interested' },
+  { value: 'no_answer', label: 'No answer' },
 ];
 
 export const LeadFormModal: React.FC<LeadFormModalProps> = ({
@@ -123,278 +124,137 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(28, 25, 23, 0.7)',
-        backdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 9999,
-        padding: '16px',
-        animation: 'fadeIn 0.2s ease-out',
-      }}
-    >
+    <div className={styles.overlay} style={{ zIndex: 9999 }}>
       <div
-        style={{
-          background: '#ffffff',
-          borderRadius: '20px',
-          width: '100%',
-          maxWidth: '560px',
-          maxHeight: '90vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          border: '1px solid #e7e5e4',
-          overflow: 'hidden',
-        }}
+        className={`${styles.panel} ${styles.panelWide}`}
+        style={{ maxHeight: '90vh' }}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lead-form-title"
       >
-        {/* Modal Header */}
-        <div
-          style={{
-            padding: '20px 24px',
-            borderBottom: '1px solid #f5f5f4',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #fafaf9 0%, #ffffff 100%)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '12px',
-                background: isEdit ? '#fafaf9' : '#ecfdf5',
-                color: isEdit ? '#ea580c' : '#059669',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              {isEdit ? <Edit3 size={20} /> : <UserPlus size={20} />}
-            </div>
-            <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1c1917' }}>
-                {isEdit ? 'Edit Lead Details' : 'Add New Student Lead'}
-              </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#78716c' }}>
-                {isEdit ? 'Update student information and CRM tracking' : 'Directly enter a student contact into the CRM'}
-              </p>
-            </div>
+        <div className={styles.header}>
+          <div>
+            <h2 id="lead-form-title" className={styles.title}>
+              {isEdit ? 'Edit lead' : 'Add lead'}
+            </h2>
+            <p className={styles.subtitle}>
+              {isEdit ? 'Update the student’s details and CRM status.' : 'Enter a student contact into the CRM.'}
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            style={{
-              background: '#f5f5f4',
-              border: 'none',
-              borderRadius: '8px',
-              padding: '8px',
-              cursor: 'pointer',
-              color: '#78716c',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
+          <button type="button" onClick={onClose} className={styles.close} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <form onSubmit={handleSubmit} style={{ overflowY: 'auto', padding: '24px', flex: 1 }}>
+        <form onSubmit={handleSubmit} className={styles.body}>
           {error && (
-            <div
-              style={{
-                marginBottom: '16px',
-                padding: '12px 14px',
-                borderRadius: '10px',
-                background: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#b91c1c',
-                fontSize: '13px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-              }}
-            >
-              <AlertCircle size={16} />
-              <span>{error}</span>
+            <div className={styles.error} role="alert">
+              {error}
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            {/* Name */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Student Name *
+          <div className={styles.grid2}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-name">
+                Student name *
               </label>
               <input
+                id="lead-name"
                 type="text"
                 required
                 placeholder="e.g. Rahul Sharma"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.input}
               />
             </div>
 
-            {/* Phone */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Phone Number *
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-phone">
+                Phone number *
               </label>
-              <div style={{ position: 'relative' }}>
-                <Phone size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
-                <input
-                  type="text"
-                  required
-                  placeholder="+91 98765 43210"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px 10px 34px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+              <input
+                id="lead-phone"
+                type="text"
+                required
+                placeholder="+91 98765 43210"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className={styles.input}
+              />
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            {/* Email */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Email Address
-              </label>
-              <div style={{ position: 'relative' }}>
-                <Mail size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
-                <input
-                  type="email"
-                  placeholder="rahul@gmail.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px 10px 34px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Interested Course */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Course / Program
+          <div className={styles.grid2}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-email">
+                Email
               </label>
               <input
+                id="lead-email"
+                type="email"
+                placeholder="rahul@gmail.com"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className={styles.input}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-course">
+                Course or program
+              </label>
+              <input
+                id="lead-course"
                 type="text"
                 placeholder="e.g. Frontend Developer Internship"
                 value={formData.course}
                 onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.input}
               />
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            {/* College */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                College / University
-              </label>
-              <div style={{ position: 'relative' }}>
-                <School size={14} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '13px' }} />
-                <input
-                  type="text"
-                  placeholder="e.g. IIT Delhi, MNNIT"
-                  value={formData.collegeName}
-                  onChange={(e) => setFormData({ ...formData, collegeName: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px 10px 34px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Year */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Year of Study
+          <div className={styles.grid21}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-college">
+                College or university
               </label>
               <input
+                id="lead-college"
+                type="text"
+                placeholder="e.g. IIT Delhi, MNNIT"
+                value={formData.collegeName}
+                onChange={(e) => setFormData({ ...formData, collegeName: e.target.value })}
+                className={styles.input}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-year">
+                Year of study
+              </label>
+              <input
+                id="lead-year"
                 type="text"
                 placeholder="e.g. 2nd Year, 2025"
                 value={formData.year}
                 onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.input}
               />
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
-            {/* Status */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Calling Status
+          <div className={styles.grid2}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-status">
+                Calling status
               </label>
               <select
+                id="lead-status"
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  background: '#ffffff',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.select}
               >
                 {STATUS_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -404,53 +264,35 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
               </select>
             </div>
 
-            {/* Temperature */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Lead Temperature
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-temperature">
+                Temperature
               </label>
               <select
+                id="lead-temperature"
                 value={formData.temperature}
                 onChange={(e) => setFormData({ ...formData, temperature: e.target.value as any })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  background: '#ffffff',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.select}
               >
-                <option value="hot">🔥 Hot Lead</option>
-                <option value="warm">⚡ Warm Lead</option>
-                <option value="cold">❄️ Cold Lead</option>
+                <option value="hot">Hot</option>
+                <option value="warm">Warm</option>
+                <option value="cold">Cold</option>
               </select>
             </div>
           </div>
 
-          {/* Assigned Agent (Visible if agents available) */}
           {availableAgents.length > 0 && (
-            <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Assigned Counselor / BDA
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-assigned">
+                Assigned counselor
               </label>
               <select
+                id="lead-assigned"
                 value={formData.assignedTo || ''}
                 onChange={(e) => setFormData({ ...formData, assignedTo: e.target.value })}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid #d6d3d1',
-                  fontSize: '13px',
-                  background: '#ffffff',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.select}
               >
-                <option value="">Unassigned (Open for Claiming)</option>
+                <option value="">Unassigned (open for claiming)</option>
                 {availableAgents.map((ag) => (
                   <option key={ag._id} value={ag._id}>
                     {ag.name}
@@ -460,61 +302,21 @@ export const LeadFormModal: React.FC<LeadFormModalProps> = ({
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px' }}>
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={saving}
-              style={{
-                padding: '10px 18px',
-                borderRadius: '10px',
-                border: '1px solid #d6d3d1',
-                background: '#fafaf9',
-                color: '#57534e',
-                fontSize: '13px',
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
-            >
+          <div className={styles.actions}>
+            <button type="button" onClick={onClose} disabled={saving} className={styles.btnSecondary}>
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              style={{
-                padding: '10px 22px',
-                borderRadius: '10px',
-                border: 'none',
-                background: '#ea580c',
-                color: '#ffffff',
-                fontSize: '13px',
-                fontWeight: 700,
-                cursor: saving ? 'wait' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
-              }}
+              className={styles.btnPrimary}
+              style={{ cursor: saving ? 'wait' : undefined }}
             >
-              {saving ? 'Saving Lead...' : isEdit ? 'Update Lead' : 'Create Lead'}
+              {saving ? 'Saving...' : isEdit ? 'Save changes' : 'Add lead'}
             </button>
           </div>
         </form>
       </div>
-
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: scale(0.98);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-      `}</style>
     </div>
   );
 };

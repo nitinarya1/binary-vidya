@@ -50,8 +50,7 @@
   background: var(--bg-card);
   border-radius: 8px;
   padding: 2px;
-  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08);
-  border: 1px solid rgba(231, 229, 228, 0.9);
+  border: 1px solid var(--border-light);
 }
 
 .brandNavWordmark {
@@ -167,7 +166,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+  background: var(--brand-primary);
   color: #ffffff;
   display: flex;
   align-items: center;

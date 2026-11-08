@@ -1,19 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  X,
-  Link as LinkIcon,
-  Copy,
-  CheckCircle2,
-  Tag,
-  MessageCircle,
-  ExternalLink,
-  Sparkles,
-  Award,
-  BookOpen,
-  Zap,
-} from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
+import styles from './CrmModal.module.css';
 
 interface SendLinkModalProps {
   lead: { _id: string; name: string; phone: string; email?: string } | null;
@@ -181,248 +170,97 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
     window.open(`https://wa.me/91${cleanPhone}?text=${waText}`, '_blank', 'noopener,noreferrer');
   };
 
+  const trainingCount = items.filter((i) => i.type === 'training').length;
+  const courseCount = items.filter((i) => i.type === 'course').length;
+  const priceLabel = (item: SelectableItem) => `${item.title} · ₹${item.price.toLocaleString('en-IN')}`;
+
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(28, 25, 23, 0.65)',
-        backdropFilter: 'blur(6px)',
-        zIndex: 9999,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-        overflowY: 'auto',
-      }}
-    >
+    <div className={styles.overlay} style={{ zIndex: 9999 }}>
       <div
-        style={{
-          background: '#ffffff',
-          borderRadius: '18px',
-          width: '100%',
-          maxWidth: '540px',
-          boxShadow: '0 25px 60px -15px rgba(28, 25, 23, 0.3)',
-          border: '1px solid #e7e5e4',
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          maxHeight: '92vh',
-        }}
+        className={`${styles.panel} ${styles.panelMedium}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="send-link-title"
       >
-        {/* Header */}
-        <div
-          style={{
-            padding: '18px 22px 14px',
-            borderBottom: '1px solid #f5f5f4',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            background: 'linear-gradient(180deg, #fafaf9 0%, #ffffff 100%)',
-          }}
-        >
+        <div className={styles.header}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  borderRadius: '8px',
-                  background: '#fafaf9',
-                  color: '#ea580c',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <LinkIcon size={15} />
-              </div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#1c1917' }}>
-                Send Payment &amp; Checkout Link
-              </div>
-            </div>
-            <div style={{ fontSize: '12px', color: '#78716c', marginTop: '4px', marginLeft: '36px' }}>
-              Lead: <strong style={{ color: '#1c1917' }}>{lead.name}</strong> •{' '}
-              <span style={{ color: '#ea580c' }}>{lead.phone}</span>
-            </div>
+            <h2 id="send-link-title" className={styles.title}>Send payment link</h2>
+            <p className={styles.subtitle}>
+              {lead.name} · {lead.phone}
+            </p>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            style={{
-              background: '#f5f5f4',
-              border: 'none',
-              borderRadius: '50%',
-              width: '30px',
-              height: '30px',
-              cursor: 'pointer',
-              color: '#78716c',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'background 0.15s ease',
-            }}
-          >
-            <X size={16} />
+          <button type="button" onClick={onClose} className={styles.close} aria-label="Close">
+            <X size={18} />
           </button>
         </div>
 
-        {/* Scrollable Form Body */}
-        <div style={{ padding: '20px 22px', overflowY: 'auto' }}>
-          {/* Catalog Type Filter Tabs */}
-          <div style={{ marginBottom: '14px' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginBottom: '8px',
-              }}
-            >
-              <label
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  color: '#57534e',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                1. Select Program or Course
+        <div className={styles.body}>
+          <div className={styles.field}>
+            <div className={styles.labelRow}>
+              <label className={styles.label} htmlFor="send-link-item">
+                Program or course
               </label>
-              <span style={{ fontSize: '11px', color: '#78716c' }}>
-                {displayedItems.length} available
-              </span>
+              <span className={styles.hint}>{displayedItems.length} available</span>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                background: '#f5f5f4',
-                padding: '3px',
-                borderRadius: '10px',
-                gap: '4px',
-              }}
-            >
+            <div className={styles.segmented} role="group" aria-label="Filter by type">
               <button
                 type="button"
                 onClick={() => setFilterType('all')}
-                style={{
-                  flex: 1,
-                  padding: '6px 10px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12px',
-                  fontWeight: filterType === 'all' ? 700 : 500,
-                  background: filterType === 'all' ? '#ffffff' : 'transparent',
-                  color: filterType === 'all' ? '#ea580c' : '#78716c',
-                  boxShadow: filterType === 'all' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
-                  cursor: 'pointer',
-                }}
+                aria-pressed={filterType === 'all'}
+                className={styles.segment}
               >
                 All ({items.length})
               </button>
               <button
                 type="button"
                 onClick={() => setFilterType('training')}
-                style={{
-                  flex: 1.3,
-                  padding: '6px 10px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12px',
-                  fontWeight: filterType === 'training' ? 700 : 500,
-                  background: filterType === 'training' ? '#ffffff' : 'transparent',
-                  color: filterType === 'training' ? '#ea580c' : '#78716c',
-                  boxShadow: filterType === 'training' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px',
-                }}
+                aria-pressed={filterType === 'training'}
+                className={styles.segment}
               >
-                <Award size={13} /> Internships ({items.filter((i) => i.type === 'training').length})
+                Internships ({trainingCount})
               </button>
               <button
                 type="button"
                 onClick={() => setFilterType('course')}
-                style={{
-                  flex: 1.2,
-                  padding: '6px 10px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12px',
-                  fontWeight: filterType === 'course' ? 700 : 500,
-                  background: filterType === 'course' ? '#ffffff' : 'transparent',
-                  color: filterType === 'course' ? '#ea580c' : '#78716c',
-                  boxShadow: filterType === 'course' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px',
-                }}
+                aria-pressed={filterType === 'course'}
+                className={styles.segment}
               >
-                <BookOpen size={13} /> Courses ({items.filter((i) => i.type === 'course').length})
+                Courses ({courseCount})
               </button>
             </div>
-          </div>
 
-          {/* Program Select Dropdown */}
-          <div style={{ marginBottom: '16px' }}>
             {items.length === 0 ? (
-              <div
-                style={{
-                  padding: '14px',
-                  background: '#fafaf9',
-                  border: '1.5px dashed #d6d3d1',
-                  borderRadius: '10px',
-                  fontSize: '13px',
-                  color: '#78716c',
-                  textAlign: 'center',
-                }}
-              >
-                {loadingCatalog ? 'Loading active catalog from database...' : 'No active programs or courses found in database.'}
+              <div className={styles.emptyBox}>
+                {loadingCatalog ? 'Loading programs and courses...' : 'No active programs or courses found.'}
               </div>
             ) : (
               <select
+                id="send-link-item"
                 value={selectedSlug}
                 onChange={(e) => setSelectedSlug(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '11px 14px',
-                  borderRadius: '10px',
-                  border: '1.5px solid #d6d3d1',
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  color: '#1c1917',
-                  background: '#ffffff',
-                  cursor: 'pointer',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
+                className={styles.select}
               >
                 {filterType === 'all' ? (
                   <>
                     {items.some((i) => i.type === 'training') && (
-                      <optgroup label="💼 Industrial Training & Internships (4-8 Wks + Letter)">
+                      <optgroup label="Training and internships (4-8 weeks, with letter)">
                         {items
                           .filter((i) => i.type === 'training')
                           .map((p) => (
                             <option key={p.slug} value={p.slug}>
-                              {p.title} — ₹{p.price.toLocaleString('en-IN')}
+                              {priceLabel(p)}
                             </option>
                           ))}
                       </optgroup>
                     )}
                     {items.some((i) => i.type === 'course') && (
-                      <optgroup label="📚 Certified Tech Courses & Masterclasses">
+                      <optgroup label="Courses">
                         {items
                           .filter((i) => i.type === 'course')
                           .map((c) => (
                             <option key={c.slug} value={c.slug}>
-                              {c.title} — ₹{c.price.toLocaleString('en-IN')}
+                              {priceLabel(c)}
                             </option>
                           ))}
                       </optgroup>
@@ -431,377 +269,123 @@ export const SendLinkModal: React.FC<SendLinkModalProps> = ({ lead, onClose }) =
                 ) : (
                   displayedItems.map((item) => (
                     <option key={item.slug} value={item.slug}>
-                      {item.title} — ₹{item.price.toLocaleString('en-IN')}
+                      {priceLabel(item)}
                     </option>
                   ))
                 )}
               </select>
             )}
 
-            {/* Selected item live price summary pill */}
             {selectedItem && (
-              <div
-                style={{
-                  marginTop: '8px',
-                  padding: '8px 12px',
-                  background: '#fafaf9',
-                  borderRadius: '8px',
-                  border: '1px solid #e7e5e4',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  fontSize: '12px',
-                }}
-              >
-                <div style={{ color: '#57534e', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span
-                    style={{
-                      padding: '2px 8px',
-                      borderRadius: '6px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      background: selectedItem.type === 'training' ? '#fafaf9' : '#f0fdf4',
-                      color: selectedItem.type === 'training' ? '#c2410c' : '#15803d',
-                    }}
-                  >
-                    {selectedItem.type === 'training' ? 'Industrial Internship' : 'Masterclass Course'}
-                  </span>
-                  <span>{selectedItem.duration}</span>
-                </div>
-                <div style={{ fontWeight: 800, color: '#1c1917', fontSize: '13px' }}>
-                  Base: ₹{selectedItem.price.toLocaleString('en-IN')}
-                </div>
+              <div className={styles.summary}>
+                <span>
+                  {selectedItem.type === 'training' ? 'Internship' : 'Course'}
+                  {selectedItem.duration ? ` · ${selectedItem.duration}` : ''}
+                </span>
+                <span>
+                  Base price <strong>₹{selectedItem.price.toLocaleString('en-IN')}</strong>
+                </span>
               </div>
             )}
           </div>
 
-          {/* Link Type Selector: Direct Fast Payment vs Standard Checkout */}
-          <div style={{ marginBottom: '16px' }}>
-            <label
-              style={{
-                display: 'block',
-                fontSize: '11px',
-                fontWeight: 800,
-                color: '#57534e',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-                marginBottom: '8px',
-              }}
-            >
-              2. Checkout Experience Type
-            </label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <div
+          <div className={styles.field}>
+            <div className={styles.label}>Link type</div>
+            <div className={styles.choiceGrid}>
+              <button
+                type="button"
                 onClick={() => setLinkMode('direct')}
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: linkMode === 'direct' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
-                  background: linkMode === 'direct' ? '#fafaf9' : '#fafaf9',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
-                }}
+                aria-pressed={linkMode === 'direct'}
+                className={styles.choice}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-                  <Zap size={14} color="#ea580c" />
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#7c2d12' }}>
-                    Direct Fast Payment
-                  </span>
-                </div>
-                <div style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
-                  Pre-fills lead&apos;s name, phone, and coupon for instant 1-tap UPI payment.
-                </div>
-              </div>
-
-              <div
+                <span className={styles.choiceTitle}>Direct payment</span>
+                <span className={styles.choiceText}>
+                  Pre-fills the lead&apos;s name, phone and coupon so they can pay by UPI straight away.
+                </span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setLinkMode('checkout')}
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: linkMode === 'checkout' ? '1.5px solid #ea580c' : '1px solid #e7e5e4',
-                  background: linkMode === 'checkout' ? '#fafaf9' : '#fafaf9',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
-                }}
+                aria-pressed={linkMode === 'checkout'}
+                className={styles.choice}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-                  <BookOpen size={14} color="#059669" />
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#064e3b' }}>
-                    Full Checkout Page
-                  </span>
-                </div>
-                <div style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
-                  Standard page with curriculum overview, batch details &amp; review.
-                </div>
-              </div>
+                <span className={styles.choiceTitle}>Checkout page</span>
+                <span className={styles.choiceText}>
+                  The standard page with curriculum, batch details and review.
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Coupon Code Input */}
-          <div style={{ marginBottom: '16px' }}>
-            <label
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: '11px',
-                fontWeight: 800,
-                color: '#57534e',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-                marginBottom: '8px',
-              }}
-            >
-              <span>
-                <Tag size={12} style={{ display: 'inline', marginRight: '4px' }} />
-                3. Agent Coupon Code (Optional)
-              </span>
-              <span style={{ fontSize: '10.5px', color: '#059669', fontWeight: 700 }}>
-                Instant Scholarship Discount
-              </span>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="send-link-coupon">
+              Coupon code <span className={styles.hint}>(optional)</span>
             </label>
             <input
+              id="send-link-coupon"
               type="text"
               value={couponCode}
               onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-              placeholder="e.g. SCHOLAR50, SPECIAL500, AGENT100"
-              style={{
-                width: '100%',
-                padding: '10px 14px',
-                borderRadius: '10px',
-                border: '1px solid #d6d3d1',
-                fontSize: '13px',
-                fontWeight: 700,
-                letterSpacing: '0.05em',
-                color: '#1c1917',
-                outline: 'none',
-                boxSizing: 'border-box',
-                background: '#ffffff',
-              }}
+              placeholder="e.g. SCHOLAR50"
+              className={`${styles.input} ${styles.mono}`}
             />
           </div>
 
-          {/* Note / Call Log */}
-          <div style={{ marginBottom: '18px' }}>
-            <label
-              style={{
-                display: 'block',
-                fontSize: '11px',
-                fontWeight: 800,
-                color: '#57534e',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-                marginBottom: '8px',
-              }}
-            >
-              Note (Logged to Timeline)
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="send-link-note">
+              Note <span className={styles.hint}>(saved to the lead&apos;s timeline)</span>
             </label>
             <input
+              id="send-link-note"
               type="text"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="e.g. Student requested direct link for weekend batch"
-              style={{
-                width: '100%',
-                padding: '10px 14px',
-                borderRadius: '10px',
-                border: '1px solid #e7e5e4',
-                fontSize: '13px',
-                color: '#1c1917',
-                outline: 'none',
-                boxSizing: 'border-box',
-              }}
+              placeholder="e.g. Asked for a direct link for the weekend batch"
+              className={styles.input}
             />
           </div>
 
-          {/* Error Message */}
           {error && (
-            <div
-              style={{
-                background: '#fef2f2',
-                color: '#dc2626',
-                padding: '10px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                fontWeight: 600,
-                marginBottom: '16px',
-                border: '1px solid #fecaca',
-              }}
-            >
+            <div className={styles.error} role="alert">
               {error}
             </div>
           )}
 
-          {/* Generated URL Result Box */}
           {generatedUrl && (
-            <div
-              style={{
-                background: '#f0fdf4',
-                border: '1.5px solid #86efac',
-                borderRadius: '12px',
-                padding: '14px',
-                marginBottom: '18px',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: '8px',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 800, color: '#15803d' }}>
-                  <CheckCircle2 size={15} />
-                  <span>
-                    {linkMode === 'direct' ? 'Direct 1-Click Payment Link Ready' : 'Checkout Link Ready'}
-                  </span>
-                </div>
-                <a
-                  href={generatedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    color: '#ea580c',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Test Link <ExternalLink size={12} />
+            <div className={styles.result}>
+              <div className={styles.resultHead}>
+                <span>{linkMode === 'direct' ? 'Payment link ready' : 'Checkout link ready'}</span>
+                <a href={generatedUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                  Open <ExternalLink size={13} />
                 </a>
               </div>
 
-              <div
-                style={{
-                  fontSize: '11.5px',
-                  color: '#065f46',
-                  wordBreak: 'break-all',
-                  background: '#ffffff',
-                  padding: '9px 12px',
-                  borderRadius: '8px',
-                  border: '1px solid #bbf7d0',
-                  marginBottom: '12px',
-                  fontFamily: 'monospace',
-                }}
-              >
-                {generatedUrl}
-              </div>
+              <div className={styles.urlBox}>{generatedUrl}</div>
 
-              {/* Action Buttons: Copy and Send WhatsApp */}
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  style={{
-                    flex: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    padding: '9px 14px',
-                    background: copied ? '#059669' : '#ea580c',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                  }}
-                >
-                  {copied ? (
-                    <>
-                      <CheckCircle2 size={15} /> Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={15} /> Copy Link
-                    </>
-                  )}
+              <div className={styles.resultActions}>
+                <button type="button" onClick={handleCopy} className={styles.btnSecondary}>
+                  {copied ? 'Copied' : 'Copy link'}
                 </button>
-
-                <button
-                  type="button"
-                  onClick={handleOpenWhatsApp}
-                  style={{
-                    flex: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    padding: '9px 14px',
-                    background: '#16a34a',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                  }}
-                >
-                  <MessageCircle size={15} /> Send on WhatsApp
+                <button type="button" onClick={handleOpenWhatsApp} className={styles.btnSecondary}>
+                  Send on WhatsApp
                 </button>
               </div>
             </div>
           )}
         </div>
 
-        {/* Modal Footer Controls */}
-        <div
-          style={{
-            padding: '14px 22px',
-            borderTop: '1px solid #f5f5f4',
-            background: '#fafaf9',
-            display: 'flex',
-            gap: '10px',
-          }}
-        >
-          <button
-            type="button"
-            onClick={onClose}
-            style={{
-              flex: 1,
-              padding: '11px',
-              borderRadius: '10px',
-              border: '1px solid #d6d3d1',
-              background: '#ffffff',
-              color: '#57534e',
-              fontSize: '13px',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
+        <div className={styles.footer}>
+          <button type="button" onClick={onClose} className={styles.btnSecondary}>
             Cancel
           </button>
-
           <button
             type="button"
             onClick={handleGenerate}
             disabled={loading}
-            style={{
-              flex: 2,
-              padding: '11px',
-              borderRadius: '10px',
-              border: 'none',
-              background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-              color: '#ffffff',
-              fontSize: '13px',
-              fontWeight: 700,
-              cursor: loading ? 'wait' : 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
-            }}
+            className={styles.btnPrimary}
+            style={{ cursor: loading ? 'wait' : undefined }}
           >
-            <Sparkles size={15} />
-            {loading ? 'Generating Link...' : 'Generate & Send Link'}
+            {loading ? 'Generating...' : 'Generate link'}
           </button>
         </div>
       </div>

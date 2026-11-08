@@ -14,22 +14,12 @@ import {
   VideoOff,
   ScreenShare,
   Hand,
-  MessageSquare,
-  Users,
   Send,
   Code2,
-  Share2,
-  LogOut,
-  Sparkles,
-  CheckCircle2,
-  HelpCircle,
-  Pin,
-  Clock,
+  Link2,
   Volume2,
-  Maximize2,
-  ChevronRight,
-  Radio,
-  FileCode,
+  VolumeX,
+  ChevronLeft,
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -199,7 +189,7 @@ export default function LiveClassroomPage() {
             senderEmail: 'system@binaryvidya.com',
             senderName: 'Classroom System',
             senderRole: 'mentor',
-            text: `✋ ${payload.userName} raised their hand to ask a question!`,
+            text: `${payload.userName} raised their hand.`,
             type: 'announcement',
             createdAt: new Date().toISOString(),
           },
@@ -419,83 +409,71 @@ export default function LiveClassroomPage() {
     setShowCodeSnippetInput(false);
   };
 
-  const handleQuickEmoji = (emoji: string) => {
-    setInputMessage((prev) => prev + ' ' + emoji);
+  const copyClassLink = () => {
+    navigator.clipboard?.writeText(window.location.href);
+    alert('Class link copied.');
   };
 
+  // Attach the local camera/screen stream whenever the preview element mounts.
+  const attachLocalVideo = (el: HTMLVideoElement | null) => {
+    localVideoRef.current = el;
+    if (el && localStreamRef.current && el.srcObject !== localStreamRef.current) {
+      el.srcObject = localStreamRef.current;
+    }
+  };
+
+  const onlineCount = Math.max(attendeeCount, attendees.length || 1);
+  const status: 'scheduled' | 'live' | 'ended' | undefined = sessionData?.status;
+  const visibleMessages = messages.filter((m) => (activeTab === 'questions' ? m.type === 'question' : true));
+
   return (
-    <div className={styles.classroomContainer}>
-      {/* TOP BAR NAVIGATION */}
-      <header className={styles.topNav}>
-        <div className={styles.navLeft}>
-          <Link href="/lms" className={styles.brandLink} title="Return to LMS">
-            <img src="/images/binary-vidya-icon-192.png?v=4" alt="Binary Vidya" className={styles.brandIcon} />
-            <img src="/images/binary-vidya-wordmark.png?v=4" alt="Binary Vidya" className={styles.brandWordmark} />
+    <div className={styles.page}>
+      <header className={styles.topBar}>
+        <div className={styles.topLeft}>
+          <Link href="/my-learning" className={styles.backLink}>
+            <ChevronLeft size={15} /> My learning
           </Link>
-
-          <div className={styles.divider} />
-
-          <div className={styles.sessionMeta}>
-            <div className={styles.liveBadge}>
-              <span className={styles.pulseDot} />
-              <span>LIVE CLASSROOM</span>
-            </div>
-            <h1 className={styles.sessionTitle} title={sessionData?.title || 'Weekend Live Cohort'}>
-              {sessionData?.title || 'Frontend Web Engineering & React 19 Architecture Live Session'}
-            </h1>
+          <div className={styles.titleRow}>
+            {status === 'live' && (
+              <span className={styles.liveLabel}>
+                <span className={styles.liveDot} /> Live
+              </span>
+            )}
+            <h1 className={styles.sessionTitle}>{sessionData?.title || (loading ? 'Loading class...' : 'Live class')}</h1>
           </div>
         </div>
 
-        <div className={styles.navRight}>
-          <div className={styles.attendeeCountBadge}>
-            <Users size={14} color="#ea580c" />
-            <span>{Math.max(attendeeCount, attendees.length || 1)} Online</span>
+        <dl className={styles.stats}>
+          <div>
+            <dt>Online</dt>
+            <dd>{onlineCount}</dd>
           </div>
-
-          <div className={styles.attendanceBadge}>
-            <CheckCircle2 size={14} color="#10b981" />
-            <span>{watchedMinutes}m Attendance</span>
+          <div>
+            <dt>Your attendance</dt>
+            <dd>{watchedMinutes} min</dd>
           </div>
-
-          <Link href="/my-learning" className={styles.leaveBtn}>
-            <LogOut size={14} /> Leave Session
-          </Link>
-        </div>
+        </dl>
       </header>
 
-      {/* MAIN WORKSPACE: 70% VIDEO STAGE / 30% REAL-TIME CHAT */}
-      <div className={styles.classroomWorkspace}>
-        {/* LEFT VIDEO STAGE (70%) */}
-        <section className={styles.videoStage}>
-          {sessionData?.status === 'scheduled' ? (
-            /* SCHEDULED STATE: WAITING ROOM FOR STUDENTS / START CONTROLS FOR INSTRUCTOR */
-            <div className={styles.waitingRoomContainer}>
-              <div className={styles.waitingCard}>
-                <div className={styles.waitingThumbnailBox}>
-                  {sessionData.thumbnail ? (
-                    <img src={sessionData.thumbnail} alt={sessionData.title} className={styles.waitingThumbImg} />
-                  ) : (
-                    <div className={styles.waitingThumbPlaceholder}>
-                      <Radio size={40} />
-                      <span style={{ fontSize: '13px', fontWeight: 600 }}>Binary Vidya Live LMS</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className={styles.waitingStatusPillScheduled}>
-                  <Clock size={12} />
-                  <span>Scheduled Live Cohort</span>
-                </div>
-
-                <h2 className={styles.waitingTitle}>{sessionData.title}</h2>
-
-                <span className={styles.waitingCourseTag}>
-                  {sessionData.courseTitle || 'Frontend Developer Training & Internship'}
-                </span>
-
-                <div className={styles.waitingTimeRow}>
-                  <Clock size={14} color="#ea580c" />
-                  <span>
+      <div className={styles.workspace}>
+        <section className={styles.stageCol}>
+          {status === 'scheduled' ? (
+            <div className={styles.notice}>
+              {sessionData.thumbnail && (
+                <img src={sessionData.thumbnail} alt="" className={styles.noticeThumb} />
+              )}
+              <p className={styles.noticeKicker}>Scheduled live class</p>
+              <h2 className={styles.noticeTitle}>{sessionData.title}</h2>
+              <dl className={styles.facts}>
+                {sessionData.courseTitle && (
+                  <div>
+                    <dt>Course</dt>
+                    <dd>{sessionData.courseTitle}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Starts</dt>
+                  <dd>
                     {sessionData.scheduledAt
                       ? new Date(sessionData.scheduledAt).toLocaleString('en-US', {
                           weekday: 'short',
@@ -504,348 +482,261 @@ export default function LiveClassroomPage() {
                           hour: '2-digit',
                           minute: '2-digit',
                         })
-                      : 'Scheduled Weekend Class'}
-                  </span>
-                  <span>&bull; Faculty: {sessionData.instructorName}</span>
+                      : 'Time to be announced'}
+                  </dd>
                 </div>
-
-                {isInstructor ? (
-                  <div style={{ width: '100%', marginTop: '8px' }}>
-                    <button
-                      onClick={handleStartBroadcast}
-                      className={styles.instructorStartBroadcastBtn}
-                      type="button"
-                    >
-                      <Radio size={18} />
-                      <span>Start Live Broadcast</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className={styles.waitingMessageNotice}>
-                    Waiting for instructor to start broadcast...
+                {sessionData.instructorName && (
+                  <div>
+                    <dt>Instructor</dt>
+                    <dd>{sessionData.instructorName}</dd>
                   </div>
                 )}
-              </div>
+              </dl>
+
+              {isInstructor ? (
+                <button onClick={handleStartBroadcast} className={styles.primaryBtn} type="button">
+                  Start live class
+                </button>
+              ) : (
+                <p className={styles.noticeText}>
+                  The class hasn&apos;t started yet. This page will switch to the live video when the instructor starts it.
+                </p>
+              )}
             </div>
-          ) : sessionData?.status === 'ended' ? (
-            /* CONCLUDED SESSION STATE */
-            <div className={styles.waitingRoomContainer}>
-              <div className={styles.waitingCard}>
-                <CheckCircle2 size={44} color="#10b981" />
-                <h2 className={styles.waitingTitle}>Live Session Ended</h2>
-                <Link href="/my-learning" className={styles.leaveBtn} style={{ color: '#ffffff', background: '#ea580c', borderColor: '#f97316', marginTop: '10px' }}>
-                  Return to LMS
-                </Link>
-              </div>
+          ) : status === 'ended' ? (
+            <div className={styles.notice}>
+              <h2 className={styles.noticeTitle}>This live class has ended</h2>
+              <Link href="/my-learning" className={styles.primaryBtn}>
+                Back to My learning
+              </Link>
             </div>
           ) : (
-            /* ACTIVE LIVE STREAMING STAGE */
-            <div className={styles.videoContainer}>
+            <div className={styles.videoFrame}>
               {isBroadcasting ? (
-                <video
-                  ref={localVideoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className={styles.liveVideoPlayer}
-                />
+                <video ref={attachLocalVideo} autoPlay playsInline muted className={styles.video} />
               ) : (
-                <div className={styles.cleanLiveStage}>
+                <>
                   <video
                     ref={remoteVideoRef}
                     autoPlay
                     playsInline
                     controls
-                    className={styles.liveVideoPlayer}
+                    muted={!isInstructor && !isMicOn}
+                    className={styles.video}
                   />
-                  <div className={styles.cleanLivePlaceholder}>
-                    <div className={styles.liveBroadcastIconRing}>
-                      <Radio size={28} />
-                    </div>
-                    <div className={styles.cleanLiveTitle}>{sessionData?.title || 'Live Classroom'}</div>
-                    <div className={styles.cleanLiveMeta}>
-                      <span>{sessionData?.courseTitle}</span>
-                      <span>&bull;</span>
-                      <span>Instructor: {sessionData?.instructorName}</span>
-                    </div>
+                  <div className={styles.videoPlaceholder}>
+                    <p className={styles.placeholderTitle}>{sessionData?.title || 'Live class'}</p>
+                    {(sessionData?.courseTitle || sessionData?.instructorName) && (
+                      <p className={styles.placeholderMeta}>
+                        {[sessionData?.courseTitle, sessionData?.instructorName].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                    <p className={styles.placeholderMeta}>Waiting for the instructor&apos;s video.</p>
                   </div>
-                </div>
-              )}
-
-              {/* Instructor Picture-in-Picture Webcam */}
-              {isBroadcasting && (
-                <div className={styles.instructorPiP}>
-                  <video ref={localVideoRef} autoPlay playsInline muted className={styles.pipVideo} />
-                  <span className={styles.pipLabel}>Faculty Camera</span>
-                </div>
+                </>
               )}
             </div>
           )}
 
-          {/* FLOATING CLASSROOM CONTROLS */}
-          <footer className={styles.controlsBar}>
+          <div className={styles.controlsBar}>
             {isInstructor ? (
-              /* INSTRUCTOR BROADCASTER CONTROLS */
               <>
-                <button
-                  onClick={toggleMic}
-                  className={`${styles.controlBtn} ${!isMicOn ? styles.controlBtnDanger : ''}`}
-                  title={isMicOn ? 'Mute Microphone' : 'Unmute Microphone'}
-                  type="button"
-                >
-                  {isMicOn ? <Mic size={18} /> : <MicOff size={18} />}
-                </button>
-
-                <button
-                  onClick={toggleCamera}
-                  className={`${styles.controlBtn} ${!isCameraOn ? styles.controlBtnDanger : ''}`}
-                  title={isCameraOn ? 'Turn Camera Off' : 'Turn Camera On'}
-                  type="button"
-                >
-                  {isCameraOn ? <Video size={18} /> : <VideoOff size={18} />}
-                </button>
-
-                <button
-                  onClick={toggleScreenShare}
-                  className={`${styles.controlBtn} ${isScreenSharing ? styles.controlBtnActive : ''}`}
-                  title="Share Screen (VS Code / Slides)"
-                  type="button"
-                >
-                  <ScreenShare size={18} />
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(window.location.href);
-                    alert('Classroom meeting link copied to clipboard!');
-                  }}
-                  className={styles.controlBtn}
-                  title="Copy Class Invite Link"
-                  type="button"
-                >
-                  <Share2 size={18} />
-                </button>
-
-                <button
-                  onClick={handleEndBroadcast}
-                  className={styles.leaveBtn}
-                  title="End live broadcast for all attendees"
-                  type="button"
-                >
-                  <LogOut size={16} />
-                  <span>End Live</span>
+                <div className={styles.controlsGroup}>
+                  <button
+                    onClick={toggleMic}
+                    className={`${styles.iconBtn} ${!isMicOn ? styles.iconBtnOff : ''}`}
+                    aria-label={isMicOn ? 'Mute microphone' : 'Unmute microphone'}
+                    title={isMicOn ? 'Mute microphone' : 'Unmute microphone'}
+                    type="button"
+                  >
+                    {isMicOn ? <Mic size={18} /> : <MicOff size={18} />}
+                  </button>
+                  <button
+                    onClick={toggleCamera}
+                    className={`${styles.iconBtn} ${!isCameraOn ? styles.iconBtnOff : ''}`}
+                    aria-label={isCameraOn ? 'Turn camera off' : 'Turn camera on'}
+                    title={isCameraOn ? 'Turn camera off' : 'Turn camera on'}
+                    type="button"
+                  >
+                    {isCameraOn ? <Video size={18} /> : <VideoOff size={18} />}
+                  </button>
+                  <button
+                    onClick={toggleScreenShare}
+                    className={`${styles.iconBtn} ${isScreenSharing ? styles.iconBtnOn : ''}`}
+                    aria-label={isScreenSharing ? 'Stop sharing screen' : 'Share screen'}
+                    aria-pressed={isScreenSharing}
+                    title={isScreenSharing ? 'Stop sharing screen' : 'Share screen'}
+                    type="button"
+                  >
+                    <ScreenShare size={18} />
+                  </button>
+                  <button
+                    onClick={copyClassLink}
+                    className={styles.iconBtn}
+                    aria-label="Copy class link"
+                    title="Copy class link"
+                    type="button"
+                  >
+                    <Link2 size={18} />
+                  </button>
+                </div>
+                <button onClick={handleEndBroadcast} className={styles.dangerBtn} type="button">
+                  End class for everyone
                 </button>
               </>
             ) : (
-              /* STUDENT ATTENDEE CONTROLS (Only Instructor Can Stream) */
               <>
-                <button
-                  onClick={toggleMic}
-                  className={`${styles.controlBtn} ${!isMicOn ? styles.controlBtnDanger : ''}`}
-                  title={isMicOn ? 'Mute Classroom Audio' : 'Unmute Classroom Audio'}
-                  type="button"
-                >
-                  {isMicOn ? <Volume2 size={18} /> : <MicOff size={18} />}
-                </button>
-
-                <button
-                  onClick={toggleRaiseHand}
-                  className={`${styles.raiseHandBtn} ${isHandRaised ? styles.raiseHandBtnRaised : ''}`}
-                  type="button"
-                >
-                  <Hand size={18} />
-                  <span>{isHandRaised ? 'Hand Raised' : 'Raise Hand'}</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(window.location.href);
-                    alert('Classroom meeting link copied to clipboard!');
-                  }}
-                  className={styles.controlBtn}
-                  title="Copy Class Link"
-                  type="button"
-                >
-                  <Share2 size={18} />
-                </button>
-
-                <button
-                  onClick={() => router.push('/my-learning')}
-                  className={styles.leaveBtn}
-                  title="Leave live class"
-                  type="button"
-                >
-                  <LogOut size={16} />
-                  <span>Leave Class</span>
-                </button>
-
-                <div className={styles.studentAttendeeNotice}>
-                  <CheckCircle2 size={13} color="#10b981" />
-                  <span>Verified Attendance: {watchedMinutes}m</span>
+                <div className={styles.controlsGroup}>
+                  <button
+                    onClick={toggleMic}
+                    className={`${styles.iconBtn} ${!isMicOn ? styles.iconBtnOff : ''}`}
+                    aria-label={isMicOn ? 'Mute class audio' : 'Unmute class audio'}
+                    title={isMicOn ? 'Mute class audio' : 'Unmute class audio'}
+                    type="button"
+                  >
+                    {isMicOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
+                  </button>
+                  <button
+                    onClick={toggleRaiseHand}
+                    className={`${styles.secondaryBtn} ${isHandRaised ? styles.secondaryBtnOn : ''}`}
+                    aria-pressed={isHandRaised}
+                    type="button"
+                  >
+                    <Hand size={16} />
+                    {isHandRaised ? 'Lower hand' : 'Raise hand'}
+                  </button>
+                  <button
+                    onClick={copyClassLink}
+                    className={styles.iconBtn}
+                    aria-label="Copy class link"
+                    title="Copy class link"
+                    type="button"
+                  >
+                    <Link2 size={18} />
+                  </button>
                 </div>
+                <button onClick={() => router.push('/my-learning')} className={styles.secondaryBtn} type="button">
+                  Leave class
+                </button>
               </>
             )}
-          </footer>
+          </div>
         </section>
 
-        {/* RIGHT CHAT & DOUBTS PANEL (30%) */}
         <aside className={styles.chatPanel}>
-          {/* Tabs Navigation */}
-          <div className={styles.chatTabsHeader}>
+          <div className={styles.tabs} role="tablist">
             <button
               onClick={() => setActiveTab('chat')}
-              className={`${styles.chatTabBtn} ${activeTab === 'chat' ? styles.chatTabBtnActive : ''}`}
+              className={`${styles.tab} ${activeTab === 'chat' ? styles.tabActive : ''}`}
+              role="tab"
+              aria-selected={activeTab === 'chat'}
               type="button"
             >
-              <MessageSquare size={14} /> Live Chat
+              Chat
             </button>
-
             <button
               onClick={() => setActiveTab('questions')}
-              className={`${styles.chatTabBtn} ${activeTab === 'questions' ? styles.chatTabBtnActive : ''}`}
+              className={`${styles.tab} ${activeTab === 'questions' ? styles.tabActive : ''}`}
+              role="tab"
+              aria-selected={activeTab === 'questions'}
               type="button"
             >
-              <HelpCircle size={14} /> Doubts &amp; Q&amp;A
+              Questions
             </button>
-
             <button
               onClick={() => setActiveTab('attendees')}
-              className={`${styles.chatTabBtn} ${activeTab === 'attendees' ? styles.chatTabBtnActive : ''}`}
+              className={`${styles.tab} ${activeTab === 'attendees' ? styles.tabActive : ''}`}
+              role="tab"
+              aria-selected={activeTab === 'attendees'}
               type="button"
             >
-              <Users size={14} /> Attendees ({Math.max(attendeeCount, attendees.length || 1)})
+              People ({onlineCount})
             </button>
           </div>
 
-          {/* Pinned Announcement - only if set by admin */}
           {sessionData?.pinnedAnnouncement && (
-            <div className={styles.pinnedStrip}>
-              <Pin size={14} className={styles.pinnedIcon} />
-              <div style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {sessionData.pinnedAnnouncement}
-              </div>
+            <div className={styles.pinned}>
+              <span className={styles.pinnedLabel}>Pinned</span>
+              <span className={styles.pinnedText}>{sessionData.pinnedAnnouncement}</span>
             </div>
           )}
 
-          {/* Messages Feed */}
           {activeTab === 'attendees' ? (
-            <div className={styles.messagesFeed}>
-              <div style={{ fontSize: '11px', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>
-                Active in Classroom
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: 'rgba(234,88,12,0.1)', borderRadius: '8px', border: '1px solid rgba(249,115,22,0.3)' }}>
-                <div className={`${styles.avatar} ${styles.avatarInstructor}`}>F</div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
-                    {sessionData?.instructorName || 'Nitin Arya (Technical Lead)'}
-                  </div>
-                  <div style={{ fontSize: '11px', color: '#fb923c' }}>Session Host &bull; Instructor</div>
-                </div>
-              </div>
-
+            <ul className={styles.feed}>
+              <li className={`${styles.person} ${styles.personHost}`}>
+                <span className={`${styles.avatar} ${styles.avatarInstructor}`}>
+                  {(sessionData?.instructorName || 'I').charAt(0).toUpperCase()}
+                </span>
+                <span className={styles.personText}>
+                  <span className={styles.personName}>{sessionData?.instructorName || 'Instructor'}</span>
+                  <span className={styles.personMeta}>Instructor</span>
+                </span>
+              </li>
               {attendees.map((att, idx) => (
-                <div key={att.socketId || idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '8px', background: 'rgba(var(--surface-rgb),0.03)' }}>
-                  <div className={styles.avatar}>{att.userName?.charAt(0).toUpperCase() || 'S'}</div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>{att.userName}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{att.userEmail}</div>
-                  </div>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
-                </div>
+                <li key={att.socketId || idx} className={styles.person}>
+                  <span className={styles.avatar}>{att.userName?.charAt(0).toUpperCase() || 'S'}</span>
+                  <span className={styles.personText}>
+                    <span className={styles.personName}>{att.userName}</span>
+                    <span className={styles.personMeta}>{att.userEmail}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
-            <div className={styles.messagesFeed}>
-              {messages.length === 0 ? (
-                <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px', marginTop: '40px' }}>
-                  No messages yet. Say hi to your peers and instructor!
-                </div>
+            <div className={styles.feed}>
+              {visibleMessages.length === 0 ? (
+                <p className={styles.emptyFeed}>
+                  {activeTab === 'questions'
+                    ? 'No questions yet. Ask one below and the instructor will see it.'
+                    : 'No messages yet.'}
+                </p>
               ) : (
-                messages
-                  .filter((m) => (activeTab === 'questions' ? m.type === 'question' : true))
-                  .map((msg, idx) => {
-                    const isInst = msg.senderRole === 'instructor';
-                    const isMentor = msg.senderRole === 'mentor';
-                    const timeStr = msg.createdAt
-                      ? new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                      : '';
+                visibleMessages.map((msg, idx) => {
+                  const isInst = msg.senderRole === 'instructor';
+                  const timeStr = msg.createdAt
+                    ? new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : '';
 
-                    return (
-                      <div key={msg._id || idx} className={styles.messageRow}>
-                        <div className={`${styles.avatar} ${isInst ? styles.avatarInstructor : ''}`}>
-                          {msg.senderName?.charAt(0).toUpperCase() || 'U'}
-                        </div>
-                        <div className={styles.messageContent}>
-                          <div className={styles.messageHeader}>
-                            <div className={styles.senderName}>
-                              <span>{msg.senderName}</span>
-                              <span
-                                className={`${styles.roleBadge} ${
-                                  isInst
-                                    ? styles.roleInstructor
-                                    : isMentor
-                                    ? styles.roleMentor
-                                    : styles.roleStudent
-                                }`}
-                              >
-                                {msg.senderRole}
-                              </span>
-                            </div>
-                            <span className={styles.messageTime}>{timeStr}</span>
-                          </div>
-
-                          <div className={styles.messageText}>{msg.text}</div>
-
-                          {msg.codeSnippet && msg.codeSnippet.code && (
-                            <pre className={styles.codeBox}>
-                              <code>{msg.codeSnippet.code}</code>
-                            </pre>
+                  return (
+                    <div key={msg._id || idx} className={styles.message}>
+                      <span className={`${styles.avatar} ${isInst ? styles.avatarInstructor : ''}`}>
+                        {msg.senderName?.charAt(0).toUpperCase() || 'U'}
+                      </span>
+                      <div className={styles.messageBody}>
+                        <div className={styles.messageHead}>
+                          <span className={styles.senderName}>{msg.senderName}</span>
+                          {msg.senderRole !== 'student' && (
+                            <span className={isInst ? styles.roleInstructor : styles.roleOther}>
+                              {isInst ? 'Instructor' : 'Mentor'}
+                            </span>
                           )}
+                          <span className={styles.messageTime}>{timeStr}</span>
                         </div>
+                        <p className={styles.messageText}>{msg.text}</p>
+                        {msg.codeSnippet && msg.codeSnippet.code && (
+                          <pre className={styles.codeBox}>
+                            <code>{msg.codeSnippet.code}</code>
+                          </pre>
+                        )}
                       </div>
-                    );
-                  })
+                    </div>
+                  );
+                })
               )}
               <div ref={messagesEndRef} />
             </div>
           )}
 
-          {/* CHAT INPUT AREA */}
-          <div className={styles.chatInputArea}>
-            <div className={styles.quickEmojiBar}>
-              {['👍', '🔥', '❤️', '💡', '❓', '💻'].map((emoji) => (
-                <button
-                  key={emoji}
-                  onClick={() => handleQuickEmoji(emoji)}
-                  className={styles.emojiQuickBtn}
-                  type="button"
-                >
-                  {emoji}
-                </button>
-              ))}
-            </div>
-
+          <div className={styles.composer}>
             {showCodeSnippetInput && (
-              <div style={{ marginBottom: '8px' }}>
-                <textarea
-                  value={codeSnippetContent}
-                  onChange={(e) => setCodeSnippetContent(e.target.value)}
-                  placeholder="Paste multi-line code snippet here..."
-                  rows={3}
-                  style={{
-                    width: '100%',
-                    background: '#0c0a09',
-                    border: '1px solid #f97316',
-                    borderRadius: '8px',
-                    color: '#fbbf24',
-                    fontFamily: 'monospace',
-                    fontSize: '11px',
-                    padding: '8px',
-                    outline: 'none',
-                    resize: 'none',
-                  }}
-                />
-              </div>
+              <textarea
+                value={codeSnippetContent}
+                onChange={(e) => setCodeSnippetContent(e.target.value)}
+                placeholder="Paste your code here"
+                rows={4}
+                className={styles.codeInput}
+                aria-label="Code snippet"
+              />
             )}
 
             <form onSubmit={handleSendMessage} className={styles.inputRow}>
@@ -853,30 +744,27 @@ export default function LiveClassroomPage() {
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                placeholder={
-                  activeTab === 'questions'
-                    ? 'Ask a doubt for instructor... (Enter to send)'
-                    : 'Type a message... (Enter to send)'
-                }
+                placeholder={activeTab === 'questions' ? 'Ask the instructor a question' : 'Write a message'}
                 className={styles.chatInput}
+                aria-label={activeTab === 'questions' ? 'Question' : 'Message'}
               />
-
               <button
                 type="button"
                 onClick={() => setShowCodeSnippetInput(!showCodeSnippetInput)}
-                className={styles.codeSnippetToggleBtn}
-                title="Attach Code Snippet"
+                className={`${styles.iconBtnPlain} ${showCodeSnippetInput ? styles.iconBtnPlainOn : ''}`}
+                aria-label={showCodeSnippetInput ? 'Hide code box' : 'Add code'}
+                aria-pressed={showCodeSnippetInput}
+                title="Add code"
               >
-                <Code2 size={16} />
+                <Code2 size={17} />
               </button>
-
               <button
                 type="submit"
                 disabled={!inputMessage.trim() && !codeSnippetContent.trim()}
                 className={styles.sendBtn}
-                title="Send Message"
+                aria-label="Send"
               >
-                <Send size={15} />
+                <Send size={16} />
               </button>
             </form>
           </div>

@@ -1,28 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../../context/AuthContext';
 import { VideoPlayer } from '../../../components/VideoPlayer';
 import BinaryLoadingCircle from '../../../components/BinaryLoadingCircle';
 import styles from './watch.module.css';
-import {
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Circle,
-  Play,
-  PlayCircle,
-  Award,
-  Video,
-  Radio,
-  Clock,
-  Layers,
-  FolderGit2,
-  GraduationCap,
-  BookOpen,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle2, Circle, Play } from 'lucide-react';
 
 interface Lesson {
   id?: string;
@@ -398,20 +383,18 @@ function WatchContent() {
     });
   };
 
+
   if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)', color: 'var(--text-muted)' }}>
-        Loading video lectures...
-      </div>
-    );
+    return <div className={styles.statusScreen}>Loading lessons...</div>;
   }
 
   if (!activeCourse) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)', padding: '20px' }}>
-        <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: 800 }}>Program Not Found</h3>
-        <Link href="/my-learning" style={{ color: '#ea580c', fontWeight: 700, textDecoration: 'none' }}>
-          ← Return to LMS Dashboard
+      <div className={styles.statusScreen}>
+        <h1 className={styles.statusTitle}>Course not found</h1>
+        <p className={styles.statusText}>We couldn&apos;t find this course in your enrolments.</p>
+        <Link href="/my-learning" className={styles.textLink}>
+          <ChevronLeft size={15} /> Back to My learning
         </Link>
       </div>
     );
@@ -422,43 +405,52 @@ function WatchContent() {
   const completedCount = completedLessonKeys.size;
   const progressPercent = Math.min(100, Math.round((completedCount / totalLessons) * 100));
 
+  const currentKey = currentPlayingLesson
+    ? `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
+    : '';
+  const currentDone = currentKey !== '' && completedLessonKeys.has(currentKey);
+
+  const sectionLabel = (key: string) =>
+    key === 'training' ? 'Training' : key === 'minor' ? 'Minor project' : 'Major project';
+
+  const liveInSec = isInternship
+    ? getSectionLiveSession(activeSection)
+    : liveSessions.find(
+        (s) =>
+          (s.courseId === activeCourse.id || s.courseId === activeCourse.slug) &&
+          (s.status === 'live' || s.status === 'scheduled')
+      );
+
   return (
-    <div className={styles.watchContainer}>
-      {/* Top Header */}
-      <header className={styles.watchHeader}>
-        <div className={styles.headerLeft}>
-          <Link href="/my-learning" className={styles.backBtn} title="Back to Enrolled Programs">
-            <ChevronLeft size={16} />
-            <span>Back to My Learning</span>
-          </Link>
-
-          <div className={styles.headerMeta}>
-            <div className={styles.headerTitleRow}>
-              <span className={styles.batchBadge}>{activeCourse.batchName}</span>
-              <h2 className={styles.headerTitle}>{activeCourse.title}</h2>
-            </div>
-            <p className={styles.headerInstructor}>Instructor: {activeCourse.instructor}</p>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <div className={styles.headerText}>
+            <Link href="/my-learning" className={styles.backLink}>
+              <ChevronLeft size={15} /> My learning
+            </Link>
+            <h1 className={styles.courseTitle}>{activeCourse.title}</h1>
+            <p className={styles.courseMeta}>
+              {activeCourse.instructor}
+              {activeCourse.batchName ? ` · ${activeCourse.batchName}` : ''}
+            </p>
           </div>
-        </div>
 
-        <div className={styles.headerRight}>
           {activeCourse.certificateId ? (
-            <Link href={`/certificates/${activeCourse.certificateId}`} className={styles.certBtn} target="_blank">
-              <Award size={15} /> View Certificate
+            <Link href={`/certificates/${activeCourse.certificateId}`} className={styles.primaryBtn} target="_blank">
+              View certificate
             </Link>
           ) : progressPercent >= 100 || activeCourse.certificateUnlocked ? (
-            <Link href="/my-learning" className={styles.certBtn}>
-              <Award size={15} /> Claim Certificate
+            <Link href="/my-learning" className={styles.primaryBtn}>
+              Get your certificate
             </Link>
           ) : null}
         </div>
       </header>
 
-      {/* Main Responsive Layout */}
-      <main className={styles.watchMain}>
-        {/* Left Column: Responsive Video Player Stage */}
-        <div className={styles.videoStageCol}>
-          <div className={styles.videoPlayerWrapper}>
+      <main className={styles.layout}>
+        <div className={styles.stageCol}>
+          <div className={styles.videoFrame}>
             {currentPlayingLesson ? (
               <VideoPlayer
                 key={`${activeCourse.id}-${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`}
@@ -470,29 +462,20 @@ function WatchContent() {
                 onBack={() => router.push('/my-learning')}
               />
             ) : (
-              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
-                Select a video lesson to start
-              </div>
+              <div className={styles.videoEmpty}>Pick a lesson from the list to start.</div>
             )}
           </div>
 
-          {/* Active Lesson Bar with Controls */}
           {currentPlayingLesson && (
             <div className={styles.lessonBar}>
-              <div className={styles.lessonTitleMeta}>
-                <span className={styles.activeSectionTag}>
-                  {isInternship
-                    ? activeSection === 'training'
-                      ? 'Training'
-                      : activeSection === 'minor'
-                      ? 'Minor Project'
-                      : 'Major Project'
-                    : `Chapter ${currentPlayingLesson.chapterIdx + 1}`}
-                </span>
-                <h3 className={styles.activeLessonTitle}>{currentPlayingLesson.lesson.title}</h3>
+              <div className={styles.lessonHead}>
+                <p className={styles.lessonContext}>
+                  {isInternship ? sectionLabel(activeSection) : `Chapter ${currentPlayingLesson.chapterIdx + 1}`}
+                </p>
+                <h2 className={styles.lessonTitle}>{currentPlayingLesson.lesson.title}</h2>
               </div>
 
-              <div className={styles.lessonNavButtons}>
+              <div className={styles.lessonActions}>
                 <button
                   type="button"
                   onClick={() =>
@@ -502,193 +485,148 @@ function WatchContent() {
                       currentPlayingLesson.lesson.title
                     )
                   }
-                  className={styles.navBtn}
-                  style={{
-                    color: completedLessonKeys.has(
-                      `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
-                    )
-                      ? '#059669'
-                      : '#78716c',
-                    borderColor: completedLessonKeys.has(
-                      `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
-                    )
-                      ? '#6ee7b7'
-                      : '#d6d3d1',
-                  }}
+                  className={`${styles.secondaryBtn} ${currentDone ? styles.doneBtn : ''}`}
+                  aria-pressed={currentDone}
                 >
-                  {completedLessonKeys.has(
-                    `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
-                  ) ? (
-                    <CheckCircle2 size={15} color="#059669" />
-                  ) : (
-                    <Circle size={15} />
-                  )}
-                  <span>
-                    {completedLessonKeys.has(
-                      `${currentPlayingLesson.chapterIdx}-${currentPlayingLesson.lessonIdx}-${currentPlayingLesson.lesson.title}`
-                    )
-                      ? 'Completed'
-                      : 'Mark Complete'}
-                  </span>
+                  {currentDone ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+                  {currentDone ? 'Completed' : 'Mark as complete'}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handlePrevLesson}
-                  disabled={currentPlayingLesson.chapterIdx === 0 && currentPlayingLesson.lessonIdx === 0}
-                  className={styles.navBtn}
-                >
-                  <ChevronLeft size={15} /> Prev
-                </button>
-
-                <button type="button" onClick={handleNextLesson} className={`${styles.navBtn} ${styles.nextBtn}`}>
-                  <span>Next</span>
-                  <ChevronRight size={15} />
-                </button>
+                <div className={styles.stepper}>
+                  <button
+                    type="button"
+                    onClick={handlePrevLesson}
+                    disabled={currentPlayingLesson.chapterIdx === 0 && currentPlayingLesson.lessonIdx === 0}
+                    className={styles.secondaryBtn}
+                  >
+                    <ChevronLeft size={16} /> Previous
+                  </button>
+                  <button type="button" onClick={handleNextLesson} className={styles.primaryBtn}>
+                    Next <ChevronRight size={16} />
+                  </button>
+                </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Right Column: Clean Sections & Video Playlist */}
-        <aside className={styles.playlistCol}>
-          <div className={styles.playlistCard}>
-            <div className={styles.playlistHeader}>
-              <h4 className={styles.playlistTitle}>Lectures &amp; Curriculum</h4>
-              <span className={styles.progressPill}>{progressPercent}% Progress</span>
+        <aside className={styles.sidebar}>
+          <div className={styles.panel}>
+            <div className={styles.panelHead}>
+              <h2 className={styles.panelTitle}>Course content</h2>
+              <div className={styles.progress}>
+                <div className={styles.progressTrack}>
+                  <div className={styles.progressFill} style={{ width: `${progressPercent}%` }} />
+                </div>
+                <span className={styles.progressText}>
+                  {completedCount} of {totalLessons} done
+                </span>
+              </div>
             </div>
 
-            {/* If Training & Internship: Section Tabs (Training / Minor Project / Major Project) */}
             {isInternship && (
-              <div className={styles.sectionTabs}>
-                <button
-                  type="button"
-                  onClick={() => setActiveSection('training')}
-                  className={`${styles.sectionTabBtn} ${activeSection === 'training' ? styles.sectionTabBtnActive : ''}`}
-                >
-                  1. Training
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveSection('minor')}
-                  className={`${styles.sectionTabBtn} ${activeSection === 'minor' ? styles.sectionTabBtnActive : ''}`}
-                >
-                  2. Minor Project
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveSection('major')}
-                  className={`${styles.sectionTabBtn} ${activeSection === 'major' ? styles.sectionTabBtnActive : ''}`}
-                >
-                  3. Major Project
-                </button>
+              <div className={styles.tabs} role="tablist">
+                {(['training', 'minor', 'major'] as const).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSection === key}
+                    onClick={() => setActiveSection(key)}
+                    className={`${styles.tab} ${activeSection === key ? styles.tabActive : ''}`}
+                  >
+                    {sectionLabel(key)}
+                  </button>
+                ))}
               </div>
             )}
 
-            {/* Live Class Notification inside Selected Section */}
-            {(() => {
-              const liveInSec = isInternship
-                ? getSectionLiveSession(activeSection)
-                : liveSessions.find(
-                    (s) =>
-                      (s.courseId === activeCourse.id || s.courseId === activeCourse.slug) &&
-                      (s.status === 'live' || s.status === 'scheduled')
-                  );
+            {liveInSec?.status === 'live' && (
+              <div className={`${styles.liveRow} ${styles.liveRowOn}`}>
+                <div className={styles.liveText}>
+                  <span className={styles.liveLabel}>
+                    <span className={styles.liveDot} /> Live now
+                  </span>
+                  <span className={styles.liveTitle}>{liveInSec.title}</span>
+                </div>
+                <Link href={`/live/${liveInSec.meetingId}`} className={styles.primaryBtnSmall}>
+                  Join
+                </Link>
+              </div>
+            )}
 
-              if (!liveInSec) return null;
+            {liveInSec?.status === 'scheduled' && (
+              <div className={styles.liveRow}>
+                <div className={styles.liveText}>
+                  <span className={styles.liveLabelMuted}>Scheduled live class</span>
+                  <span className={styles.liveTitle}>{liveInSec.title}</span>
+                </div>
+                <span className={styles.liveWaiting}>Not started</span>
+              </div>
+            )}
 
-              if (liveInSec.status === 'live') {
-                return (
-                  <div className={styles.sectionLiveBanner}>
-                    <div>
-                      <span className={styles.liveBadgeSmall}>Live Now</span>
-                      <h5 className={styles.sectionLiveTitle}>{liveInSec.title}</h5>
-                    </div>
-                    <Link href={`/live/${liveInSec.meetingId}`} className={styles.enterClassroomBtn}>
-                      <Video size={13} />
-                      <span>Enter Classroom</span>
-                    </Link>
-                  </div>
-                );
-              }
-
-              if (liveInSec.status === 'scheduled') {
-                return (
-                  <div className={styles.sectionScheduledBanner}>
-                    <div>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c' }}>Scheduled</span>
-                      <h5 style={{ margin: '2px 0 0', fontSize: '12.5px', fontWeight: 700, color: 'var(--brand-deep)' }}>
-                        {liveInSec.title}
-                      </h5>
-                    </div>
-                    <div className={styles.waitingPill} title="Classroom unlocks once started">
-                      <Clock size={12} />
-                      <span>Not Started</span>
-                    </div>
-                  </div>
-                );
-              }
-
-              return null;
-            })()}
-
-            {/* Video Lessons List */}
             <div className={styles.lessonList}>
               {activeCourse.chapters?.map((chapter, chIdx) => {
-                // For internship: filter lessons according to activeSection if multi-chapter, or display clean list
-                const isChapterMatch = !isInternship || chIdx === (activeSection === 'training' ? 0 : activeSection === 'minor' ? 1 : 2) || (activeCourse.chapters?.length || 0) === 1;
+                // For internships, show only the chapter that matches the selected section.
+                const isChapterMatch =
+                  !isInternship ||
+                  chIdx === (activeSection === 'training' ? 0 : activeSection === 'minor' ? 1 : 2) ||
+                  (activeCourse.chapters?.length || 0) === 1;
 
                 if (!isChapterMatch) return null;
 
                 return (
                   <div key={chapter.id || chapter.title || chIdx}>
                     {!isInternship && activeCourse.chapters && activeCourse.chapters.length > 1 && (
-                      <div
-                        style={{
-                          padding: '10px 18px',
-                          background: 'var(--bg-soft)',
-                          borderBottom: '1px solid var(--border-light)',
-                          fontSize: '12px',
-                          fontWeight: 800,
-                          color: 'var(--text-secondary)',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        Chapter {chIdx + 1}: {chapter.title}
-                      </div>
+                      <h3 className={styles.chapterHead}>
+                        <span className={styles.chapterNum}>Chapter {chIdx + 1}</span>
+                        {chapter.title}
+                      </h3>
                     )}
 
-                    {chapter.lessons.map((lesson, lIdx) => {
-                      const isActive =
-                        currentPlayingLesson?.chapterIdx === chIdx &&
-                        currentPlayingLesson?.lessonIdx === lIdx;
+                    <ol className={styles.lessons}>
+                      {chapter.lessons.map((lesson, lIdx) => {
+                        const isActive =
+                          currentPlayingLesson?.chapterIdx === chIdx &&
+                          currentPlayingLesson?.lessonIdx === lIdx;
+                        const isCompleted = completedLessonKeys.has(`${chIdx}-${lIdx}-${lesson.title}`);
 
-                      const isCompleted = completedLessonKeys.has(`${chIdx}-${lIdx}-${lesson.title}`);
-
-                      return (
-                        <div
-                          key={lesson.id || lesson.title || lIdx}
-                          onClick={() =>
-                            setCurrentPlayingLesson({
-                              chapterIdx: chIdx,
-                              lessonIdx: lIdx,
-                              lesson,
-                            })
-                          }
-                          className={`${styles.lessonItem} ${isActive ? styles.lessonItemActive : ''}`}
-                        >
-                          <div className={styles.lessonLeft}>
-                            <div className={styles.playIconArea}>
-                              {isActive ? <Play size={13} fill="currentColor" /> : isCompleted ? <CheckCircle2 size={16} color="#059669" /> : <PlayCircle size={15} />}
-                            </div>
-                            <div className={styles.lessonTextCol}>
-                              <span className={styles.lessonName}>{lesson.title}</span>
-                              <span className={styles.lessonDuration}>{lesson.duration || 'Video Lecture'}</span>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                        return (
+                          <li key={lesson.id || lesson.title || lIdx}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCurrentPlayingLesson({
+                                  chapterIdx: chIdx,
+                                  lessonIdx: lIdx,
+                                  lesson,
+                                })
+                              }
+                              className={`${styles.lessonItem} ${isActive ? styles.lessonItemActive : ''}`}
+                              aria-current={isActive ? 'true' : undefined}
+                            >
+                              <span
+                                className={`${styles.lessonMarker} ${isCompleted ? styles.lessonMarkerDone : ''}`}
+                                aria-hidden="true"
+                              >
+                                {isActive ? (
+                                  <Play size={12} fill="currentColor" />
+                                ) : isCompleted ? (
+                                  <CheckCircle2 size={16} />
+                                ) : (
+                                  lIdx + 1
+                                )}
+                              </span>
+                              <span className={styles.lessonText}>
+                                <span className={styles.lessonName}>{lesson.title}</span>
+                                {lesson.duration && <span className={styles.lessonDuration}>{lesson.duration}</span>}
+                              </span>
+                              {isCompleted && <span className={styles.srOnly}>(completed)</span>}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
                   </div>
                 );
               })}
@@ -702,7 +640,13 @@ function WatchContent() {
 
 export default function WatchPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BinaryLoadingCircle fullscreen={false} size={42} /></div>}>
+    <Suspense
+      fallback={
+        <div className={styles.statusScreen}>
+          <BinaryLoadingCircle fullscreen={false} size={42} />
+        </div>
+      }
+    >
       <WatchContent />
     </Suspense>
   );

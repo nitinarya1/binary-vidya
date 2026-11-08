@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Users, CheckCircle, X, ChevronDown, Check, Trash2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 interface AgentOption {
   _id: string;
@@ -61,114 +61,33 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: '24px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 9000,
-        background: '#1c1917',
-        borderRadius: '16px',
-        padding: '10px 18px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '16px',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
-        border: '1px solid #44403c',
-        color: '#ffffff',
-        animation: 'slideUp 0.25s ease-out',
-        maxWidth: '92vw',
-        flexWrap: 'wrap',
-      }}
-    >
-      {/* Selected Counter */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span
-          style={{
-            background: '#ea580c',
-            color: '#ffffff',
-            fontSize: '11px',
-            fontWeight: 800,
-            padding: '2px 8px',
-            borderRadius: '999px',
-          }}
-        >
-          {selectedCount}
-        </span>
-        <span style={{ fontSize: '13px', fontWeight: 700 }}>Leads Selected</span>
-      </div>
+    <div className="bulk-bar" role="region" aria-label="Bulk actions">
+      <span className="bulk-count">
+        {selectedCount} selected
+      </span>
 
-      <div style={{ height: '20px', width: '1px', background: '#44403c' }} />
-
-      {/* Actions */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
-        {/* Bulk Assign */}
-        <div style={{ position: 'relative' }}>
+      <div className="bulk-actions">
+        {/* Assign */}
+        <div className="bulk-menu-wrap">
           <button
             type="button"
+            className="bulk-btn"
             disabled={busy}
+            aria-expanded={showAssignDropdown}
             onClick={() => {
               setShowAssignDropdown(!showAssignDropdown);
               setShowStatusDropdown(false);
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '7px 12px',
-              borderRadius: '8px',
-              border: '1px solid #44403c',
-              background: '#292524',
-              color: '#ffffff',
-              fontSize: '12px',
-              fontWeight: 700,
-              cursor: busy ? 'wait' : 'pointer',
-            }}
           >
-            <Users size={13} color="#fb923c" />
-            Assign To...
-            <ChevronDown size={12} />
+            Assign to
+            <ChevronDown size={13} />
           </button>
 
           {showAssignDropdown && (
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '100%',
-                left: 0,
-                marginBottom: '8px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid #d6d3d1',
-                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
-                minWidth: '180px',
-                maxHeight: '220px',
-                overflowY: 'auto',
-                padding: '4px',
-                color: '#1c1917',
-              }}
-            >
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
-                Select Agent
-              </div>
+            <div className="bulk-menu bulk-menu-scroll">
+              <div className="bulk-menu-label">Counsellor</div>
               {availableAgents.map((ag) => (
-                <button
-                  key={ag._id}
-                  onClick={() => handleAssign(ag)}
-                  style={{
-                    width: '100%',
-                    padding: '8px',
-                    borderRadius: '6px',
-                    border: 'none',
-                    background: 'transparent',
-                    color: '#1c1917',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                  }}
-                >
+                <button key={ag._id} type="button" className="bulk-menu-item" onClick={() => handleAssign(ag)}>
                   {ag.name}
                 </button>
               ))}
@@ -176,70 +95,27 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
           )}
         </div>
 
-        {/* Bulk Status */}
-        <div style={{ position: 'relative' }}>
+        {/* Status */}
+        <div className="bulk-menu-wrap">
           <button
             type="button"
+            className="bulk-btn"
             disabled={busy}
+            aria-expanded={showStatusDropdown}
             onClick={() => {
               setShowStatusDropdown(!showStatusDropdown);
               setShowAssignDropdown(false);
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '7px 12px',
-              borderRadius: '8px',
-              border: '1px solid #44403c',
-              background: '#292524',
-              color: '#ffffff',
-              fontSize: '12px',
-              fontWeight: 700,
-              cursor: busy ? 'wait' : 'pointer',
-            }}
           >
-            <CheckCircle size={13} color="#34d399" />
-            Set Status...
-            <ChevronDown size={12} />
+            Set status
+            <ChevronDown size={13} />
           </button>
 
           {showStatusDropdown && (
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '100%',
-                left: 0,
-                marginBottom: '8px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid #d6d3d1',
-                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
-                minWidth: '160px',
-                padding: '4px',
-                color: '#1c1917',
-              }}
-            >
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
-                Select Outcome
-              </div>
+            <div className="bulk-menu">
+              <div className="bulk-menu-label">Outcome</div>
               {STATUS_CHOICES.map((st) => (
-                <button
-                  key={st.value}
-                  onClick={() => handleStatus(st.value)}
-                  style={{
-                    width: '100%',
-                    padding: '8px',
-                    borderRadius: '6px',
-                    border: 'none',
-                    background: 'transparent',
-                    color: '#1c1917',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                  }}
-                >
+                <button key={st.value} type="button" className="bulk-menu-item" onClick={() => handleStatus(st.value)}>
                   {st.label}
                 </button>
               ))}
@@ -247,13 +123,14 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
           )}
         </div>
 
-        {/* Bulk Delete */}
+        {/* Delete */}
         {onBulkDelete && (
           <button
             type="button"
+            className="bulk-btn bulk-btn-danger"
             disabled={busy}
             onClick={async () => {
-              if (window.confirm(`Are you sure you want to permanently delete ${selectedCount} selected lead(s)? This action cannot be undone.`)) {
+              if (window.confirm(`Delete ${selectedCount} selected lead(s)? This cannot be undone.`)) {
                 setBusy(true);
                 try {
                   await onBulkDelete();
@@ -262,60 +139,142 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
                 }
               }
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '7px 12px',
-              borderRadius: '8px',
-              border: '1px solid #ef4444',
-              background: '#b91c1c',
-              color: '#ffffff',
-              fontSize: '12px',
-              fontWeight: 700,
-              cursor: busy ? 'wait' : 'pointer',
-              transition: 'background 0.15s ease',
-            }}
           >
-            <Trash2 size={13} color="#ffffff" />
-            Delete Selected ({selectedCount})
+            Delete ({selectedCount})
           </button>
         )}
       </div>
 
-      <div style={{ height: '20px', width: '1px', background: '#44403c' }} />
-
-      {/* Deselect All */}
-      <button
-        type="button"
-        onClick={onDeselectAll}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '4px',
-          background: 'none',
-          border: 'none',
-          color: '#a8a29e',
-          fontSize: '12px',
-          fontWeight: 600,
-          cursor: 'pointer',
-          padding: '4px',
-        }}
-      >
-        <X size={14} />
-        Deselect
+      <button type="button" className="bulk-clear" onClick={onDeselectAll}>
+        Clear selection
       </button>
 
       <style jsx>{`
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translate(-50%, 20px);
+        .bulk-bar {
+          position: fixed;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 9000;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+          max-width: calc(100vw - 32px);
+          box-sizing: border-box;
+          padding: 8px 12px 8px 16px;
+          background: var(--bg-card);
+          border: 1px solid var(--border-strong);
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+          color: var(--text-main);
+          font-size: 13px;
+        }
+        @media (max-width: 1023px) {
+          .bulk-bar {
+            bottom: 84px;
           }
-          to {
-            opacity: 1;
-            transform: translate(-50%, 0);
-          }
+        }
+        .bulk-count {
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .bulk-actions {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        .bulk-menu-wrap {
+          position: relative;
+        }
+        .bulk-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          height: 32px;
+          padding: 0 10px;
+          border-radius: 8px;
+          border: 1px solid var(--border-strong);
+          background: var(--bg-card);
+          color: var(--text-main);
+          font-size: 13px;
+          font-weight: 600;
+          font-family: inherit;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+        .bulk-btn:hover {
+          background: var(--bg-subtle);
+        }
+        .bulk-btn:disabled {
+          cursor: wait;
+          opacity: 0.6;
+        }
+        .bulk-btn-danger {
+          color: var(--error-text);
+          border-color: var(--error-border);
+        }
+        .bulk-btn-danger:hover {
+          background: var(--error-light);
+        }
+        .bulk-btn:focus-visible,
+        .bulk-clear:focus-visible,
+        .bulk-menu-item:focus-visible {
+          outline: 2px solid var(--brand-primary);
+          outline-offset: 2px;
+        }
+        .bulk-menu {
+          position: absolute;
+          bottom: 100%;
+          left: 0;
+          margin-bottom: 6px;
+          min-width: 180px;
+          padding: 4px;
+          background: var(--bg-card);
+          border: 1px solid var(--border-strong);
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .bulk-menu-scroll {
+          max-height: 220px;
+          overflow-y: auto;
+        }
+        .bulk-menu-label {
+          font-size: 12px;
+          color: var(--text-muted);
+          padding: 6px 8px;
+        }
+        .bulk-menu-item {
+          display: block;
+          width: 100%;
+          padding: 7px 8px;
+          border: none;
+          border-radius: 6px;
+          background: transparent;
+          color: var(--text-main);
+          font-size: 13px;
+          font-family: inherit;
+          text-align: left;
+          cursor: pointer;
+        }
+        .bulk-menu-item:hover {
+          background: var(--bg-subtle);
+        }
+        .bulk-clear {
+          background: none;
+          border: none;
+          padding: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          font-family: inherit;
+          color: var(--brand-text);
+          cursor: pointer;
+          white-space: nowrap;
+        }
+        .bulk-clear:hover {
+          text-decoration: underline;
         }
       `}</style>
     </div>

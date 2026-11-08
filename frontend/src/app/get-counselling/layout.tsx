@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free Career Counselling for Tech Careers',
+  title: 'Apply for an Internship',
   description:
-    'Schedule a free 1-on-1 personalized career consultation with senior software engineers. Get a custom learning roadmap tailored to your tech goals.',
+    'Apply for a Binary Vidya internship. Share your college, branch and preferred domain, and a program coordinator will call or WhatsApp you within 24 hours.',
   alternates: {
     canonical: 'https://binaryvidya.com/get-counselling',
   },
   openGraph: {
-    title: 'Free Technical Career Counselling | Binary Vidya',
+    title: 'Apply for an Internship | Binary Vidya',
     description:
-      'Book your free 1-on-1 personalized career guidance session with expert software engineers.',
+      'Fill in a short form and a program coordinator will contact you within 24 hours.',
     url: 'https://binaryvidya.com/get-counselling',
     siteName: 'Binary Vidya',
     type: 'website',

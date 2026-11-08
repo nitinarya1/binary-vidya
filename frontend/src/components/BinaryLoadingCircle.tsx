@@ -13,7 +13,7 @@ interface SimpleLoadingCircleProps {
 export default function BinaryLoadingCircle({
   fullscreen = false,
   size = 42,
-  text = 'Loading...',
+  text = 'Loading…',
   showText = true,
 }: SimpleLoadingCircleProps) {
   const spinnerStyle = size ? { width: `${size}px`, height: `${size}px` } : undefined;

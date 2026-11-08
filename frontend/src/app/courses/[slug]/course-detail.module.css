@@ -1,524 +1,369 @@
-.container {
-  min-height: 100vh;
-  background-color: transparent;
+/* Course detail. Flat, bordered surfaces; colours from theme tokens only. */
+
+.page {
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
 }
 
-/* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(var(--surface-rgb), 0.82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(245, 245, 244, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
-}
-
-.navWrapper {
-  max-width: 1240px;
+.wrap {
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 32px 24px 80px;
+  color: var(--text-main);
 }
 
-.brandLink {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.brandNavIcon {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brandNavWordmark {
-  height: 20px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brandLogo {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 16px;
+.centered {
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
 }
 
-.brandName {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.2;
-}
-
-.brandTagline {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.userPill {
+/* ---------- Buttons ---------- */
+.primaryBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px 4px 6px;
-  background: transparent;
-  border: none;
-  border-radius: 24px;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.userPill:hover {
-  background: var(--bg-subtle);
-}
-
-.userAvatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #ea580c;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
   justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
 
-.userName {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-main);
+.primaryBtn:hover {
+  background: var(--brand-primary-hover);
 }
 
-/* Breadcrumbs */
-.breadcrumbBar {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 20px 24px 0;
+.fullBtn {
+  width: 100%;
+}
+
+.primaryBtn:focus-visible,
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 14px;
   color: var(--text-muted);
+  min-width: 0;
 }
 
-.breadcrumbLink {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.2s;
+.breadcrumb a {
+  color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
-.breadcrumbLink:hover {
-  color: #ea580c;
+.breadcrumb a:hover {
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.breadcrumbActive {
-  color: var(--text-main);
-  font-weight: 700;
+.breadcrumb span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Hero Section */
-.heroSection {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 24px 50px;
-}
-
-.heroGrid {
+/* ---------- Layout ---------- */
+.layout {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas:
+    'hero aside'
+    'main aside';
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
   align-items: start;
 }
 
-@media (max-width: 960px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-  }
+.hero {
+  grid-area: hero;
+  min-width: 0;
 }
 
-.tagRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+.main {
+  grid-area: main;
+  min-width: 0;
 }
 
-.categoryTag {
-  padding: 4px 12px;
-  border-radius: 6px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-light);
-  color: var(--brand-text);
-  font-size: 12px;
+/* ---------- Hero ---------- */
+.hero {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.title {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.15;
   font-weight: 700;
-  text-transform: uppercase;
-}
-
-.levelTag {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.courseTitle {
-  font-size: 38px;
-  font-weight: 900;
-  color: var(--text-main);
-  line-height: 1.25;
-  margin: 0 0 16px 0;
   letter-spacing: -0.02em;
 }
 
-.courseDesc {
-  font-size: 16px;
+.lead {
+  margin-top: 16px;
+  max-width: 640px;
+  font-size: 16.5px;
+  line-height: 1.65;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 0 0 20px 0;
+  white-space: pre-line;
 }
 
-.ratingRow {
+.facts {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-top: 28px;
+}
+
+.facts dt {
   font-size: 13px;
   color: var(--text-muted);
-  flex-wrap: wrap;
 }
 
-.starsBox {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: #f59e0b;
-  font-weight: 800;
-  font-size: 14px;
-}
-
-.instructorCard {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: rgba(var(--surface-rgb), 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 245, 244, 0.75);
-  border-radius: 14px;
-  margin-bottom: 24px;
-}
-
-.instructorAvatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #ea580c;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Price & Discount Card */
-.priceBox {
-  padding: 24px;
-  border-radius: 20px;
-  background: rgba(var(--surface-rgb), 0.86);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1.5px solid rgba(249, 115, 22, 0.6);
-  box-shadow: 0 16px 40px -10px rgba(234, 88, 12, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  margin-bottom: 24px;
-}
-
-.priceRow {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-
-.currentPrice {
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--text-main);
-}
-
-.originalPrice {
-  font-size: 20px;
-  color: var(--text-light);
-  text-decoration: line-through;
+.facts dd {
+  margin-top: 2px;
+  font-size: 15.5px;
   font-weight: 600;
 }
 
-.discountBadge {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--success-light);
-  border: 1px solid var(--success-border);
-  color: #059669;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.heroEnrollBtn {
-  composes: btn primary lg from '../../../styles/ui.module.css';
-  width: 100%;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-/* Thumbnail Visual Card */
-.visualCard {
-  position: sticky;
-  top: 100px;
-  background: var(--bg-card);
-  border: 1.5px solid var(--border-light);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 15px 35px rgba(28, 25, 23, 0.08);
-}
-
-.thumbnailContainer {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  background: var(--bg-inverse);
-}
-
-.thumbnailImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.thumbnailPlaceholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-}
-
-.visualHighlights {
-  padding: 24px;
-}
-
-.highlightItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+/* ---------- Sections ---------- */
+.section {
+  padding: 40px 0;
   border-bottom: 1px solid var(--border-light);
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-weight: 600;
 }
 
-.highlightItem:last-child {
+.section:last-child {
   border-bottom: none;
-}
-
-/* Main Content Sections */
-.contentSection {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 50px 24px;
-  border-top: 1px solid var(--border-light);
-}
-
-.sectionHeader {
-  margin-bottom: 32px;
-}
-
-.sectionBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #ea580c;
-  text-transform: uppercase;
-  margin-bottom: 6px;
 }
 
 .sectionTitle {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0 0 8px 0;
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.6vw, 26px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.sectionSubtitle {
+.note {
+  margin-top: 16px;
   font-size: 15px;
-  color: var(--text-muted);
-  margin: 0;
+  line-height: 1.6;
+  color: var(--text-secondary);
 }
 
-/* Curriculum Chapters List */
-.chapterCard {
-  background: rgba(var(--surface-rgb), 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(245, 245, 244, 0.75);
-  border-radius: 16px;
-  margin-bottom: 16px;
+/* Curriculum */
+.modules {
+  list-style: none;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.03);
 }
 
-.chapterHeader {
-  padding: 16px 20px;
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--border-light);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.lessonRow {
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border-light);
-  gap: 16px;
-}
-
-.lessonRow:last-child {
-  border-bottom: none;
-}
-
-.lessonThumb {
-  width: 72px;
-  height: 40px;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--bg-inverse);
-  flex-shrink: 0;
-}
-
-/* Who This Is For Grid */
-.personaGrid {
+.module {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--bg-card);
 }
 
-@media (max-width: 720px) {
-  .personaGrid {
-    grid-template-columns: 1fr;
-  }
+.module + .module {
+  border-top: 1px solid var(--border-light);
 }
 
-.personaCard {
-  background: rgba(var(--surface-rgb), 0.8);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1.5px solid rgba(245, 245, 244, 0.75);
-  border-radius: 18px;
-  padding: 24px;
-  display: flex;
+.moduleNum {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.moduleTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.moduleDesc {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Who it's for / what's included */
+.audience {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+
+.audience dt,
+.included dt {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.audience dd,
+.included dd {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.included > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 16px;
-  transition: all 0.2s;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+  padding: 14px 0;
+  border-top: 1px solid var(--border-light);
 }
 
-.personaCard:hover {
-  border-color: #fb923c;
-  background: rgba(var(--surface-rgb), 0.95);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(234, 88, 12, 0.1);
+.included > div:last-child {
+  border-bottom: 1px solid var(--border-light);
 }
 
-.personaIconBox {
-  width: 44px;
-  height: 44px;
+.included dd {
+  margin-top: 0;
+}
+
+/* ---------- Enrol panel ---------- */
+.aside {
+  grid-area: aside;
+  position: sticky;
+  top: 96px;
+}
+
+.panel {
+  border: 1px solid var(--border-light);
   border-radius: 12px;
-  background: var(--bg-soft);
-  color: #ea580c;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbFallback {
   display: flex;
+  height: 100%;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
-/* What You Get Grid */
-.deliverablesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.panelBody {
+  padding: 20px;
 }
 
-@media (max-width: 960px) {
-  .deliverablesGrid {
-    grid-template-columns: repeat(2, 1fr);
+.price {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.priceNote {
+  margin: 6px 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ---------- Not found ---------- */
+.notFound {
+  max-width: 520px;
+  margin: 48px 0;
+}
+
+.notFoundTitle {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.notFoundText {
+  margin: 8px 0 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  /* On narrow screens the enrol panel sits right after the intro. */
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'hero'
+      'aside'
+      'main';
+    grid-template-rows: auto;
+  }
+
+  .aside {
+    position: static;
+    max-width: 480px;
+    margin-top: 28px;
+  }
+
+  .hero {
+    padding-bottom: 0;
+    border-bottom: none;
   }
 }
 
 @media (max-width: 640px) {
-  .deliverablesGrid {
-    grid-template-columns: 1fr;
+  .wrap {
+    padding: 20px 16px 96px;
   }
-}
 
-.deliverableCard {
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+  .audience {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.deliverableIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--success-light);
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Bottom CTA Banner */
-.bottomBanner {
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
-  padding: 60px 24px;
-  color: #ffffff;
-  text-align: center;
-  margin-top: 40px;
+  .included > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
 }
