@@ -1,0 +1,546 @@
+/* Shared styles for the placement prep, skill test and ambassador pages. Theme tokens only. */
+
+.page {
+  color: var(--text-main);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.hero {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 760px;
+}
+
+.lead {
+  margin-top: 14px;
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text-main);
+}
+
+.cardText {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.steps li::before {
+  content: counter(step);
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-tint);
+  color: var(--brand-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Buy / side box ---------- */
+.box {
+  padding: 24px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.strike {
+  font-size: 16px;
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+
+.saveTag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success-text);
+  background: var(--success-light);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.small {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.small a,
+.textLink {
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Forms ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 0;
+  border-color: var(--brand-primary);
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.couponRow {
+  display: flex;
+  gap: 8px;
+}
+
+.couponRow .input {
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btnGhost:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.full {
+  width: 100%;
+}
+
+.btn:focus-visible,
+.btnGhost:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-light);
+  color: var(--error-text);
+  font-size: 14px;
+}
+
+.success {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--success-light);
+  color: var(--success-text);
+  font-size: 14px;
+}
+
+.summary {
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.summary .total {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* ---------- Skill test ---------- */
+.trackGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.trackBtn {
+  text-align: left;
+  padding: 18px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.trackBtn:hover,
+.trackBtn:focus-visible {
+  border-color: var(--brand-primary);
+  outline: none;
+}
+
+.testBar {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.timerLow {
+  color: var(--error);
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--brand-primary);
+  transition: width 0.2s ease;
+}
+
+.question {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.qText {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.qNum {
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.options {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.option input {
+  margin-top: 4px;
+  accent-color: var(--brand-primary);
+}
+
+.optionChecked {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+  color: var(--text-main);
+}
+
+.optionRight {
+  border-color: var(--success-border);
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.optionWrong {
+  border-color: var(--error);
+  background: var(--error-light);
+  color: var(--error-text);
+}
+
+.scoreBig {
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 8vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.couponCard {
+  margin-top: 24px;
+  padding: 24px;
+  border: 2px dashed var(--brand-primary);
+  border-radius: var(--radius-lg);
+  background: var(--brand-tint);
+}
+
+.couponCode {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.offerLink {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.offerLink:hover {
+  border-color: var(--brand-primary);
+}
+
+@media (max-width: 860px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .hero {
+    padding: 44px 0 32px;
+  }
+  .section {
+    padding: 36px 0;
+  }
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+  .testBar {
+    top: 56px;
+  }
+}

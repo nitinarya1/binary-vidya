@@ -484,6 +484,12 @@
   color: var(--text-muted);
 }
 
+.footnote a,
+.facts dd a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Receipt */
 .receiptLead {
   margin: 6px 0 16px;

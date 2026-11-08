@@ -745,6 +745,9 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
                     <li>Access to your LMS dashboard and Slack right after payment.</li>
                     <li>4 accredited certificates with unique verification IDs.</li>
                     <li>Live weekend batches with lifetime recording access.</li>
+                    <li>
+                      By paying, you agree to our <Link href="/terms">Terms of use</Link>.
+                    </li>
                   </ul>
                 </div>
               </aside>

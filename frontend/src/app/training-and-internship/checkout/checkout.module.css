@@ -494,6 +494,11 @@
   margin-top: 4px;
 }
 
+.notes a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ---------- Receipt ---------- */
 .receiptBox {
   max-width: 560px;

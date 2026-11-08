@@ -3,7 +3,7 @@ import { connectDB } from '../../../../lib/db';
 import { Lead } from '../../../../lib/models';
 import { enforce, clientIp, accountKey } from '../../../../lib/rateLimit';
 
-const ALLOWED_SOURCES = ['counselling_page', 'verified_internship_application'];
+const ALLOWED_SOURCES = ['counselling_page', 'verified_internship_application', 'campus_ambassador'];
 // Trims a free-text field and caps its length so the form can't be used to store junk.
 const clean = (v: unknown, max = 120) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -30,6 +30,7 @@ export async function POST(req: Request) {
       branch,
       year,
       source,
+      note,
     } = body;
 
     if (typeof phone !== 'string' || !phone.trim()) {
@@ -59,6 +60,21 @@ export async function POST(req: Request) {
     const cleanBranch = clean(branch, 80);
     const cleanYear = clean(year, 20);
     const leadSource = ALLOWED_SOURCES.includes(source) ? source : 'counselling_page';
+    const isAmbassador = leadSource === 'campus_ambassador';
+    // Free-text answers from the form, kept on the lead's history so the team sees them.
+    const formNote = clean(note, 1000);
+    const historyNote = formNote
+      ? {
+          agentId: 'system',
+          agentName: isAmbassador ? 'Ambassador application' : 'Website form',
+          note: formNote,
+          status: 'new',
+          createdAt: new Date(),
+        }
+      : null;
+    const thanks = isAmbassador
+      ? 'Thanks for applying! Our team will review your application and call you within 3 working days.'
+      : null;
 
     // Find if lead with this phone already exists
     const last10 = cleanPhone.slice(-10);
@@ -81,11 +97,13 @@ export async function POST(req: Request) {
       if (cleanBranch && !lead.branch) lead.branch = cleanBranch;
       if (cleanYear && !lead.year) lead.year = cleanYear;
 
+      if (historyNote) lead.callNotes = [...(lead.callNotes || []), historyNote];
+
       await existing.save();
 
       return NextResponse.json({
         success: true,
-        message: 'Thank you! Your counselling request has been recorded. Our senior counsellor will call you shortly.',
+        message: thanks || 'Thank you! Your counselling request has been recorded. Our senior counsellor will call you shortly.',
       });
     }
 
@@ -102,13 +120,16 @@ export async function POST(req: Request) {
       year: cleanYear,
       source: leadSource,
       status: 'new',
-      statusUpdatedByName: 'Counselling Page',
+      statusUpdatedByName: isAmbassador ? 'Ambassador Page' : 'Counselling Page',
       statusUpdatedAt: new Date(),
+      callNotes: historyNote ? [historyNote] : [],
     });
 
     return NextResponse.json({
       success: true,
-      message: 'Thank you! Your career counselling request has been booked successfully. Our mentor will reach out within 24 hours.',
+      message:
+        thanks ||
+        'Thank you! Your career counselling request has been booked successfully. Our mentor will reach out within 24 hours.',
     });
   } catch (err: any) {
     console.error('[Public Lead Capture Error]:', err);
