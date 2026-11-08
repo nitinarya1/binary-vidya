@@ -21,34 +21,13 @@ export async function GET(req: Request) {
     const courseId = url.searchParams.get('courseId');
 
     const query: any = {};
-    if (status) query.status = status;
-    if (courseId) query.courseId = courseId;
+    if (status) query.status = String(status);
+    if (courseId) query.courseId = String(courseId);
 
-    let sessions = await LiveSession.find(query).sort({ scheduledAt: -1 }).lean();
-
-    // If no live sessions exist in DB yet, create a default active weekend live session so students & instructors can immediately test the classroom!
-    if (!sessions || sessions.length === 0) {
-      const defaultMeetingId = 'frontend-developer-weekend-live';
-      const existing = await LiveSession.findOne({ meetingId: defaultMeetingId });
-      if (!existing) {
-        const created = await LiveSession.create({
-          title: 'Frontend Web Engineering & React 19 Architecture Live Session',
-          courseTitle: 'Frontend Developer Training & Internship',
-          courseId: 'frontend-developer-training-internship',
-          instructorName: 'Nitin Arya (Technical Lead)',
-          instructorEmail: 'nitin@binaryvidya.com',
-          meetingId: defaultMeetingId,
-          description: 'Live interactive weekend cohort covering full-stack component systems, state management, and real-time WebRTC architecture.',
-          scheduledAt: new Date(),
-          status: 'live',
-          startedAt: new Date(),
-          attendeesCount: 1,
-        });
-        sessions = [created.toObject() as any];
-      } else {
-        sessions = [existing.toObject() as any];
-      }
-    }
+    // The schedule is public; who attended is only shown to staff.
+    const viewer = await getAuthUser(req);
+    const projection = viewer && isStaffUser(viewer) ? {} : { attendees: 0 };
+    const sessions = await LiveSession.find(query, projection).sort({ scheduledAt: -1 }).limit(200).lean();
 
     return NextResponse.json({
       success: true,

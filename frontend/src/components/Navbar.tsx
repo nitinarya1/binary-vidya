@@ -3,17 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Home,
-  Award,
-  BookOpen,
-  PlayCircle,
-  ShieldCheck,
-  Briefcase,
-  User as UserIcon,
-  Sparkles,
-} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from './ThemeToggle';
 import styles from './Navbar.module.css';
 
 interface NavbarProps {
@@ -36,18 +27,14 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
   if (isExcluded) return null;
 
   const navLinks = [
-    { href: '/', label: 'Home', icon: Home, exact: true },
-    { href: '/training-and-internship', label: 'Internships', icon: Award },
-    { href: '/courses', label: 'Courses', icon: BookOpen },
-    { href: '/my-learning', label: 'My Learning', icon: PlayCircle },
-    { href: '/verify-certificate', label: 'Verify', icon: ShieldCheck },
-    { href: '/careers', label: 'Careers', icon: Briefcase },
+    { href: '/training-and-internship', label: 'Internships' },
+    { href: '/courses', label: 'Courses' },
+    { href: '/verify-certificate', label: 'Verify certificate' },
+    { href: '/careers', label: 'Careers' },
+    ...(user ? [{ href: '/my-learning', label: 'My learning' }] : []),
   ];
 
-  const isLinkActive = (href: string, exact = false) => {
-    if (exact) return pathname === href;
-    return pathname?.startsWith(href);
-  };
+  const isLinkActive = (href: string) => pathname.startsWith(href);
 
   return (
     <>
@@ -76,16 +63,15 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
           {/* Desktop Navigation Links */}
           <div className={styles.navLinks}>
             {navLinks.map((link) => {
-              const active = isLinkActive(link.href, link.exact);
-              const Icon = link.icon;
+              const active = isLinkActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`${styles.navItem} ${active ? styles.activeNavItem : ''}`}
+                  aria-current={active ? 'page' : undefined}
                 >
-                  <Icon size={15} strokeWidth={active ? 2.4 : 1.9} />
-                  <span>{link.label}</span>
+                  {link.label}
                 </Link>
               );
             })}
@@ -96,29 +82,14 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
             {/* Contextual Action Button if provided (e.g. Enroll Now on details page) */}
             {currentTrackAction}
 
-            {/* Verify pill: phones only. Desktop already has Verify in the main nav. */}
-            <Link
-              href="/verify-certificate"
-              className={`${styles.verifyBtn} ${styles.mobileOnly}`}
-              title="Verify a certificate"
-              id="top-nav-verify"
-            >
-              <ShieldCheck size={14} />
-              <span>Verify</span>
-            </Link>
+            <ThemeToggle className={styles.themeBtn} />
 
             {isLoading ? (
               <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(249,115,22,0.2)', borderTopColor: '#ea580c', animation: 'spin 1s linear infinite' }} />
             ) : user ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Link href="/my-learning" className={`${styles.myLearningBtn} ${styles.desktopOnly}`}>
-                  <PlayCircle size={14} />
-                  <span>My Learning</span>
-                </Link>
-
                 {isAdmin && (
                   <Link href="/super-admin" className={`${styles.adminBtn} ${styles.desktopOnly}`}>
-                    <Sparkles size={13} />
                     <span>Admin</span>
                   </Link>
                 )}
@@ -142,14 +113,11 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
                 </Link>
               </div>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Link href="/login" className={styles.signInBtn}>
+              pathname !== '/login' && (
+                <Link href="/login" className={styles.signUpBtn}>
                   Sign in
                 </Link>
-                <Link href="/login" className={`${styles.signUpBtn} ${styles.desktopOnly}`}>
-                  Get started
-                </Link>
-              </div>
+              )
             )}
 
           </div>

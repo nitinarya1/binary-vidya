@@ -25,7 +25,7 @@ export async function GET(req: Request) {
 
   try {
     const jwt = (await import('jsonwebtoken')).default;
-    const decoded: any = jwt.verify(token, JWT_SECRET);
+    const decoded: any = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
     if (decoded && decoded.id) {
       return NextResponse.json({
         success: true,

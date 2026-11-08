@@ -122,13 +122,18 @@ export async function POST(req: Request) {
       ? 'Team Member Login Verification Code'
       : 'Binary Vidya Student Login Verification Code';
 
-    // 1. Fast atomic DB upsert (<20ms)
+    // Wrong guesses carry over while the previous code is still valid, so signing in
+    // again can't be used to reset the 5-attempt limit and keep guessing.
+    const previousOtp: any = await Otp.findOne({ email: normalizedEmail, purpose: otpPurpose }).lean();
+    const carriedAttempts =
+      previousOtp && new Date(previousOtp.expiresAt).getTime() > Date.now() ? previousOtp.attempts || 0 : 0;
+
     await Otp.findOneAndUpdate(
       { email: normalizedEmail, purpose: otpPurpose },
       {
         email: normalizedEmail,
         otp: otpCode,
-        attempts: 0,
+        attempts: carriedAttempts,
         purpose: otpPurpose,
         expiresAt: new Date(Date.now() + 10 * 60 * 1000),
       },

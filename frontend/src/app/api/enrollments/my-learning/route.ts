@@ -2,73 +2,9 @@ import { NextResponse } from 'next/server';
 import { getAuthUser } from '../../../../lib/server-auth';
 import { connectDB } from '../../../../lib/db';
 import { Enrollment, Order, Course, TrainingInternship, Certificate } from '../../../../lib/models';
+import { buildInternshipChapters } from '../../../../lib/courseLessons';
 
 export const dynamic = 'force-dynamic';
-
-function buildInternshipChapters(internshipDoc?: any) {
-  if (Array.isArray(internshipDoc?.sections) && internshipDoc.sections.length > 0) {
-    return internshipDoc.sections.map((sec: any, secIdx: number) => {
-      const secTitle = sec.title || `Section ${secIdx + 1}: ${sec.tagline || 'Industrial Training'}`;
-      const secDesc = sec.description || sec.tagline || '';
-      const rawModules = Array.isArray(sec.modules) ? sec.modules : [];
-      const lessons = rawModules.map((m: any, mIdx: number) => ({
-        id: `sec-${secIdx}-mod-${mIdx}`,
-        title: m.title || `Module ${m.moduleNumber || mIdx + 1}`,
-        videoUrl: m.videoUrl || '',
-        duration: m.duration || '2 Hours',
-        thumbnail: internshipDoc?.thumbnail || '',
-        description: Array.isArray(m.topics) ? m.topics.join(' • ') : (m.description || ''),
-      }));
-      return {
-        id: `chapter-sec-${secIdx}`,
-        title: secTitle,
-        description: secDesc,
-        lessons: lessons.length > 0 ? lessons : [
-          {
-            id: `sec-${secIdx}-default`,
-            title: `${secTitle} - Session Lecture`,
-            videoUrl: '',
-            duration: '2 Hours',
-            description: secDesc,
-          },
-        ],
-      };
-    });
-  }
-
-  return [
-    {
-      title: 'Section 1: Intensive Frontend Engineering Training (Weekend Classes)',
-      description: 'Core HTML5/CSS3, JavaScript ES6+, TypeScript, React 18, and Next.js 14 App Router',
-      lessons: [
-        { title: 'Module 1.1: Semantic HTML5, CSS3 & Responsive Architecture', videoUrl: '', duration: '2 Hours' },
-        { title: 'Module 1.2: Modern JavaScript (ES6+) & Asynchronous Mastery', videoUrl: '', duration: '2.5 Hours' },
-        { title: 'Module 1.3: TypeScript for Scalable Frontend Systems', videoUrl: '', duration: '2 Hours' },
-        { title: 'Module 1.4: React 18+ Mastery & State Architecture', videoUrl: '', duration: '3 Hours' },
-        { title: 'Module 1.5: Next.js 14 App Router & Full-Stack Capabilities', videoUrl: '', duration: '3 Hours' },
-        { title: 'Module 1.6: Developer Tooling, Git & Cloud Deployment', videoUrl: '', duration: '1.5 Hours' },
-      ],
-    },
-    {
-      title: 'Section 2: Production Minor Project (SaaS Pulse Dashboard)',
-      description: 'SaaS Analytics Dashboard & Modular Design System Kit',
-      lessons: [
-        { title: 'Minor Project Kickoff & Architecture Setup', videoUrl: '', duration: '1 Hour' },
-        { title: 'Building Analytics Widgets & Recharts Integration', videoUrl: '', duration: '2 Hours' },
-        { title: 'Theme Switcher, Mobile Navigation & Code Review', videoUrl: '', duration: '1.5 Hours' },
-      ],
-    },
-    {
-      title: 'Section 3: Enterprise Major Project (Binary Studio Platform)',
-      description: 'Full-Scale Commercial Application with Auth, Video Streaming & Razorpay',
-      lessons: [
-        { title: 'Major Capstone Architecture & System Design', videoUrl: '', duration: '2 Hours' },
-        { title: 'Authentication, REST APIs & Video Player Integration', videoUrl: '', duration: '3 Hours' },
-        { title: 'Payment Gateway Integration & Production Deployment', videoUrl: '', duration: '2.5 Hours' },
-      ],
-    },
-  ];
-}
 
 async function queryMongoDirectly(email: string) {
   await connectDB();

@@ -11,6 +11,13 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     await connectDB();
     const { id } = params;
 
+    // Class details and chat are for signed-in users; emails only for staff.
+    const viewer = await getAuthUser(req);
+    if (!viewer) {
+      return NextResponse.json({ success: false, message: 'Sign in to join this class.' }, { status: 401 });
+    }
+    const staff = isStaffUser(viewer);
+
     let session = await LiveSession.findOne({
       $or: [{ meetingId: id }, { courseId: id }],
     }).lean();
@@ -20,24 +27,13 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     }
 
     if (!session) {
-      // Auto-provision a live session for this ID if none exists yet
-      session = (await LiveSession.create({
-        title: 'Weekend Live Cohort Masterclass',
-        courseTitle: 'Full Stack Web Engineering & Industrial Internship',
-        courseId: id,
-        instructorName: 'Nitin Arya (Technical Lead)',
-        instructorEmail: 'nitin@binaryvidya.com',
-        meetingId: id,
-        description: 'Interactive weekend classroom with live coding, doubt clearing, and real-time chat.',
-        status: 'live',
-        startedAt: new Date(),
-        scheduledAt: new Date(),
-      })).toObject() as any;
+      return NextResponse.json({ success: false, message: 'Live session not found' }, { status: 404 });
     }
 
-    const sessionObj = session as any;
+    const sessionObj: any = { ...(session as any) };
+    if (!staff) delete sessionObj.attendees;
     const meetingId = sessionObj?.meetingId || id;
-    const chatHistory = await LiveChatMessage.find({ sessionId: meetingId })
+    const chatHistory = await LiveChatMessage.find({ sessionId: meetingId }, staff ? {} : { senderEmail: 0 })
       .sort({ createdAt: 1 })
       .limit(100)
       .lean();

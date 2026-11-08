@@ -39,7 +39,7 @@ export async function requireCrmUser(
 
   let decoded: any;
   try {
-    decoded = jwt.verify(token, secret);
+    decoded = jwt.verify(token, secret, { algorithms: ['HS256'] });
   } catch {
     return deny(401, 'Your CRM session has expired. Please sign in again.');
   }

@@ -24,16 +24,35 @@ export async function POST(req: Request) {
   try {
     await connectDB();
     const body = await req.json();
-    const { name, email, password, phone } = body;
+    const { name, email, password, phone } = body || {};
 
-    if (!name || !email || !password) {
+    if (
+      typeof name !== 'string' || !name.trim() || name.length > 80 ||
+      typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || email.length > 254 ||
+      typeof password !== 'string' || (phone !== undefined && typeof phone !== 'string')
+    ) {
       return NextResponse.json(
-        { success: false, message: 'Please provide name, email, and password' },
+        { success: false, message: 'Please provide your name, a valid email and a password.' },
+        { status: 400 }
+      );
+    }
+    if (password.length < 8 || password.length > 128) {
+      return NextResponse.json(
+        { success: false, message: 'Use a password between 8 and 128 characters.' },
         { status: 400 }
       );
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+
+    // Admin accounts are never created through public sign-up: that would let anyone
+    // who registers the address first become an admin without proving they own it.
+    if (isSuperAdminEmail(normalizedEmail)) {
+      return NextResponse.json(
+        { success: false, message: 'This email can’t be registered here. Sign in instead.' },
+        { status: 403 }
+      );
+    }
     const existingUser = await User.findOne({ email: normalizedEmail }).select('_id').lean();
     if (existingUser) {
       return NextResponse.json(
@@ -54,18 +73,15 @@ export async function POST(req: Request) {
       }
     }
 
-    // Use 8 rounds for faster hashing while maintaining security
-    const hashedPassword = await bcrypt.hash(password, 8);
-
-    const roleToAssign = isSuperAdminEmail(normalizedEmail) ? 'admin' : 'student';
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      name,
+      name: name.trim(),
       email: normalizedEmail,
       phone: formattedPhone || undefined,
       password: hashedPassword,
       authProvider: 'local',
-      role: roleToAssign,
+      role: 'student',
       isVerified: false,
     });
 
@@ -101,7 +117,7 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error('[API Register Error]:', error);
     return NextResponse.json(
-      { success: false, message: error.message || 'Server error during registration' },
+      { success: false, message: 'We couldn’t create your account. Try again.' },
       { status: 500 }
     );
   }

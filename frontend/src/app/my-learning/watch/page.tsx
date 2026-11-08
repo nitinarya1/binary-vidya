@@ -275,34 +275,51 @@ function WatchContent() {
     }
   }, [authLoading, user, token, courseIdParam]);
 
-  // Load completed lesson keys from localStorage
+  // Saves one lesson's state on the server, which is what unlocks the certificate.
+  const saveLessonProgress = (courseId: string, lessonId: string, completed: boolean) => {
+    if (!token) return;
+    fetch('/api/enrollments/update-progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ courseId, lessonId, completed }),
+    }).catch(() => {
+      /* kept locally; it will sync on the next visit */
+    });
+  };
+
+  // Completed lessons: the server's record plus anything only saved in this browser
+  // (older versions kept progress locally), which is uploaded once.
   useEffect(() => {
-    if (activeCourse) {
-      try {
-        const stored = localStorage.getItem(`bv_progress_${activeCourse.id}`);
-        if (stored) {
-          setCompletedLessonKeys(new Set(JSON.parse(stored)));
-        }
-      } catch (err) {}
-    }
+    if (!activeCourse) return;
+    const serverKeys: string[] = Array.isArray((activeCourse as any).completedLessons)
+      ? (activeCourse as any).completedLessons
+      : [];
+    let localKeys: string[] = [];
+    try {
+      const stored = localStorage.getItem(`bv_progress_${activeCourse.id}`);
+      if (stored) localKeys = JSON.parse(stored);
+    } catch {}
+    const merged = new Set<string>([...serverKeys, ...localKeys]);
+    setCompletedLessonKeys(merged);
+    localKeys
+      .filter((k) => !serverKeys.includes(k))
+      .forEach((k) => saveLessonProgress(activeCourse.id, k, true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCourse]);
 
   // Mark lesson as complete
   const toggleLessonComplete = (chapterIdx: number, lessonIdx: number, lessonTitle: string) => {
     if (!activeCourse) return;
     const key = `${chapterIdx}-${lessonIdx}-${lessonTitle}`;
-    setCompletedLessonKeys((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) {
-        next.delete(key);
-      } else {
-        next.add(key);
-      }
-      try {
-        localStorage.setItem(`bv_progress_${activeCourse.id}`, JSON.stringify(Array.from(next)));
-      } catch (e) {}
-      return next;
-    });
+    const next = new Set(completedLessonKeys);
+    const nowComplete = !next.has(key);
+    if (nowComplete) next.add(key);
+    else next.delete(key);
+    setCompletedLessonKeys(next);
+    saveLessonProgress(activeCourse.id, key, nowComplete);
+    try {
+      localStorage.setItem(`bv_progress_${activeCourse.id}`, JSON.stringify(Array.from(next)));
+    } catch {}
   };
 
   // Lesson Navigation: Next / Previous

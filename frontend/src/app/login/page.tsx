@@ -1,27 +1,41 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './login.module.css';
 import { useAuth } from '../../context/AuthContext';
-import { GoogleLoginBtn } from '../../components/GoogleLoginBtn';
+import { GoogleLoginBtn, isGoogleConfigured } from '../../components/GoogleLoginBtn';
 import { ForgotPasswordModal } from '../../components/ForgotPasswordModal';
 import { isSuperAdminEmail } from '../../lib/auth-helpers';
-import {
-  Mail,
-  Lock,
-  User as UserIcon,
-  Phone,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  AlertCircle,
-  ArrowLeft,
-  X,
-} from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
+
+const MIN_PASSWORD = 8;
+
+// Where to go after sign-in. Only same-site paths are accepted, so a crafted
+// ?next=https://evil.example link can't bounce people off the site.
+function safeNextPath(): string | null {
+  if (typeof window === 'undefined') return null;
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return null;
+  return next;
+}
+
+const isStaff = (u: any) =>
+  Boolean(
+    u &&
+      (isSuperAdminEmail(u.email) ||
+        u.role === 'admin' ||
+        u.isTeamMember ||
+        u.department ||
+        u.permissions?.manageCourses ||
+        u.permissions?.manageTraining ||
+        u.permissions?.manageCareers ||
+        u.permissions?.manageTeam ||
+        u.permissions?.viewAnalytics ||
+        u.permissions?.manageCertificates)
+  );
+
+const destinationFor = (u: any) => (isStaff(u) ? '/super-admin' : safeNextPath() || '/my-learning');
 
 type AuthMode = 'signin' | 'register' | 'superadmin-otp' | 'first-login-change-password';
 
@@ -39,7 +53,6 @@ export default function LoginPage() {
   const [countryCode, setCountryCode] = useState('+91');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
 
   // First Login Force Change Password State
   const [newPassword, setNewPassword] = useState('');
@@ -74,21 +87,7 @@ export default function LoginPage() {
         setMode('first-login-change-password');
         return;
       }
-      const isStaffOrAdmin = Boolean(
-        isSuperAdminEmail(user.email) ||
-        user.role === 'admin' ||
-        user.isTeamMember ||
-        user.permissions?.manageCourses ||
-        user.permissions?.manageTraining ||
-        user.permissions?.manageCareers ||
-        user.permissions?.manageTeam ||
-        user.permissions?.viewAnalytics
-      );
-      if (isStaffOrAdmin) {
-        router.push('/super-admin');
-      } else {
-        router.push('/');
-      }
+      router.replace(destinationFor(user));
     }
   }, [isLoading, user, router]);
 
@@ -128,23 +127,8 @@ export default function LoginPage() {
       }
 
       if (result.user) {
-        const isStaffOrAdmin = Boolean(
-          isSuperAdminEmail(result.user.email) ||
-          result.user.role === 'admin' ||
-          result.user.isTeamMember ||
-          result.user.permissions?.manageCourses ||
-          result.user.permissions?.manageTraining ||
-          result.user.permissions?.manageCareers ||
-          result.user.permissions?.manageTeam ||
-          result.user.permissions?.viewAnalytics
-        );
-        if (isStaffOrAdmin) {
-          setSuccessMsg('Welcome back. Opening the admin console…');
-          setTimeout(() => router.push('/super-admin'), 250);
-        } else {
-          setSuccessMsg('Welcome back. Signing you in…');
-          setTimeout(() => router.push('/'), 250);
-        }
+        setSuccessMsg('Signed in. Taking you there…');
+        router.replace(destinationFor(result.user));
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'That email or password didn\'t match. Try again.');
@@ -177,8 +161,8 @@ export default function LoginPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setErrorMsg('Use at least 6 characters for your password.');
+    if (password.length < MIN_PASSWORD) {
+      setErrorMsg(`Use at least ${MIN_PASSWORD} characters for your password.`);
       return;
     }
 
@@ -187,13 +171,8 @@ export default function LoginPage() {
       const fullPhone = `${countryCode}${rawPhone}`;
       const newUser = await registerUser(name.trim(), email.trim(), password, fullPhone);
 
-      if (isSuperAdminEmail(newUser?.email)) {
-        setSuccessMsg('Admin account created. Opening the console…');
-        setTimeout(() => router.push('/super-admin'), 250);
-      } else {
-        setSuccessMsg('You\'re all set. Welcome to Binary Vidya.');
-        setTimeout(() => router.push('/'), 250);
-      }
+      setSuccessMsg('Account created. Welcome to Binary Vidya.');
+      router.replace(destinationFor(newUser));
     } catch (err: any) {
       setErrorMsg(err.message || 'We couldn\'t create your account. This email or phone may already be registered.');
     } finally {
@@ -255,23 +234,8 @@ export default function LoginPage() {
           return;
         }
 
-        const isStaffOrAdmin = Boolean(
-          isSuperAdminEmail(verified.email) ||
-          verified.role === 'admin' ||
-          verified.isTeamMember ||
-          verified.permissions?.manageCourses ||
-          verified.permissions?.manageTraining ||
-          verified.permissions?.manageCareers ||
-          verified.permissions?.manageTeam ||
-          verified.permissions?.viewAnalytics
-        );
-        if (isStaffOrAdmin) {
-          setSuccessMsg('Verified. Opening the admin console…');
-          setTimeout(() => router.push('/super-admin'), 250);
-        } else {
-          setSuccessMsg('Verified. Signing you in…');
-          setTimeout(() => router.push('/'), 250);
-        }
+        setSuccessMsg('Verified. Taking you there…');
+        router.replace(destinationFor(verified));
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'That code is invalid or expired. Try again.');
@@ -288,8 +252,8 @@ export default function LoginPage() {
     setErrorMsg(null);
     setSuccessMsg(null);
 
-    if (!newPassword || newPassword.length < 6) {
-      setErrorMsg('Use at least 6 characters for your new password.');
+    if (!newPassword || newPassword.length < MIN_PASSWORD) {
+      setErrorMsg(`Use at least ${MIN_PASSWORD} characters for your new password.`);
       return;
     }
 
@@ -334,481 +298,343 @@ export default function LoginPage() {
     }
   };
 
+  const switchMode = (next: AuthMode) => {
+    setMode(next);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setShowPassword(false);
+  };
+
+  const passwordToggle = (shown: boolean, toggle: () => void) => (
+    <button
+      type="button"
+      onClick={toggle}
+      className={styles.eyeToggleBtn}
+      aria-label={shown ? 'Hide password' : 'Show password'}
+    >
+      {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+    </button>
+  );
+
+  const isAuthForm = mode === 'signin' || mode === 'register';
+
   return (
     <main className={styles.pageContainer}>
-      <div className={styles.glowOrbTop} />
-
       <div className={styles.authCard}>
-        {/* Floating Glass Close / Back Button */}
-        <Link href="/" className={styles.glassCloseBtn} title="Back to home">
-          <X size={18} />
-        </Link>
-
-        {/* Brand Header with Official Company Logo */}
-        <div className={styles.brandHeader}>
-          <Link href="/" className={styles.logoLink} title="Binary Vidya home">
-            <img
-              src="/images/binary-vidya-icon-192.png?v=4"
-              alt="Binary Vidya"
-              className={styles.brandLogoImg}
-            />
-          </Link>
-
-          {mode !== 'superadmin-otp' && (
-            <>
-              <h1 className={styles.cardTitle}>
-                {mode === 'signin' ? 'Welcome back' : 'Create your account'}
-              </h1>
-              <p className={styles.cardSubtitle}>
-                {mode === 'signin'
-                  ? 'Sign in to your courses, internships and certificates.'
-                  : 'Start your software engineering journey.'}
-              </p>
-            </>
-          )}
-        </div>
-
-        {/* Segmented Tab Switcher (Only in signin/register mode) */}
-        {mode !== 'superadmin-otp' && (
-          <div className={styles.tabSwitcher}>
-            <button
-              type="button"
-              onClick={() => {
-                setMode('signin');
-                setErrorMsg(null);
-                setSuccessMsg(null);
-              }}
-              className={`${styles.tabBtn} ${mode === 'signin' ? styles.tabBtnActive : ''}`}
-            >
-              Sign in
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMode('register');
-                setErrorMsg(null);
-                setSuccessMsg(null);
-              }}
-              className={`${styles.tabBtn} ${mode === 'register' ? styles.tabBtnActive : ''}`}
-            >
-              Create account
-            </button>
-          </div>
+        {isAuthForm && (
+          <header className={styles.brandHeader}>
+            <h1 className={styles.cardTitle}>{mode === 'signin' ? 'Sign in' : 'Create your account'}</h1>
+            <p className={styles.cardSubtitle}>
+              {mode === 'signin'
+                ? 'Pick up your classes, recordings and certificates.'
+                : 'It takes a minute. You can enrol in a program right after.'}
+            </p>
+          </header>
         )}
 
-        {/* Feedback Alert Banners */}
         {errorMsg && (
-          <div className={styles.errorAlert}>
-            <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span>{errorMsg}</span>
-          </div>
+          <p className={styles.errorAlert} role="alert">
+            {errorMsg}
+          </p>
         )}
-
         {successMsg && (
-          <div className={styles.successAlert}>
-            <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span>{successMsg}</span>
-          </div>
+          <p className={styles.successAlert} role="status">
+            {successMsg}
+          </p>
         )}
 
-        {/* ===================================================================
-            MODE 1: SIGN IN
-            =================================================================== */}
+        {/* ============================ SIGN IN ============================ */}
         {mode === 'signin' && (
-          <form onSubmit={handleSignIn} className={styles.form}>
-            {/* Email / Identifier */}
+          <form onSubmit={handleSignIn} className={styles.form} noValidate>
             <div className={styles.formGroup}>
-              <label className={styles.label}>Email or mobile number</label>
-              <div className={styles.inputWrapper}>
-                <Mail size={18} className={styles.inputIcon} />
-                <input
-                  type="text"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com or 9876543210"
-                  className={styles.input}
-                  autoComplete="username"
-                  autoFocus
-                />
-              </div>
+              <label htmlFor="login-id" className={styles.label}>
+                Email or mobile number
+              </label>
+              <input
+                id="login-id"
+                type="text"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={styles.input}
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+                autoFocus
+              />
             </div>
 
-            {/* Password */}
             <div className={styles.formGroup}>
-              <div className={styles.label}>
-                <span>Password</span>
-                <button
-                  type="button"
-                  onClick={() => setIsForgotModalOpen(true)}
-                  className={styles.forgotBtn}
-                >
+              <div className={styles.labelRow}>
+                <label htmlFor="login-password" className={styles.label}>
+                  Password
+                </label>
+                <button type="button" onClick={() => setIsForgotModalOpen(true)} className={styles.forgotBtn}>
                   Forgot password?
                 </button>
               </div>
               <div className={styles.inputWrapper}>
-                <Lock size={18} className={styles.inputIcon} />
                 <input
+                  id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
                   className={`${styles.input} ${styles.inputPassword}`}
                   autoComplete="current-password"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className={styles.eyeToggleBtn}
-                  tabIndex={-1}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
+                {passwordToggle(showPassword, () => setShowPassword(!showPassword))}
               </div>
             </div>
 
-            {/* Remember Me Option */}
-            <div className={styles.optionsRow}>
-              <label className={styles.checkboxLabel}>
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className={styles.checkbox}
-                />
-                <span>Keep me signed in</span>
-              </label>
-            </div>
-
-            {/* Submit Button */}
             <button type="submit" disabled={loading} className={styles.submitBtn}>
-              {loading ? 'Signing in…' : 'Sign in'} <ArrowRight size={16} />
+              {loading ? 'Signing in…' : 'Sign in'}
             </button>
 
-            {/* Social Divider */}
-            <div className={styles.divider}>
-              <div className={styles.dividerLine} />
-              <span className={styles.dividerText}>or</span>
-              <div className={styles.dividerLine} />
-            </div>
+            {isGoogleConfigured && (
+              <>
+                <div className={styles.divider}>
+                  <span>or</span>
+                </div>
+                <GoogleLoginBtn
+                  onSuccess={(authUser) => router.replace(destinationFor(authUser))}
+                  onError={(err) => setErrorMsg(err)}
+                />
+              </>
+            )}
 
-            {/* Google Login */}
-            <GoogleLoginBtn
-              onSuccess={(authUser) => {
-                const isStaffOrAdmin = Boolean(
-                  isSuperAdminEmail(authUser?.email) ||
-                  authUser?.role === 'admin' ||
-                  authUser?.isTeamMember ||
-                  Boolean(authUser?.department) ||
-                  Boolean(authUser?.permissions?.manageCourses) ||
-                  Boolean(authUser?.permissions?.manageTraining) ||
-                  Boolean(authUser?.permissions?.manageCareers) ||
-                  Boolean(authUser?.permissions?.manageTeam) ||
-                  Boolean(authUser?.permissions?.viewAnalytics) ||
-                  Boolean(authUser?.permissions?.manageCertificates)
-                );
-                if (isStaffOrAdmin) {
-                  router.push('/super-admin');
-                } else {
-                  router.push('/');
-                }
-              }}
-              onError={(err) => setErrorMsg(err)}
-            />
-
-            {/* Switch to Register */}
-            <div className={styles.switchRow}>
-              Don&apos;t have an account?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('register');
-                  setErrorMsg(null);
-                }}
-                className={styles.switchBtn}
-              >
-                Create account
+            <p className={styles.switchRow}>
+              New to Binary Vidya?{' '}
+              <button type="button" onClick={() => switchMode('register')} className={styles.switchBtn}>
+                Create an account
               </button>
-            </div>
+            </p>
           </form>
         )}
 
-        {/* ===================================================================
-            MODE 2: CREATE ACCOUNT (REGISTER)
-            =================================================================== */}
+        {/* ============================ REGISTER ============================ */}
         {mode === 'register' && (
-          <form onSubmit={handleRegister} className={styles.form}>
-            {/* Full Name */}
+          <form onSubmit={handleRegister} className={styles.form} noValidate>
             <div className={styles.formGroup}>
-              <label className={styles.label}>Full name</label>
-              <div className={styles.inputWrapper}>
-                <UserIcon size={18} className={styles.inputIcon} />
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Rahul Sharma"
-                  className={styles.input}
-                  autoFocus
-                />
-              </div>
+              <label htmlFor="reg-name" className={styles.label}>
+                Full name
+              </label>
+              <input
+                id="reg-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={styles.input}
+                autoComplete="name"
+                autoFocus
+              />
+              <span className={styles.hint}>As you want it printed on your certificate.</span>
             </div>
 
-            {/* Email Address */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Email</label>
-              <div className={styles.inputWrapper}>
-                <Mail size={18} className={styles.inputIcon} />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className={styles.input}
-                  autoComplete="email"
-                />
-              </div>
+              <label htmlFor="reg-email" className={styles.label}>
+                Email
+              </label>
+              <input
+                id="reg-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={styles.input}
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+              />
             </div>
 
-            {/* Mobile Number */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Mobile number (for WhatsApp updates)</label>
+              <label htmlFor="reg-phone" className={styles.label}>
+                Mobile number
+              </label>
               <div className={styles.phoneRow}>
                 <select
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value)}
                   className={styles.countryCodeSelect}
+                  aria-label="Country code"
                 >
-                  <option value="+91">🇮🇳 +91</option>
-                  <option value="+1">🇺🇸 +1</option>
-                  <option value="+44">🇬🇧 +44</option>
-                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+91">+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+44">+44</option>
+                  <option value="+971">+971</option>
                 </select>
-                <div className={styles.inputWrapper} style={{ flex: 1 }}>
-                  <Phone size={18} className={styles.inputIcon} />
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
-                    maxLength={10}
-                    className={styles.input}
-                  />
-                </div>
+                <input
+                  id="reg-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ''))}
+                  maxLength={10}
+                  className={styles.input}
+                  autoComplete="tel-national"
+                />
               </div>
+              <span className={styles.hint}>We send class reminders on WhatsApp.</span>
             </div>
 
-            {/* Password */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>Password</label>
+              <label htmlFor="reg-password" className={styles.label}>
+                Password
+              </label>
               <div className={styles.inputWrapper}>
-                <Lock size={18} className={styles.inputIcon} />
                 <input
+                  id="reg-password"
                   type={showPassword ? 'text' : 'password'}
                   required
+                  minLength={MIN_PASSWORD}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="At least 6 characters"
                   className={`${styles.input} ${styles.inputPassword}`}
                   autoComplete="new-password"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className={styles.eyeToggleBtn}
-                  tabIndex={-1}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
+                {passwordToggle(showPassword, () => setShowPassword(!showPassword))}
               </div>
+              <span className={styles.hint}>At least {MIN_PASSWORD} characters.</span>
             </div>
 
-            {/* Submit Button */}
             <button type="submit" disabled={loading} className={styles.submitBtn}>
-              {loading ? 'Creating account…' : 'Create account'} <ArrowRight size={16} />
+              {loading ? 'Creating account…' : 'Create account'}
             </button>
 
-            {/* Social Divider */}
-            <div className={styles.divider}>
-              <div className={styles.dividerLine} />
-              <span className={styles.dividerText}>or</span>
-              <div className={styles.dividerLine} />
+            {isGoogleConfigured && (
+              <>
+                <div className={styles.divider}>
+                  <span>or</span>
+                </div>
+                <GoogleLoginBtn
+                  onSuccess={(authUser) => router.replace(destinationFor(authUser))}
+                  onError={(err) => setErrorMsg(err)}
+                />
+              </>
+            )}
+
+            <p className={styles.switchRow}>
+              Already have an account?{' '}
+              <button type="button" onClick={() => switchMode('signin')} className={styles.switchBtn}>
+                Sign in
+              </button>
+            </p>
+          </form>
+        )}
+
+        {/* ======================= ADMIN 2-STEP CODE ======================= */}
+        {mode === 'superadmin-otp' && (
+          <form onSubmit={handleSuperAdminOtpSubmit} className={styles.form}>
+            <header className={styles.brandHeader}>
+              <h1 className={styles.cardTitle}>Enter your code</h1>
+              <p className={styles.cardSubtitle}>
+                We sent a 6-digit code to <strong>{maskedEmail || email}</strong>.
+              </p>
+            </header>
+
+            <div className={styles.otpInputsGroup}>
+              {otpDigits.map((digit, index) => (
+                <input
+                  key={index}
+                  ref={(el) => {
+                    otpInputsRef.current[index] = el;
+                  }}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                  aria-label={`Digit ${index + 1}`}
+                  maxLength={6}
+                  value={digit}
+                  onChange={(e) => handleOtpDigitChange(index, e.target.value)}
+                  onKeyDown={(e) => handleOtpKeyDown(index, e)}
+                  className={styles.otpInputBox}
+                  autoFocus={index === 0}
+                />
+              ))}
             </div>
 
-            {/* Google Register */}
-            <GoogleLoginBtn
-              onSuccess={() => router.push('/')}
-              onError={(err) => setErrorMsg(err)}
-            />
+            <button type="submit" disabled={loading} className={styles.submitBtn}>
+              {loading ? 'Checking…' : 'Verify'}
+            </button>
 
-            {/* Switch to Sign In */}
-            <div className={styles.switchRow}>
-              Already have an account?{' '}
+            <div className={styles.resendRow}>
+              <button type="button" onClick={() => switchMode('signin')} className={styles.backToSignInBtn}>
+                <ArrowLeft size={14} /> Back
+              </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMode('signin');
-                  setErrorMsg(null);
-                }}
-                className={styles.switchBtn}
+                disabled={resendCooldown > 0 || loading}
+                onClick={handleResendSuperAdminOtp}
+                className={styles.resendBtn}
               >
-                Sign in
+                {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
               </button>
             </div>
           </form>
         )}
 
-        {/* ===================================================================
-            MODE 3: SUPER ADMIN 2FA OTP VERIFICATION
-            =================================================================== */}
-        {mode === 'superadmin-otp' && (
-          <div className={styles.otpCard}>
-            <div className={styles.otpShieldWrap}>
-              <ShieldCheck size={32} color="#ea580c" />
-            </div>
-
-            <h2 className={styles.otpTitle}>Verify it&apos;s you</h2>
-            <p className={styles.otpSubtitle}>
-              Enter the 6-digit code we sent to{' '}
-              <strong style={{ color: 'var(--text-main)' }}>{maskedEmail || email}</strong>
-            </p>
-
-            <form onSubmit={handleSuperAdminOtpSubmit}>
-              <div className={styles.otpInputsGroup}>
-                {otpDigits.map((digit, index) => (
-                  <input
-                    key={index}
-                    ref={(el) => {
-                      otpInputsRef.current[index] = el;
-                    }}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleOtpDigitChange(index, e.target.value)}
-                    onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                    className={styles.otpInputBox}
-                    autoFocus={index === 0}
-                  />
-                ))}
-              </div>
-
-              <div className={styles.resendRow}>
-                <span>Didn&apos;t receive the code?</span>
-                <button
-                  type="button"
-                  disabled={resendCooldown > 0 || loading}
-                  onClick={handleResendSuperAdminOtp}
-                  className={styles.resendBtn}
-                >
-                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
-                </button>
-              </div>
-
-              <button type="submit" disabled={loading} className={styles.submitBtn}>
-                {loading ? 'Verifying…' : 'Verify code'} <ArrowRight size={16} />
-              </button>
-
-              <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('signin');
-                    setErrorMsg(null);
-                    setSuccessMsg(null);
-                  }}
-                  className={styles.backToSignInBtn}
-                >
-                  <ArrowLeft size={14} /> Back to sign in
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
-
-        {/* ===================================================================
-            MODE 4: FIRST LOGIN MANDATORY PASSWORD CHANGE
-            =================================================================== */}
+        {/* ==================== FIRST LOGIN: NEW PASSWORD ==================== */}
         {mode === 'first-login-change-password' && (
-          <div className={styles.otpCard}>
-            <div className={styles.otpShieldWrap} style={{ background: 'var(--bg-subtle)', borderColor: '#f59e0b' }}>
-              <Lock size={30} color="#d97706" />
+          <form onSubmit={handleChangeFirstPassword} className={styles.form}>
+            <header className={styles.brandHeader}>
+              <h1 className={styles.cardTitle}>Choose a new password</h1>
+              <p className={styles.cardSubtitle}>
+                You signed in with a temporary password. Set your own before continuing.
+              </p>
+            </header>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="new-password" className={styles.label}>
+                New password
+              </label>
+              <div className={styles.inputWrapper}>
+                <input
+                  id="new-password"
+                  type={showNewPassword ? 'text' : 'password'}
+                  required
+                  minLength={MIN_PASSWORD}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className={`${styles.input} ${styles.inputPassword}`}
+                  autoComplete="new-password"
+                  autoFocus
+                />
+                {passwordToggle(showNewPassword, () => setShowNewPassword(!showNewPassword))}
+              </div>
+              <span className={styles.hint}>At least {MIN_PASSWORD} characters.</span>
             </div>
 
-            <h2 className={styles.otpTitle}>Set your password</h2>
-            <p className={styles.otpSubtitle}>
-              Welcome to the team. You signed in with a temporary password, so choose a new one for your staff account.
-            </p>
+            <div className={styles.formGroup}>
+              <label htmlFor="confirm-password" className={styles.label}>
+                Confirm password
+              </label>
+              <input
+                id="confirm-password"
+                type={showNewPassword ? 'text' : 'password'}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className={styles.input}
+                autoComplete="new-password"
+              />
+            </div>
 
-            <form onSubmit={handleChangeFirstPassword} className={styles.form} style={{ marginTop: '20px' }}>
-              <div className={styles.formGroup}>
-                <label className={styles.label}>New password</label>
-                <div className={styles.inputWrapper}>
-                  <Lock size={18} className={styles.inputIcon} />
-                  <input
-                    type={showNewPassword ? 'text' : 'password'}
-                    required
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="At least 6 characters"
-                    className={`${styles.input} ${styles.inputPassword}`}
-                    autoFocus
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword(!showNewPassword)}
-                    className={styles.eyeToggleBtn}
-                    tabIndex={-1}
-                  >
-                    {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.formGroup}>
-                <label className={styles.label}>Confirm password</label>
-                <div className={styles.inputWrapper}>
-                  <Lock size={18} className={styles.inputIcon} />
-                  <input
-                    type={showNewPassword ? 'text' : 'password'}
-                    required
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Re-enter your new password"
-                    className={`${styles.input} ${styles.inputPassword}`}
-                  />
-                </div>
-              </div>
-
-              <button type="submit" disabled={loading} className={styles.submitBtn}>
-                {loading ? 'Saving…' : 'Save password'} <ArrowRight size={16} />
-              </button>
-            </form>
-          </div>
+            <button type="submit" disabled={loading} className={styles.submitBtn}>
+              {loading ? 'Saving…' : 'Save password'}
+            </button>
+          </form>
         )}
       </div>
 
-      {/* Page Footer Navigation */}
-      <div className={styles.pageFooter}>
-        <Link href="/" className={styles.footerLink}>
-          &larr; Back to home
-        </Link>
-        <span>•</span>
-        <Link href="/verify-certificate" className={styles.footerLink}>
-          Verify certificate
-        </Link>
-        <span>•</span>
-        <Link href="/training-and-internship" className={styles.footerLink}>
-          Training &amp; internships
-        </Link>
-      </div>
+      {isAuthForm && (
+        <p className={styles.legal}>
+          Trouble signing in? Email <a href="mailto:support@binaryvidya.com">support@binaryvidya.com</a>
+        </p>
+      )}
 
-      {/* Forgot Password Modal */}
       <ForgotPasswordModal
         isOpen={isForgotModalOpen}
         onClose={() => setIsForgotModalOpen(false)}

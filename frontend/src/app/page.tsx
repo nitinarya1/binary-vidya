@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getHomepageData } from '../lib/getHomepageData';
+import { HOME_FAQS } from '../lib/homeFaqs';
 import HomePageClient from '../components/home/HomePageClient';
 
 // Static page, refreshed in the background at most once a minute, so navigating
@@ -7,15 +8,31 @@ import HomePageClient from '../components/home/HomePageClient';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: { absolute: 'Binary Vidya | Coding Courses, Training & 2-Month Internships' },
+  title: { absolute: 'Binary Vidya | Weekend Coding Classes & 2-Month Internship' },
   description:
-    'Master software engineering with industry-grade courses, 2-month verified industrial internships, live weekend cohorts, and verifiable ISO credentials at Binary Vidya.',
+    'Live weekend coding classes followed by a 2-month internship with mentor code reviews. ₹2,400, open to students and working professionals, with certificates you can verify online.',
   alternates: {
     canonical: 'https://binaryvidya.com',
   },
 };
 
+// FAQPage structured data built from the same list the page shows.
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
 export default async function HomePage() {
   const { programs, courses } = await getHomepageData();
-  return <HomePageClient initialPrograms={programs} initialCourses={courses} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <HomePageClient initialPrograms={programs} initialCourses={courses} />
+    </>
+  );
 }
