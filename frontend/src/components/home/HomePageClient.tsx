@@ -158,13 +158,13 @@ export default function HomePageClient({
       <section className={styles.hero}>
         <div className={styles.wrap}>
           <div>
-            <p className={styles.overline}>Live online · Saturdays &amp; Sundays</p>
+            <p className={styles.overline}>By engineers, for engineers · Founded by NITians</p>
             <h1 className={styles.heroTitle}>
               Learn web development on weekends, then do a real internship.
             </h1>
             <p className={styles.heroLead}>
-              Binary Vidya is a coding institute from Bengaluru. You spend four weeks in live classes, then two
-              months building production projects with a mentor reviewing your code.
+              Binary Vidya is a coding institute from Bengaluru. You spend four weeks in live weekend classes, then
+              two months building production projects with a mentor reviewing your code.
             </p>
             <div className={styles.heroActions}>
               <Link href="/training-and-internship" className={styles.btnPrimary}>
@@ -394,6 +394,36 @@ export default function HomePageClient({
               <li>Letter of recommendation from your mentor</li>
               <li>Course and project transcript</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ WHO WE ARE ============================ */}
+      <section className={styles.section} id="who-we-are">
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div className={styles.splitHead}>
+            <p className={styles.overline}>Who runs Binary Vidya</p>
+            <h2 className={styles.sectionTitle}>By engineers, for engineers.</h2>
+          </div>
+          <div>
+            <p className={styles.bodyText}>
+              Binary Vidya was founded by NITians, engineers who studied at National Institutes of Technology and went
+              on to write software for a living. We remember how little of what got us hired was taught in class:
+              shipping a project end to end, reading someone else&apos;s code, taking a code review without getting
+              defensive.
+            </p>
+            <p className={styles.bodyText} style={{ marginTop: 14 }}>
+              So that&apos;s what we teach. Classes are taken by working engineers, internship code is reviewed the way
+              it would be at a real company, and every certificate can be checked online.
+            </p>
+            <p style={{ marginTop: 18, display: 'flex', flexWrap: 'wrap', gap: '10px 22px' }}>
+              <Link href="/blog" className={styles.textLink}>
+                Read our blog <ArrowRight size={16} />
+              </Link>
+              <Link href="/faq" className={styles.textLink}>
+                All FAQs <ArrowRight size={16} />
+              </Link>
+            </p>
           </div>
         </div>
       </section>

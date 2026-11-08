@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
+import BrandLogo from './BrandLogo';
 import styles from './Navbar.module.css';
 
 interface NavbarProps {
@@ -30,6 +31,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
     { href: '/training-and-internship', label: 'Internships' },
     { href: '/courses', label: 'Courses' },
     { href: '/skill-test', label: 'Free skill test' },
+    { href: '/blog', label: 'Blog' },
     { href: '/verify-certificate', label: 'Verify certificate' },
     { href: '/careers', label: 'Careers' },
     ...(user ? [{ href: '/my-learning', label: 'My learning' }] : []),
@@ -43,22 +45,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
         <nav className={styles.navWrapper} id="site-global-navbar">
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
-            <img
-              src="/images/binary-vidya-icon-192.png?v=5"
-              alt="Binary Vidya"
-              width={32}
-              height={32}
-              style={{ height: '32px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
-              className={styles.brandNavIcon}
-            />
-            <img
-              src="/images/binary-vidya-wordmark.png?v=5"
-              alt="Binary Vidya"
-              width={130}
-              height={18}
-              style={{ height: '18px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
-              className={styles.brandNavWordmark}
-            />
+            <BrandLogo size={34} />
           </Link>
 
           {/* Desktop Navigation Links */}

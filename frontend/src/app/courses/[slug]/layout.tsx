@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     summary(course.description) ||
     `${course.title}: a self-paced course from Binary Vidya with video lessons, projects and a verifiable certificate.`;
   const thumb = courseThumbnailUrl(course);
-  const images = [thumb ? absolute(thumb) : `${SITE}/images/binary-vidya-logo.png?v=5`];
+  const images = [thumb ? absolute(thumb) : `${SITE}/images/og-cover.png?v=1`];
   return {
     title: { absolute: `${course.title} Course | Binary Vidya` },
     description,

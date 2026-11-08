@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { connectDB } from '../lib/db';
 import { Course } from '../lib/models';
+import { BLOG_POSTS } from '../lib/blog';
 
 // Rebuilt at most once an hour, so new courses appear without a redeploy.
 export const revalidate = 3600;
@@ -52,6 +53,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(BLOG_POSTS[0].updated || BLOG_POSTS[0].date),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...BLOG_POSTS.map((p) => ({
+      url: `${baseUrl}/blog/${p.slug}`,
+      lastModified: new Date(p.updated || p.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+    })),
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     ...['/privacy-policy', '/terms'].map((path) => ({
       url: `${baseUrl}${path}`,
       lastModified: currentDate,

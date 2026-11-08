@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
+import BrandLogo from '../../components/BrandLogo';
 import { useAuth } from '../../context/AuthContext';
 import { isSuperAdminEmail, isRootSuperAdminEmail } from '../../lib/auth-helpers';
 import styles from './super-admin.module.css';
@@ -981,13 +982,8 @@ export default function SuperAdminDashboard() {
         <div className={styles.topNavInner}>
           <div className={styles.brandGroup}>
             <Link href="/" className={styles.brandLogoLink} title="Open the website">
-              <img
-                src="/images/binary-vidya-icon-192.png?v=5"
-                alt="Binary Vidya"
-                className={styles.brandLogoImg}
-              />
+              <BrandLogo size={30} sub="Admin" />
             </Link>
-            <span className={styles.brandText}>Admin</span>
           </div>
 
           <div className={styles.navActions}>

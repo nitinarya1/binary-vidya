@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 import styles from './Footer.module.css';
 
 const COLUMNS = [
@@ -17,8 +18,15 @@ const COLUMNS = [
     title: 'Students',
     links: [
       { href: '/my-learning', label: 'My learning' },
-      { href: '/verify-certificate', label: 'Verify a certificate' },
       { href: '/login', label: 'Sign in' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { href: '/blog', label: 'Blog' },
+      { href: '/faq', label: 'FAQ' },
+      { href: '/verify-certificate', label: 'Verify a certificate' },
     ],
   },
   {
@@ -38,15 +46,13 @@ export default function Footer() {
       <div className={styles.footerWrapper}>
         <div className={styles.footerTopGrid}>
           <div className={styles.footerBrandCol}>
-            <img
-              src="/images/binary-vidya-wordmark.png?v=5"
-              alt="Binary Vidya"
-              className={styles.footerLogoImg}
-              loading="lazy"
-            />
+            <Link href="/" className={styles.footerLogoImg} aria-label="Binary Vidya home">
+              <BrandLogo size={30} />
+            </Link>
             <p className={styles.footerBrandDesc}>
               Weekend coding classes, a 2-month internship and certificates you can verify online.
             </p>
+            <p className={styles.footerTagline}>By engineers, for engineers. Founded by NITians.</p>
             <p className={styles.footerContact}>
               <a href="mailto:support@binaryvidya.com">support@binaryvidya.com</a>
               <br />

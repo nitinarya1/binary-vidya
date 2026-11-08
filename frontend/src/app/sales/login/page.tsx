@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import BrandLogo from '../../../components/BrandLogo';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { ForgotPasswordModal } from '../../../components/ForgotPasswordModal';
@@ -240,22 +240,7 @@ export default function SalesLoginPage() {
     <div className={styles.loginPage}>
       <div className={styles.loginWrap}>
         <Link href="/" className={styles.loginBrand}>
-          <Image
-            src="/images/binary-vidya-icon-192.png?v=5"
-            alt=""
-            width={32}
-            height={32}
-            style={{ width: '32px', height: '32px', objectFit: 'contain' }}
-            priority
-          />
-          <Image
-            src="/images/binary-vidya-wordmark.png?v=5"
-            alt="Binary Vidya"
-            width={120}
-            height={24}
-            style={{ height: '20px', width: 'auto', objectFit: 'contain' }}
-            priority
-          />
+          <BrandLogo size={34} sub="Sales team" />
         </Link>
 
         <div className={styles.loginCard}>

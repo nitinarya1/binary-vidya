@@ -43,22 +43,6 @@
   opacity: 0.9;
 }
 
-.brandNavIcon {
-  height: 36px;
-  width: 36px;
-  object-fit: contain;
-  background: var(--bg-card);
-  border-radius: 8px;
-  padding: 2px;
-  border: 1px solid var(--border-light);
-}
-
-.brandNavWordmark {
-  height: 18px;
-  width: auto;
-  object-fit: contain;
-}
-
 /* Desktop Links */
 .navLinks {
   display: flex;
@@ -210,14 +194,6 @@
   .navWrapper {
     height: 54px;
     padding: 8px 16px;
-  }
-
-  .brandNavIcon {
-    height: 28px;
-  }
-
-  .brandNavWordmark {
-    height: 16px;
   }
 
   .verifyBtn {
