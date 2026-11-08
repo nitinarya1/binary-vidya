@@ -7,6 +7,7 @@ import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
 import { isSuperAdminEmail, hasAdminPanelAccess } from '../../../../../lib/auth-helpers';
 import { generateOtp } from '../../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,12 +27,18 @@ export async function POST(req: Request) {
 
     const normalizedEmail = email.toLowerCase().trim();
 
+    const limited = await enforce([
+      { key: `crm-login:ip:${clientIp(req)}`, limit: 30, windowSeconds: 600 },
+      { key: `crm-login:acct:${accountKey(normalizedEmail)}`, limit: 10, windowSeconds: 600 },
+    ]);
+    if (limited) return limited;
+
     await connectDB();
 
     const user = await User.findOne({ email: normalizedEmail }).select('+password');
     if (!user) {
       return NextResponse.json(
-        { success: false, message: 'No authorized staff or agent account found with this email.' },
+        { success: false, message: 'That email and password don’t match.' },
         { status: 401 }
       );
     }
@@ -46,7 +53,7 @@ export async function POST(req: Request) {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return NextResponse.json(
-        { success: false, message: 'Invalid credentials. Incorrect password.' },
+        { success: false, message: 'That email and password don’t match.' },
         { status: 401 }
       );
     }

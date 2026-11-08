@@ -4,11 +4,14 @@ import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { sendOtpEmail } from '../../../../../lib/serverMailer';
 import { generateOtp, otpCooldownSeconds } from '../../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
   try {
+    const limited = await enforce([{ key: `crm-send-otp:ip:${clientIp(req)}`, limit: 20, windowSeconds: 600 }]);
+    if (limited) return limited;
     const body = await req.json();
     const { email } = body;
     if (!email || !email.trim()) {

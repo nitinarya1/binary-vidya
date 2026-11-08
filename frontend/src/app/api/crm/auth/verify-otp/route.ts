@@ -4,6 +4,7 @@ import { connectDB } from '../../../../../lib/db';
 import { User, Otp } from '../../../../../lib/models';
 import { checkOtp } from '../../../../../lib/otp';
 import { isSuperAdminEmail } from '../../../../../lib/auth-helpers';
+import { enforce, clientIp, accountKey } from '../../../../../lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,8 @@ const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
 export async function POST(req: Request) {
   try {
+    const limited = await enforce([{ key: `crm-otp:ip:${clientIp(req)}`, limit: 20, windowSeconds: 600 }]);
+    if (limited) return limited;
     const body = await req.json();
     const { email, otp } = body || {};
     if (typeof email !== 'string' || typeof otp !== 'string' || !email || !otp) {

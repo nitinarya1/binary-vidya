@@ -7,6 +7,7 @@ import { User, Otp } from '../../../../lib/models';
 import { sendOtpEmail } from '../../../../lib/serverMailer';
 import { isSuperAdminEmail, isDefaultAdminEmail, hasAdminPanelAccess } from '../../../../lib/auth-helpers';
 import { generateOtp } from '../../../../lib/otp';
+import { enforce, clientIp, accountKey } from '../../../../lib/rateLimit';
 
 const JWT_SECRET = process.env.JWT_SECRET as string; // required, no fallback
 
@@ -28,6 +29,12 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { email, identifier, phone, password } = body;
     const loginId = (identifier || email || phone || '').toString().trim();
+
+    const limited = await enforce([
+      { key: `login:ip:${clientIp(req)}`, limit: 30, windowSeconds: 600 },
+      { key: `login:acct:${accountKey(loginId)}`, limit: 10, windowSeconds: 600 },
+    ]);
+    if (limited) return limited;
 
     if (!loginId || !password) {
       return NextResponse.json(
@@ -53,7 +60,7 @@ export async function POST(req: Request) {
 
     if (!user) {
       return NextResponse.json(
-        { success: false, message: 'Invalid credentials. Check your email or mobile number.' },
+        { success: false, message: 'That email or mobile number and password don’t match.' },
         { status: 401 }
       );
     }
@@ -68,7 +75,7 @@ export async function POST(req: Request) {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return NextResponse.json(
-        { success: false, message: 'Invalid credentials. Check your password.' },
+        { success: false, message: 'That email or mobile number and password don’t match.' },
         { status: 401 }
       );
     }
