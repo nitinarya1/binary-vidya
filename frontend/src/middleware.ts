@@ -8,7 +8,8 @@ export function middleware(request: NextRequest) {
   // =========================================================================
   // 0. Remove from Vercel: permanently redirect any *.vercel.app traffic to https://binaryvidya.com
   // =========================================================================
-  if (hostname.endsWith('.vercel.app')) {
+  // www serves the same pages, so send it to the one address Google should index.
+  if (hostname.endsWith('.vercel.app') || hostname === 'www.binaryvidya.com') {
     const redirectUrl = new URL(url.pathname, 'https://binaryvidya.com');
     redirectUrl.search = url.search;
     return NextResponse.redirect(redirectUrl, { status: 308 });
