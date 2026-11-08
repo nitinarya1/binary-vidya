@@ -5,24 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCrm } from '../../../context/CrmContext';
 import { CrmSidebar } from '../../../components/crm/CrmSidebar';
-import styles from '../sales.module.css';
-import {
-  Sparkles,
-  Plus,
-  Edit2,
-  Trash2,
-  CheckCircle2,
-  AlertCircle,
-  ExternalLink,
-  Layers,
-  ArrowUpDown,
-  Search,
-  Check,
-  X,
-  RefreshCw,
-  Globe,
-  Sliders,
-} from 'lucide-react';
+import styles from '../sales-tools.module.css';
+import { ExternalLink, RefreshCw, X } from 'lucide-react';
 
 interface DomainItem {
   id: string;
@@ -211,319 +195,118 @@ export default function CounsellingDomainsManagementPage() {
       <CrmSidebar />
 
       <main className={styles.mainContent}>
-        {/* Top Header */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          flexWrap: 'wrap',
-          gap: '16px',
-          marginBottom: '24px',
-        }}>
+        <div className={styles.pageHead}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-              <span style={{
-                backgroundColor: '#fafaf9',
-                color: '#ea580c',
-                padding: '4px 10px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-              }}>
-                <Sparkles size={13} />
-                Lead Gen &amp; CRM Admin
-              </span>
-              <span style={{ fontSize: '13px', color: '#78716c' }}>
-                {domains.length} Total Domains
-              </span>
-            </div>
-            <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
-              Internship Domains Management
-            </h1>
-            <p style={{ fontSize: '14px', color: '#78716c', marginTop: '4px', maxWidth: '640px' }}>
-              Create, edit, or delete verified internship domains. Every update here automatically reflects on the public{' '}
-              <Link href="/get-counselling" target="_blank" style={{ color: '#ea580c', fontWeight: 600, textDecoration: 'underline' }}>
-                Apply for Internship form (/get-counselling)
+            <h1 className={styles.pageTitle}>Internship domains</h1>
+            <p className={styles.pageIntro}>
+              {domains.length} domain{domains.length !== 1 ? 's' : ''}. Changes here show up straight away on the
+              public{' '}
+              <Link href="/get-counselling" target="_blank" className={styles.inlineLink}>
+                internship application form
               </Link>{' '}
-              and across the CRM system in real time.
+              and across the CRM.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <Link
-              href="/get-counselling"
-              target="_blank"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '10px 16px',
-                borderRadius: '10px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #d6d3d1',
-                color: '#44403c',
-                fontSize: '13.5px',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              <Globe size={15} color="#ea580c" />
-              View Live Form
-              <ExternalLink size={13} color="#a8a29e" />
+          <div className={styles.headActions}>
+            <Link href="/get-counselling" target="_blank" className={styles.textLink}>
+              View live form
+              <ExternalLink size={13} />
             </Link>
-
-            <button
-              onClick={openCreateModal}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 18px',
-                borderRadius: '10px',
-                backgroundColor: '#ea580c',
-                color: '#ffffff',
-                border: 'none',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
-              }}
-            >
-              <Plus size={16} />
-              Add New Domain
+            <button type="button" onClick={openCreateModal} className={styles.primaryBtn}>
+              Add domain
             </button>
           </div>
         </div>
 
-        {/* Notice Alert */}
         {notice && (
-          <div style={{
-            backgroundColor: notice.type === 'success' ? '#ecfdf5' : '#fef2f2',
-            border: `1px solid ${notice.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
-            color: notice.type === 'success' ? '#065f46' : '#991b1b',
-            padding: '12px 16px',
-            borderRadius: '12px',
-            fontSize: '14px',
-            fontWeight: 600,
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {notice.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-              {notice.text}
-            </div>
+          <div className={notice.type === 'success' ? styles.noticeSuccess : styles.noticeError} role="status">
+            <span>{notice.text}</span>
             <button
+              type="button"
               onClick={() => setNotice(null)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit' }}
+              className={styles.noticeClose}
+              aria-label="Dismiss"
             >
               <X size={16} />
             </button>
           </div>
         )}
 
-        {/* Search Bar & Actions Bar */}
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '16px',
-          padding: '16px',
-          border: '1px solid #e7e5e4',
-          marginBottom: '20px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-        }}>
-          <div style={{ position: 'relative', width: '320px', maxWidth: '100%' }}>
-            <Search size={16} color="#a8a29e" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
-            <input
-              type="text"
-              placeholder="Search domains..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '9px 12px 9px 36px',
-                borderRadius: '8px',
-                border: '1px solid #d6d3d1',
-                fontSize: '13.5px',
-                outline: 'none',
-                boxSizing: 'border-box',
-              }}
-            />
-          </div>
+        <div className={styles.toolbar}>
+          <input
+            type="search"
+            placeholder="Search domains"
+            aria-label="Search domains"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={`${styles.input} ${styles.search}`}
+          />
 
-          <button
-            onClick={fetchDomains}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 14px',
-              borderRadius: '8px',
-              backgroundColor: '#f5f5f4',
-              border: '1px solid #d6d3d1',
-              color: '#57534e',
-              fontSize: '13px',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <RefreshCw size={13} />
-            Refresh List
+          <button type="button" onClick={fetchDomains} className={styles.textBtn}>
+            <RefreshCw size={13} className={loading ? styles.spinning : undefined} />
+            Refresh
           </button>
         </div>
 
-        {/* Domains Table / List */}
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '16px',
-          border: '1px solid #e7e5e4',
-          overflow: 'hidden',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
-        }}>
+        <section className={styles.panel}>
           {loading ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#78716c' }}>
-              <div style={{
-                width: '28px',
-                height: '28px',
-                border: '3px solid #e7e5e4',
-                borderTopColor: '#ea580c',
-                borderRadius: '50%',
-                animation: 'spin 0.8s linear infinite',
-                margin: '0 auto 12px',
-              }} />
-              Loading counselling domains...
-            </div>
+            <div className={styles.emptyState}>Loading domains...</div>
           ) : filteredDomains.length === 0 ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#78716c' }}>
-              <Layers size={36} color="#d6d3d1" style={{ margin: '0 auto 12px' }} />
-              <div style={{ fontSize: '16px', fontWeight: 700, color: '#44403c' }}>No domains found</div>
-              <div style={{ fontSize: '13.5px', marginTop: '4px' }}>
-                {search ? 'Try clearing your search term.' : 'Click "Add New Domain" above to create your first domain.'}
+            <div className={styles.emptyState}>
+              <div className={styles.emptyTitle}>No domains found</div>
+              <div>
+                {search ? 'Try clearing your search.' : 'Use "Add domain" to create the first one.'}
               </div>
             </div>
           ) : (
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13.5px' }}>
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
                 <thead>
-                  <tr style={{ backgroundColor: '#fafaf9', borderBottom: '1px solid #e7e5e4', color: '#57534e', fontWeight: 700 }}>
-                    <th style={{ padding: '14px 16px' }}>Domain Name</th>
-                    <th style={{ padding: '14px 16px' }}>Slug / Key</th>
-                    <th style={{ padding: '14px 16px' }}>Display Order</th>
-                    <th style={{ padding: '14px 16px' }}>Status in Form</th>
-                    <th style={{ padding: '14px 16px', textAlign: 'right' }}>Actions</th>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Slug</th>
+                    <th className={styles.num}>Order</th>
+                    <th>Status on form</th>
+                    <th className={styles.alignRight}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredDomains.map((dom) => (
-                    <tr key={dom.id} style={{ borderBottom: '1px solid #f5f5f4' }}>
-                      {/* Name */}
-                      <td style={{ padding: '14px 16px', fontWeight: 700, color: '#1c1917' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{
-                            width: '8px',
-                            height: '8px',
-                            borderRadius: '50%',
-                            backgroundColor: dom.isActive ? '#059669' : '#a8a29e',
-                          }} />
-                          {dom.name}
-                        </div>
-                        {dom.description && (
-                          <div style={{ fontSize: '12px', color: '#78716c', fontWeight: 400, marginTop: '2px' }}>
-                            {dom.description}
-                          </div>
-                        )}
+                    <tr key={dom.id}>
+                      <td>
+                        <div className={styles.cellMain}>{dom.name}</div>
+                        {dom.description && <div className={styles.cellSub}>{dom.description}</div>}
                       </td>
 
-                      {/* Slug */}
-                      <td style={{ padding: '14px 16px', color: '#78716c', fontFamily: 'monospace', fontSize: '12px' }}>
+                      <td className={styles.mono}>
                         {dom.slug || dom.name.toLowerCase().replace(/\s+/g, '-')}
                       </td>
 
-                      {/* Order */}
-                      <td style={{ padding: '14px 16px', color: '#57534e' }}>
-                        <span style={{
-                          backgroundColor: '#f5f5f4',
-                          padding: '3px 8px',
-                          borderRadius: '6px',
-                          fontWeight: 700,
-                          fontSize: '12px',
-                        }}>
-                          #{dom.order || 0}
-                        </span>
-                      </td>
+                      <td className={styles.num}>{dom.order || 0}</td>
 
-                      {/* Status */}
-                      <td style={{ padding: '14px 16px' }}>
+                      <td>
                         <button
+                          type="button"
                           onClick={() => handleToggleStatus(dom)}
-                          title="Click to toggle status"
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '5px',
-                            padding: '4px 10px',
-                            borderRadius: '20px',
-                            fontSize: '12px',
-                            fontWeight: 700,
-                            border: 'none',
-                            cursor: 'pointer',
-                            backgroundColor: dom.isActive ? '#ecfdf5' : '#f5f5f4',
-                            color: dom.isActive ? '#059669' : '#78716c',
-                            transition: 'all 0.15s',
-                          }}
+                          title="Click to switch status"
+                          className={`${styles.statusToggle} ${dom.isActive ? styles.statusActive : ''}`}
                         >
-                          {dom.isActive ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
-                          {dom.isActive ? 'Active (Live)' : 'Inactive (Hidden)'}
+                          <span className={styles.statusDot} />
+                          {dom.isActive ? 'Active' : 'Hidden'}
                         </button>
                       </td>
 
-                      {/* Actions */}
-                      <td style={{ padding: '14px 16px', textAlign: 'right' }}>
-                        <div style={{ display: 'inline-flex', gap: '8px' }}>
-                          <button
-                            onClick={() => openEditModal(dom)}
-                            style={{
-                              padding: '6px 12px',
-                              borderRadius: '8px',
-                              backgroundColor: '#fafaf9',
-                              border: '1px solid #e7e5e4',
-                              color: '#ea580c',
-                              fontSize: '12.5px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                            }}
-                          >
-                            <Edit2 size={13} />
+                      <td className={styles.alignRight}>
+                        <div className={styles.rowActions}>
+                          <button type="button" onClick={() => openEditModal(dom)} className={styles.textBtn}>
                             Edit
                           </button>
-
                           <button
+                            type="button"
                             onClick={() => setDeleteConfirmId(dom.id)}
-                            style={{
-                              padding: '6px 12px',
-                              borderRadius: '8px',
-                              backgroundColor: '#fef2f2',
-                              border: '1px solid #fecaca',
-                              color: '#dc2626',
-                              fontSize: '12.5px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                            }}
+                            className={styles.textBtnDanger}
                           >
-                            <Trash2 size={13} />
                             Delete
                           </button>
                         </div>
@@ -534,169 +317,91 @@ export default function CounsellingDomainsManagementPage() {
               </table>
             </div>
           )}
-        </div>
+        </section>
 
-        {/* Modal: Create or Edit Domain */}
         {modalOpen && (
-          <div style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(28, 25, 23, 0.5)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 100,
-            padding: '16px',
-          }}>
-            <div style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '20px',
-              padding: '28px',
-              width: '100%',
-              maxWidth: '480px',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              boxSizing: 'border-box',
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
-                  {editingDomain ? 'Edit Counselling Domain' : 'Add New Counselling Domain'}
+          <div className={styles.backdrop}>
+            <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="domain-modal-title">
+              <div className={styles.modalHead}>
+                <h3 id="domain-modal-title" className={styles.modalTitle}>
+                  {editingDomain ? 'Edit domain' : 'Add domain'}
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setModalOpen(false)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e' }}
+                  className={styles.iconBtn}
+                  aria-label="Close"
                 >
-                  <X size={20} />
+                  <X size={18} />
                 </button>
               </div>
 
-              <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {/* Domain Name */}
+              <form onSubmit={handleSave} className={styles.form}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                    Domain Name <span style={{ color: '#ef4444' }}>*</span>
+                  <label className={styles.label} htmlFor="domain-name">
+                    Domain name <span className={styles.required}>*</span>
                   </label>
                   <input
+                    id="domain-name"
                     type="text"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="e.g. Artificial Intelligence & Robotics"
                     required
-                    style={{
-                      width: '100%',
-                      padding: '11px 14px',
-                      borderRadius: '10px',
-                      border: '1.5px solid #d6d3d1',
-                      fontSize: '14px',
-                      boxSizing: 'border-box',
-                      outline: 'none',
-                    }}
+                    className={styles.input}
                   />
                 </div>
 
-                {/* Description (Optional) */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                    Brief Description (Optional)
+                  <label className={styles.label} htmlFor="domain-description">
+                    Short description <span className={styles.optional}>(optional)</span>
                   </label>
                   <input
+                    id="domain-description"
                     type="text"
                     value={formDescription}
                     onChange={(e) => setFormDescription(e.target.value)}
                     placeholder="e.g. Deep learning, neural networks, computer vision"
-                    style={{
-                      width: '100%',
-                      padding: '11px 14px',
-                      borderRadius: '10px',
-                      border: '1.5px solid #d6d3d1',
-                      fontSize: '14px',
-                      boxSizing: 'border-box',
-                      outline: 'none',
-                    }}
+                    className={styles.input}
                   />
                 </div>
 
-                {/* Display Order & Active Status */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                <div className={styles.formGridTwo}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                      Sort Order
+                    <label className={styles.label} htmlFor="domain-order">
+                      Sort order
                     </label>
                     <input
+                      id="domain-order"
                       type="number"
                       value={formOrder}
                       onChange={(e) => setFormOrder(Number(e.target.value))}
-                      style={{
-                        width: '100%',
-                        padding: '11px 14px',
-                        borderRadius: '10px',
-                        border: '1.5px solid #d6d3d1',
-                        fontSize: '14px',
-                        boxSizing: 'border-box',
-                        outline: 'none',
-                      }}
+                      className={styles.input}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
+                    <label className={styles.label} htmlFor="domain-status">
                       Status
                     </label>
                     <select
+                      id="domain-status"
                       value={formIsActive ? 'active' : 'inactive'}
                       onChange={(e) => setFormIsActive(e.target.value === 'active')}
-                      style={{
-                        width: '100%',
-                        padding: '11px 14px',
-                        borderRadius: '10px',
-                        border: '1.5px solid #d6d3d1',
-                        fontSize: '14px',
-                        boxSizing: 'border-box',
-                        outline: 'none',
-                        cursor: 'pointer',
-                        backgroundColor: '#ffffff',
-                      }}
+                      className={styles.input}
                     >
-                      <option value="active">Active (Visible)</option>
-                      <option value="inactive">Inactive (Hidden)</option>
+                      <option value="active">Active (visible)</option>
+                      <option value="inactive">Inactive (hidden)</option>
                     </select>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                  <button
-                    type="button"
-                    onClick={() => setModalOpen(false)}
-                    style={{
-                      flex: 1,
-                      padding: '12px',
-                      borderRadius: '10px',
-                      backgroundColor: '#f5f5f4',
-                      border: '1px solid #d6d3d1',
-                      color: '#57534e',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
-                  >
+                <div className={styles.modalActions}>
+                  <button type="button" onClick={() => setModalOpen(false)} className={styles.secondaryBtn}>
                     Cancel
                   </button>
-
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    style={{
-                      flex: 1,
-                      padding: '12px',
-                      borderRadius: '10px',
-                      backgroundColor: '#ea580c',
-                      color: '#ffffff',
-                      border: 'none',
-                      fontWeight: 700,
-                      cursor: saving ? 'not-allowed' : 'pointer',
-                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.3)',
-                    }}
-                  >
-                    {saving ? 'Saving...' : editingDomain ? 'Save Changes' : 'Create Domain'}
+                  <button type="submit" disabled={saving} className={styles.primaryBtn}>
+                    {saving ? 'Saving...' : editingDomain ? 'Save changes' : 'Create domain'}
                   </button>
                 </div>
               </form>
@@ -704,93 +409,38 @@ export default function CounsellingDomainsManagementPage() {
           </div>
         )}
 
-        {/* Delete Confirmation Modal */}
         {deleteConfirmId && (
-          <div style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(28, 25, 23, 0.5)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 110,
-            padding: '16px',
-          }}>
-            <div style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '20px',
-              padding: '28px',
-              width: '100%',
-              maxWidth: '400px',
-              textAlign: 'center',
-            }}>
-              <div style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '50%',
-                backgroundColor: '#fef2f2',
-                color: '#dc2626',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 16px',
-              }}>
-                <Trash2 size={28} />
-              </div>
-
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>
-                Delete Domain?
+          <div className={`${styles.backdrop} ${styles.backdropTop}`}>
+            <div className={styles.modalSmall} role="alertdialog" aria-modal="true" aria-labelledby="domain-delete-title">
+              <h3 id="domain-delete-title" className={`${styles.modalTitle} ${styles.spacedTitle}`}>
+                Delete this domain?
               </h3>
-              <p style={{ fontSize: '14px', color: '#78716c', marginBottom: '20px', lineHeight: 1.5 }}>
-                Are you sure you want to remove this domain from the counselling options? This will remove it from the public form immediately.
+              <p className={styles.modalText}>
+                It will be removed from the counselling options and from the public form straight away.
               </p>
 
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className={styles.modalActions}>
                 <button
+                  type="button"
                   onClick={() => setDeleteConfirmId(null)}
                   disabled={deleting}
-                  style={{
-                    flex: 1,
-                    padding: '11px',
-                    borderRadius: '10px',
-                    backgroundColor: '#f5f5f4',
-                    border: '1px solid #d6d3d1',
-                    color: '#57534e',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
+                  className={styles.secondaryBtn}
                 >
                   Cancel
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleDelete(deleteConfirmId)}
                   disabled={deleting}
-                  style={{
-                    flex: 1,
-                    padding: '11px',
-                    borderRadius: '10px',
-                    backgroundColor: '#dc2626',
-                    color: '#ffffff',
-                    border: 'none',
-                    fontWeight: 700,
-                    cursor: deleting ? 'not-allowed' : 'pointer',
-                  }}
+                  className={styles.dangerBtn}
                 >
-                  {deleting ? 'Deleting...' : 'Yes, Delete'}
+                  {deleting ? 'Deleting...' : 'Delete'}
                 </button>
               </div>
             </div>
           </div>
         )}
-
       </main>
-
-      <style jsx global>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 }

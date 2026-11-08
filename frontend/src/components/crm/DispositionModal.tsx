@@ -1,19 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, MessageSquare, CheckCircle } from 'lucide-react';
+import { X } from 'lucide-react';
+import styles from './CrmModal.module.css';
 
 type LeadStatus = 'new' | 'contacted' | 'interested' | 'follow_up' | 'converted' | 'not_interested' | 'no_answer' | 'invalid';
 
-const STATUS_OPTIONS: { value: LeadStatus; label: string; color: string }[] = [
-  { value: 'interested', label: 'Interested', color: '#059669' },
-  { value: 'contacted', label: 'Contacted', color: '#ea580c' },
-  { value: 'follow_up', label: 'Follow Up', color: '#d97706' },
-  { value: 'converted', label: 'Converted ✓', color: '#7c3aed' },
-  { value: 'not_interested', label: 'Not Interested', color: '#dc2626' },
-  { value: 'no_answer', label: 'No Answer', color: '#78716c' },
-  { value: 'invalid', label: 'Invalid Number', color: '#9ca3af' },
-  { value: 'new', label: 'New / Reset', color: '#d97706' },
+const STATUS_OPTIONS: { value: LeadStatus; label: string }[] = [
+  { value: 'interested', label: 'Interested' },
+  { value: 'contacted', label: 'Contacted' },
+  { value: 'follow_up', label: 'Follow up' },
+  { value: 'converted', label: 'Converted' },
+  { value: 'not_interested', label: 'Not interested' },
+  { value: 'no_answer', label: 'No answer' },
+  { value: 'invalid', label: 'Invalid number' },
+  { value: 'new', label: 'New / reset' },
 ];
 
 interface DispositionModalProps {
@@ -62,132 +63,78 @@ export const DispositionModal: React.FC<DispositionModalProps> = ({ lead, onClos
     }
   };
 
+  const currentLabel = STATUS_OPTIONS.find((s) => s.value === lead.status)?.label || lead.status;
+
   return (
-    <div style={{
-      position: 'fixed', inset: 0, background: 'rgba(28,25,23,0.65)', backdropFilter: 'blur(4px)',
-      zIndex: 9000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px',
-    }}>
-      <div style={{
-        background: '#fff', borderRadius: '16px', width: '100%', maxWidth: '480px',
-        boxShadow: '0 24px 60px rgba(0,0,0,0.2)',
-      }}>
-        {/* Header */}
-        <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid #f5f5f4', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+    <div className={styles.overlay} style={{ zIndex: 9000 }}>
+      <div className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="disposition-title">
+        <div className={styles.header}>
           <div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1c1917' }}>
-              Call Feedback &amp; Disposition
-            </div>
-            <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
+            <h2 id="disposition-title" className={styles.title}>Log call outcome</h2>
+            <p className={styles.subtitle}>
               {lead.name} · {lead.phone}
-            </div>
+            </p>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e', padding: '2px' }}>
+          <button type="button" onClick={onClose} className={styles.close} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
-        <div style={{ padding: '20px 24px' }}>
-          {/* Current Status & Last Updated By Notice */}
-          <div style={{
-            padding: '10px 14px',
-            background: '#fafaf9',
-            border: '1px solid #e7e5e4',
-            borderRadius: '10px',
-            marginBottom: '16px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '8px',
-          }}>
-            <div>
-              <span style={{ fontSize: '11px', color: '#78716c', fontWeight: 600 }}>Current Status: </span>
-              <span style={{
-                fontSize: '11px',
-                fontWeight: 700,
-                padding: '2px 7px',
-                borderRadius: '99px',
-                background: `${STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#78716c'}18`,
-                color: STATUS_OPTIONS.find(s => s.value === lead.status)?.color || '#78716c',
-              }}>
-                {STATUS_OPTIONS.find(s => s.value === lead.status)?.label || lead.status}
+        <div className={styles.body}>
+          <div className={styles.metaRow}>
+            <span>
+              Current status:{' '}
+              <span className={`${styles.tone} ${styles.statusText}`} data-status={lead.status}>
+                {currentLabel}
               </span>
-            </div>
+            </span>
             {lastUpdatedBy && (
-              <div style={{ fontSize: '11px', color: '#57534e', fontWeight: 500 }}>
-                Updated by: <strong style={{ color: '#1c1917' }}>{lastUpdatedBy}</strong>
-              </div>
+              <span>
+                Updated by <strong>{lastUpdatedBy}</strong>
+              </span>
             )}
           </div>
 
-          {/* Status grid */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '10px' }}>
-            New Call Outcome
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '20px' }}>
+          <div className={styles.label}>New outcome</div>
+          <div className={styles.optionGrid}>
             {STATUS_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
+                type="button"
                 onClick={() => setStatus(opt.value)}
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: '8px',
-                  border: status === opt.value ? `2px solid ${opt.color}` : '2px solid #e7e5e4',
-                  background: status === opt.value ? `${opt.color}15` : '#fafaf9',
-                  color: status === opt.value ? opt.color : '#57534e',
-                  fontSize: '12px',
-                  fontWeight: status === opt.value ? 700 : 500,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  transition: 'all 0.15s ease',
-                }}
+                aria-pressed={status === opt.value}
+                data-status={opt.value}
+                className={`${styles.option} ${styles.tone}`}
               >
                 {opt.label}
               </button>
             ))}
           </div>
 
-          {/* Note */}
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#78716c', textTransform: 'uppercase', marginBottom: '8px' }}>
-            <MessageSquare size={12} style={{ display: 'inline', marginRight: '4px' }} />
-            Call Note (optional)
-          </div>
+          <label className={styles.label} htmlFor="disposition-note">
+            Note <span className={styles.hint}>(optional)</span>
+          </label>
           <textarea
+            id="disposition-note"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Add a quick note about this call..."
+            placeholder="What happened on the call"
             rows={3}
-            style={{
-              width: '100%', padding: '10px 12px', borderRadius: '8px',
-              border: '1px solid #e7e5e4', fontSize: '13px', fontFamily: 'inherit',
-              resize: 'vertical', outline: 'none', boxSizing: 'border-box',
-              color: '#1c1917',
-            }}
+            className={styles.textarea}
           />
 
-          {/* Actions */}
-          <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-            <button
-              onClick={onClose}
-              style={{
-                flex: 1, padding: '11px', borderRadius: '8px', border: '1px solid #e7e5e4',
-                background: '#fafaf9', color: '#57534e', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
-              }}
-            >
+          <div className={styles.actions}>
+            <button type="button" onClick={onClose} className={styles.btnSecondary}>
               Cancel
             </button>
             <button
+              type="button"
               onClick={handleSave}
               disabled={saving || saved}
-              style={{
-                flex: 2, padding: '11px', borderRadius: '8px', border: 'none',
-                background: saved ? '#059669' : '#ea580c', color: '#fff',
-                fontSize: '13px', fontWeight: 700, cursor: saving ? 'wait' : 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                transition: 'background 0.2s ease',
-              }}
+              className={`${styles.btnPrimary} ${saved ? styles.btnSuccess : ''}`}
+              style={{ cursor: saving ? 'wait' : undefined }}
             >
-              {saved ? <><CheckCircle size={16} /> Saved!</> : saving ? 'Saving...' : 'Save Feedback'}
+              {saved ? 'Saved' : saving ? 'Saving...' : 'Save'}
             </button>
           </div>
         </div>

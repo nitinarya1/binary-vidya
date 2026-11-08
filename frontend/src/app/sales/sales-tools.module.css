@@ -1,0 +1,843 @@
+/* Sales tools: team, counselling domains and manual lead entry.
+   Staff screens, kept light by the .force-light wrapper. Theme tokens only. */
+
+.pageWrapper {
+  /* Team colours, defined once. BDA uses the brand tint, Lead Generation uses success. */
+  --team-csm: #6d4fa8;
+  --team-csm-bg: #f4f1fa;
+  --team-csm-border: #ddd5ec;
+
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 48px;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.loadingScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---------- Page header ---------- */
+.pageHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.pageIntro {
+  margin: 0;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Buttons and links ---------- */
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.primaryBtn {
+  background: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  color: #fff;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.secondaryBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.dangerBtn {
+  background: var(--error);
+  border: 1px solid var(--error);
+  color: #fff;
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled,
+.dangerBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.fullWidth {
+  width: 100%;
+  height: 44px;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.textLink,
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.textLink:hover,
+.textBtn:hover {
+  text-decoration: underline;
+}
+
+.textBtnDanger {
+  composes: textBtn;
+  color: var(--error-text);
+}
+
+.inlineLink {
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible,
+.dangerBtn:focus-visible,
+.iconBtn:focus-visible,
+.textLink:focus-visible,
+.textBtn:focus-visible,
+.inlineLink:focus-visible,
+.filterBtn:focus-visible,
+.teamOption:focus-visible,
+.statusToggle:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Notices ---------- */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.noticeSuccess {
+  composes: notice;
+  background: var(--success-light);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.noticeError {
+  composes: notice;
+  background: var(--error-light);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.noticeClose {
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.panelBody {
+  padding: 24px;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.panelNote {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Forms ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.formGridWide {
+  composes: formGrid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.formGridTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.required {
+  color: var(--error-text);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 1px var(--brand-primary);
+}
+
+.input::placeholder {
+  color: var(--text-light);
+}
+
+select.input {
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: wait;
+  background: var(--bg-soft);
+}
+
+.inputEmpty {
+  color: var(--text-light);
+}
+
+.inputEmpty option {
+  color: var(--text-main);
+}
+
+.phoneWrap {
+  position: relative;
+}
+
+.phonePrefix {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.phoneInput {
+  padding-left: 44px;
+}
+
+.subField {
+  margin-top: 10px;
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.formHint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Team selector (radio-like cards) ---------- */
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.teamOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.teamOption {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  text-align: left;
+  font: inherit;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.teamOption:hover {
+  border-color: var(--border-strong);
+}
+
+.teamOptionSelected {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+}
+
+.teamOptionSelected:hover {
+  border-color: var(--brand-primary);
+}
+
+.teamOptionHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.radioDot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+}
+
+.teamOptionSelected .radioDot {
+  border: 4px solid var(--brand-primary);
+}
+
+.teamOptionName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.teamOptionFull {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.teamOptionDesc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Filter tabs ---------- */
+.filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  margin-bottom: -1px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.filterBtn:hover {
+  color: var(--text-main);
+}
+
+.filterBtnActive {
+  border-bottom-color: var(--brand-primary);
+  color: var(--text-main);
+}
+
+.filterCount {
+  font-weight: 500;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search {
+  width: 320px;
+  max-width: 100%;
+}
+
+/* ---------- Tables ---------- */
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  padding: 10px 16px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: var(--bg-soft);
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.table th.alignRight {
+  text-align: right;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th.num {
+  text-align: right;
+}
+
+.emptyCell {
+  padding: 36px 16px !important;
+  text-align: center;
+  color: var(--text-muted) !important;
+}
+
+.cellMain {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.cellSub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.emptyState {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.emptyTitle {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ---------- Tags and status ---------- */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tagBda {
+  composes: tag;
+  background: var(--brand-tint);
+  border-color: var(--border-light);
+  color: var(--brand-text);
+}
+
+.tagLeadGen {
+  composes: tag;
+  background: var(--success-light);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.tagCsm {
+  composes: tag;
+  background: var(--team-csm-bg);
+  border-color: var(--team-csm-border);
+  color: var(--team-csm);
+}
+
+.teamSelect {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.teamSelect:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.statusToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.statusToggle:hover {
+  text-decoration: underline;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-light);
+}
+
+.statusActive {
+  color: var(--success-text);
+}
+
+.statusActive .statusDot {
+  background: var(--success);
+}
+
+/* ---------- Modal ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  box-sizing: border-box;
+}
+
+.modalSmall {
+  composes: modal;
+  max-width: 400px;
+}
+
+.modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.modalText {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- Lead summary (definition list) ---------- */
+.summary {
+  margin: 0 0 24px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+
+.summaryRow:last-child {
+  border-bottom: none;
+}
+
+.summaryRow dt {
+  color: var(--text-muted);
+}
+
+.summaryRow dd {
+  margin: 0;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.successText {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.successActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .pageWrapper {
+    flex-direction: column;
+  }
+
+  .mainContent {
+    padding: 16px 16px 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .panelBody {
+    padding: 18px 16px;
+  }
+
+  .formGridTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+/* ---------- Spacing helpers ---------- */
+.spacedTitle {
+  margin-bottom: 16px;
+}
+
+.flush {
+  margin-bottom: 0;
+}
+
+.backdropTop {
+  z-index: 110;
+}

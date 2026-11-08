@@ -6,7 +6,7 @@ import { CrmProvider } from '../../context/CrmContext';
 export default function SalesLayout({ children }: { children: React.ReactNode }) {
   return (
     <CrmProvider>
-      {/* Sales screens use hard-coded light colors, so they stay light in dark mode. */}
+      {/* Staff screens stay light: .force-light pins the light values of the theme tokens. */}
       <div className="force-light">{children}</div>
     </CrmProvider>
   );

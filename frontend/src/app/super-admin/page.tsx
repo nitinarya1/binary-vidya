@@ -2,57 +2,23 @@
 
 import React, { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { isSuperAdminEmail, isRootSuperAdminEmail } from '../../lib/auth-helpers';
 import styles from './super-admin.module.css';
 import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import {
-  ShieldCheck,
-  GraduationCap,
-  Briefcase,
-  Layers,
-  BookOpen,
-  Users,
   Search,
   Plus,
-  Edit2,
-  Trash2,
   LogOut,
   RefreshCw,
   CheckCircle2,
   AlertCircle,
   ExternalLink,
-  Sparkles,
   X,
-  Menu,
-  ChevronRight,
-  Clock,
-  Award,
-  MapPin,
-  Globe,
   Check,
-  TrendingUp,
   Upload,
-  Image as ImageIcon,
-  Video,
-  Film,
-  Zap,
-  Trash,
-  ArrowRight,
   UserPlus,
-  UserCheck,
-  ShieldAlert,
-  Key,
-  Settings2,
-  UserX,
-  CheckSquare,
-  Square,
-  Tag,
-  Percent,
-  IndianRupee,
   Copy,
-  FileText,
   Loader2,
   Radio,
 } from 'lucide-react';
@@ -186,7 +152,6 @@ export interface TeamMemberItem {
 type TabType = 'overview' | 'courses' | 'training' | 'careers' | 'team' | 'coupons';
 
 export default function SuperAdminDashboard() {
-  const router = useRouter();
   const { user, token, isLoading, isAdmin, logout, changeFirstPassword } = useAuth();
 
   // Role-Based Granular Permissions
@@ -291,8 +256,7 @@ export default function SuperAdminDashboard() {
   // Schedule Live / Go Live Modal State
   const [scheduleLiveModalOpen, setScheduleLiveModalOpen] = useState(false);
 
-  // Responsive Mobile Navigation & Quick Refresh
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Refresh state
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Forced First Login Password Change State
@@ -319,7 +283,7 @@ export default function SuperAdminDashboard() {
       setFirstPassSubmitting(true);
       const success = await changeFirstPassword(firstPassValue);
       if (success) {
-        setNotice({ type: 'success', text: 'Permanent password saved successfully! Welcome to your dashboard.' });
+        setNotice({ type: 'success', text: 'Password saved.' });
       } else {
         setFirstPassError('Failed to save permanent password. Please try again.');
       }
@@ -411,7 +375,7 @@ export default function SuperAdminDashboard() {
     setIsRefreshing(true);
     try {
       await fetchData();
-      setNotice({ type: 'success', text: 'Dashboard data refreshed successfully!' });
+      setNotice({ type: 'success', text: 'Dashboard data refreshed.' });
     } catch {
       setNotice({ type: 'error', text: 'Failed to refresh data' });
     } finally {
@@ -542,7 +506,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: data.message || 'Course saved successfully!' });
+        setNotice({ type: 'success', text: data.message || 'Course saved.' });
         setCourseModalOpen(false);
         setEditingCourse(null);
         fetchData();
@@ -563,7 +527,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: 'Course deleted successfully' });
+        setNotice({ type: 'success', text: 'Course deleted.' });
         fetchData();
       } else {
         setNotice({ type: 'error', text: data.message });
@@ -587,7 +551,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: data.message || 'Program saved successfully!' });
+        setNotice({ type: 'success', text: data.message || 'Program saved.' });
         setTrainingModalOpen(false);
         setEditingTraining(null);
         fetchData();
@@ -608,7 +572,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: 'Program deleted successfully' });
+        setNotice({ type: 'success', text: 'Program deleted.' });
         fetchData();
       } else {
         setNotice({ type: 'error', text: data.message });
@@ -632,7 +596,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: data.message || 'Career opening saved successfully!' });
+        setNotice({ type: 'success', text: data.message || 'Career opening saved.' });
         setCareerModalOpen(false);
         setEditingCareer(null);
         fetchData();
@@ -653,7 +617,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: 'Job opening deleted successfully' });
+        setNotice({ type: 'success', text: 'Job opening deleted.' });
         fetchData();
       } else {
         setNotice({ type: 'error', text: data.message });
@@ -694,7 +658,7 @@ export default function SuperAdminDashboard() {
         throw new Error(errorMsg);
       }
 
-      setNotice({ type: 'success', text: data.message || 'Team member saved successfully!' });
+      setNotice({ type: 'success', text: data.message || 'Team member saved.' });
       setTeamModalOpen(false);
       setEditingMember(null);
       fetchData();
@@ -744,11 +708,11 @@ export default function SuperAdminDashboard() {
   const handleDeleteTeamMember = async (id: string, name: string, email: string) => {
     if (!token) return;
     if (isRootSuperAdminEmail(email)) {
-      alert('Security Alert: The root Super Administrator account (aryar0779@gmail.com) is permanently protected and cannot be deleted.');
+      alert('The root super admin account (aryar0779@gmail.com) cannot be deleted.');
       return;
     }
     if (user?.email && user.email.toLowerCase().trim() === email.toLowerCase().trim()) {
-      alert('Action Blocked: You cannot delete your own active administrator account.');
+      alert('You cannot delete your own account.');
       return;
     }
     if (
@@ -765,7 +729,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: `Team member "${name}" removed successfully.` });
+        setNotice({ type: 'success', text: `Team member "${name}" removed.` });
         fetchData();
       } else {
         setNotice({ type: 'error', text: data.message });
@@ -789,7 +753,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: data.message || 'Coupon saved successfully!' });
+        setNotice({ type: 'success', text: data.message || 'Coupon saved.' });
         setCouponModalOpen(false);
         setEditingCoupon(null);
         fetchData();
@@ -813,7 +777,7 @@ export default function SuperAdminDashboard() {
       if (data.success) {
         setNotice({
           type: 'success',
-          text: `Coupon "${coupon.code}" is now ${!coupon.isActive ? 'Active' : 'Inactive'}!`,
+          text: `Coupon "${coupon.code}" is now ${!coupon.isActive ? 'active' : 'inactive'}.`,
         });
         fetchData();
       } else {
@@ -833,7 +797,7 @@ export default function SuperAdminDashboard() {
       });
       const data = await res.json();
       if (data.success) {
-        setNotice({ type: 'success', text: `Coupon "${code}" deleted successfully!` });
+        setNotice({ type: 'success', text: `Coupon "${code}" deleted.` });
         fetchData();
       } else {
         setNotice({ type: 'error', text: data.message });
@@ -845,7 +809,7 @@ export default function SuperAdminDashboard() {
 
   if (isLoading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className={styles.loadingScreen}>
         <BinaryLoadingCircle fullscreen={false} size={44} text="Loading..." />
       </div>
     );
@@ -860,20 +824,16 @@ export default function SuperAdminDashboard() {
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessPill}>
-            <ShieldCheck size={14} color="#9a3412" />
-            <span>Super Administrator Console</span>
-          </div>
-          <h2 className={styles.accessTitle}>Sign In Required</h2>
+          <h2 className={styles.accessTitle}>Sign in to the admin console</h2>
           <p className={styles.accessDesc}>
-            Please sign in with your authorized administrator account to access courses, training &amp; internship programs, and career openings.
+            Use your staff account to manage courses, training and internship programs, and career openings.
           </p>
           <div className={styles.accessActions}>
             <Link href="/login" className={styles.accessPrimaryBtn}>
-              Sign In to Super Admin <ArrowRight size={15} />
+              Sign in
             </Link>
             <Link href="/" className={styles.accessSecondaryBtn}>
-              Return to Live Site
+              Back to the website
             </Link>
           </div>
         </div>
@@ -884,61 +844,50 @@ export default function SuperAdminDashboard() {
   if (user?.mustChangePassword) {
     return (
       <div className={styles.accessScreen}>
-        <div className={styles.accessCard} style={{ maxWidth: '480px' }}>
+        <div className={styles.accessCard}>
           <img
             src="/images/binary-vidya-icon-192.png?v=4"
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessPill} style={{ background: '#f5f5f4', color: '#b45309', border: '1px solid #e7e5e4' }}>
-            <Key size={14} color="#b45309" />
-            <span>Action Required: Set Permanent Password</span>
-          </div>
-          <h2 className={styles.accessTitle}>Update Temporary Password</h2>
+          <h2 className={styles.accessTitle}>Set a new password</h2>
           <p className={styles.accessDesc}>
-            Welcome to the Binary Vidya team! Because you signed in using temporary credentials, you must choose a secure new permanent password to unlock the administration console.
+            You signed in with a temporary password. Choose a permanent one to continue to the admin console.
           </p>
 
-          <form onSubmit={handleFirstLoginPasswordChangeSubmit} style={{ marginTop: '20px', textAlign: 'left', width: '100%' }}>
-            {firstPassError && (
-              <div style={{ padding: '10px 14px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', color: '#b91c1c', fontSize: '13px', marginBottom: '14px' }}>
-                {firstPassError}
-              </div>
-            )}
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
-                New Permanent Password
+          <form onSubmit={handleFirstLoginPasswordChangeSubmit} className={styles.accessForm}>
+            {firstPassError && <div className={styles.formError}>{firstPassError}</div>}
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel} htmlFor="first-pass-new">
+                New password
               </label>
               <input
+                id="first-pass-new"
                 type="password"
                 required
                 value={firstPassValue}
                 onChange={(e) => setFirstPassValue(e.target.value)}
                 placeholder="At least 6 characters"
-                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d6d3d1', fontSize: '14px', outline: 'none' }}
+                className={styles.formInput}
                 autoFocus
               />
             </div>
-            <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#44403c', marginBottom: '6px' }}>
-                Confirm New Password
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel} htmlFor="first-pass-confirm">
+                Confirm new password
               </label>
               <input
+                id="first-pass-confirm"
                 type="password"
                 required
                 value={firstPassConfirm}
                 onChange={(e) => setFirstPassConfirm(e.target.value)}
                 placeholder="Re-enter your new password"
-                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d6d3d1', fontSize: '14px', outline: 'none' }}
+                className={styles.formInput}
               />
             </div>
-            <button
-              type="submit"
-              disabled={firstPassSubmitting}
-              className={styles.accessPrimaryBtn}
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              {firstPassSubmitting ? 'Saving Password...' : 'Save Password & Enter Console'}
+            <button type="submit" disabled={firstPassSubmitting} className={styles.accessPrimaryBtn}>
+              {firstPassSubmitting ? 'Saving...' : 'Save password'}
             </button>
           </form>
         </div>
@@ -955,20 +904,16 @@ export default function SuperAdminDashboard() {
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessRestrictedPill}>
-            <AlertCircle size={14} color="#dc2626" />
-            <span>Access Restricted</span>
-          </div>
-          <h2 className={styles.accessTitle}>Administrator Privileges Required</h2>
+          <h2 className={styles.accessTitle}>This account is not a staff account</h2>
           <p className={styles.accessDesc}>
-            You are currently signed in as <strong>{user.email}</strong> which does not have staff or administrator privileges.
+            You are signed in as <strong>{user.email}</strong>, which does not have admin access.
           </p>
           <div className={styles.accessActions}>
             <button onClick={logout} className={styles.accessPrimaryBtn}>
-              Switch to Admin Account
+              Sign out and switch account
             </button>
             <Link href="/my-learning" className={styles.accessSecondaryBtn}>
-              Go to Student Dashboard
+              Go to my learning
             </Link>
           </div>
         </div>
@@ -985,20 +930,16 @@ export default function SuperAdminDashboard() {
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessRestrictedPill}>
-            <AlertCircle size={14} color="#dc2626" />
-            <span>Account Suspended</span>
-          </div>
-          <h2 className={styles.accessTitle}>Administrative Access Suspended</h2>
+          <h2 className={styles.accessTitle}>Your staff access is suspended</h2>
           <p className={styles.accessDesc}>
-            Your staff account (<strong>{user.email}</strong>) has been suspended by the Super Administrator. Please contact management to restore your access.
+            The staff account <strong>{user.email}</strong> has been suspended by a super admin. Contact management to restore access.
           </p>
           <div className={styles.accessActions}>
             <button onClick={logout} className={styles.accessPrimaryBtn}>
-              Sign Out
+              Sign out
             </button>
             <Link href="/" className={styles.accessSecondaryBtn}>
-              Return to Live Site
+              Back to the website
             </Link>
           </div>
         </div>
@@ -1015,20 +956,16 @@ export default function SuperAdminDashboard() {
             alt="Binary Vidya"
             className={styles.accessLogoImg}
           />
-          <div className={styles.accessRestrictedPill}>
-            <AlertCircle size={14} color="#f59e0b" />
-            <span>No Module Permissions</span>
-          </div>
-          <h2 className={styles.accessTitle}>No Module Access Assigned</h2>
+          <h2 className={styles.accessTitle}>No sections assigned yet</h2>
           <p className={styles.accessDesc}>
-            Your account (<strong>{user.email}</strong>) is active but does not currently have permissions assigned for any modules (Courses, Training, Careers, Analytics). Please contact the Super Administrator.
+            The account <strong>{user.email}</strong> is active but has no permissions for courses, training, careers or analytics. Ask a super admin to assign them.
           </p>
           <div className={styles.accessActions}>
             <button onClick={logout} className={styles.accessPrimaryBtn}>
-              Sign Out
+              Sign out
             </button>
             <Link href="/" className={styles.accessSecondaryBtn}>
-              Return to Live Site
+              Back to the website
             </Link>
           </div>
         </div>
@@ -1036,296 +973,125 @@ export default function SuperAdminDashboard() {
     );
   }
 
-  const visibleTabs = [
-    ...(canViewAnalytics ? [{ id: 'overview', label: 'Overview & Activity', icon: TrendingUp }] : []),
-    ...(canManageCourses ? [{ id: 'courses', label: 'Courses', icon: BookOpen, count: courses.length }] : []),
-    ...(canManageTraining ? [{ id: 'training', label: 'Training & Internship', icon: GraduationCap, count: trainingPrograms.length }] : []),
-    ...(canManageCareers ? [{ id: 'careers', label: 'Careers', icon: Briefcase, count: careers.length }] : []),
-    ...(canManageTeam ? [{ id: 'team', label: 'Team & Access', icon: Users, count: teamMembers.length }] : []),
-    ...(canManageCoupons ? [{ id: 'coupons', label: 'Coupons & Promos', icon: Tag, count: coupons.length }] : []),
-  ];
+  const roleLabel = isSuper ? 'Super admin' : user?.department || 'Staff';
 
   return (
     <div className={styles.superAdminContainer}>
-      {/* Top Navigation Bar */}
       <header className={styles.topNav}>
         <div className={styles.topNavInner}>
           <div className={styles.brandGroup}>
-            <Link href="/" className={styles.brandLogoLink} title="View Home Page">
+            <Link href="/" className={styles.brandLogoLink} title="Open the website">
               <img
                 src="/images/binary-vidya-icon-192.png?v=4"
                 alt="Binary Vidya"
                 className={styles.brandLogoImg}
               />
             </Link>
-            <div className={styles.superAdminPill}>
-              <ShieldCheck size={13} />
-              <span>{isSuper ? 'Super Admin' : user?.department || 'Staff Admin'}</span>
-            </div>
+            <span className={styles.brandText}>Admin</span>
           </div>
 
           <div className={styles.navActions}>
-
-
-            {/* Quick Refresh Button */}
-            <button
-              onClick={handleRefresh}
-              className={`${styles.iconActionBtn} ${isRefreshing ? styles.spinning : ''}`}
-              title="Refresh Dashboard Data"
-              disabled={isRefreshing}
-            >
-              <RefreshCw size={15} />
-            </button>
-
-            {/* Public Live Site */}
-            <Link href="/" className={styles.liveSiteBtn} target="_blank" title="View Public Portal">
-              <ExternalLink size={14} />
-              <span>Live Site</span>
+            <Link href="/" className={styles.navLink} target="_blank">
+              Website
             </Link>
-
-            {/* CRM Portal shortcut for authorized staff */}
-            <Link href="/sales/dashboard" className={styles.crmLinkBtn} target="_blank" title="Open CRM Portal">
-              <Sparkles size={13} />
-              <span>CRM</span>
+            <Link href="/sales/dashboard" className={styles.navLink} target="_blank">
+              CRM
             </Link>
-
-            {/* User Profile Pill */}
-            <div className={styles.userProfilePill}>
-              <div className={styles.userAvatar}>
-                {user?.name ? user.name[0].toUpperCase() : 'A'}
-              </div>
-              <div className={`${styles.userInfoCol} ${styles.desktopOnly}`}>
-                <span className={styles.userName}>{user?.name || 'Administrator'}</span>
-                <span className={styles.userRoleTag}>{isSuper ? 'Super Admin' : user?.department || 'Staff Member'}</span>
-              </div>
+            <div className={styles.userInfoCol}>
+              <span className={styles.userName}>{user?.name || 'Administrator'}</span>
+              <span className={styles.userRoleTag}>{roleLabel}</span>
             </div>
-
-            {/* Sign Out Button */}
-            <button onClick={logout} className={styles.logoutBtn} title="Sign Out">
+            <button onClick={logout} className={styles.logoutBtn} title="Sign out" aria-label="Sign out">
               <LogOut size={16} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
       <main className={styles.pageBody}>
-        {/* Header Hero Banner */}
         <section className={styles.headerBanner}>
           <div>
-            <h1 className={styles.headerTitle}>
-              <Sparkles size={28} color="#fb923c" />
-              {isSuper ? 'Super Admin Control Console' : `${user?.department || 'Staff'} Control Console`}
-            </h1>
+            <h1 className={styles.headerTitle}>{isSuper ? 'Admin console' : `${user?.department || 'Staff'} console`}</h1>
             <p className={styles.headerSubtitle}>
               {isSuper
-                ? 'Centralized command center for managing high-impact technical courses, verified training & internship drives, staff team permissions, promo coupons, and career pipelines.'
-                : `Administrative workspace for managing assigned ${user?.department || 'operational'} workflows and modules.`}
+                ? 'Courses, training and internship programs, careers, staff access and coupons.'
+                : `Sections assigned to the ${user?.department || 'staff'} team.`}
             </p>
           </div>
-
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className={styles.secondaryBtn}
+              title="Reload all data"
+              disabled={isRefreshing}
+            >
+              <RefreshCw size={14} className={isRefreshing ? styles.spinning : ''} />
+              <span>{isRefreshing ? 'Refreshing' : 'Refresh'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setScheduleLiveModalOpen(true)}
+              className={styles.primaryActionBtn}
+              title="Schedule a live class or start one now"
+            >
+              <Radio size={15} />
+              <span>Schedule or go live</span>
+            </button>
+          </div>
         </section>
 
-        {/* Line 2: Responsive Action Command Bar for All Devices */}
-        <section className={styles.actionToolbarLine}>
-          <button
-            type="button"
-            onClick={() => setScheduleLiveModalOpen(true)}
-            className={`${styles.toolbarBtn} ${styles.liveStudioBtn}`}
-            title="Schedule Live Masterclass or Launch WebRTC Studio"
-          >
-            <Radio size={16} />
-            <span>Schedule / Go Live</span>
-          </button>
-
-          {canManageCourses && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingCourse(null);
-                setCourseModalOpen(true);
-              }}
-              className={`${styles.toolbarBtn} ${styles.courseBtn}`}
-              title="Add New Technical Course"
-            >
-              <Plus size={16} />
-              <span>+ Add Course</span>
-            </button>
-          )}
-
-          {canManageTraining && (
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('training');
-                setEditingTraining(null);
-                setTrainingModalOpen(true);
-              }}
-              className={`${styles.toolbarBtn} ${styles.programBtn}`}
-              title="Add New Training & Internship Program"
-            >
-              <Plus size={16} />
-              <span>+ Add Program</span>
-            </button>
-          )}
-
-          {canManageCareers && (
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('careers');
-                setEditingCareer(null);
-                setCareerModalOpen(true);
-              }}
-              className={`${styles.toolbarBtn} ${styles.careerBtn}`}
-              title="Post Career Opportunity"
-            >
-              <Plus size={16} />
-              <span>+ Add Career</span>
-            </button>
-          )}
-
-          {canManageTeam && (
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('team');
-                setEditingMember(null);
-                setTeamModalOpen(true);
-              }}
-              className={`${styles.toolbarBtn} ${styles.teamBtn}`}
-              title="Add Staff Member (HR, Content, Operations)"
-            >
-              <UserPlus size={16} />
-              <span>+ Add Team</span>
-            </button>
-          )}
-
-          {canManageCoupons && (
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('coupons');
-                setEditingCoupon(null);
-                setCouponModalOpen(true);
-              }}
-              className={`${styles.toolbarBtn} ${styles.couponBtn}`}
-              title="Create Promo Discount Coupon"
-            >
-              <Tag size={15} />
-              <span>+ Coupon</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleRefresh}
-            className={`${styles.toolbarBtn} ${styles.refreshBtn}`}
-            title="Refresh Dashboard Data"
-            disabled={isRefreshing}
-          >
-            <RefreshCw size={15} className={isRefreshing ? styles.spinning : ''} />
-            <span>Refresh</span>
-          </button>
-        </section>
-
-        {/* Global Key Metrics Grid - Only show allowed metrics */}
         <section className={styles.metricsGrid}>
           {(canManageCourses || canViewAnalytics) && (
             <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Total Courses</span>
-                <span className={styles.metricValue}>{metrics.totalCourses}</span>
-                <span className={styles.metricSubtext}>
-                  {metrics.activeCourses} Active • {metrics.totalStudentsEnrolled} Enrolled
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#fafaf9', color: '#ea580c' }}>
-                <BookOpen size={24} />
-              </div>
+              <span className={styles.metricLabel}>Courses</span>
+              <span className={styles.metricValue}>{metrics.totalCourses}</span>
+              <span className={styles.metricSubtext}>
+                {metrics.activeCourses} active, {metrics.totalStudentsEnrolled} enrolled
+              </span>
             </div>
           )}
 
           {(canManageTraining || canViewAnalytics) && (
             <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Training & Internships</span>
-                <span className={styles.metricValue}>{metrics.totalPrograms}</span>
-                <span className={styles.metricSubtext}>
-                  {metrics.activeInternships} Open • {metrics.totalTrainingApplicants} Applicants
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#ecfdf5', color: '#059669' }}>
-                <GraduationCap size={24} />
-              </div>
+              <span className={styles.metricLabel}>Training and internships</span>
+              <span className={styles.metricValue}>{metrics.totalPrograms}</span>
+              <span className={styles.metricSubtext}>
+                {metrics.activeInternships} open, {metrics.totalTrainingApplicants} applicants
+              </span>
             </div>
           )}
 
           {(canManageCareers || canViewAnalytics) && (
             <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Career Openings</span>
-                <span className={styles.metricValue}>{metrics.totalJobs}</span>
-                <span className={styles.metricSubtext}>
-                  {metrics.activeJobs} Active • {metrics.totalCareerApplicants} Applications
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#faf5ff', color: '#7c3aed' }}>
-                <Briefcase size={24} />
-              </div>
+              <span className={styles.metricLabel}>Job openings</span>
+              <span className={styles.metricValue}>{metrics.totalJobs}</span>
+              <span className={styles.metricSubtext}>
+                {metrics.activeJobs} active, {metrics.totalCareerApplicants} applications
+              </span>
             </div>
           )}
 
           {canManageTeam && (
             <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Administrative Staff</span>
-                <span className={styles.metricValue}>{metrics.totalTeam}</span>
-                <span className={styles.metricSubtext}>
-                  {metrics.activeTeam} Active Staff • HR / Content / Operations
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#fafaf9', color: '#ea580c' }}>
-                <Users size={24} />
-              </div>
+              <span className={styles.metricLabel}>Staff</span>
+              <span className={styles.metricValue}>{metrics.totalTeam}</span>
+              <span className={styles.metricSubtext}>{metrics.activeTeam} active</span>
             </div>
           )}
 
           {(canManageCoupons || isSuper) && (
             <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Active Coupons</span>
-                <span className={styles.metricValue}>{coupons.filter((c) => c.isActive).length}</span>
-                <span className={styles.metricSubtext}>
-                  {coupons.length} Total Offers • {coupons.reduce((acc, c) => acc + (c.usageCount || 0), 0)} Times Redeemed
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#ecfdf5', color: '#059669' }}>
-                <Tag size={24} />
-              </div>
-            </div>
-          )}
-
-          {(canViewAnalytics || isSuper) && (
-            <div className={styles.metricCard}>
-              <div className={styles.metricInfo}>
-                <span className={styles.metricLabel}>Platform Status</span>
-                <span className={styles.metricValue} style={{ color: '#10b981', fontSize: '24px' }}>
-                  Operational
-                </span>
-                <span className={styles.metricSubtext} style={{ color: '#78716c' }}>
-                  Mongo Atlas Connected
-                </span>
-              </div>
-              <div className={styles.metricIconWrapper} style={{ background: '#f0fdf4', color: '#10b981' }}>
-                <ShieldCheck size={24} />
-              </div>
+              <span className={styles.metricLabel}>Active coupons</span>
+              <span className={styles.metricValue}>{coupons.filter((c) => c.isActive).length}</span>
+              <span className={styles.metricSubtext}>
+                {coupons.length} total, used {coupons.reduce((acc, c) => acc + (c.usageCount || 0), 0)} times
+              </span>
             </div>
           )}
         </section>
 
-        {/* Navigation Tabs - Only show tabs the admin has access to */}
-        <nav className={styles.tabsContainer}>
+        <nav className={styles.tabsContainer} aria-label="Admin sections">
           {canViewAnalytics && (
             <button
               onClick={() => {
@@ -1336,8 +1102,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'overview' ? styles.tabBtnActive : ''}`}
             >
-              <TrendingUp size={16} />
-              <span>Overview & Activity</span>
+              Overview
             </button>
           )}
 
@@ -1351,8 +1116,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'courses' ? styles.tabBtnActive : ''}`}
             >
-              <BookOpen size={16} />
-              <span>Courses</span>
+              Courses
               <span className={styles.tabCountPill}>{courses.length}</span>
             </button>
           )}
@@ -1367,8 +1131,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'training' ? styles.tabBtnActive : ''}`}
             >
-              <GraduationCap size={16} />
-              <span>Training & Internship</span>
+              Training and internships
               <span className={styles.tabCountPill}>{trainingPrograms.length}</span>
             </button>
           )}
@@ -1383,8 +1146,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'careers' ? styles.tabBtnActive : ''}`}
             >
-              <Briefcase size={16} />
-              <span>Careers</span>
+              Careers
               <span className={styles.tabCountPill}>{careers.length}</span>
             </button>
           )}
@@ -1399,8 +1161,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'team' ? styles.tabBtnActive : ''}`}
             >
-              <Users size={16} />
-              <span>Team & Access</span>
+              Staff and access
               <span className={styles.tabCountPill}>{teamMembers.length}</span>
             </button>
           )}
@@ -1415,8 +1176,7 @@ export default function SuperAdminDashboard() {
               }}
               className={`${styles.tabBtn} ${activeTab === 'coupons' ? styles.tabBtnActive : ''}`}
             >
-              <Tag size={16} />
-              <span>Coupons &amp; Discounts</span>
+              Coupons
               <span className={styles.tabCountPill}>{coupons.length}</span>
             </button>
           )}
@@ -1425,182 +1185,102 @@ export default function SuperAdminDashboard() {
             href="/sales/domains"
             target="_blank"
             className={styles.tabBtn}
-            style={{ textDecoration: 'none' }}
-            title="Manage internship form domains live"
+            title="Edit the domains offered on the internship form"
           >
-            <Sparkles size={16} />
-            <span>Internship Domains</span>
-            <span className={styles.tabCountPill} style={{ backgroundColor: '#fafaf9', color: '#ea580c' }}>
-              Form Live
-            </span>
+            Internship domains
+            <ExternalLink size={13} />
           </Link>
         </nav>
 
-        {/* TAB 1: OVERVIEW & RECENT ACTIVITY */}
+        {/* Overview */}
         {activeTab === 'overview' && canViewAnalytics && (
-          <div>
-            <div className={styles.overviewGrid}>
-              {/* Courses Snapshot */}
-              {canManageCourses && (
-                <div className={styles.tableContainer} style={{ padding: '24px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <BookOpen size={18} color="#ea580c" /> Active Courses Snapshot
-                    </h3>
-                    <button
-                      onClick={() => setActiveTab('courses')}
-                      style={{ background: 'none', border: 'none', color: '#ea580c', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                    >
-                      View All ({courses.length}) &rarr;
-                    </button>
-                  </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {courses.slice(0, 4).map((c) => (
-                      <div
-                        key={c.id}
-                        style={{
-                          padding: '12px 14px',
-                          background: '#fafaf9',
-                          borderRadius: '12px',
-                          border: '1px solid #e7e5e4',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{c.title}</div>
-                          <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
-                            {c.category} • {c.duration} • ₹{c.price.toLocaleString()}
-                          </div>
-                        </div>
-                        <span className={`${styles.statusBadge} ${c.status === 'active' ? styles.statusActive : styles.statusDraft}`}>
-                          {c.status}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+          <div className={styles.overviewGrid}>
+            {canManageCourses && (
+              <div className={styles.panel}>
+                <div className={styles.panelHeader}>
+                  <h3 className={styles.panelTitle}>Courses</h3>
+                  <button onClick={() => setActiveTab('courses')} className={styles.textLink}>
+                    View all ({courses.length})
+                  </button>
                 </div>
-              )}
-
-              {/* Training & Internship Snapshot */}
-              {canManageTraining && (
-                <div className={styles.tableContainer} style={{ padding: '24px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <GraduationCap size={18} color="#059669" /> Internships & Training Drives
-                    </h3>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <button
-                        onClick={() => {
-                          setActiveTab('training');
-                          setEditingTraining(null);
-                          setTrainingModalOpen(true);
-                        }}
-                        className={styles.quickAddMiniBtn}
-                        title="Add New Program"
-                      >
-                        <Plus size={13} /> Add Program
-                      </button>
-                      <button
-                        onClick={() => setActiveTab('training')}
-                        style={{ background: 'none', border: 'none', color: '#059669', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                      >
-                        View All ({trainingPrograms.length}) &rarr;
-                      </button>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {trainingPrograms.slice(0, 4).map((t) => (
-                      <div
-                        key={t.id}
-                        style={{
-                          padding: '12px 14px',
-                          background: '#fafaf9',
-                          borderRadius: '12px',
-                          border: '1px solid #e7e5e4',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{t.title}</div>
-                          <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
-                            {t.domain} • {t.mode.toUpperCase()} • {t.duration}
-                          </div>
-                        </div>
-                        <span className={`${styles.statusBadge} ${t.status === 'open' ? styles.statusActive : styles.statusClosed}`}>
-                          {t.status}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Careers Openings Snapshot */}
-              {canManageCareers && (
-                <div className={styles.tableContainer} style={{ padding: '24px', gridColumn: 'span 2' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <Briefcase size={18} color="#7c3aed" /> Current Job & Mentor Openings
-                    </h3>
-                    <button
-                      onClick={() => setActiveTab('careers')}
-                      style={{ background: 'none', border: 'none', color: '#7c3aed', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                    >
-                      View All ({careers.length}) &rarr;
-                    </button>
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-                    {careers.slice(0, 4).map((job) => (
-                      <div
-                        key={job.id}
-                        style={{
-                          padding: '14px 16px',
-                          background: '#fafaf9',
-                          borderRadius: '12px',
-                          border: '1px solid #e7e5e4',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '14px', color: '#1c1917' }}>{job.title}</div>
-                          <div style={{ fontSize: '12px', color: '#78716c', margin: '4px 0' }}>
-                            {job.department} • {job.location}
-                          </div>
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#10b981' }}>{job.salary}</div>
-                        </div>
-                        <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '11px', color: '#78716c' }}>{job.applicantsCount} Applicants</span>
-                          <span className={`${styles.statusBadge} ${job.status === 'active' ? styles.statusActive : styles.statusClosed}`}>
-                            {job.status}
-                          </span>
+                <ul className={styles.rowList}>
+                  {courses.slice(0, 4).map((c) => (
+                    <li key={c.id} className={styles.rowItem}>
+                      <div>
+                        <div className={styles.rowTitle}>{c.title}</div>
+                        <div className={styles.rowMeta}>
+                          {c.category} · {c.duration} · ₹{c.price.toLocaleString()}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                      <span className={`${styles.statusBadge} ${c.status === 'active' ? styles.statusActive : styles.statusDraft}`}>
+                        {c.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-              {!canManageCourses && !canManageTraining && !canManageCareers && (
-                <div className={styles.tableContainer} style={{ padding: '32px', textAlign: 'center', gridColumn: 'span 2' }}>
-                  <TrendingUp size={36} color="#f97316" style={{ margin: '0 auto 12px' }} />
-                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>
-                    Platform Overview & Analytics
-                  </h3>
-                  <p style={{ fontSize: '14px', color: '#78716c', maxWidth: '460px', margin: '0 auto' }}>
-                    You have view access to monitor system analytics, platform activity, and operational statistics.
-                  </p>
+            {canManageTraining && (
+              <div className={styles.panel}>
+                <div className={styles.panelHeader}>
+                  <h3 className={styles.panelTitle}>Training and internships</h3>
+                  <button onClick={() => setActiveTab('training')} className={styles.textLink}>
+                    View all ({trainingPrograms.length})
+                  </button>
                 </div>
-              )}
-            </div>
+                <ul className={styles.rowList}>
+                  {trainingPrograms.slice(0, 4).map((t) => (
+                    <li key={t.id} className={styles.rowItem}>
+                      <div>
+                        <div className={styles.rowTitle}>{t.title}</div>
+                        <div className={styles.rowMeta}>
+                          {t.domain} · {t.mode} · {t.duration}
+                        </div>
+                      </div>
+                      <span className={`${styles.statusBadge} ${t.status === 'open' ? styles.statusActive : styles.statusClosed}`}>
+                        {t.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {canManageCareers && (
+              <div className={`${styles.panel} ${styles.panelWide}`}>
+                <div className={styles.panelHeader}>
+                  <h3 className={styles.panelTitle}>Job openings</h3>
+                  <button onClick={() => setActiveTab('careers')} className={styles.textLink}>
+                    View all ({careers.length})
+                  </button>
+                </div>
+                <ul className={styles.rowList}>
+                  {careers.slice(0, 4).map((job) => (
+                    <li key={job.id} className={styles.rowItem}>
+                      <div>
+                        <div className={styles.rowTitle}>{job.title}</div>
+                        <div className={styles.rowMeta}>
+                          {job.department} · {job.location} · {job.salary} · {job.applicantsCount} applicants
+                        </div>
+                      </div>
+                      <span className={`${styles.statusBadge} ${job.status === 'active' ? styles.statusActive : styles.statusClosed}`}>
+                        {job.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {!canManageCourses && !canManageTraining && !canManageCareers && (
+              <div className={`${styles.panel} ${styles.panelWide}`}>
+                <h3 className={styles.panelTitle}>Overview</h3>
+                <p className={styles.panelText}>
+                  You have view-only access to the figures above. Ask a super admin if you need to edit courses, programs or careers.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
@@ -1610,7 +1290,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#78716c" />
+                <Search size={16} aria-hidden />
                 <input
                   type="text"
                   placeholder="Search courses by title, instructor, category..."
@@ -1651,7 +1331,7 @@ export default function SuperAdminDashboard() {
                     }}
                     className={styles.primaryActionBtn}
                   >
-                    <Plus size={16} /> New Course
+                    <Plus size={16} /> Add course
                   </button>
                 )}
               </div>
@@ -1662,14 +1342,14 @@ export default function SuperAdminDashboard() {
               <table className={styles.dataTable}>
                 <thead>
                   <tr>
-                    <th>Course Title & Overview</th>
+                    <th>Course</th>
                     <th>Category</th>
                     <th>Level</th>
                     <th>Duration</th>
-                    <th>Price</th>
-                    <th>Enrolled</th>
+                    <th className={styles.numCol}>Price</th>
+                    <th className={styles.numCol}>Enrolled</th>
                     <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th className={styles.numCol}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1677,41 +1357,32 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={8}>
                         <div className={styles.emptyState}>
-                          <BookOpen size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No courses found</div>
-                          <p>Try refining your search terms or add a new course.</p>
+                          <p>Change the search or filters, or add a course.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filteredCourses.map((c) => (
                       <tr key={c.id}>
-                        <td style={{ maxWidth: '300px' }}>
+                        <td className={styles.titleCell}>
                           <div className={styles.titleCol}>
                             <span>{c.title}</span>
                             <span className={styles.subDesc}>{c.description}</span>
-                            <span style={{ fontSize: '11px', color: '#f97316', fontWeight: 600 }}>
-                              Instructor: {c.instructor}
-                            </span>
+                            <span className={styles.cellMeta}>Instructor: {c.instructor}</span>
                           </div>
                         </td>
                         <td>
-                          <span className={styles.categoryPill}>{c.category}</span>
+                          {c.category}
                         </td>
                         <td>
-                          <span style={{ fontSize: '12px', fontWeight: 600, color: '#57534e' }}>{c.level}</span>
+                          {c.level}
                         </td>
-                        <td>
-                          <span style={{ fontSize: '12px', color: '#78716c' }}>{c.duration}</span>
+                        <td>{c.duration}</td>
+                        <td className={styles.numCol}>
+                          {c.price === 0 ? 'Free' : `₹${c.price.toLocaleString()}`}
                         </td>
-                        <td>
-                          <span style={{ fontWeight: 700, color: '#1c1917' }}>
-                            {c.price === 0 ? 'FREE' : `₹${c.price.toLocaleString()}`}
-                          </span>
-                        </td>
-                        <td>
-                          <span style={{ fontWeight: 600, color: '#ea580c' }}>{c.enrolledCount} students</span>
-                        </td>
+                        <td className={styles.numCol}>{c.enrolledCount}</td>
                         <td>
                           <span
                             className={`${styles.statusBadge} ${
@@ -1725,8 +1396,8 @@ export default function SuperAdminDashboard() {
                             {c.status}
                           </span>
                         </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <div className={styles.actionBtnGroup} style={{ justifyContent: 'flex-end' }}>
+                        <td className={styles.numCol}>
+                          <div className={styles.actionBtnGroup}>
                             {canManageCourses && (
                               <>
                                 <button
@@ -1737,14 +1408,14 @@ export default function SuperAdminDashboard() {
                                   className={styles.editRowBtn}
                                   title="Edit Course"
                                 >
-                                  <Edit2 size={13} /> Edit
+                                  Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteCourse(c.id, c.title)}
                                   className={styles.deleteRowBtn}
-                                  title="Delete Course"
+                                  title="Delete course"
                                 >
-                                  <Trash2 size={13} />
+                                  Delete
                                 </button>
                               </>
                             )}
@@ -1765,7 +1436,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#78716c" />
+                <Search size={16} aria-hidden />
                 <input
                   type="text"
                   placeholder="Search training & internship by domain, title, eligibility..."
@@ -1787,7 +1458,7 @@ export default function SuperAdminDashboard() {
                 </select>
 
                 <select
-                  className={styles.filterStatus}
+                  className={styles.filterSelect}
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
                 >
@@ -1804,9 +1475,8 @@ export default function SuperAdminDashboard() {
                       setTrainingModalOpen(true);
                     }}
                     className={styles.primaryActionBtn}
-                    style={{ background: 'linear-gradient(135deg, #059669 0%, #047857 100%)' }}
                   >
-                    <Plus size={16} /> Add Training &amp; Internship
+                    <Plus size={16} /> Add program
                   </button>
                 )}
               </div>
@@ -1817,14 +1487,14 @@ export default function SuperAdminDashboard() {
               <table className={styles.dataTable}>
                 <thead>
                   <tr>
-                    <th>Program Title &amp; Track</th>
+                    <th>Program</th>
                     <th>Type</th>
-                    <th>Mode &amp; Schedule</th>
+                    <th>Mode and schedule</th>
                     <th>Duration</th>
-                    <th>Tuition &amp; Internship Fee</th>
+                    <th className={styles.numCol}>Fee</th>
                     <th>Eligibility</th>
                     <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th className={styles.numCol}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1832,97 +1502,50 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={8}>
                         <div className={styles.emptyState}>
-                          <GraduationCap size={40} color="#a8a29e" />
-                          <div className={styles.emptyStateTitle}>No training or internships found</div>
-                          <p>Try refining your search terms or create a new program.</p>
+                          <div className={styles.emptyStateTitle}>No programs found</div>
+                          <p>Change the search or filters, or add a program.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filteredTraining.map((t) => (
                       <tr key={t.id}>
-                        <td style={{ maxWidth: '320px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <td className={styles.titleCell}>
+                          <div className={styles.thumbRow}>
                             {t.thumbnail ? (
-                              <img
-                                src={t.thumbnail}
-                                alt={t.title}
-                                style={{
-                                  width: '52px',
-                                  height: '32px',
-                                  borderRadius: '6px',
-                                  objectFit: 'cover',
-                                  flexShrink: 0,
-                                  border: '1px solid #d6d3d1',
-                                }}
-                              />
+                              <img src={t.thumbnail} alt="" className={styles.rowThumb} />
                             ) : (
-                              <div
-                                style={{
-                                  width: '52px',
-                                  height: '32px',
-                                  borderRadius: '6px',
-                                  background: '#f5f5f4',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  flexShrink: 0,
-                                  border: '1px solid #e7e5e4',
-                                  color: '#a8a29e',
-                                }}
-                              >
-                                <GraduationCap size={15} />
-                              </div>
+                              <div className={styles.rowThumb} />
                             )}
                             <div className={styles.titleCol}>
                               <span>{t.title}</span>
-                              {t.subtitle && (
-                                <span style={{ fontSize: '11px', color: '#78716c', lineHeight: 1.3 }}>
-                                  {t.subtitle}
-                                </span>
-                              )}
-                              <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
-                                Track: {t.track || t.domain}
-                              </span>
+                              {t.subtitle && <span className={styles.subDesc}>{t.subtitle}</span>}
+                              <span className={styles.cellMeta}>Track: {t.track || t.domain}</span>
                             </div>
                           </div>
                         </td>
                         <td>
-                          <span className={styles.typeBadge}>{t.type}</span>
+                          <span className={styles.capitalize}>{t.type}</span>
                         </td>
                         <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                            <span style={{ textTransform: 'uppercase', fontSize: '10px', fontWeight: 800, background: '#ecfdf5', color: '#065f46', padding: '2px 6px', borderRadius: '4px', border: '1px solid #a7f3d0' }}>
-                              {t.schedule?.badge || 'Weekend Batches'}
-                            </span>
-                            <span style={{ fontSize: '11px', color: '#78716c' }}>
-                              {t.mode}
-                            </span>
+                          <div className={styles.titleCol}>
+                            <span className={styles.cellPlain}>{t.schedule?.badge || 'Weekend Batches'}</span>
+                            <span className={`${styles.cellMeta} ${styles.capitalize}`}>{t.mode}</span>
                           </div>
                         </td>
-                        <td>
-                          <span style={{ fontSize: '12px', color: '#44403c', fontWeight: 600 }}>{t.duration}</span>
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                            <span style={{ fontWeight: 800, color: '#1c1917', fontSize: '13px' }}>
+                        <td>{t.duration}</td>
+                        <td className={styles.numCol}>
+                          <div className={styles.titleCol}>
+                            <span>
                               ₹{t.trainingPrice ? t.trainingPrice.toLocaleString('en-IN') : '2,400'}
                               {t.originalPrice ? (
-                                <span style={{ textDecoration: 'line-through', color: '#a8a29e', fontSize: '11px', marginLeft: '6px' }}>
-                                  ₹{t.originalPrice.toLocaleString('en-IN')}
-                                </span>
+                                <span className={styles.strikePrice}>₹{t.originalPrice.toLocaleString('en-IN')}</span>
                               ) : null}
                             </span>
-                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
-                              2-Mo Internship: FREE (₹0)
-                            </span>
+                            <span className={styles.cellMeta}>2-month internship: free</span>
                           </div>
                         </td>
-                        <td style={{ maxWidth: '180px' }}>
-                          <span style={{ fontSize: '11px', color: '#57534e', lineHeight: 1.3, display: 'block' }}>
-                            {t.eligibility}
-                          </span>
-                        </td>
+                        <td className={styles.eligibilityCell}>{t.eligibility}</td>
                         <td>
                           <span
                             className={`${styles.statusBadge} ${
@@ -1936,8 +1559,8 @@ export default function SuperAdminDashboard() {
                             {t.status}
                           </span>
                         </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <div className={styles.actionBtnGroup} style={{ justifyContent: 'flex-end' }}>
+                        <td className={styles.numCol}>
+                          <div className={styles.actionBtnGroup}>
                             {canManageTraining && (
                               <button
                                 onClick={() => {
@@ -1947,7 +1570,7 @@ export default function SuperAdminDashboard() {
                                 className={styles.editRowBtn}
                                 title="Edit Program Details"
                               >
-                                <Edit2 size={13} /> Edit
+                                Edit
                               </button>
                             )}
 
@@ -1955,19 +1578,18 @@ export default function SuperAdminDashboard() {
                               href="/training-and-internship"
                               target="_blank"
                               className={styles.editRowBtn}
-                              style={{ color: '#ea580c', textDecoration: 'none' }}
-                              title="View Student Live Page"
+                              title="Open the public page"
                             >
-                              <ExternalLink size={13} /> View
+                              View <ExternalLink size={12} />
                             </Link>
 
                             {canManageTraining && (
                               <button
                                 onClick={() => handleDeleteTraining(t.id, t.title)}
                                 className={styles.deleteRowBtn}
-                                title="Delete Program"
+                                title="Delete program"
                               >
-                                <Trash2 size={13} />
+                                Delete
                               </button>
                             )}
                           </div>
@@ -1987,7 +1609,7 @@ export default function SuperAdminDashboard() {
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#78716c" />
+                <Search size={16} aria-hidden />
                 <input
                   type="text"
                   placeholder="Search careers by title, department, location..."
@@ -2026,7 +1648,7 @@ export default function SuperAdminDashboard() {
                     }}
                     className={styles.primaryActionBtn}
                   >
-                    <Plus size={16} /> Post Career
+                    <Plus size={16} /> Add job opening
                   </button>
                 )}
               </div>
@@ -2037,13 +1659,13 @@ export default function SuperAdminDashboard() {
               <table className={styles.dataTable}>
                 <thead>
                   <tr>
-                    <th>Job Title & Department</th>
-                    <th>Type & Location</th>
+                    <th>Job</th>
+                    <th>Type and location</th>
                     <th>Experience</th>
-                    <th>Compensation</th>
-                    <th>Applicants</th>
+                    <th>Pay</th>
+                    <th className={styles.numCol}>Applicants</th>
                     <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th className={styles.numCol}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2051,43 +1673,30 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={7}>
                         <div className={styles.emptyState}>
-                          <Briefcase size={40} color="#a8a29e" />
-                          <div className={styles.emptyStateTitle}>No career openings found</div>
-                          <p>Try refining your search terms or post a new job opportunity.</p>
+                          <div className={styles.emptyStateTitle}>No job openings found</div>
+                          <p>Change the search or filters, or add a job opening.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filteredCareers.map((job) => (
                       <tr key={job.id}>
-                        <td style={{ maxWidth: '320px' }}>
+                        <td className={styles.titleCell}>
                           <div className={styles.titleCol}>
                             <span>{job.title}</span>
-                            <span style={{ fontSize: '12px', color: '#7c3aed', fontWeight: 600 }}>
-                              {job.department}
-                            </span>
+                            <span className={styles.cellMeta}>{job.department}</span>
                             <span className={styles.subDesc}>{job.description}</span>
                           </div>
                         </td>
                         <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                            <span style={{ fontWeight: 600, fontSize: '13px', textTransform: 'capitalize' }}>
-                              {job.employmentType}
-                            </span>
-                            <span style={{ fontSize: '11px', color: '#78716c' }}>{job.location}</span>
+                          <div className={styles.titleCol}>
+                            <span className={`${styles.cellPlain} ${styles.capitalize}`}>{job.employmentType}</span>
+                            <span className={styles.cellMeta}>{job.location}</span>
                           </div>
                         </td>
-                        <td>
-                          <span style={{ fontSize: '12px', color: '#57534e' }}>{job.experience}</span>
-                        </td>
-                        <td>
-                          <span style={{ fontWeight: 700, color: '#10b981', fontSize: '13px' }}>
-                            {job.salary}
-                          </span>
-                        </td>
-                        <td>
-                          <span style={{ fontWeight: 600, color: '#ea580c' }}>{job.applicantsCount} applied</span>
-                        </td>
+                        <td>{job.experience}</td>
+                        <td>{job.salary}</td>
+                        <td className={styles.numCol}>{job.applicantsCount}</td>
                         <td>
                           <span
                             className={`${styles.statusBadge} ${
@@ -2097,8 +1706,8 @@ export default function SuperAdminDashboard() {
                             {job.status}
                           </span>
                         </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <div className={styles.actionBtnGroup} style={{ justifyContent: 'flex-end' }}>
+                        <td className={styles.numCol}>
+                          <div className={styles.actionBtnGroup}>
                             {canManageCareers && (
                               <>
                                 <button
@@ -2109,14 +1718,14 @@ export default function SuperAdminDashboard() {
                                   className={styles.editRowBtn}
                                   title="Edit Job"
                                 >
-                                  <Edit2 size={13} /> Edit
+                                  Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteCareer(job.id, job.title)}
                                   className={styles.deleteRowBtn}
-                                  title="Delete Job"
+                                  title="Delete job opening"
                                 >
-                                  <Trash2 size={13} />
+                                  Delete
                                 </button>
                               </>
                             )}
@@ -2135,51 +1744,20 @@ export default function SuperAdminDashboard() {
         {activeTab === 'team' && canManageTeam && (
           <div>
             {/* Sales vs Admin Separation Banner */}
-            <div style={{
-              background: '#fafaf9',
-              border: '1.5px solid #e7e5e4',
-              borderRadius: '12px',
-              padding: '12px 18px',
-              marginBottom: '18px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              flexWrap: 'wrap'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <ShieldCheck size={20} color="#ea580c" />
-                <div style={{ fontSize: '13px', color: '#7c2d12', lineHeight: '1.4' }}>
-                  <strong>Platform Staff Directory:</strong> This tab manages platform administrators and core departmental staff (HR, Content, Operations, Mentors).
-                  Sales &amp; CRM agents (CSM, BDA, Lead Generation) are managed independently via the dedicated Sales Console.
-                </div>
-              </div>
-              <a
-                href="/sales/team"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: '#ea580c',
-                  color: '#ffffff',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  padding: '7px 14px',
-                  borderRadius: '8px',
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                Go to Sales Team Portal &rarr;
+            <div className={styles.infoNote}>
+              <p>
+                This list covers admins and department staff (HR, content, operations, mentors). Sales and CRM agents are
+                managed in the sales console.
+              </p>
+              <a href="/sales/team" target="_blank" rel="noreferrer" className={styles.textLink}>
+                Open sales team <ExternalLink size={12} />
               </a>
             </div>
 
             {/* Filter & Search Toolbar */}
             <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={18} color="#78716c" />
+                <Search size={16} aria-hidden />
                 <input
                   type="text"
                   placeholder="Search team members by name, email, department, phone..."
@@ -2217,9 +1795,8 @@ export default function SuperAdminDashboard() {
                     setTeamModalOpen(true);
                   }}
                   className={styles.primaryActionBtn}
-                  style={{ background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)' }}
                 >
-                  <UserPlus size={16} /> Add Team Member
+                  <UserPlus size={16} /> Add staff member
                 </button>
               </div>
             </div>
@@ -2229,12 +1806,12 @@ export default function SuperAdminDashboard() {
               <table className={styles.dataTable}>
                 <thead>
                   <tr>
-                    <th>Member Details</th>
+                    <th>Member</th>
                     <th>Department</th>
-                    <th>Access Permissions</th>
-                    <th>Account Status</th>
-                    <th>Date Joined</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th>Permissions</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th className={styles.numCol}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2242,100 +1819,55 @@ export default function SuperAdminDashboard() {
                     <tr>
                       <td colSpan={6}>
                         <div className={styles.emptyState}>
-                          <Users size={40} color="#a8a29e" />
                           <div className={styles.emptyStateTitle}>No staff members found</div>
-                          <p>Add your first HR, Content, Operations, or Mentorship staff member using the button above.</p>
+                          <p>Add HR, content, operations or mentor staff with the button above.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filteredTeam.map((member) => {
                       const deptLower = (member.department || '').toLowerCase();
-                      let badgeClass = styles.deptBadge_custom;
-                      let avatarBg = '#78716c';
-
-                      if (member.isSuperAdmin) {
-                        badgeClass = styles.deptBadge_executive;
-                        avatarBg = '#1c1917';
-                      } else if (deptLower.includes('hr')) {
-                        badgeClass = styles.deptBadge_hr;
-                        avatarBg = '#7e22ce';
-                      } else if (deptLower.includes('sales')) {
-                        badgeClass = styles.deptBadge_sales;
-                        avatarBg = '#047857';
-                      } else if (deptLower.includes('content')) {
-                        badgeClass = styles.deptBadge_content;
-                        avatarBg = '#c2410c';
-                      } else if (deptLower.includes('op')) {
-                        badgeClass = styles.deptBadge_operations;
-                        avatarBg = '#b45309';
-                      } else if (deptLower.includes('mentor') || deptLower.includes('instruct')) {
-                        badgeClass = styles.deptBadge_mentor;
-                        avatarBg = '#c2410c';
-                      }
-
                       return (
                         <tr key={member.id}>
                           <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                              <div className={styles.teamAvatar} style={{ background: avatarBg }}>
-                                {member.name ? member.name[0].toUpperCase() : 'U'}
-                              </div>
-                              <div className={styles.teamNameCol}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                  <span className={styles.teamNameText}>{member.name}</span>
-                                  {member.isSuperAdmin && (
-                                    <span className={styles.superAdminPill} style={{ fontSize: '9px', padding: '2px 6px' }}>
-                                      Super Admin
-                                    </span>
-                                  )}
-                                </div>
-                                <span className={styles.teamEmailText}>{member.email}</span>
-                                {member.phone && <span className={styles.teamPhoneText}>{member.phone}</span>}
-                              </div>
+                            <div className={styles.teamNameCol}>
+                              <span className={styles.teamNameText}>
+                                {member.name}
+                                {member.isSuperAdmin && <span className={styles.roleTag}>Super admin</span>}
+                              </span>
+                              <span className={styles.teamEmailText}>{member.email}</span>
+                              {member.phone && <span className={styles.teamPhoneText}>{member.phone}</span>}
                             </div>
                           </td>
 
-                          <td>
-                            <span className={`${styles.deptBadge} ${badgeClass}`}>
-                              {member.department || 'Operations'}
-                            </span>
-                          </td>
+                          <td>{member.department || 'Operations'}</td>
 
                           <td>
                             <div className={styles.permPillList}>
                               {member.isSuperAdmin ? (
-                                <span
-                                  className={`${styles.permPill} ${member.teamStatus === 'suspended' ? styles.permPillDenied : styles.permPillGranted}`}
-                                  style={
-                                    member.teamStatus === 'suspended'
-                                      ? { background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca', textDecoration: 'none', opacity: 1 }
-                                      : { background: '#fafaf9', color: '#c2410c', borderColor: '#e7e5e4' }
-                                  }
-                                >
-                                  <ShieldCheck size={12} />{' '}
+                                <span className={member.teamStatus === 'suspended' ? styles.permAllSuspended : styles.permAll}>
                                   {member.teamStatus === 'suspended'
-                                    ? 'Access Suspended'
+                                    ? 'Access suspended'
                                     : member.isRootSuperAdmin
-                                    ? 'Full System Access (Root)'
-                                    : 'Full System Access (Super Admin)'}
+                                    ? 'Full access (root)'
+                                    : 'Full access'}
                                 </span>
                               ) : (
                                 <>
                                   <span className={`${styles.permPill} ${member.permissions?.manageCourses ? styles.permPillGranted : styles.permPillDenied}`}>
-                                    {member.permissions?.manageCourses ? <Check size={11} /> : <X size={11} />} Courses
+                                    Courses
                                   </span>
                                   <span className={`${styles.permPill} ${member.permissions?.manageTraining ? styles.permPillGranted : styles.permPillDenied}`}>
-                                    {member.permissions?.manageTraining ? <Check size={11} /> : <X size={11} />} Training &amp; Internships
+                                    Training
                                   </span>
                                   <span className={`${styles.permPill} ${member.permissions?.manageCareers ? styles.permPillGranted : styles.permPillDenied}`}>
-                                    {member.permissions?.manageCareers ? <Check size={11} /> : <X size={11} />} Careers
+                                    Careers
                                   </span>
                                   <span className={`${styles.permPill} ${member.permissions?.viewAnalytics ? styles.permPillGranted : styles.permPillDenied}`}>
-                                    {member.permissions?.viewAnalytics ? <Check size={11} /> : <X size={11} />} Analytics
+                                    Analytics
                                   </span>
                                   <span className={`${styles.permPill} ${member.permissions?.manageCertificates ? styles.permPillGranted : styles.permPillDenied}`}>
-                                    {member.permissions?.manageCertificates ? <Check size={11} /> : <X size={11} />} Certificates
+                                    Certificates
                                   </span>
                                 </>
                               )}
@@ -2344,24 +1876,20 @@ export default function SuperAdminDashboard() {
 
                           <td>
                             {member.teamStatus === 'suspended' ? (
-                              <span className={styles.statusSuspendedPill}>
-                                <span className={styles.statusSuspendedDot} /> Suspended
-                              </span>
+                              <span className={`${styles.statusBadge} ${styles.statusClosed}`}>Suspended</span>
                             ) : (
-                              <span className={styles.statusActivePill}>
-                                <span className={styles.statusActiveDot} /> Active
-                              </span>
+                              <span className={`${styles.statusBadge} ${styles.statusActive}`}>Active</span>
                             )}
                           </td>
 
                           <td>
-                            <span style={{ fontSize: '12px', color: '#78716c' }}>
+                            <span className={styles.cellMuted}>
                               {member.createdAt ? new Date(member.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A'}
                             </span>
                           </td>
 
-                          <td style={{ textAlign: 'right' }}>
-                            <div className={styles.actionBtnGroup} style={{ justifyContent: 'flex-end' }}>
+                          <td className={styles.numCol}>
+                            <div className={styles.actionBtnGroup}>
                               {(!member.isSuperAdmin || isSuper) && (
                                 <button
                                   onClick={() => {
@@ -2369,9 +1897,9 @@ export default function SuperAdminDashboard() {
                                     setTeamModalOpen(true);
                                   }}
                                   className={styles.editRowBtn}
-                                  title="Edit Permissions & Access"
+                                  title="Edit permissions and access"
                                 >
-                                  <Edit2 size={13} /> Edit
+                                  Edit
                                 </button>
                               )}
 
@@ -2380,12 +1908,7 @@ export default function SuperAdminDashboard() {
                                   <button
                                     onClick={() => handleToggleTeamStatus(member)}
                                     className={styles.editRowBtn}
-                                    style={{
-                                      background: member.teamStatus === 'suspended' ? '#ecfdf5' : '#fafaf9',
-                                      borderColor: member.teamStatus === 'suspended' ? '#a7f3d0' : '#e7e5e4',
-                                      color: member.teamStatus === 'suspended' ? '#047857' : '#c2410c',
-                                    }}
-                                    title={member.teamStatus === 'suspended' ? 'Activate Account' : 'Suspend Account'}
+                                    title={member.teamStatus === 'suspended' ? 'Activate account' : 'Suspend account'}
                                   >
                                     {member.teamStatus === 'suspended' ? 'Activate' : 'Suspend'}
                                   </button>
@@ -2393,9 +1916,9 @@ export default function SuperAdminDashboard() {
                                   <button
                                     onClick={() => handleDeleteTeamMember(member.id, member.name, member.email)}
                                     className={styles.deleteRowBtn}
-                                    title={member.isSuperAdmin ? 'Delete Super Administrator Account' : 'Permanently Remove Staff Member'}
+                                    title={member.isSuperAdmin ? 'Delete super admin account' : 'Remove staff member permanently'}
                                   >
-                                    <Trash2 size={13} />
+                                    Delete
                                   </button>
                                 </>
                               )}
@@ -2415,15 +1938,14 @@ export default function SuperAdminDashboard() {
         {activeTab === 'coupons' && canManageCoupons && (
           <div>
             {/* Header / Filter Toolbar */}
-            <div className={styles.tableHeaderBar}>
+            <div className={styles.controlBar}>
               <div className={styles.searchBox}>
-                <Search size={16} className={styles.searchIcon} />
+                <Search size={16} aria-hidden />
                 <input
                   type="text"
-                  placeholder="Search promo code or description..."
+                  placeholder="Search code or description"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className={styles.searchInput}
                 />
               </div>
 
@@ -2433,9 +1955,9 @@ export default function SuperAdminDashboard() {
                   onChange={(e: any) => setCouponDiscountFilter(e.target.value)}
                   className={styles.filterSelect}
                 >
-                  <option value="all">All Discount Types</option>
-                  <option value="percentage">Percentage (%) Off</option>
-                  <option value="fixed">Fixed Money (₹) Off</option>
+                  <option value="all">All discount types</option>
+                  <option value="percentage">Percentage off</option>
+                  <option value="fixed">Fixed amount (₹) off</option>
                 </select>
 
                 <select
@@ -2443,9 +1965,9 @@ export default function SuperAdminDashboard() {
                   onChange={(e: any) => setCouponApplicableFilter(e.target.value)}
                   className={styles.filterSelect}
                 >
-                  <option value="all">All Programs Scope</option>
-                  <option value="courses">Courses Only</option>
-                  <option value="training">Training &amp; Internship Only</option>
+                  <option value="all">Courses and training</option>
+                  <option value="courses">Courses only</option>
+                  <option value="training">Training only</option>
                 </select>
 
                 <select
@@ -2454,8 +1976,8 @@ export default function SuperAdminDashboard() {
                   className={styles.filterSelect}
                 >
                   <option value="all">All Statuses</option>
-                  <option value="active">Active Only</option>
-                  <option value="inactive">Inactive Only</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
                 </select>
 
                 <button
@@ -2464,9 +1986,8 @@ export default function SuperAdminDashboard() {
                     setCouponModalOpen(true);
                   }}
                   className={styles.primaryActionBtn}
-                  style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)', whiteSpace: 'nowrap' }}
                 >
-                  <Plus size={16} /> + Create Coupon
+                  <Plus size={16} /> Add coupon
                 </button>
               </div>
             </div>
@@ -2476,37 +1997,28 @@ export default function SuperAdminDashboard() {
               <table className={styles.dataTable}>
                 <thead>
                   <tr>
-                    <th>Coupon Code</th>
-                    <th>Discount Mode &amp; Value</th>
-                    <th>Applicability</th>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>Applies to</th>
                     <th>Conditions</th>
-                    <th>Usage Count</th>
+                    <th className={styles.numCol}>Uses</th>
                     <th>Status</th>
                     <th>Created</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th className={styles.numCol}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredCoupons.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className={styles.emptyTableState}>
-                        <Tag size={40} className={styles.emptyTableIcon} />
-                        <div className={styles.emptyTableTitle}>No Promo Coupons Found</div>
-                        <div className={styles.emptyTableSubtitle}>
-                          {searchQuery || couponDiscountFilter !== 'all' || couponApplicableFilter !== 'all' || couponStatusFilter !== 'all'
-                            ? 'No coupons matched your active filter criteria.'
-                            : 'Create your first promotional discount coupon to boost student enrollment.'}
+                      <td colSpan={8}>
+                        <div className={styles.emptyState}>
+                          <div className={styles.emptyStateTitle}>No coupons found</div>
+                          <p>
+                            {searchQuery || couponDiscountFilter !== 'all' || couponApplicableFilter !== 'all' || couponStatusFilter !== 'all'
+                              ? 'No coupons match these filters.'
+                              : 'No coupons yet. Use "Add coupon" above to create one.'}
+                          </p>
                         </div>
-                        <button
-                          onClick={() => {
-                            setEditingCoupon(null);
-                            setCouponModalOpen(true);
-                          }}
-                          className={styles.emptyActionBtn}
-                          style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)' }}
-                        >
-                          <Plus size={16} /> Create New Coupon
-                        </button>
                       </td>
                     </tr>
                   ) : (
@@ -2515,22 +2027,8 @@ export default function SuperAdminDashboard() {
                       return (
                         <tr key={coupon.id || coupon.code}>
                           <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <span
-                                style={{
-                                  fontFamily: 'monospace',
-                                  fontSize: '14px',
-                                  fontWeight: 800,
-                                  color: '#d97706',
-                                  backgroundColor: '#fafaf9',
-                                  border: '1px dashed #fbbf24',
-                                  padding: '4px 8px',
-                                  borderRadius: '6px',
-                                  letterSpacing: '0.5px',
-                                }}
-                              >
-                                {coupon.code}
-                              </span>
+                            <div className={styles.codeRow}>
+                              <span className={styles.couponCode}>{coupon.code}</span>
                               <button
                                 type="button"
                                 onClick={() => {
@@ -2540,88 +2038,36 @@ export default function SuperAdminDashboard() {
                                     setTimeout(() => setCopiedCouponId(null), 2000);
                                   }
                                 }}
-                                style={{
-                                  background: 'none',
-                                  border: 'none',
-                                  color: isCopied ? '#10b981' : '#a8a29e',
-                                  cursor: 'pointer',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  padding: '4px',
-                                }}
+                                className={`${styles.copyBtn} ${isCopied ? styles.copyBtnDone : ''}`}
                                 title="Copy coupon code"
+                                aria-label="Copy coupon code"
                               >
                                 {isCopied ? <Check size={14} /> : <Copy size={14} />}
                               </button>
                             </div>
                             {coupon.description && (
-                              <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginTop: '4px' }}>
-                                {coupon.description}
-                              </span>
+                              <span className={styles.subDesc}>{coupon.description}</span>
                             )}
                           </td>
 
                           <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <span
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '4px',
-                                  padding: '4px 10px',
-                                  borderRadius: '6px',
-                                  fontSize: '12px',
-                                  fontWeight: 800,
-                                  backgroundColor: coupon.discountType === 'percentage' ? '#f5f5f4' : '#ecfdf5',
-                                  color: coupon.discountType === 'percentage' ? '#b45309' : '#047857',
-                                  border: `1px solid ${coupon.discountType === 'percentage' ? '#e7e5e4' : '#a7f3d0'}`,
-                                }}
-                              >
-                                {coupon.discountType === 'percentage' ? (
-                                  <>
-                                    <Percent size={12} /> {coupon.discountValue}% OFF
-                                  </>
-                                ) : (
-                                  <>
-                                    <IndianRupee size={12} /> Flat ₹{coupon.discountValue.toLocaleString('en-IN')} OFF
-                                  </>
-                                )}
-                              </span>
-                            </div>
-                          </td>
-
-                          <td>
-                            <span
-                              style={{
-                                fontSize: '12px',
-                                fontWeight: 700,
-                                textTransform: 'capitalize',
-                                padding: '3px 8px',
-                                borderRadius: '6px',
-                                backgroundColor:
-                                  coupon.applicableTo === 'courses'
-                                    ? '#fafaf9'
-                                    : coupon.applicableTo === 'training'
-                                    ? '#fdf2f8'
-                                    : '#f5f5f4',
-                                color:
-                                  coupon.applicableTo === 'courses'
-                                    ? '#ea580c'
-                                    : coupon.applicableTo === 'training'
-                                    ? '#db2777'
-                                    : '#57534e',
-                              }}
-                            >
-                              {coupon.applicableTo === 'all'
-                                ? 'All Programs'
-                                : coupon.applicableTo === 'courses'
-                                ? 'Courses Only'
-                                : 'Training Only'}
+                            <span className={styles.cellPlain}>
+                              {coupon.discountType === 'percentage'
+                                ? `${coupon.discountValue}% off`
+                                : `₹${coupon.discountValue.toLocaleString('en-IN')} off`}
                             </span>
                           </td>
 
                           <td>
-                            <div style={{ fontSize: '11.5px', color: '#57534e' }}>
+                            {coupon.applicableTo === 'all'
+                              ? 'Courses and training'
+                              : coupon.applicableTo === 'courses'
+                              ? 'Courses only'
+                              : 'Training only'}
+                          </td>
+
+                          <td>
+                            <div className={styles.cellMuted}>
                               <div>Min: {coupon.minOrderAmount ? `₹${coupon.minOrderAmount.toLocaleString('en-IN')}` : 'None'}</div>
                               {coupon.discountType === 'percentage' && coupon.maxDiscountAmount ? (
                                 <div>Cap: ₹{coupon.maxDiscountAmount.toLocaleString('en-IN')}</div>
@@ -2629,48 +2075,23 @@ export default function SuperAdminDashboard() {
                             </div>
                           </td>
 
-                          <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <span style={{ fontSize: '13px', fontWeight: 800, color: '#1c1917' }}>
-                                {coupon.usageCount || 0}
-                              </span>
-                              <span style={{ fontSize: '11px', color: '#78716c' }}>uses</span>
-                            </div>
+                          <td className={styles.numCol}>
+                            {coupon.usageCount || 0}
                           </td>
 
                           <td>
                             <button
                               type="button"
                               onClick={() => handleToggleCouponStatus(coupon)}
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                padding: '4px 10px',
-                                borderRadius: '12px',
-                                border: 'none',
-                                fontSize: '11px',
-                                fontWeight: 800,
-                                cursor: 'pointer',
-                                backgroundColor: coupon.isActive ? '#ecfdf5' : '#f5f5f4',
-                                color: coupon.isActive ? '#047857' : '#78716c',
-                              }}
+                              className={`${styles.statusBadge} ${styles.statusToggle} ${coupon.isActive ? styles.statusActive : styles.statusDraft}`}
                               title={coupon.isActive ? 'Click to deactivate' : 'Click to activate'}
                             >
-                              <span
-                                style={{
-                                  width: '7px',
-                                  height: '7px',
-                                  borderRadius: '50%',
-                                  backgroundColor: coupon.isActive ? '#10b981' : '#a8a29e',
-                                }}
-                              />
                               {coupon.isActive ? 'Active' : 'Inactive'}
                             </button>
                           </td>
 
                           <td>
-                            <span style={{ fontSize: '12px', color: '#78716c' }}>
+                            <span className={styles.cellMuted}>
                               {coupon.createdAt
                                 ? new Date(coupon.createdAt).toLocaleDateString('en-IN', {
                                     day: 'numeric',
@@ -2681,25 +2102,26 @@ export default function SuperAdminDashboard() {
                             </span>
                           </td>
 
-                          <td style={{ textAlign: 'right' }}>
-                            <div className={styles.actionBtnGroup} style={{ justifyContent: 'flex-end' }}>
+                          <td className={styles.numCol}>
+                            <div className={styles.actionBtnGroup}>
                               <button
                                 onClick={() => {
                                   setEditingCoupon(coupon);
                                   setCouponModalOpen(true);
                                 }}
                                 className={styles.editRowBtn}
-                                title="Edit Coupon Settings"
+                                title="Edit coupon"
                               >
-                                <Edit2 size={13} /> Edit
+                                Edit
                               </button>
 
                               <button
                                 onClick={() => handleDeleteCoupon(coupon.id || '', coupon.code)}
                                 className={styles.deleteRowBtn}
-                                title="Delete Coupon"
+                                title="Delete coupon"
                               >
-                                <Trash2 size={13} />
+                                Delete
+
                               </button>
                             </div>
                           </td>
@@ -2713,109 +2135,6 @@ export default function SuperAdminDashboard() {
           </div>
         )}
       </main>
-
-      {/* Mobile Sticky Bottom Action Bar */}
-      <nav className={styles.mobileBottomDock} aria-label="Mobile Quick Actions">
-        <button
-          type="button"
-          onClick={() => setScheduleLiveModalOpen(true)}
-          className={`${styles.mobileBottomBtn} ${styles.liveStudioBtn}`}
-          title="Schedule Live Masterclass or Launch WebRTC Studio"
-        >
-          <Radio size={14} />
-          <span>Go Live</span>
-        </button>
-
-        {canManageCourses && (
-          <button
-            type="button"
-            onClick={() => {
-              setEditingCourse(null);
-              setCourseModalOpen(true);
-            }}
-            className={`${styles.mobileBottomBtn} ${styles.courseBtn}`}
-            title="Add New Technical Course"
-          >
-            <Plus size={15} />
-            <span>+ Course</span>
-          </button>
-        )}
-
-        {canManageTraining && (
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('training');
-              setEditingTraining(null);
-              setTrainingModalOpen(true);
-            }}
-            className={`${styles.mobileBottomBtn} ${styles.programBtn}`}
-            title="Add New Training & Internship Program"
-          >
-            <Plus size={15} />
-            <span>+ Program</span>
-          </button>
-        )}
-
-        {canManageCareers && (
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('careers');
-              setEditingCareer(null);
-              setCareerModalOpen(true);
-            }}
-            className={`${styles.mobileBottomBtn} ${styles.careerBtn}`}
-            title="Post Career Opportunity"
-          >
-            <Plus size={15} />
-            <span>+ Career</span>
-          </button>
-        )}
-
-        {canManageTeam && (
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('team');
-              setEditingMember(null);
-              setTeamModalOpen(true);
-            }}
-            className={`${styles.mobileBottomBtn} ${styles.teamBtn}`}
-            title="Add Staff Member"
-          >
-            <UserPlus size={15} />
-            <span>+ Team</span>
-          </button>
-        )}
-
-        {canManageCoupons && (
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('coupons');
-              setEditingCoupon(null);
-              setCouponModalOpen(true);
-            }}
-            className={`${styles.mobileBottomBtn} ${styles.couponBtn}`}
-            title="Create Promo Discount Coupon"
-          >
-            <Tag size={14} />
-            <span>+ Coupon</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={handleRefresh}
-          className={`${styles.mobileBottomBtn} ${styles.refreshBtn}`}
-          title="Refresh Dashboard Data"
-          disabled={isRefreshing}
-        >
-          <RefreshCw size={13} className={isRefreshing ? styles.spinning : ''} />
-          <span>Refresh</span>
-        </button>
-      </nav>
 
       {/* COURSE CREATE/EDIT MODAL */}
       {courseModalOpen && canManageCourses && (
@@ -2891,7 +2210,7 @@ export default function SuperAdminDashboard() {
         onSaved={(session) => {
           setNotice({
             type: 'success',
-            text: `Live session "${session.title}" ${session.status === 'live' ? 'started' : 'scheduled'} successfully!`,
+            text: `Live session "${session.title}" ${session.status === 'live' ? 'started' : 'scheduled'}.`,
           });
         }}
       />
@@ -3185,57 +2504,45 @@ function CourseFormModal({
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '860px' }}>
+      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fafaf9', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <BookOpen size={20} />
-            </div>
-            <div>
-              <h3 className={styles.modalTitle}>{course ? 'Edit Course' : 'Add New Course'}</h3>
-              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#78716c' }}>
-                Configure course title, pricing, description, thumbnail, and upload videos with related PPTs.
-              </p>
-            </div>
+          <div>
+            <h3 className={styles.modalTitle}>{course ? 'Edit course' : 'Add course'}</h3>
+            <p className={styles.modalSubtitle}>Title, price, description, thumbnail, brochure, and lesson videos with slides.</p>
           </div>
-          <button onClick={onClose} className={styles.closeModalBtn}>
-            <X size={20} />
+          <button type="button" onClick={onClose} className={styles.closeModalBtn} aria-label="Close">
+            <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className={styles.modalBody}>
-            {/* 1. COURSE TITLE */}
-            <div style={{ marginBottom: '20px' }}>
-              <label className={styles.formLabel} style={{ fontWeight: 700, fontSize: '13px', display: 'block', marginBottom: '6px' }}>
-                Course Title *
-              </label>
-              <input
-                type="text"
-                required
-                className={styles.formInput}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Master Full-Stack Web Architecture & Next.js"
-                style={{ fontSize: '14px', fontWeight: 600 }}
-              />
+            <div className={styles.formSection}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Course title *</label>
+                <input
+                  type="text"
+                  required
+                  className={styles.formInput}
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Full-stack web development with Next.js"
+                />
+              </div>
             </div>
 
-            {/* 2. PRICING (ORIGINAL & AFTER DISCOUNT) */}
-            <div style={{ marginBottom: '22px', padding: '16px 18px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <IndianRupee size={16} color="#059669" /> Course Pricing
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Price</h4>
                 {discountAmount > 0 && (
-                  <span style={{ fontSize: '11px', fontWeight: 800, background: '#ecfdf5', color: '#059669', padding: '3px 8px', borderRadius: '6px', border: '1px solid #a7f3d0' }}>
-                    Save ₹{discountAmount.toLocaleString('en-IN')} ({discountPct}% OFF)
+                  <span className={styles.hint}>
+                    Learners save ₹{discountAmount.toLocaleString('en-IN')} ({discountPct}% off)
                   </span>
                 )}
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Original Price (₹)</label>
+                  <label className={styles.formLabel}>Original price (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -3244,13 +2551,11 @@ function CourseFormModal({
                     onChange={(e) => setOriginalPrice(e.target.value)}
                     placeholder="e.g. 4999"
                   />
-                  <span style={{ fontSize: '11px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                    Strikethrough reference price shown to learners
-                  </span>
+                  <span className={styles.hint}>Shown struck through next to the price.</span>
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Price After Discount (₹) *</label>
+                  <label className={styles.formLabel}>Price after discount (₹) *</label>
                   <input
                     type="number"
                     min="0"
@@ -3258,37 +2563,30 @@ function CourseFormModal({
                     className={styles.formInput}
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    placeholder="e.g. 1499 (0 for Free)"
-                    style={{ fontWeight: 700, color: '#059669' }}
+                    placeholder="e.g. 1499 (0 for free)"
                   />
-                  <span style={{ fontSize: '11px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                    Final discounted price learner pays during checkout
-                  </span>
+                  <span className={styles.hint}>What the learner pays at checkout.</span>
                 </div>
+              </div>
+            </section>
+
+            <div className={styles.formSection}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Description *</label>
+                <textarea
+                  required
+                  rows={3}
+                  className={styles.formTextarea}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="What the course covers and what students will build"
+                />
               </div>
             </div>
 
-            {/* 3. DESCRIPTION */}
-            <div style={{ marginBottom: '22px' }}>
-              <label className={styles.formLabel} style={{ fontWeight: 700, fontSize: '13px', display: 'block', marginBottom: '6px' }}>
-                Course Description *
-              </label>
-              <textarea
-                required
-                rows={3}
-                className={styles.formTextarea}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Comprehensive description of concepts covered, syllabus, and what students will build..."
-              />
-            </div>
-
-            {/* 4. COURSE THUMBNAIL */}
-            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <ImageIcon size={16} color="#ea580c" /> Course Thumbnail
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Thumbnail</h4>
                 {thumbnail && (
                   <button
                     type="button"
@@ -3296,82 +2594,56 @@ function CourseFormModal({
                       setThumbnail('');
                       setThumbnailStats(null);
                     }}
-                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                    className={styles.dangerLink}
                   >
-                    Remove Thumbnail
+                    Remove
                   </button>
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <div className={styles.thumbEditor}>
                 {thumbnail ? (
-                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #ea580c', flexShrink: 0, background: '#1c1917' }}>
-                    <img src={thumbnail} alt="Thumbnail Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
+                  <img src={thumbnail} alt="Thumbnail preview" className={styles.thumbPreview} />
                 ) : (
-                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #d6d3d1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#a8a29e', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
-                    <ImageIcon size={26} color="#d6d3d1" />
-                    <span style={{ fontSize: '11px', fontWeight: 600 }}>16:9 Thumbnail</span>
-                  </div>
+                  <div className={`${styles.thumbPreview} ${styles.thumbEmpty}`}>16:9 image</div>
                 )}
 
-                <div style={{ flex: 1, minWidth: '240px' }}>
-                  <label
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '9px 16px',
-                      borderRadius: '10px',
-                      background: '#ea580c',
-                      color: '#ffffff',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
-                    }}
-                  >
-                    <Upload size={15} />
-                    {isCompressingMain ? 'Compressing...' : 'Upload Image File'}
+                <div className={styles.thumbControls}>
+                  <label className={styles.uploadBtn}>
+                    <Upload size={14} />
+                    {isCompressingMain ? 'Compressing...' : 'Upload image'}
                     <input
                       type="file"
                       accept="image/*"
                       onChange={handleThumbnailFile}
-                      style={{ display: 'none' }}
+                      className={styles.hiddenInput}
                       disabled={isCompressingMain}
                     />
                   </label>
 
                   {thumbnailStats && (
-                    <div style={{ marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 8px', borderRadius: '6px', background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', fontSize: '11px', fontWeight: 700 }}>
-                      <Zap size={13} color="#059669" />
-                      Optimized: {thumbnailStats.orig} &rarr; {thumbnailStats.comp} ({thumbnailStats.saved}% smaller)
-                    </div>
+                    <span className={styles.hint}>
+                      Compressed {thumbnailStats.orig} to {thumbnailStats.comp} ({thumbnailStats.saved}% smaller)
+                    </span>
                   )}
 
-                  <div style={{ marginTop: '10px' }}>
-                    <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
-                      Or paste direct image URL:
-                    </span>
+                  <div className={styles.formGroup}>
+                    <span className={styles.hint}>Or paste an image URL</span>
                     <input
                       type="url"
                       value={thumbnail}
                       onChange={(e) => setThumbnail(e.target.value)}
-                      placeholder="https://images.unsplash.com/... or CDN link"
-                      className={styles.formInput}
-                      style={{ padding: '7px 10px', fontSize: '12px' }}
+                      placeholder="https://..."
+                      className={`${styles.formInput} ${styles.formInputSm}`}
                     />
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* 4b. OFFICIAL COURSE BROCHURE (PDF / PPT / DOCUMENT) */}
-            <div style={{ marginBottom: '26px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <BookOpen size={16} color="#059669" /> Course Brochure (PDF / PPT / Document)
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Brochure (PDF, PPT or document)</h4>
                 {brochureUrl && (
                   <button
                     type="button"
@@ -3379,282 +2651,137 @@ function CourseFormModal({
                       setBrochureUrl('');
                       setBrochureName('');
                     }}
-                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                    className={styles.dangerLink}
                   >
-                    Remove Brochure
+                    Remove
                   </button>
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <label
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    background: '#059669',
-                    color: '#ffffff',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: uploadingBrochure ? 'not-allowed' : 'pointer',
-                    boxShadow: '0 2px 8px rgba(5, 150, 105, 0.25)',
-                  }}
-                >
+              <div className={styles.inlineRow}>
+                <label className={`${styles.uploadBtn} ${uploadingBrochure ? styles.uploadBtnBusy : ''}`}>
                   <Upload size={14} />
-                  {uploadingBrochure ? 'Uploading Document...' : 'Upload Brochure (PDF/PPT)'}
+                  {uploadingBrochure ? 'Uploading...' : 'Upload brochure'}
                   <input
                     type="file"
                     accept=".pdf,.ppt,.pptx,.doc,.docx"
                     onChange={handleUploadBrochure}
-                    style={{ display: 'none' }}
+                    className={styles.hiddenInput}
                     disabled={uploadingBrochure}
                   />
                 </label>
 
                 {brochureUrl && (
-                  <a
-                    href={brochureUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '7px 12px',
-                      background: '#ecfdf5',
-                      border: '1px solid #a7f3d0',
-                      borderRadius: '8px',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      color: '#065f46',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <CheckCircle2 size={14} color="#059669" />
-                    <span>{brochureName || 'Brochure Attached'} &bull; View PDF/PPT &rarr;</span>
+                  <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                    {brochureName || 'Brochure attached'} <ExternalLink size={12} />
                   </a>
                 )}
               </div>
 
-              <div style={{ marginTop: '10px' }}>
-                <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
-                  Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
-                </span>
+              <div className={styles.formGroup}>
+                <span className={styles.hint}>Or paste a brochure URL (Cloudinary, Drive, S3)</span>
                 <input
                   type="url"
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${styles.formInputSm}`}
                   value={brochureUrl}
                   onChange={(e) => setBrochureUrl(e.target.value)}
                   placeholder="https://.../course-brochure.pdf"
-                  style={{ padding: '7px 10px', fontSize: '12px' }}
                 />
               </div>
-            </div>
+            </section>
 
-            {/* 5. UPLOAD VIDEO AND PPT RELATED TO VIDEO (CRUD) */}
-            <div style={{ marginBottom: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Video size={18} color="#ea580c" /> Course Videos &amp; Related PPT Presentations ({videos.length})
-                  </h4>
-                  <span style={{ fontSize: '12px', color: '#78716c' }}>
-                    Upload video lessons and attach corresponding presentation PPT/PDF for each video.
-                  </span>
+                  <h4 className={styles.sectionTitle}>Lessons ({videos.length})</h4>
+                  <span className={styles.hint}>Each lesson has a video and, optionally, its slides (PPT or PDF).</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleAddVideo}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '8px 14px',
-                    borderRadius: '8px',
-                    background: '#fafaf9',
-                    border: '1px solid #e7e5e4',
-                    color: '#c2410c',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Plus size={14} /> Add Video &amp; PPT
+                <button type="button" onClick={handleAddVideo} className={styles.secondaryBtn}>
+                  <Plus size={14} /> Add lesson
                 </button>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div className={styles.itemList}>
                 {videos.map((vid, idx) => (
-                  <div
-                    key={vid.id || idx}
-                    style={{
-                      border: '1.5px solid #e7e5e4',
-                      borderRadius: '12px',
-                      background: '#ffffff',
-                      padding: '16px',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
-                    }}
-                  >
-                    {/* Item Top Row */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                        <span style={{ fontWeight: 800, fontSize: '12px', color: '#ea580c', background: '#fafaf9', padding: '3px 8px', borderRadius: '6px', border: '1px solid #e7e5e4' }}>
-                          Video #{idx + 1}
-                        </span>
-                        <input
-                          type="text"
-                          required
-                          value={vid.title}
-                          onChange={(e) => handleVideoChange(idx, 'title', e.target.value)}
-                          placeholder={`Lecture ${idx + 1} Title (e.g. Component Lifecycles)`}
-                          className={styles.formInput}
-                          style={{ fontSize: '13px', fontWeight: 600, padding: '6px 10px' }}
-                        />
-                      </div>
+                  <div key={vid.id || idx} className={styles.itemCard}>
+                    <div className={styles.itemHead}>
+                      <span className={styles.itemIndex}>{idx + 1}.</span>
+                      <input
+                        type="text"
+                        required
+                        value={vid.title}
+                        onChange={(e) => handleVideoChange(idx, 'title', e.target.value)}
+                        placeholder={`Lesson ${idx + 1} title`}
+                        className={`${styles.formInput} ${styles.formInputSm}`}
+                      />
                       {videos.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveVideo(idx)}
-                          style={{
-                            background: '#fef2f2',
-                            border: '1px solid #fecaca',
-                            color: '#dc2626',
-                            padding: '6px 10px',
-                            borderRadius: '8px',
-                            fontSize: '12px',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            marginLeft: '10px',
-                          }}
-                        >
-                          <Trash2 size={13} /> Remove
+                        <button type="button" onClick={() => handleRemoveVideo(idx)} className={styles.dangerLink}>
+                          Remove
                         </button>
                       )}
                     </div>
 
-                    {/* Media Uploads Grid: Video & PPT */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px', background: '#fafaf9', padding: '12px', borderRadius: '10px', border: '1px solid #f5f5f4' }}>
-                      {/* Video Column */}
+                    <div className={styles.mediaGrid}>
                       <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <Video size={14} color="#ea580c" /> Video Lecture File / URL
-                          </span>
-                          {vid.videoUrl && (
-                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <CheckCircle2 size={12} /> Ready
-                            </span>
-                          )}
+                        <div className={styles.mediaHead}>
+                          <span className={styles.mediaLabel}>Video</span>
+                          {vid.videoUrl && <span className={styles.readyText}>Added</span>}
                         </div>
-
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
-                          <label
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              padding: '7px 12px',
-                              borderRadius: '8px',
-                              background: '#ea580c',
-                              color: '#ffffff',
-                              fontSize: '12px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              flexShrink: 0,
-                            }}
-                          >
-                            {uploadingVideoIdx === idx ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-                            {uploadingVideoIdx === idx ? 'Uploading...' : 'Upload Video'}
+                        <div className={styles.mediaRow}>
+                          <label className={styles.uploadBtn}>
+                            {uploadingVideoIdx === idx ? <Loader2 size={14} className={styles.spinning} /> : <Upload size={14} />}
+                            {uploadingVideoIdx === idx ? 'Uploading...' : 'Upload'}
                             <input
                               type="file"
                               accept="video/*,.mp4,.mov,.webm,.mkv"
                               onChange={(e) => handleUploadVideoFile(idx, e)}
-                              style={{ display: 'none' }}
+                              className={styles.hiddenInput}
                               disabled={uploadingVideoIdx === idx}
                             />
                           </label>
-
                           <input
                             type="url"
                             value={vid.videoUrl}
                             onChange={(e) => handleVideoChange(idx, 'videoUrl', e.target.value)}
-                            placeholder="Or paste video link (MP4 / YouTube / CDN)"
-                            className={styles.formInput}
-                            style={{ fontSize: '11px', padding: '6px 8px', flex: 1 }}
+                            placeholder="Or paste a video link (MP4, YouTube, CDN)"
+                            className={`${styles.formInput} ${styles.formInputSm}`}
                           />
                         </div>
-                        {vid.videoName && (
-                          <span style={{ fontSize: '11px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            📁 {vid.videoName}
-                          </span>
-                        )}
+                        {vid.videoName && <span className={styles.fileName}>{vid.videoName}</span>}
                       </div>
 
-                      {/* Related PPT Column */}
                       <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <FileText size={14} color="#059669" /> Related Presentation (PPT / PDF)
-                          </span>
-                          {vid.pptUrl && (
-                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <CheckCircle2 size={12} /> PPT Attached
-                            </span>
-                          )}
+                        <div className={styles.mediaHead}>
+                          <span className={styles.mediaLabel}>Slides (PPT or PDF)</span>
+                          {vid.pptUrl && <span className={styles.readyText}>Added</span>}
                         </div>
-
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
-                          <label
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              padding: '7px 12px',
-                              borderRadius: '8px',
-                              background: '#059669',
-                              color: '#ffffff',
-                              fontSize: '12px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              flexShrink: 0,
-                            }}
-                          >
-                            {uploadingPptIdx === idx ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-                            {uploadingPptIdx === idx ? 'Uploading...' : 'Upload PPT/PDF'}
+                        <div className={styles.mediaRow}>
+                          <label className={styles.uploadBtn}>
+                            {uploadingPptIdx === idx ? <Loader2 size={14} className={styles.spinning} /> : <Upload size={14} />}
+                            {uploadingPptIdx === idx ? 'Uploading...' : 'Upload'}
                             <input
                               type="file"
                               accept=".ppt,.pptx,.pdf,.doc,.docx"
                               onChange={(e) => handleUploadPptFile(idx, e)}
-                              style={{ display: 'none' }}
+                              className={styles.hiddenInput}
                               disabled={uploadingPptIdx === idx}
                             />
                           </label>
-
                           <input
                             type="url"
                             value={vid.pptUrl}
                             onChange={(e) => handleVideoChange(idx, 'pptUrl', e.target.value)}
-                            placeholder="Or paste PPT / PDF document link"
-                            className={styles.formInput}
-                            style={{ fontSize: '11px', padding: '6px 8px', flex: 1 }}
+                            placeholder="Or paste a slides link"
+                            className={`${styles.formInput} ${styles.formInputSm}`}
                           />
                         </div>
-                        {vid.pptName && (
-                          <span style={{ fontSize: '11px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            📊 {vid.pptName}
-                          </span>
-                        )}
+                        {vid.pptName && <span className={styles.fileName}>{vid.pptName}</span>}
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
 
           <div className={styles.modalFooter}>
@@ -3662,7 +2789,7 @@ function CourseFormModal({
               Cancel
             </button>
             <button type="submit" className={styles.submitBtn}>
-              <Check size={16} /> Save Course &amp; Media
+              Save course
             </button>
           </div>
         </form>
@@ -4028,299 +3155,153 @@ function TrainingFormModal({
   };
 
   // Helper renderer for a Section's items
-  const renderSectionCrud = (
-    sectionNumber: 1 | 2 | 3,
-    titleText: string,
-    accentColor: string,
-    badgeBg: string,
-    badgeBorder: string,
-    items: VideoPptItem[]
-  ) => {
+  const renderSectionCrud = (sectionNumber: 1 | 2 | 3, titleText: string, items: VideoPptItem[]) => {
     return (
-      <div
-        style={{
-          padding: '18px',
-          background: '#ffffff',
-          borderRadius: '14px',
-          border: `1.5px solid ${accentColor}33`,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 800, color: accentColor, background: badgeBg, border: `1px solid ${badgeBorder}`, padding: '2px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
-                Section {sectionNumber}
-              </span>
-              <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
-                {titleText}
-              </h4>
-            </div>
-            <span style={{ fontSize: '12px', color: '#78716c', marginTop: '2px', display: 'block' }}>
-              Manage videos &amp; related presentation files with full CRUD operations.
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => handleAddItem(sectionNumber)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '7px 12px',
-              borderRadius: '8px',
-              background: badgeBg,
-              border: `1px solid ${badgeBorder}`,
-              color: accentColor,
-              fontSize: '12px',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            <Plus size={14} /> Add Video &amp; PPT
+      <section className={styles.formSection}>
+        <div className={styles.sectionHead}>
+          <h4 className={styles.sectionTitle}>{titleText}</h4>
+          <button type="button" onClick={() => handleAddItem(sectionNumber)} className={styles.secondaryBtn}>
+            <Plus size={14} /> Add item
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div className={styles.itemList}>
           {items.map((it, idx) => {
             const isUploadingThisVideo = uploadSec === sectionNumber && uploadIdx === idx && uploadType === 'video';
             const isUploadingThisPpt = uploadSec === sectionNumber && uploadIdx === idx && uploadType === 'ppt';
 
             return (
-              <div
-                key={it.id || idx}
-                style={{
-                  border: '1px solid #e7e5e4',
-                  borderRadius: '10px',
-                  background: '#fafaf9',
-                  padding: '14px',
-                }}
-              >
-                {/* Title & Delete */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                    <span style={{ fontSize: '11px', fontWeight: 800, color: '#57534e', background: '#ffffff', border: '1px solid #d6d3d1', padding: '3px 7px', borderRadius: '6px' }}>
-                      #{idx + 1}
-                    </span>
-                    <input
-                      type="text"
-                      required
-                      value={it.title}
-                      onChange={(e) => handleItemChange(sectionNumber, idx, 'title', e.target.value)}
-                      placeholder="Title / Topic name..."
-                      className={styles.formInput}
-                      style={{ fontSize: '13px', fontWeight: 600, padding: '6px 10px', background: '#ffffff' }}
-                    />
-                  </div>
-
+              <div key={it.id || idx} className={styles.itemCard}>
+                <div className={styles.itemHead}>
+                  <span className={styles.itemIndex}>{idx + 1}.</span>
+                  <input
+                    type="text"
+                    required
+                    value={it.title}
+                    onChange={(e) => handleItemChange(sectionNumber, idx, 'title', e.target.value)}
+                    placeholder="Title or topic"
+                    className={`${styles.formInput} ${styles.formInputSm}`}
+                  />
                   {items.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveItem(sectionNumber, idx)}
-                      style={{
-                        background: '#fef2f2',
-                        border: '1px solid #fecaca',
-                        color: '#dc2626',
-                        padding: '5px 8px',
-                        borderRadius: '6px',
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        marginLeft: '8px',
-                      }}
-                    >
-                      <Trash2 size={13} />
+                    <button type="button" onClick={() => handleRemoveItem(sectionNumber, idx)} className={styles.dangerLink}>
+                      Remove
                     </button>
                   )}
                 </div>
 
-                {/* Media Row: Video & PPT */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
-                  {/* Video Box */}
-                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <Video size={13} color="#ea580c" /> Video Lecture
-                      </span>
-                      {it.videoUrl && (
-                        <span style={{ fontSize: '10px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
-                          <CheckCircle2 size={11} /> Attached
-                        </span>
-                      )}
+                <div className={styles.mediaGrid}>
+                  <div>
+                    <div className={styles.mediaHead}>
+                      <span className={styles.mediaLabel}>Video</span>
+                      {it.videoUrl && <span className={styles.readyText}>Added</span>}
                     </div>
-
-                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '4px' }}>
-                      <label
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          padding: '6px 10px',
-                          borderRadius: '6px',
-                          background: '#ea580c',
-                          color: '#ffffff',
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          flexShrink: 0,
-                        }}
-                      >
-                        {isUploadingThisVideo ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />}
-                        {isUploadingThisVideo ? 'Uploading...' : 'Upload Video'}
+                    <div className={styles.mediaRow}>
+                      <label className={styles.uploadBtn}>
+                        {isUploadingThisVideo ? <Loader2 size={14} className={styles.spinning} /> : <Upload size={14} />}
+                        {isUploadingThisVideo ? 'Uploading...' : 'Upload'}
                         <input
                           type="file"
                           accept="video/*,.mp4,.mov,.webm,.mkv"
                           onChange={(e) => handleUploadFileForSection(sectionNumber, idx, 'video', e)}
-                          style={{ display: 'none' }}
+                          className={styles.hiddenInput}
                           disabled={isUploadingThisVideo}
                         />
                       </label>
-
                       <input
                         type="url"
                         value={it.videoUrl}
                         onChange={(e) => handleItemChange(sectionNumber, idx, 'videoUrl', e.target.value)}
-                        placeholder="Or paste video link"
-                        className={styles.formInput}
-                        style={{ fontSize: '11px', padding: '5px 8px', flex: 1 }}
+                        placeholder="Or paste a video link"
+                        className={`${styles.formInput} ${styles.formInputSm}`}
                       />
                     </div>
-                    {it.videoName && (
-                      <span style={{ fontSize: '10px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        📁 {it.videoName}
-                      </span>
-                    )}
+                    {it.videoName && <span className={styles.fileName}>{it.videoName}</span>}
                   </div>
 
-                  {/* PPT Box */}
-                  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e7e5e4' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#292524', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <FileText size={13} color="#059669" /> Related PPT / PDF
-                      </span>
-                      {it.pptUrl && (
-                        <span style={{ fontSize: '10px', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
-                          <CheckCircle2 size={11} /> Attached
-                        </span>
-                      )}
+                  <div>
+                    <div className={styles.mediaHead}>
+                      <span className={styles.mediaLabel}>Slides (PPT or PDF)</span>
+                      {it.pptUrl && <span className={styles.readyText}>Added</span>}
                     </div>
-
-                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '4px' }}>
-                      <label
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          padding: '6px 10px',
-                          borderRadius: '6px',
-                          background: '#059669',
-                          color: '#ffffff',
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          flexShrink: 0,
-                        }}
-                      >
-                        {isUploadingThisPpt ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />}
-                        {isUploadingThisPpt ? 'Uploading...' : 'Upload PPT/PDF'}
+                    <div className={styles.mediaRow}>
+                      <label className={styles.uploadBtn}>
+                        {isUploadingThisPpt ? <Loader2 size={14} className={styles.spinning} /> : <Upload size={14} />}
+                        {isUploadingThisPpt ? 'Uploading...' : 'Upload'}
                         <input
                           type="file"
                           accept=".ppt,.pptx,.pdf,.doc,.docx"
                           onChange={(e) => handleUploadFileForSection(sectionNumber, idx, 'ppt', e)}
-                          style={{ display: 'none' }}
+                          className={styles.hiddenInput}
                           disabled={isUploadingThisPpt}
                         />
                       </label>
-
                       <input
                         type="url"
                         value={it.pptUrl}
                         onChange={(e) => handleItemChange(sectionNumber, idx, 'pptUrl', e.target.value)}
-                        placeholder="Or paste PPT link"
-                        className={styles.formInput}
-                        style={{ fontSize: '11px', padding: '5px 8px', flex: 1 }}
+                        placeholder="Or paste a slides link"
+                        className={`${styles.formInput} ${styles.formInputSm}`}
                       />
                     </div>
-                    {it.pptName && (
-                      <span style={{ fontSize: '10px', color: '#78716c', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        📊 {it.pptName}
-                      </span>
-                    )}
+                    {it.pptName && <span className={styles.fileName}>{it.pptName}</span>}
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
     );
   };
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '900px', maxHeight: '92vh' }}>
+      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <GraduationCap size={22} />
-            </div>
-            <div>
-              <h3 className={styles.modalTitle}>
-                {program ? 'Edit Training & Internship Program' : 'Add Training & Internship Program'}
-              </h3>
-              <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#78716c' }}>
-                Set title, description, thumbnail, training fees, and manage videos &amp; PPTs for Sections 1, 2, and 3.
-              </p>
-            </div>
+          <div>
+            <h3 className={styles.modalTitle}>{program ? 'Edit program' : 'Add training and internship program'}</h3>
+            <p className={styles.modalSubtitle}>
+              Title, description, thumbnail, brochure, fee, and the videos and slides for sections 1 to 3.
+            </p>
           </div>
-          <button onClick={onClose} className={styles.closeModalBtn}>
-            <X size={20} />
+          <button type="button" onClick={onClose} className={styles.closeModalBtn} aria-label="Close">
+            <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className={styles.modalBody} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-            {/* 1. INTERNSHIP TITLE */}
-            <div>
-              <label className={styles.formLabel} style={{ fontWeight: 700, fontSize: '13px', display: 'block', marginBottom: '6px' }}>
-                Internship Title *
-              </label>
-              <input
-                type="text"
-                required
-                className={styles.formInput}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Frontend Developer Training & 2-Month Industrial Internship"
-                style={{ fontSize: '14px', fontWeight: 600 }}
-              />
+          <div className={styles.modalBody}>
+            <div className={styles.formSection}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Program title *</label>
+                <input
+                  type="text"
+                  required
+                  className={styles.formInput}
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Frontend developer training and 2-month internship"
+                />
+              </div>
             </div>
 
-            {/* 2. DESCRIPTION */}
-            <div>
-              <label className={styles.formLabel} style={{ fontWeight: 700, fontSize: '13px', display: 'block', marginBottom: '6px' }}>
-                Description *
-              </label>
-              <textarea
-                required
-                rows={3}
-                className={styles.formTextarea}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Comprehensive overview of training modules, technologies, minor/major capstones, and industrial internship details..."
-              />
+            <div className={styles.formSection}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Description *</label>
+                <textarea
+                  required
+                  rows={3}
+                  className={styles.formTextarea}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Training modules, technologies, minor and major projects, and internship details"
+                />
+              </div>
             </div>
 
-            {/* 3. THUMBNAIL */}
-            <div style={{ padding: '16px 18px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <ImageIcon size={16} color="#ea580c" /> Program Thumbnail
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Thumbnail</h4>
                 {thumbnail && (
                   <button
                     type="button"
@@ -4328,82 +3309,56 @@ function TrainingFormModal({
                       setThumbnail('');
                       setThumbnailStats(null);
                     }}
-                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                    className={styles.dangerLink}
                   >
-                    Remove Thumbnail
+                    Remove
                   </button>
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <div className={styles.thumbEditor}>
                 {thumbnail ? (
-                  <div style={{ position: 'relative', width: '200px', height: '112px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #ea580c', flexShrink: 0, background: '#1c1917' }}>
-                    <img src={thumbnail} alt="Thumbnail Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
+                  <img src={thumbnail} alt="Thumbnail preview" className={styles.thumbPreview} />
                 ) : (
-                  <div style={{ width: '200px', height: '112px', borderRadius: '10px', border: '2px dashed #d6d3d1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#a8a29e', gap: '6px', flexShrink: 0, background: '#ffffff' }}>
-                    <ImageIcon size={26} color="#d6d3d1" />
-                    <span style={{ fontSize: '11px', fontWeight: 600 }}>16:9 Thumbnail</span>
-                  </div>
+                  <div className={`${styles.thumbPreview} ${styles.thumbEmpty}`}>16:9 image</div>
                 )}
 
-                <div style={{ flex: 1, minWidth: '240px' }}>
-                  <label
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '9px 16px',
-                      borderRadius: '10px',
-                      background: '#ea580c',
-                      color: '#ffffff',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
-                    }}
-                  >
-                    <Upload size={15} />
-                    {isCompressingThumb ? 'Compressing...' : 'Upload Image File'}
+                <div className={styles.thumbControls}>
+                  <label className={styles.uploadBtn}>
+                    <Upload size={14} />
+                    {isCompressingThumb ? 'Compressing...' : 'Upload image'}
                     <input
                       type="file"
                       accept="image/*"
                       onChange={handleThumbnailFile}
-                      style={{ display: 'none' }}
+                      className={styles.hiddenInput}
                       disabled={isCompressingThumb}
                     />
                   </label>
 
                   {thumbnailStats && (
-                    <div style={{ marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 8px', borderRadius: '6px', background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', fontSize: '11px', fontWeight: 700 }}>
-                      <Zap size={13} color="#059669" />
-                      Optimized: {thumbnailStats.orig} &rarr; {thumbnailStats.comp} ({thumbnailStats.saved}% saved)
-                    </div>
+                    <span className={styles.hint}>
+                      Compressed {thumbnailStats.orig} to {thumbnailStats.comp} ({thumbnailStats.saved}% smaller)
+                    </span>
                   )}
 
-                  <div style={{ marginTop: '10px' }}>
-                    <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
-                      Or paste direct image URL:
-                    </span>
+                  <div className={styles.formGroup}>
+                    <span className={styles.hint}>Or paste an image URL</span>
                     <input
                       type="url"
                       value={thumbnail}
                       onChange={(e) => setThumbnail(e.target.value)}
-                      placeholder="https://images.unsplash.com/... or CDN link"
-                      className={styles.formInput}
-                      style={{ padding: '7px 10px', fontSize: '12px' }}
+                      placeholder="https://..."
+                      className={`${styles.formInput} ${styles.formInputSm}`}
                     />
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* 3b. OFFICIAL INTERNSHIP & TRAINING BROCHURE (PDF / PPT / DOCUMENT) */}
-            <div style={{ marginBottom: '22px', padding: '18px 20px', background: '#fafaf9', borderRadius: '14px', border: '1.5px solid #e7e5e4' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#1c1917', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <BookOpen size={16} color="#059669" /> Official Program Brochure (PDF / PPT / Document)
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Brochure (PDF, PPT or document)</h4>
                 {brochureUrl && (
                   <button
                     type="button"
@@ -4411,94 +3366,54 @@ function TrainingFormModal({
                       setBrochureUrl('');
                       setBrochureName('');
                     }}
-                    style={{ background: 'none', border: 'none', color: '#ef4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                    className={styles.dangerLink}
                   >
-                    Remove Brochure
+                    Remove
                   </button>
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <label
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    background: '#059669',
-                    color: '#ffffff',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: uploadingBrochure ? 'not-allowed' : 'pointer',
-                    boxShadow: '0 2px 8px rgba(5, 150, 105, 0.25)',
-                  }}
-                >
+              <div className={styles.inlineRow}>
+                <label className={`${styles.uploadBtn} ${uploadingBrochure ? styles.uploadBtnBusy : ''}`}>
                   <Upload size={14} />
-                  {uploadingBrochure ? 'Uploading Document...' : 'Upload Program Brochure (PDF/PPT)'}
+                  {uploadingBrochure ? 'Uploading...' : 'Upload brochure'}
                   <input
                     type="file"
                     accept=".pdf,.ppt,.pptx,.doc,.docx"
                     onChange={handleUploadBrochure}
-                    style={{ display: 'none' }}
+                    className={styles.hiddenInput}
                     disabled={uploadingBrochure}
                   />
                 </label>
 
                 {brochureUrl && (
-                  <a
-                    href={brochureUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '7px 12px',
-                      background: '#ecfdf5',
-                      border: '1px solid #a7f3d0',
-                      borderRadius: '8px',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      color: '#065f46',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <CheckCircle2 size={14} color="#059669" />
-                    <span>{brochureName || 'Brochure Attached'} &bull; View PDF/PPT &rarr;</span>
+                  <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                    {brochureName || 'Brochure attached'} <ExternalLink size={12} />
                   </a>
                 )}
               </div>
 
-              <div style={{ marginTop: '10px' }}>
-                <span style={{ fontSize: '11px', color: '#78716c', display: 'block', marginBottom: '4px' }}>
-                  Or paste direct brochure URL (Cloudinary, Drive, AWS S3):
-                </span>
+              <div className={styles.formGroup}>
+                <span className={styles.hint}>Or paste a brochure URL (Cloudinary, Drive, S3)</span>
                 <input
                   type="url"
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${styles.formInputSm}`}
                   value={brochureUrl}
                   onChange={(e) => setBrochureUrl(e.target.value)}
                   placeholder="https://.../internship-brochure.pdf"
-                  style={{ padding: '7px 10px', fontSize: '12px' }}
                 />
               </div>
-            </div>
+            </section>
 
-            {/* 4. TRAINING FEE'S (ORIGINAL, AFTER DISCOUNT) */}
-            <div style={{ padding: '16px 18px', background: '#ecfdf5', borderRadius: '14px', border: '1.5px solid #a7f3d0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 800, fontSize: '13px', color: '#065f46', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <IndianRupee size={16} color="#059669" /> Training Fee&apos;s
-                </span>
-                <span style={{ fontSize: '11px', fontWeight: 800, background: '#ffffff', color: '#059669', padding: '3px 8px', borderRadius: '6px', border: '1px solid #a7f3d0' }}>
-                  2-Month Industrial Internship is 100% Free of Cost (₹0)
-                </span>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Training fee</h4>
+                <span className={styles.hint}>The 2-month internship itself is free (₹0).</span>
               </div>
 
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel} style={{ color: '#065f46' }}>Original Training Fee (₹)</label>
+                  <label className={styles.formLabel}>Original training fee (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -4506,15 +3421,12 @@ function TrainingFormModal({
                     value={originalPrice}
                     onChange={(e) => setOriginalPrice(e.target.value)}
                     placeholder="e.g. 7999"
-                    style={{ background: '#ffffff' }}
                   />
-                  <span style={{ fontSize: '11px', color: '#047857', marginTop: '4px', display: 'block' }}>
-                    Strikethrough base tuition fee
-                  </span>
+                  <span className={styles.hint}>Shown struck through next to the fee.</span>
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel} style={{ color: '#065f46' }}>Training Fee After Discount (₹) *</label>
+                  <label className={styles.formLabel}>Training fee after discount (₹) *</label>
                   <input
                     type="number"
                     min="0"
@@ -4523,55 +3435,25 @@ function TrainingFormModal({
                     value={trainingPrice}
                     onChange={(e) => setTrainingPrice(e.target.value)}
                     placeholder="e.g. 2400"
-                    style={{ fontWeight: 700, color: '#059669', background: '#ffffff' }}
                   />
-                  <span style={{ fontSize: '11px', color: '#047857', marginTop: '4px', display: 'block' }}>
-                    {scholarshipPct > 0 ? `Learner pays ₹${numDiscountFee} (${scholarshipPct}% scholarship)` : 'Final tuition fee'}
+                  <span className={styles.hint}>
+                    {scholarshipPct > 0 ? `Learner pays ₹${numDiscountFee} (${scholarshipPct}% scholarship)` : 'Final training fee'}
                   </span>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* 5. 3 CURRICULUM SECTIONS CRUD */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {/* SECTION 1: Training Video & PPT */}
-              {renderSectionCrud(
-                1,
-                'Section 1: Training Videos & Related PPTs',
-                '#ea580c',
-                '#fafaf9',
-                '#e7e5e4',
-                sec1Items
-              )}
-
-              {/* SECTION 2: Minor Project PPT & Related Video */}
-              {renderSectionCrud(
-                2,
-                'Section 2: Minor Project PPT & Related Videos',
-                '#059669',
-                '#ecfdf5',
-                '#a7f3d0',
-                sec2Items
-              )}
-
-              {/* SECTION 3: Major Project & PPT Related to Video */}
-              {renderSectionCrud(
-                3,
-                'Section 3: Major Project Video & Related PPTs',
-                '#7c3aed',
-                '#f5f3ff',
-                '#ddd6fe',
-                sec3Items
-              )}
-            </div>
+            {renderSectionCrud(1, 'Section 1: training videos and slides', sec1Items)}
+            {renderSectionCrud(2, 'Section 2: minor project slides and videos', sec2Items)}
+            {renderSectionCrud(3, 'Section 3: major project videos and slides', sec3Items)}
           </div>
 
           <div className={styles.modalFooter}>
             <button type="button" onClick={onClose} className={styles.cancelBtn}>
               Cancel
             </button>
-            <button type="submit" className={styles.submitBtn} style={{ background: 'linear-gradient(135deg, #059669 0%, #047857 100%)' }}>
-              <Check size={16} /> Save Program &amp; Curriculum
+            <button type="submit" className={styles.submitBtn}>
+              Save program
             </button>
           </div>
         </form>
@@ -4645,239 +3527,124 @@ function CareerFormModal({
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '680px' }}>
+      <div className={`${styles.modalCard} ${styles.modalCardNarrow}`} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: '#fafaf9',
-                color: '#ea580c',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Briefcase size={20} />
-            </div>
-            <div>
-              <h3 className={styles.modalTitle} style={{ margin: 0, fontSize: '18px' }}>
-                {career ? 'Edit Career Opening' : 'Post New Career Opportunity'}
-              </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#78716c' }}>
-                Create or update a position visible to aspiring candidates on Binary Vidya Careers.
-              </p>
-            </div>
+          <div>
+            <h3 className={styles.modalTitle}>{career ? 'Edit job opening' : 'Add job opening'}</h3>
+            <p className={styles.modalSubtitle}>Shown on the careers page.</p>
           </div>
-          <button onClick={onClose} className={styles.closeModalBtn}>
-            <X size={20} />
+          <button type="button" onClick={onClose} className={styles.closeModalBtn} aria-label="Close">
+            <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className={styles.modalBody}>
             <div className={styles.formGrid}>
-              {/* 1. JOB TITLE */}
               <div className={`${styles.formGroup} ${styles.formFullWidth}`}>
-                <label className={styles.formLabel}>
-                  Job Title <span style={{ color: '#ef4444' }}>*</span>
-                </label>
+                <label className={styles.formLabel}>Job title *</label>
                 <input
                   type="text"
                   required
                   className={styles.formInput}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Senior Full Stack Developer or Web Development Intern"
+                  placeholder="e.g. Full stack developer or web development intern"
                 />
               </div>
 
-              {/* 2. EMPLOYMENT TYPE */}
               <div className={`${styles.formGroup} ${styles.formFullWidth}`}>
-                <label className={styles.formLabel}>
-                  Employment Type <span style={{ color: '#ef4444' }}>*</span>
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+                <span className={styles.formLabel}>Employment type *</span>
+                <div className={styles.segmented} role="group" aria-label="Employment type">
                   <button
                     type="button"
                     onClick={() => setEmploymentType('full-time')}
-                    style={{
-                      padding: '14px 16px',
-                      borderRadius: '12px',
-                      border: employmentType === 'full-time' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: employmentType === 'full-time' ? '#fafaf9' : '#ffffff',
-                      color: employmentType === 'full-time' ? '#c2410c' : '#57534e',
-                      fontWeight: 700,
-                      fontSize: '14px',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      transition: 'all 0.2s',
-                    }}
+                    className={`${styles.segmentBtn} ${employmentType === 'full-time' ? styles.segmentBtnActive : ''}`}
+                    aria-pressed={employmentType === 'full-time'}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Briefcase size={20} color={employmentType === 'full-time' ? '#ea580c' : '#78716c'} />
-                      <span>Full-Time</span>
-                    </div>
-                    {employmentType === 'full-time' && <Check size={18} color="#ea580c" />}
+                    Full-time
                   </button>
-
                   <button
                     type="button"
                     onClick={() => setEmploymentType('internship')}
-                    style={{
-                      padding: '14px 16px',
-                      borderRadius: '12px',
-                      border: employmentType === 'internship' ? '2px solid #ea580c' : '1.5px solid #e7e5e4',
-                      background: employmentType === 'internship' ? '#fafaf9' : '#ffffff',
-                      color: employmentType === 'internship' ? '#c2410c' : '#57534e',
-                      fontWeight: 700,
-                      fontSize: '14px',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      transition: 'all 0.2s',
-                    }}
+                    className={`${styles.segmentBtn} ${employmentType === 'internship' ? styles.segmentBtnActive : ''}`}
+                    aria-pressed={employmentType === 'internship'}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <GraduationCap size={20} color={employmentType === 'internship' ? '#ea580c' : '#78716c'} />
-                      <span>Internship</span>
-                    </div>
-                    {employmentType === 'internship' && <Check size={18} color="#ea580c" />}
+                    Internship
                   </button>
                 </div>
               </div>
 
-              {/* 3. LOCATION */}
               <div className={`${styles.formGroup} ${styles.formFullWidth}`}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <label className={styles.formLabel} style={{ marginBottom: 0 }}>
-                    Location <span style={{ color: '#ef4444' }}>*</span>
-                  </label>
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                <div className={styles.sectionHead}>
+                  <label className={styles.formLabel}>Location *</label>
+                  <div className={styles.segmented} role="group" aria-label="Location type">
                     <button
                       type="button"
                       onClick={handleSelectRemote}
-                      style={{
-                        padding: '6px 14px',
-                        borderRadius: '8px',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        border: locationMode === 'remote' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                        background: locationMode === 'remote' ? '#fafaf9' : '#fafaf9',
-                        color: locationMode === 'remote' ? '#c2410c' : '#57534e',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                      }}
+                      className={`${styles.segmentBtn} ${locationMode === 'remote' ? styles.segmentBtnActive : ''}`}
+                      aria-pressed={locationMode === 'remote'}
                     >
-                      <Globe size={15} /> Remote
+                      Remote
                     </button>
                     <button
                       type="button"
                       onClick={handleSelectWriteLocation}
-                      style={{
-                        padding: '6px 14px',
-                        borderRadius: '8px',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        border: locationMode === 'custom' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                        background: locationMode === 'custom' ? '#fafaf9' : '#fafaf9',
-                        color: locationMode === 'custom' ? '#c2410c' : '#57534e',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                      }}
+                      className={`${styles.segmentBtn} ${locationMode === 'custom' ? styles.segmentBtnActive : ''}`}
+                      aria-pressed={locationMode === 'custom'}
                     >
-                      <MapPin size={15} /> Write Location
+                      Office or hybrid
                     </button>
                   </div>
                 </div>
 
-                <div style={{ position: 'relative' }}>
-                  <input
-                    type="text"
-                    required
-                    className={styles.formInput}
-                    value={location}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setLocation(val);
-                      if (val.trim().toLowerCase().includes('remote')) {
-                        setLocationMode('remote');
-                      } else {
-                        setLocationMode('custom');
-                      }
-                    }}
-                    placeholder={
-                      locationMode === 'remote'
-                        ? 'Remote (Work From Home / Anywhere)'
-                        : 'Write location (e.g. Noida, Sector 62 / Bengaluru / Hybrid)'
+                <input
+                  type="text"
+                  required
+                  className={styles.formInput}
+                  value={location}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setLocation(val);
+                    if (val.trim().toLowerCase().includes('remote')) {
+                      setLocationMode('remote');
+                    } else {
+                      setLocationMode('custom');
                     }
-                    style={{ paddingLeft: '38px' }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: '12px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      pointerEvents: 'none',
-                      color: '#a8a29e',
-                    }}
-                  >
-                    {locationMode === 'remote' ? <Globe size={18} /> : <MapPin size={18} />}
-                  </div>
-                </div>
-                <div style={{ fontSize: '12px', color: '#78716c', marginTop: '4px' }}>
+                  }}
+                  placeholder={
+                    locationMode === 'remote'
+                      ? 'Remote'
+                      : 'e.g. Noida, Sector 62 / Bengaluru / Hybrid'
+                  }
+                />
+                <span className={styles.hint}>
                   {locationMode === 'remote'
-                    ? '💡 Selected: Remote / Work From Anywhere (You can also customize the text above).'
-                    : '✍️ Write any specific office, city, or hybrid location in the field above.'}
-                </div>
+                    ? 'Remote is selected. You can still edit the text.'
+                    : 'Enter the office, city or hybrid arrangement.'}
+                </span>
               </div>
 
-              {/* 4. JOB SUMMARY & DESCRIPTION */}
               <div className={`${styles.formGroup} ${styles.formFullWidth}`}>
-                <label className={styles.formLabel}>
-                  Job Summary &amp; Description <span style={{ color: '#ef4444' }}>*</span>
-                </label>
+                <label className={styles.formLabel}>Job description *</label>
                 <textarea
                   required
                   rows={8}
                   className={styles.formTextarea}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Provide an overview of the role, key responsibilities, expectations, qualifications, and perks..."
-                  style={{ minHeight: '160px', lineHeight: '1.6', fontSize: '14px' }}
+                  placeholder="The role, responsibilities, requirements and benefits"
                 />
               </div>
 
-              {/* 5. OPTIONAL MORE DETAILS */}
-              <div className={`${styles.formGroup} ${styles.formFullWidth}`} style={{ marginTop: '4px' }}>
+              <div className={`${styles.formGroup} ${styles.formFullWidth}`}>
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#ea580c',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '4px 0',
-                  }}
+                  className={styles.textLink}
+                  aria-expanded={showAdvanced}
                 >
-                  <Settings2 size={15} />
-                  {showAdvanced ? 'Hide Additional Details' : 'Show Additional Details (Department, Salary/Stipend, Status)'}
+                  {showAdvanced ? 'Hide department, pay and status' : 'Set department, pay and status'}
                 </button>
               </div>
 
@@ -4900,7 +3667,7 @@ function CareerFormModal({
 
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>
-                      {employmentType === 'internship' ? 'Stipend' : 'Compensation / Salary'}
+                      {employmentType === 'internship' ? 'Stipend' : 'Salary'}
                     </label>
                     <input
                       type="text"
@@ -4916,13 +3683,13 @@ function CareerFormModal({
                   </div>
 
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Hiring Status</label>
+                    <label className={styles.formLabel}>Status</label>
                     <select
                       className={styles.formSelect}
                       value={status}
                       onChange={(e) => setStatus(e.target.value as any)}
                     >
-                      <option value="active">Active (Open)</option>
+                      <option value="active">Active (open)</option>
                       <option value="closed">Closed</option>
                     </select>
                   </div>
@@ -4936,7 +3703,7 @@ function CareerFormModal({
               Cancel
             </button>
             <button type="submit" className={styles.submitBtn}>
-              <Check size={16} /> {career ? 'Update Career Opening' : 'Post Opening'}
+              {career ? 'Save changes' : 'Publish opening'}
             </button>
           </div>
         </form>
@@ -5066,94 +3833,57 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
     }
   };
 
+  const permissionOptions: { key: keyof TeamMemberPermissions; title: string; desc: string }[] = [
+    { key: 'manageCourses', title: 'Courses', desc: 'Create, edit and publish courses, lessons and videos.' },
+    { key: 'manageTraining', title: 'Training and internships', desc: 'Programs, tracks, weekend timings, syllabus and pricing.' },
+    { key: 'manageCareers', title: 'Careers', desc: 'Post and edit job openings and review applicants.' },
+    { key: 'viewAnalytics', title: 'Analytics', desc: 'Student counts, enrolments and platform figures.' },
+    { key: 'manageCertificates', title: 'Certificates', desc: 'Issue and verify completion certificates, LORs and internship letters.' },
+    { key: 'manageTeam', title: 'Staff management', desc: 'Add staff, set departments and change their permissions.' },
+  ];
+
   return (
     <div className={styles.modalOverlay}>
-      <div className={styles.modalContainer} style={{ maxWidth: '780px' }}>
+      <div className={styles.modalCard}>
         <div className={styles.modalHeader}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#ffffff',
-              }}
-            >
-              <Users size={20} />
-            </div>
-            <div>
-              <h2 className={styles.modalTitle}>
-                {isEditing ? `Edit Team Member: ${member?.name}` : 'Add New Staff Team Member'}
-              </h2>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#78716c' }}>
-                Assign department roles and customize granular administrative access permissions.
-              </p>
-            </div>
+          <div>
+            <h2 className={styles.modalTitle}>{isEditing ? `Edit ${member?.name}` : 'Add staff member'}</h2>
+            <p className={styles.modalSubtitle}>Department and what this person can access.</p>
           </div>
-          <button onClick={onClose} className={styles.closeBtn} title="Close Modal">
+          <button type="button" onClick={onClose} className={styles.closeModalBtn} title="Close" aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className={styles.modalBody} style={{ maxHeight: '72vh', overflowY: 'auto' }}>
-            {formError && (
-              <div
-                style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  color: '#dc2626',
-                  padding: '12px 14px',
-                  borderRadius: '10px',
-                  fontSize: '13px',
-                  marginBottom: '16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                }}
-              >
-                <AlertCircle size={16} /> {formError}
-              </div>
-            )}
+          <div className={styles.modalBody}>
+            {formError && <div className={styles.formError}>{formError}</div>}
 
-            <div className={styles.securityNoticeBanner}>
-              <ShieldCheck size={18} />
-              <span>
-                <strong>Access Policy:</strong> Super Administrators and the HR Team have authorization to add staff members and assign departmental roles. Root Super Admin (aryar0779@gmail.com) remains permanently protected.
-              </span>
-            </div>
+            <p className={styles.infoNote}>
+              Super admins and the HR team can add staff and assign departments. The root super admin (aryar0779@gmail.com)
+              cannot be changed or removed.
+            </p>
 
-            {/* Department Quick Presets */}
             <div className={styles.presetContainer}>
-              <span className={styles.presetLabel}>Select Department Preset (Auto-Configures Access):</span>
-              <div className={styles.presetButtonGroup}>
-                {[
-                  { name: 'HR Team', icon: <Briefcase size={13} /> },
-                  { name: 'Content Team', icon: <BookOpen size={13} /> },
-                  { name: 'Student Operations', icon: <Zap size={13} /> },
-                  { name: 'Instructors & Mentors', icon: <GraduationCap size={13} /> },
-                ].map((preset) => (
+              <span className={styles.presetLabel}>Department preset (sets permissions below)</span>
+              <div className={styles.segmented} role="group" aria-label="Department preset">
+                {['HR Team', 'Content Team', 'Student Operations', 'Instructors & Mentors'].map((presetName) => (
                   <button
-                    key={preset.name}
+                    key={presetName}
                     type="button"
-                    onClick={() => applyPreset(preset.name)}
-                    className={`${styles.presetBtn} ${department === preset.name ? styles.presetBtnActive : ''}`}
+                    onClick={() => applyPreset(presetName)}
+                    className={`${styles.segmentBtn} ${department === presetName ? styles.segmentBtnActive : ''}`}
+                    aria-pressed={department === presetName}
                   >
-                    {preset.icon}
-                    <span>{preset.name}</span>
+                    {presetName}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Basic Info Grid */}
             <div className={styles.formGrid}>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Full Name *</label>
+                <label className={styles.formLabel}>Full name *</label>
                 <input
                   type="text"
                   required
@@ -5165,7 +3895,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Staff Work Email *</label>
+                <label className={styles.formLabel}>Work email *</label>
                 <input
                   type="email"
                   required
@@ -5174,12 +3904,11 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="priya.hr@binaryvidya.com"
-                  style={isEditing ? { background: '#f5f5f4', cursor: 'not-allowed' } : {}}
                 />
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Mobile / WhatsApp (Optional)</label>
+                <label className={styles.formLabel}>Mobile or WhatsApp (optional)</label>
                 <input
                   type="text"
                   className={styles.formInput}
@@ -5190,7 +3919,7 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Assigned Department *</label>
+                <label className={styles.formLabel}>Department *</label>
                 <select
                   className={styles.formSelect}
                   value={department}
@@ -5202,14 +3931,18 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                   <option value="Instructors & Mentors">Instructors & Mentors</option>
                   <option value="Custom Department">Custom Department</option>
                 </select>
-                <div style={{ fontSize: '11px', color: '#78716c', marginTop: '4px' }}>
-                  Need to add Sales / CRM agents (CSM, BDA, Lead Gen)? <a href="/sales/team" target="_blank" rel="noreferrer" style={{ color: '#ea580c', fontWeight: 600 }}>Use Sales Team Portal &rarr;</a>
-                </div>
+                <span className={styles.hint}>
+                  Sales and CRM agents are added in the{' '}
+                  <a href="/sales/team" target="_blank" rel="noreferrer" className={styles.textLink}>
+                    sales team console
+                  </a>
+                  .
+                </span>
               </div>
 
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
-                  {isEditing ? 'New Password (leave blank to keep current)' : 'Login Password *'}
+                  {isEditing ? 'New password (leave blank to keep the current one)' : 'Login password *'}
                 </label>
                 <input
                   type="text"
@@ -5221,30 +3954,22 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Account Status</label>
+                <label className={styles.formLabel}>Account status</label>
                 <select
                   className={styles.formSelect}
                   value={teamStatus}
                   onChange={(e) => setTeamStatus(e.target.value as any)}
                 >
-                  <option value="active">Active (Access Enabled)</option>
-                  <option value="suspended">Suspended (Access Blocked)</option>
+                  <option value="active">Active</option>
+                  <option value="suspended">Suspended (cannot sign in to admin)</option>
                 </select>
               </div>
             </div>
 
-            {/* Granular Permissions Section */}
-            <div style={{ marginTop: '24px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#1c1917' }}>
-                    Granular Access &amp; Permissions
-                  </h4>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#78716c' }}>
-                    Control what this team member can view, create, edit, or manage on Binary Vidya.
-                  </p>
-                </div>
-                <div style={{ display: 'flex', gap: '8px' }}>
+            <section className={styles.formSection}>
+              <div className={styles.sectionHead}>
+                <h4 className={styles.sectionTitle}>Permissions</h4>
+                <div className={styles.inlineRow}>
                   <button
                     type="button"
                     onClick={() =>
@@ -5257,18 +3982,10 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                         manageTeam: true,
                       })
                     }
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#ea580c',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
+                    className={styles.textLink}
                   >
-                    Check All
+                    Select all
                   </button>
-                  <span style={{ color: '#d6d3d1' }}>•</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -5281,169 +3998,41 @@ function TeamMemberModal({ member, onClose, onSave }: TeamMemberModalProps) {
                         manageTeam: false,
                       })
                     }
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#78716c',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
+                    className={styles.textLinkMuted}
                   >
-                    Clear All
+                    Clear
                   </button>
                 </div>
               </div>
 
               <div className={styles.permissionCardGrid}>
-                {/* Courses Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.manageCourses ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('manageCourses')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={permissions.manageCourses}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <BookOpen size={15} color="#ea580c" /> Course Management
+                {permissionOptions.map((opt) => (
+                  <label
+                    key={opt.key}
+                    className={`${styles.permissionCard} ${permissions[opt.key] ? styles.permissionCardActive : ''}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(permissions[opt.key])}
+                      onChange={() => togglePermission(opt.key)}
+                      className={styles.permissionCheckbox}
+                    />
+                    <span className={styles.permissionContent}>
+                      <span className={styles.permissionTitle}>{opt.title}</span>
+                      <span className={styles.permissionDesc}>{opt.desc}</span>
                     </span>
-                    <span className={styles.permissionDesc}>
-                      Create, edit, and publish technical courses, chapters, lectures, and video tutorials.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Training Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.manageTraining ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('manageTraining')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={permissions.manageTraining}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <GraduationCap size={15} color="#059669" /> Training &amp; Internships
-                    </span>
-                    <span className={styles.permissionDesc}>
-                      Manage cohort programs, tracks, weekend timings, curriculum syllabus, and pricing.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Careers Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.manageCareers ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('manageCareers')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={permissions.manageCareers}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <Briefcase size={15} color="#7c3aed" /> Careers &amp; Hiring
-                    </span>
-                    <span className={styles.permissionDesc}>
-                      Post job vacancies, update job descriptions, review applicants, and manage recruitment.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Analytics Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.viewAnalytics ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('viewAnalytics')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={permissions.viewAnalytics}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <TrendingUp size={15} color="#d97706" /> Platform Analytics
-                    </span>
-                    <span className={styles.permissionDesc}>
-                      Access student counts, enrollment trends, platform metrics, and system activity logs.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Certificates Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.manageCertificates ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('manageCertificates')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={permissions.manageCertificates}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <Award size={15} color="#d97706" /> Certificate Verification
-                    </span>
-                    <span className={styles.permissionDesc}>
-                      Issue and verify authenticated certificates of completion, LORs, and internship credentials.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Team Management Permission */}
-                <div
-                  className={`${styles.permissionCard} ${permissions.manageTeam ? styles.permissionCardActive : ''}`}
-                  onClick={() => togglePermission('manageTeam')}
-                >
-                  <input
-                    type="checkbox"
-                    checked={Boolean(permissions.manageTeam)}
-                    onChange={() => {}}
-                    className={styles.permissionCheckbox}
-                  />
-                  <div className={styles.permissionContent}>
-                    <span className={styles.permissionTitle}>
-                      <Users size={15} color="#c2410c" /> Team &amp; Staff Management
-                    </span>
-                    <span className={styles.permissionDesc}>
-                      Add new staff team members, configure department roles, and manage access permissions (HR &amp; Leadership).
-                    </span>
-                  </div>
-                </div>
+                  </label>
+                ))}
               </div>
-            </div>
+            </section>
           </div>
 
           <div className={styles.modalFooter}>
             <button type="button" onClick={onClose} className={styles.cancelBtn} disabled={submitting}>
               Cancel
             </button>
-            <button
-              type="submit"
-              className={styles.submitBtn}
-              style={{ background: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)' }}
-              disabled={submitting}
-            >
-              {submitting ? (
-                <>
-                  <RefreshCw size={16} className={styles.spinner} /> Saving...
-                </>
-              ) : (
-                <>
-                  <Check size={16} /> {isEditing ? 'Save Changes' : 'Create Team Member'}
-                </>
-              )}
+            <button type="submit" className={styles.submitBtn} disabled={submitting}>
+              {submitting ? 'Saving...' : isEditing ? 'Save changes' : 'Add staff member'}
             </button>
           </div>
         </form>

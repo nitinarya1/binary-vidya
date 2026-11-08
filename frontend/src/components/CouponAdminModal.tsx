@@ -1,23 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  X,
-  Tag,
-  Percent,
-  IndianRupee,
-  Check,
-  AlertCircle,
-  Sparkles,
-  Calendar,
-  Layers,
-  HelpCircle,
-  RefreshCw,
-  Gift,
-  ArrowRight,
-  ShieldCheck,
-  Wand2,
-} from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
+import styles from './AdminModal.module.css';
 
 export interface CouponItem {
   id?: string;
@@ -157,356 +142,101 @@ export function CouponAdminModal({
     }
   };
 
+  const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+
   return (
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 99999,
-        backgroundColor: 'rgba(28, 25, 23, 0.6)',
-        backdropFilter: 'blur(6px)',
-        WebkitBackdropFilter: 'blur(6px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-        overflowY: 'auto',
-      }}
+      className={`${styles.overlay} ${styles.overlayTop}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '700px',
-          maxHeight: '92vh',
-          backgroundColor: '#ffffff',
-          border: '1.5px solid #e7e5e4',
-          borderRadius: '20px',
-          boxShadow: '0 25px 50px -12px rgba(28, 25, 23, 0.25), 0 0 1px 1px rgba(28, 25, 23, 0.05)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          color: '#1c1917',
-          fontFamily: 'inherit',
-        }}
-      >
-        {/* Solid Light Mode Header */}
-        <div
-          style={{
-            padding: '22px 28px',
-            borderBottom: '1.5px solid #f5f5f4',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            backgroundColor: '#ffffff',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
-                border: '1px solid #e7e5e4',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#ea580c',
-                boxShadow: '0 2px 8px rgba(234, 88, 12, 0.12)',
-              }}
-            >
-              <Tag size={22} />
-            </div>
-            <div>
-              <h2 style={{ fontSize: '19px', fontWeight: 800, margin: 0, color: '#1c1917', letterSpacing: '-0.01em' }}>
-                {isEditing ? `Edit Coupon: ${couponToEdit?.code}` : 'Create New Discount Coupon'}
-              </h2>
-              <p style={{ fontSize: '13px', color: '#78716c', margin: '3px 0 0 0' }}>
-                Configure promo codes, percentage or cash discount, scope, and validity limits
-              </p>
-            </div>
+      <div className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title">
+        <div className={styles.header}>
+          <div>
+            <h2 id="coupon-modal-title" className={styles.title}>
+              {isEditing ? `Edit coupon ${couponToEdit?.code}` : 'New coupon'}
+            </h2>
+            <p className={styles.subtitle}>Code, discount, where it applies and when it expires.</p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            style={{
-              background: '#fafaf9',
-              border: '1px solid #e7e5e4',
-              borderRadius: '10px',
-              padding: '8px',
-              color: '#78716c',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.15s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#f5f5f4';
-              e.currentTarget.style.color = '#1c1917';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#fafaf9';
-              e.currentTarget.style.color = '#78716c';
-            }}
-            title="Close dialog"
-          >
+          <button type="button" onClick={onClose} className={styles.closeBtn} aria-label="Close" title="Close">
             <X size={18} />
           </button>
         </div>
 
-        {/* Scrollable Form Body - Pure Solid White */}
-        <form onSubmit={handleSubmit} style={{ overflowY: 'auto', padding: '24px 28px', backgroundColor: '#ffffff' }}>
+        <form onSubmit={handleSubmit} className={`${styles.body} ${styles.form}`}>
           {errorMsg && (
-            <div
-              style={{
-                marginBottom: '20px',
-                padding: '12px 16px',
-                borderRadius: '12px',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#991b1b',
-                fontSize: '13px',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-              }}
-            >
-              <AlertCircle size={18} color="#dc2626" style={{ flexShrink: 0 }} />
+            <div className={`${styles.notice} ${styles.noticeError} ${styles.noticeFlush}`} role="alert">
               <span>{errorMsg}</span>
             </div>
           )}
 
-          {/* Section 1: Promo Code & Status Toggle */}
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr', gap: '16px', marginBottom: '22px' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <label style={{ fontSize: '13px', fontWeight: 700, color: '#44403c' }}>
-                  Coupon Promo Code <span style={{ color: '#ef4444' }}>*</span>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <div className={styles.labelRow}>
+                <label htmlFor="coupon-code" className={styles.label}>
+                  Code
                 </label>
-                <button
-                  type="button"
-                  onClick={handleGenerateCode}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#ea580c',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '0 4px',
-                  }}
-                >
-                  <Wand2 size={12} /> Auto-Generate
+                <button type="button" onClick={handleGenerateCode} className={styles.linkBtn}>
+                  Generate
                 </button>
               </div>
-
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. FESTIVE25, FLAT500"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''))}
-                  style={{
-                    width: '100%',
-                    padding: '11px 14px',
-                    borderRadius: '10px',
-                    border: '1.5px solid #d6d3d1',
-                    backgroundColor: '#ffffff',
-                    color: '#1c1917',
-                    fontFamily: 'monospace',
-                    fontSize: '15px',
-                    fontWeight: 800,
-                    letterSpacing: '1px',
-                    boxSizing: 'border-box',
-                    outline: 'none',
-                    transition: 'border-color 0.15s ease',
-                  }}
-                  onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                  onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
-                />
-              </div>
-              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                Uppercase alphanumeric characters only (auto-converted).
-              </span>
+              <input
+                id="coupon-code"
+                type="text"
+                required
+                placeholder="e.g. FESTIVE25"
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''))}
+                className={`${styles.input} ${styles.mono}`}
+              />
+              <span className={styles.hint}>Letters, numbers, - and _. Converted to uppercase.</span>
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Coupon Status
+            <div className={styles.field}>
+              <span className={styles.label}>Status</span>
+              <label className={styles.checkboxRow}>
+                <input type="checkbox" checked={isActive} onChange={() => setIsActive(!isActive)} />
+                <span>Active</span>
               </label>
+              <span className={styles.hint}>
+                {isActive ? 'Students can apply this code.' : 'Saved but cannot be applied.'}
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label} id="coupon-type-label">
+              Discount type
+            </span>
+            <div className={styles.segmented} role="group" aria-labelledby="coupon-type-label">
               <button
                 type="button"
-                onClick={() => setIsActive(!isActive)}
-                style={{
-                  width: '100%',
-                  padding: '11px 14px',
-                  borderRadius: '10px',
-                  border: isActive ? '1.5px solid #a7f3d0' : '1.5px solid #d6d3d1',
-                  backgroundColor: isActive ? '#ecfdf5' : '#fafaf9',
-                  color: isActive ? '#047857' : '#78716c',
-                  fontSize: '13px',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <div
-                  style={{
-                    width: '9px',
-                    height: '9px',
-                    borderRadius: '50%',
-                    backgroundColor: isActive ? '#10b981' : '#a8a29e',
-                  }}
-                />
-                <span>{isActive ? 'Active (Live)' : 'Inactive (Draft)'}</span>
-              </button>
-              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block', textAlign: 'center' }}>
-                Click button to toggle live status
-              </span>
-            </div>
-          </div>
-
-          {/* Section 2: Discount Type Selector (Percentage vs Fixed Money Off) */}
-          <div style={{ marginBottom: '22px' }}>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '8px' }}>
-              Select Discount Type <span style={{ color: '#ef4444' }}>*</span>
-            </label>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '14px',
-              }}
-            >
-              {/* Percentage Toggle Card */}
-              <div
+                aria-pressed={discountType === 'percentage'}
                 onClick={() => setDiscountType('percentage')}
-                style={{
-                  padding: '16px',
-                  borderRadius: '14px',
-                  border:
-                    discountType === 'percentage'
-                      ? '2px solid #ea580c'
-                      : '1.5px solid #e7e5e4',
-                  backgroundColor:
-                    discountType === 'percentage'
-                      ? '#fafaf9'
-                      : '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '14px',
-                  transition: 'all 0.15s ease',
-                  boxShadow: discountType === 'percentage' ? '0 4px 14px rgba(234, 88, 12, 0.1)' : 'none',
-                }}
+                className={`${styles.segment} ${discountType === 'percentage' ? styles.segmentActive : ''}`}
               >
-                <div
-                  style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    backgroundColor: discountType === 'percentage' ? '#ea580c' : '#f5f5f4',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: discountType === 'percentage' ? '#ffffff' : '#78716c',
-                    flexShrink: 0,
-                  }}
-                >
-                  <Percent size={20} />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'percentage' ? '#c2410c' : '#1c1917' }}>
-                    Percentage Off (%)
-                  </div>
-                  <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
-                    e.g., 10%, 20%, 30% discount off tuition
-                  </div>
-                </div>
-                {discountType === 'percentage' && (
-                  <div style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: '#ea580c', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Check size={12} strokeWidth={3} />
-                  </div>
-                )}
-              </div>
-
-              {/* Fixed Money Off Toggle Card */}
-              <div
+                Percentage (%)
+              </button>
+              <button
+                type="button"
+                aria-pressed={discountType === 'fixed'}
                 onClick={() => setDiscountType('fixed')}
-                style={{
-                  padding: '16px',
-                  borderRadius: '14px',
-                  border:
-                    discountType === 'fixed'
-                      ? '2px solid #059669'
-                      : '1.5px solid #e7e5e4',
-                  backgroundColor:
-                    discountType === 'fixed'
-                      ? '#ecfdf5'
-                      : '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '14px',
-                  transition: 'all 0.15s ease',
-                  boxShadow: discountType === 'fixed' ? '0 4px 14px rgba(5, 150, 105, 0.1)' : 'none',
-                }}
+                className={`${styles.segment} ${discountType === 'fixed' ? styles.segmentActive : ''}`}
               >
-                <div
-                  style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    backgroundColor: discountType === 'fixed' ? '#059669' : '#f5f5f4',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: discountType === 'fixed' ? '#ffffff' : '#78716c',
-                    flexShrink: 0,
-                  }}
-                >
-                  <IndianRupee size={20} />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '14px', fontWeight: 800, color: discountType === 'fixed' ? '#047857' : '#1c1917' }}>
-                    Fixed Money Off (₹)
-                  </div>
-                  <div style={{ fontSize: '12px', color: '#78716c', marginTop: '2px' }}>
-                    e.g., Flat ₹500, ₹1,000, ₹2,000 off total
-                  </div>
-                </div>
-                {discountType === 'fixed' && (
-                  <div style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: '#059669', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Check size={12} strokeWidth={3} />
-                  </div>
-                )}
-              </div>
+                Fixed amount (₹)
+              </button>
             </div>
           </div>
 
-          {/* Section 3: Value and Applicability */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '22px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                {discountType === 'percentage' ? 'Percentage Off (%)' : 'Discount Amount (₹)'}{' '}
-                <span style={{ color: '#ef4444' }}>*</span>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label htmlFor="coupon-value" className={styles.label}>
+                {discountType === 'percentage' ? 'Percentage off' : 'Amount off'}
               </label>
-              <div style={{ position: 'relative' }}>
+              <div className={styles.inputWrap}>
                 <input
+                  id="coupon-value"
                   type="number"
                   min="1"
                   max={discountType === 'percentage' ? '100' : '50000'}
@@ -515,304 +245,110 @@ export function CouponAdminModal({
                   placeholder={discountType === 'percentage' ? '20' : '500'}
                   value={discountValue}
                   onChange={(e) => setDiscountValue(e.target.value === '' ? '' : Number(e.target.value))}
-                  style={{
-                    width: '100%',
-                    padding: '11px 40px 11px 14px',
-                    borderRadius: '10px',
-                    border: '1.5px solid #d6d3d1',
-                    backgroundColor: '#ffffff',
-                    color: '#1c1917',
-                    fontSize: '15px',
-                    fontWeight: 700,
-                    boxSizing: 'border-box',
-                    outline: 'none',
-                  }}
-                  onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                  onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+                  className={`${styles.input} ${styles.inputWithSuffix}`}
                 />
-                <span
-                  style={{
-                    position: 'absolute',
-                    right: '14px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    fontWeight: 800,
-                    color: discountType === 'percentage' ? '#ea580c' : '#059669',
-                    fontSize: '15px',
-                  }}
-                >
-                  {discountType === 'percentage' ? '%' : '₹'}
-                </span>
+                <span className={styles.suffix}>{discountType === 'percentage' ? '%' : '₹'}</span>
               </div>
-              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                {discountType === 'percentage' ? 'Value between 1% and 100%' : 'Exact cash deduction amount'}
+              <span className={styles.hint}>
+                {discountType === 'percentage' ? 'Between 1 and 100.' : 'Taken off the order total.'}
               </span>
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-                Applicable Program Scope
+            <div className={styles.field}>
+              <label htmlFor="coupon-scope" className={styles.label}>
+                Applies to
               </label>
               <select
+                id="coupon-scope"
                 value={applicableTo}
                 onChange={(e: any) => setApplicableTo(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '11px 14px',
-                  borderRadius: '10px',
-                  border: '1.5px solid #d6d3d1',
-                  backgroundColor: '#ffffff',
-                  color: '#1c1917',
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  boxSizing: 'border-box',
-                  cursor: 'pointer',
-                  outline: 'none',
-                }}
-                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+                className={styles.input}
               >
-                <option value="all">All Programs (Courses &amp; Training)</option>
-                <option value="courses">Courses Only (/courses/...)</option>
-                <option value="training">Training &amp; Internship Only</option>
+                <option value="all">Courses and training</option>
+                <option value="courses">Courses only</option>
+                <option value="training">Training and internship only</option>
               </select>
-              <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                Limits coupon usage to specific platform modules
-              </span>
             </div>
           </div>
 
-          {/* Section 4: Live Checkout Calculation Preview (Solid Light Mode) */}
-          <div
-            style={{
-              padding: '16px 20px',
-              borderRadius: '14px',
-              backgroundColor: '#fafaf9',
-              border: '1.5px solid #e7e5e4',
-              marginBottom: '22px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '14px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: '#fafaf9',
-                  border: '1px solid #e7e5e4',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ea580c',
-                  flexShrink: 0,
-                }}
-              >
-                <Sparkles size={18} />
-              </div>
-              <div>
-                <div style={{ fontSize: '13px', fontWeight: 800, color: '#292524' }}>
-                  Live Checkout Calculation Preview
-                </div>
-                <div style={{ fontSize: '12.5px', color: '#78716c', marginTop: '2px' }}>
-                  On a sample ₹{sampleAmount.toLocaleString('en-IN')} tuition: student saves{' '}
-                  <strong style={{ color: '#047857' }}>₹{simulatedSavings.toLocaleString('en-IN')}</strong> and pays{' '}
-                  <strong style={{ color: '#1c1917' }}>₹{simulatedFinal.toLocaleString('en-IN')}</strong>
-                </div>
-              </div>
-            </div>
-            <span
-              style={{
-                backgroundColor: discountType === 'percentage' ? '#fafaf9' : '#ecfdf5',
-                color: discountType === 'percentage' ? '#c2410c' : '#047857',
-                border: `1px solid ${discountType === 'percentage' ? '#e7e5e4' : '#a7f3d0'}`,
-                padding: '6px 12px',
-                borderRadius: '8px',
-                fontSize: '12.5px',
-                fontWeight: 800,
-                letterSpacing: '0.3px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {discountType === 'percentage' ? `${discountValue || 0}% OFF` : `FLAT ₹${discountValue || 0} OFF`}
-            </span>
-          </div>
+          <p className={styles.preview}>
+            On a {inr(sampleAmount)} order the student saves <strong>{inr(simulatedSavings)}</strong> and pays{' '}
+            <strong>{inr(simulatedFinal)}</strong>.
+          </p>
 
-          {/* Section 5: Conditions (Min Order, Max Cap, Expiry) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px', marginBottom: '22px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                Min Order Amount (₹)
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label htmlFor="coupon-min" className={styles.label}>
+                Minimum order (₹)
               </label>
               <input
+                id="coupon-min"
                 type="number"
                 min="0"
-                placeholder="0 (no minimum)"
+                placeholder="0 = no minimum"
                 value={minOrderAmount}
                 onChange={(e) => setMinOrderAmount(e.target.value === '' ? '' : Number(e.target.value))}
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: '1.5px solid #d6d3d1',
-                  backgroundColor: '#ffffff',
-                  color: '#1c1917',
-                  fontSize: '13px',
-                  boxSizing: 'border-box',
-                  outline: 'none',
-                }}
-                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+                className={styles.input}
               />
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                Max Discount Cap (₹)
+            <div className={styles.field}>
+              <label htmlFor="coupon-cap" className={styles.label}>
+                Maximum discount (₹)
               </label>
               <input
+                id="coupon-cap"
                 type="number"
                 min="0"
                 disabled={discountType === 'fixed'}
-                placeholder={discountType === 'fixed' ? 'N/A for fixed' : '0 (no cap)'}
+                placeholder={discountType === 'fixed' ? 'Not used for fixed' : '0 = no cap'}
                 value={discountType === 'fixed' ? '' : maxDiscountAmount}
                 onChange={(e) => setMaxDiscountAmount(e.target.value === '' ? '' : Number(e.target.value))}
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: '1.5px solid #d6d3d1',
-                  backgroundColor: discountType === 'fixed' ? '#f5f5f4' : '#ffffff',
-                  color: discountType === 'fixed' ? '#a8a29e' : '#1c1917',
-                  fontSize: '13px',
-                  boxSizing: 'border-box',
-                  outline: 'none',
-                }}
-                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+                className={styles.input}
               />
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                Expiry Date (Optional)
+            <div className={styles.field}>
+              <label htmlFor="coupon-expiry" className={styles.label}>
+                Expires on <span className={styles.optional}>(optional)</span>
               </label>
               <input
+                id="coupon-expiry"
                 type="date"
                 value={validUntil}
                 onChange={(e) => setValidUntil(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: '1.5px solid #d6d3d1',
-                  backgroundColor: '#ffffff',
-                  color: '#1c1917',
-                  fontSize: '13px',
-                  boxSizing: 'border-box',
-                  outline: 'none',
-                }}
-                onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-                onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+                className={styles.input}
               />
             </div>
           </div>
 
-          {/* Section 6: Description */}
-          <div style={{ marginBottom: '24px' }}>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#44403c', marginBottom: '6px' }}>
-              Offer Description / Promotional Tagline
+          <div className={styles.field}>
+            <label htmlFor="coupon-description" className={styles.label}>
+              Description <span className={styles.optional}>(optional)</span>
             </label>
             <textarea
+              id="coupon-description"
               rows={2}
-              placeholder="e.g., 20% Special Community Discount across all professional programs."
+              placeholder="e.g. 20% off for community members"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '11px 14px',
-                borderRadius: '10px',
-                border: '1.5px solid #d6d3d1',
-                backgroundColor: '#ffffff',
-                color: '#1c1917',
-                fontSize: '13.5px',
-                boxSizing: 'border-box',
-                resize: 'none',
-                outline: 'none',
-              }}
-              onFocus={(e) => (e.target.style.borderColor = '#ea580c')}
-              onBlur={(e) => (e.target.style.borderColor = '#d6d3d1')}
+              className={styles.input}
             />
           </div>
 
-          {/* Modal Footer Actions - Solid Light Mode */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'flex-end',
-              gap: '12px',
-              paddingTop: '18px',
-              borderTop: '1.5px solid #f5f5f4',
-              backgroundColor: '#ffffff',
-            }}
-          >
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={submitting}
-              style={{
-                padding: '11px 20px',
-                borderRadius: '10px',
-                border: '1.5px solid #e7e5e4',
-                backgroundColor: '#ffffff',
-                color: '#57534e',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#fafaf9';
-                e.currentTarget.style.borderColor = '#d6d3d1';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#ffffff';
-                e.currentTarget.style.borderColor = '#e7e5e4';
-              }}
-            >
+          <div className={styles.footer}>
+            <button type="button" onClick={onClose} disabled={submitting} className={styles.secondaryBtn}>
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              style={{
-                padding: '11px 24px',
-                borderRadius: '10px',
-                border: 'none',
-                background: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                color: '#ffffff',
-                fontSize: '13.5px',
-                fontWeight: 800,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
-                transition: 'all 0.15s ease',
-              }}
-            >
+            <button type="submit" disabled={submitting} className={styles.primaryBtn}>
               {submitting ? (
                 <>
-                  <RefreshCw size={15} style={{ animation: 'spin 1s linear infinite' }} /> Saving...
+                  <Loader2 size={15} className={styles.spin} /> Saving...
                 </>
+              ) : isEditing ? (
+                'Save changes'
               ) : (
-                <>
-                  <Check size={16} /> {isEditing ? 'Save Coupon Changes' : 'Create & Activate Coupon'}
-                </>
+                'Create coupon'
               )}
             </button>
           </div>

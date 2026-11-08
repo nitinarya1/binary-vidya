@@ -2,29 +2,9 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import {
-  X,
-  Radio,
-  Calendar,
-  Clock,
-  Upload,
-  Image as ImageIcon,
-  BookOpen,
-  GraduationCap,
-  Sparkles,
-  Loader2,
-  Trash2,
-  ExternalLink,
-  Plus,
-  Edit2,
-  Video,
-  CheckCircle2,
-  AlertCircle,
-  RefreshCw,
-  Square,
-  Layers,
-} from 'lucide-react';
+import { X, Loader2, RefreshCw, ExternalLink } from 'lucide-react';
 import { compressThumbnail } from '../lib/imageCompressor';
+import styles from './AdminModal.module.css';
 
 export interface ProgramOption {
   id: string;
@@ -131,10 +111,10 @@ export function ScheduleLiveModal({
 
     if (trainingPrograms.length > 0) {
       setSelectedProgramId(trainingPrograms[0].id);
-      setTitle(`${trainingPrograms[0].title} — Live Masterclass`);
+      setTitle(`${trainingPrograms[0].title}: live class`);
     } else if (courses.length > 0) {
       setSelectedProgramId(courses[0].id);
-      setTitle(`${courses[0].title} — Live Masterclass`);
+      setTitle(`${courses[0].title}: live class`);
     } else {
       setSelectedProgramId('');
     }
@@ -180,7 +160,7 @@ export function ScheduleLiveModal({
     const list = targetType === 'internship' ? trainingPrograms : courses;
     const found = list.find((p) => p.id === progId);
     if (found) {
-      setTitle(`${found.title} — Live Masterclass`);
+      setTitle(`${found.title}: live class`);
       if (targetType === 'course') {
         const chapters = found.chapters || [];
         if (chapters.length > 0) {
@@ -197,7 +177,7 @@ export function ScheduleLiveModal({
     const list = type === 'internship' ? trainingPrograms : courses;
     if (list.length > 0) {
       setSelectedProgramId(list[0].id);
-      setTitle(`${list[0].title} — Live Masterclass`);
+      setTitle(`${list[0].title}: live class`);
       if (type === 'internship') {
         setSection('training');
       } else {
@@ -265,7 +245,7 @@ export function ScheduleLiveModal({
         });
         const data = await res.json();
         if (data.success) {
-          setActionNotice({ type: 'success', message: 'Live session updated successfully!' });
+          setActionNotice({ type: 'success', message: 'Live class updated.' });
           fetchLiveSessions();
           setModalView('list');
           onSaved(data.session);
@@ -295,7 +275,7 @@ export function ScheduleLiveModal({
         if (data.success) {
           setActionNotice({
             type: 'success',
-            message: mode === 'live' ? 'Live session broadcast started!' : 'Class scheduled successfully!',
+            message: mode === 'live' ? 'Class created and started.' : 'Class scheduled.',
           });
           fetchLiveSessions();
           setModalView('list');
@@ -324,10 +304,10 @@ export function ScheduleLiveModal({
       });
       const data = await res.json();
       if (data.success) {
-        setActionNotice({ type: 'success', message: `"${session.title}" is now LIVE!` });
+        setActionNotice({ type: 'success', message: `"${session.title}" is now live.` });
         fetchLiveSessions();
       } else {
-        setActionNotice({ type: 'error', message: data.message || 'Failed to launch live broadcast' });
+        setActionNotice({ type: 'error', message: data.message || 'Failed to start class' });
       }
     } catch (err: any) {
       setActionNotice({ type: 'error', message: err.message });
@@ -336,7 +316,7 @@ export function ScheduleLiveModal({
 
   // Quick State Transition: End Live Session
   const handleQuickEndLive = async (session: LiveSessionRecord) => {
-    if (!confirm(`Are you sure you want to end live broadcast for "${session.title}"?`)) return;
+    if (!confirm(`End the live class "${session.title}"?`)) return;
     try {
       const res = await fetch('/api/live/sessions', {
         method: 'PUT',
@@ -348,7 +328,7 @@ export function ScheduleLiveModal({
       });
       const data = await res.json();
       if (data.success) {
-        setActionNotice({ type: 'success', message: `Class broadcast ended.` });
+        setActionNotice({ type: 'success', message: 'Class ended.' });
         fetchLiveSessions();
       } else {
         setActionNotice({ type: 'error', message: data.message || 'Failed to end session' });
@@ -360,14 +340,14 @@ export function ScheduleLiveModal({
 
   // Delete / Cancel Live Session
   const handleDeleteSession = async (session: LiveSessionRecord) => {
-    if (!confirm(`Are you sure you want to permanently delete live class "${session.title}"?`)) return;
+    if (!confirm(`Permanently delete the live class "${session.title}"?`)) return;
     try {
       const res = await fetch(`/api/live/sessions?id=${session.meetingId || session._id}`, {
         method: 'DELETE',
       });
       const data = await res.json();
       if (data.success) {
-        setActionNotice({ type: 'success', message: 'Session deleted successfully.' });
+        setActionNotice({ type: 'success', message: 'Class deleted.' });
         fetchLiveSessions();
       } else {
         setActionNotice({ type: 'error', message: data.message || 'Failed to delete session' });
@@ -394,682 +374,257 @@ export function ScheduleLiveModal({
     return sec;
   };
 
+  const statusLabel = (status: LiveSessionRecord['status']) => {
+    if (status === 'live') return 'Live now';
+    if (status === 'scheduled') return 'Scheduled';
+    return 'Ended';
+  };
+
+  const statusClass = (status: LiveSessionRecord['status']) => {
+    if (status === 'live') return styles.statusLive;
+    if (status === 'scheduled') return styles.statusScheduled;
+    return styles.statusEnded;
+  };
+
+  const selectedCourse = courses.find((c) => c.id === selectedProgramId);
+  const courseChapters = selectedCourse?.chapters || [];
+
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(28, 25, 23, 0.75)',
-        backdropFilter: 'blur(5px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-      }}
-      onClick={onClose}
-    >
+    <div className={styles.overlay} onClick={onClose}>
       <div
-        style={{
-          background: '#ffffff',
-          borderRadius: '18px',
-          width: '100%',
-          maxWidth: '820px',
-          maxHeight: '90vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.3)',
-          overflow: 'hidden',
-          animation: 'fadeInModal 0.2s ease-out',
-        }}
+        className={`${styles.panel} ${styles.panelWide}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="live-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div
-          style={{
-            padding: '18px 24px',
-            borderBottom: '1px solid #e7e5e4',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #fafaf9 0%, #ffffff 100%)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 4px 12px rgba(239, 68, 68, 0.35)',
-              }}
-            >
-              <Radio size={20} />
-            </div>
-            <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1c1917' }}>
-                Live Masterclass &amp; WebRTC Studio
-              </h3>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#78716c' }}>
-                Schedule classes, select curriculum section (Training / Minor / Major), or manage broadcasts.
-              </p>
-            </div>
+        <div className={styles.header}>
+          <div>
+            <h2 id="live-modal-title" className={styles.title}>
+              Live classes
+            </h2>
+            <p className={styles.subtitle}>Schedule, start, edit or end live classes for a course or training program.</p>
           </div>
-
-          <button
-            onClick={onClose}
-            style={{
-              background: '#f5f5f4',
-              border: 'none',
-              color: '#78716c',
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.15s ease',
-            }}
-            title="Close"
-          >
+          <button type="button" onClick={onClose} className={styles.closeBtn} aria-label="Close" title="Close">
             <X size={18} />
           </button>
         </div>
 
-        {/* Tab Switcher & Stats Bar */}
-        <div
-          style={{
-            padding: '12px 24px',
-            background: '#ffffff',
-            borderBottom: '1px solid #f5f5f4',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '12px',
-          }}
-        >
-          {/* Tabs */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className={styles.toolbar}>
+          <div className={styles.tabs}>
             <button
               type="button"
               onClick={() => {
                 setModalView('list');
                 setActionNotice(null);
               }}
-              style={{
-                padding: '8px 16px',
-                borderRadius: '9px',
-                fontSize: '13px',
-                fontWeight: 700,
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                background: modalView === 'list' ? '#292524' : '#f5f5f4',
-                color: modalView === 'list' ? '#ffffff' : '#57534e',
-                transition: 'all 0.15s ease',
-              }}
+              className={`${styles.tab} ${modalView === 'list' ? styles.tabActive : ''}`}
             >
-              <Calendar size={14} />
-              <span>Scheduled &amp; Live Classes ({sessions.length})</span>
-              {activeLiveCount > 0 && (
-                <span
-                  style={{
-                    background: '#ef4444',
-                    color: '#ffffff',
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    padding: '2px 6px',
-                    borderRadius: '9999px',
-                    marginLeft: '2px',
-                  }}
-                >
-                  {activeLiveCount} LIVE
-                </span>
-              )}
+              All classes ({sessions.length})
+              {activeLiveCount > 0 && <span className={styles.liveCount}>{activeLiveCount} live</span>}
             </button>
-
             <button
               type="button"
               onClick={handleOpenCreateForm}
-              style={{
-                padding: '8px 16px',
-                borderRadius: '9px',
-                fontSize: '13px',
-                fontWeight: 700,
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                background: modalView === 'form' && !editingSessionId ? '#ea580c' : '#f5f5f4',
-                color: modalView === 'form' && !editingSessionId ? '#ffffff' : '#57534e',
-                transition: 'all 0.15s ease',
-              }}
+              className={`${styles.tab} ${modalView === 'form' && !editingSessionId ? styles.tabActive : ''}`}
             >
-              <Plus size={14} />
-              <span>+ Schedule / Launch Class</span>
+              New class
             </button>
           </div>
 
-          {/* Quick Refresh */}
           {modalView === 'list' && (
             <button
               type="button"
               onClick={fetchLiveSessions}
               disabled={loadingSessions}
-              style={{
-                padding: '6px 12px',
-                borderRadius: '8px',
-                border: '1px solid #e7e5e4',
-                background: '#ffffff',
-                color: '#78716c',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-              title="Refresh session status"
+              className={styles.linkBtn}
+              title="Reload sessions"
             >
-              <RefreshCw size={13} className={loadingSessions ? 'animate-spin' : ''} />
-              <span>Sync</span>
+              <RefreshCw size={13} className={loadingSessions ? styles.spin : ''} />
+              Refresh
             </button>
           )}
         </div>
 
-        {/* Global Notice Banner */}
         {actionNotice && (
           <div
-            style={{
-              padding: '10px 24px',
-              background: actionNotice.type === 'success' ? '#f0fdf4' : '#fef2f2',
-              borderBottom: `1px solid ${actionNotice.type === 'success' ? '#bbf7d0' : '#fecaca'}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              fontSize: '13px',
-              fontWeight: 600,
-              color: actionNotice.type === 'success' ? '#15803d' : '#b91c1c',
-            }}
+            className={`${styles.notice} ${actionNotice.type === 'success' ? styles.noticeSuccess : styles.noticeError}`}
+            role={actionNotice.type === 'error' ? 'alert' : 'status'}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {actionNotice.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-              <span>{actionNotice.message}</span>
-            </div>
+            <span>{actionNotice.message}</span>
             <button
+              type="button"
               onClick={() => setActionNotice(null)}
-              style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontSize: '16px' }}
+              className={styles.noticeDismiss}
+              aria-label="Dismiss"
             >
-              ×
+              <X size={15} />
             </button>
           </div>
         )}
 
-        {/* Modal Scrollable Body */}
-        <div style={{ padding: '20px 24px', overflowY: 'auto', flex: 1 }}>
-          {/* TAB 1: ALL SESSIONS LIST (CRUD READ / UPDATE / DELETE) */}
+        <div className={styles.body}>
           {modalView === 'list' && (
             <div>
-              {/* Filter Pills */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#78716c' }}>Filter:</span>
+              <div className={styles.filterRow}>
+                <span className={styles.filterLabel}>Show</span>
                 {(['all', 'live', 'scheduled', 'ended'] as const).map((f) => (
                   <button
                     key={f}
+                    type="button"
+                    aria-pressed={sessionFilter === f}
                     onClick={() => setSessionFilter(f)}
-                    style={{
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      background: sessionFilter === f ? '#e7e5e4' : '#fafaf9',
-                      color: sessionFilter === f ? '#1c1917' : '#78716c',
-                      textTransform: 'capitalize',
-                    }}
+                    className={`${styles.filterBtn} ${sessionFilter === f ? styles.filterBtnActive : ''}`}
                   >
-                    {f}
+                    {f.charAt(0).toUpperCase() + f.slice(1)}
                   </button>
                 ))}
               </div>
 
-              {/* Sessions Grid / List */}
               {loadingSessions ? (
-                <div style={{ textAlign: 'center', padding: '48px 0', color: '#78716c' }}>
-                  <Loader2 size={28} className="animate-spin" style={{ margin: '0 auto 10px', display: 'block' }} />
-                  <span>Loading scheduled and active sessions...</span>
+                <div className={styles.loading}>
+                  <Loader2 size={18} className={styles.spin} />
+                  <span>Loading classes...</span>
                 </div>
               ) : filteredSessions.length === 0 ? (
-                <div
-                  style={{
-                    textAlign: 'center',
-                    padding: '48px 20px',
-                    background: '#fafaf9',
-                    borderRadius: '14px',
-                    border: '1.5px dashed #d6d3d1',
-                  }}
-                >
-                  <Radio size={36} color="#a8a29e" style={{ margin: '0 auto 12px' }} />
-                  <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 800, color: '#292524' }}>
-                    No Live Sessions Found
-                  </h4>
-                  <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#78716c', maxWidth: '380px', marginInline: 'auto' }}>
-                    There are no live classes matching this filter.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleOpenCreateForm}
-                    style={{
-                      padding: '9px 18px',
-                      borderRadius: '9px',
-                      background: '#ea580c',
-                      color: '#ffffff',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      border: 'none',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
-                  >
-                    <Plus size={15} /> Schedule New Live Class
+                <div className={styles.empty}>
+                  <p>No live classes match this filter.</p>
+                  <button type="button" onClick={handleOpenCreateForm} className={styles.primaryBtn}>
+                    Schedule a class
                   </button>
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <ul className={styles.sessionList}>
                   {filteredSessions.map((session) => {
                     const isLive = session.status === 'live';
                     const isScheduled = session.status === 'scheduled';
 
                     return (
-                      <div
-                        key={session.meetingId || session._id}
-                        style={{
-                          background: isLive ? '#fffaf0' : '#ffffff',
-                          border: isLive ? '1.5px solid #f97316' : '1px solid #e7e5e4',
-                          borderRadius: '14px',
-                          padding: '16px 18px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: '14px',
-                          boxShadow: isLive ? '0 4px 14px rgba(249, 115, 22, 0.12)' : '0 2px 6px rgba(0,0,0,0.02)',
-                        }}
-                      >
-                        {/* Left: Thumbnail & Info */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 340px' }}>
-                          {session.thumbnail ? (
-                            <img
-                              src={session.thumbnail}
-                              alt={session.title}
-                              style={{
-                                width: '80px',
-                                height: '52px',
-                                objectFit: 'cover',
-                                borderRadius: '8px',
-                                flexShrink: 0,
-                              }}
-                            />
-                          ) : (
-                            <div
-                              style={{
-                                width: '80px',
-                                height: '52px',
-                                borderRadius: '8px',
-                                background: isLive
-                                  ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
-                                  : 'linear-gradient(135deg, #292524 0%, #44403c 100%)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: '#ffffff',
-                                flexShrink: 0,
-                              }}
-                            >
-                              <Radio size={22} />
-                            </div>
+                      <li key={session.meetingId || session._id} className={styles.sessionRow}>
+                        <div className={styles.sessionMain}>
+                          {session.thumbnail && (
+                            <img src={session.thumbnail} alt="" className={styles.sessionThumb} />
                           )}
-
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                              {isLive ? (
-                                <span
-                                  style={{
-                                    background: '#ef4444',
-                                    color: '#ffffff',
-                                    fontSize: '11px',
-                                    fontWeight: 800,
-                                    padding: '2px 7px',
-                                    borderRadius: '5px',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '4px',
-                                    letterSpacing: '0.5px',
-                                  }}
-                                >
-                                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fff' }} />
-                                  LIVE NOW
-                                </span>
-                              ) : isScheduled ? (
-                                <span
-                                  style={{
-                                    background: '#fafaf9',
-                                    color: '#ea580c',
-                                    fontSize: '11px',
-                                    fontWeight: 700,
-                                    padding: '2px 7px',
-                                    borderRadius: '5px',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '4px',
-                                  }}
-                                >
-                                  <Clock size={11} /> SCHEDULED
-                                </span>
-                              ) : (
-                                <span
-                                  style={{
-                                    background: '#f5f5f4',
-                                    color: '#78716c',
-                                    fontSize: '11px',
-                                    fontWeight: 700,
-                                    padding: '2px 7px',
-                                    borderRadius: '5px',
-                                  }}
-                                >
-                                  ENDED
-                                </span>
-                              )}
-
-                              {/* Section Badge */}
-                              <span
-                                style={{
-                                  background: '#fafaf9',
-                                  border: '1px solid #d6d3d1',
-                                  color: '#1c1917',
-                                  fontSize: '11px',
-                                  fontWeight: 700,
-                                  padding: '2px 8px',
-                                  borderRadius: '5px',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '4px',
-                                }}
-                              >
-                                <Layers size={10} color="#ea580c" />
-                                {formatSectionLabel(session.section)}
+                            <h3 className={styles.sessionTitle}>{session.title}</h3>
+                            <p className={styles.sessionMeta}>
+                              <span className={`${styles.status} ${statusClass(session.status)}`}>
+                                {isLive && <span className={styles.liveDot} aria-hidden="true" />}
+                                {statusLabel(session.status)}
                               </span>
-
-                              <span
-                                style={{
-                                  fontSize: '11.5px',
-                                  fontWeight: 700,
-                                  color: session.targetType === 'internship' ? '#059669' : '#ea580c',
-                                }}
-                              >
-                                {session.courseTitle}
-                              </span>
-                            </div>
-
-                            <h4 style={{ margin: '0 0 4px', fontSize: '14.5px', fontWeight: 800, color: '#1c1917' }}>
-                              {session.title}
-                            </h4>
-
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: '#78716c' }}>
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                                <Calendar size={12} />
-                                {session.scheduledAt
-                                  ? new Date(session.scheduledAt).toLocaleString('en-US', {
-                                      weekday: 'short',
-                                      month: 'short',
-                                      day: 'numeric',
-                                      hour: '2-digit',
-                                      minute: '2-digit',
-                                    })
-                                  : 'Not set'}
-                              </span>
-                              <span>•</span>
-                              <span>Faculty: {session.instructorName || 'Lead Faculty'}</span>
-                            </div>
+                              {' · '}
+                              {session.scheduledAt
+                                ? new Date(session.scheduledAt).toLocaleString('en-US', {
+                                    weekday: 'short',
+                                    month: 'short',
+                                    day: 'numeric',
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                  })
+                                : 'Time not set'}
+                            </p>
+                            <p className={styles.sessionMeta}>
+                              {session.courseTitle} · {formatSectionLabel(session.section)} ·{' '}
+                              {session.instructorName || 'Lead Faculty'}
+                            </p>
                           </div>
                         </div>
 
-                        {/* Right: CRUD Actions */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                          {/* Enter Studio Link */}
-                          <Link
-                            href={`/live/${session.meetingId}`}
-                            target="_blank"
-                            style={{
-                              padding: '8px 14px',
-                              borderRadius: '8px',
-                              background: isLive ? '#ef4444' : '#ea580c',
-                              color: '#ffffff',
-                              fontSize: '12px',
-                              fontWeight: 700,
-                              textDecoration: 'none',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              boxShadow: isLive ? '0 2px 8px rgba(239, 68, 68, 0.3)' : 'none',
-                            }}
-                            title="Enter Live WebRTC Classroom"
-                          >
-                            <Video size={13} />
-                            <span>{isLive ? 'Enter Studio' : 'Preview Studio'}</span>
-                            <ExternalLink size={12} />
-                          </Link>
-
-                          {/* Quick Go Live toggle */}
+                        <div className={styles.sessionActions}>
                           {isScheduled && (
                             <button
                               type="button"
                               onClick={() => handleQuickGoLive(session)}
-                              style={{
-                                padding: '8px 12px',
-                                borderRadius: '8px',
-                                background: '#fef2f2',
-                                border: '1px solid #fecaca',
-                                color: '#dc2626',
-                                fontSize: '12px',
-                                fontWeight: 700,
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                              }}
-                              title="Start Broadcasting Immediately"
+                              className={`${styles.primaryBtn} ${styles.small}`}
+                              title="Mark this class as live now"
                             >
-                              <Radio size={12} />
-                              <span>Go Live</span>
+                              Start
                             </button>
                           )}
-
-                          {/* Quick End Live toggle */}
                           {isLive && (
                             <button
                               type="button"
                               onClick={() => handleQuickEndLive(session)}
-                              style={{
-                                padding: '8px 12px',
-                                borderRadius: '8px',
-                                background: '#fafaf9',
-                                border: '1px solid #e7e5e4',
-                                color: '#57534e',
-                                fontSize: '12px',
-                                fontWeight: 700,
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                              }}
-                              title="End broadcast"
+                              className={`${styles.secondaryBtn} ${styles.small}`}
+                              title="End this live class"
                             >
-                              <Square size={12} />
-                              <span>End</span>
+                              End
                             </button>
                           )}
-
-                          {/* Edit Session */}
+                          <Link
+                            href={`/live/${session.meetingId}`}
+                            target="_blank"
+                            className={`${styles.secondaryBtn} ${styles.small}`}
+                            title="Open the classroom in a new tab"
+                          >
+                            {isLive ? 'Open room' : 'Preview room'}
+                            <ExternalLink size={12} />
+                          </Link>
                           <button
                             type="button"
                             onClick={() => handleStartEdit(session)}
-                            style={{
-                              padding: '8px 10px',
-                              borderRadius: '8px',
-                              background: '#f5f5f4',
-                              border: '1px solid #e7e5e4',
-                              color: '#44403c',
-                              fontSize: '12px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                            }}
-                            title="Edit class details and schedule"
+                            className={`${styles.secondaryBtn} ${styles.small}`}
                           >
-                            <Edit2 size={12} />
-                            <span>Edit</span>
+                            Edit
                           </button>
-
-                          {/* Delete Session */}
                           <button
                             type="button"
                             onClick={() => handleDeleteSession(session)}
-                            style={{
-                              padding: '8px 10px',
-                              borderRadius: '8px',
-                              background: '#fff1f2',
-                              border: '1px solid #ffe4e6',
-                              color: '#e11d48',
-                              fontSize: '12px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                            }}
-                            title="Cancel / Delete scheduled class"
+                            className={`${styles.dangerBtn} ${styles.small}`}
                           >
-                            <Trash2 size={13} />
+                            Delete
                           </button>
                         </div>
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               )}
             </div>
           )}
 
-          {/* TAB 2: CREATE / EDIT FORM */}
           {modalView === 'form' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#1c1917' }}>
-                  {editingSessionId ? 'Edit Scheduled Live Class' : 'Configure New Live Masterclass'}
-                </h4>
-                <button
-                  type="button"
-                  onClick={() => setModalView('list')}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#ea580c',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  ← Back to Scheduled Classes
+            <div className={styles.form}>
+              <div className={styles.formHead}>
+                <h3 className={styles.formTitle}>{editingSessionId ? 'Edit live class' : 'New live class'}</h3>
+                <button type="button" onClick={() => setModalView('list')} className={styles.linkBtn}>
+                  Back to all classes
                 </button>
               </div>
 
-              {/* Target Type Selector: Courses vs Internships */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '8px' }}>
-                  Select Target Program Category
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <div className={styles.field}>
+                <span className={styles.label} id="live-target-label">
+                  Program type
+                </span>
+                <div className={styles.segmented} role="group" aria-labelledby="live-target-label">
                   <button
                     type="button"
+                    aria-pressed={targetType === 'internship'}
                     onClick={() => handleTargetTypeChange('internship')}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      border: targetType === 'internship' ? '2px solid #059669' : '1px solid #d6d3d1',
-                      background: targetType === 'internship' ? '#ecfdf5' : '#ffffff',
-                      color: targetType === 'internship' ? '#065f46' : '#78716c',
-                      fontSize: '13px',
-                      fontWeight: 800,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      transition: 'all 0.15s ease',
-                    }}
+                    className={`${styles.segment} ${targetType === 'internship' ? styles.segmentActive : ''}`}
                   >
-                    <GraduationCap size={16} />
-                    <span>Training &amp; Internships ({trainingPrograms.length})</span>
+                    Training and internship ({trainingPrograms.length})
                   </button>
-
                   <button
                     type="button"
+                    aria-pressed={targetType === 'course'}
                     onClick={() => handleTargetTypeChange('course')}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      border: targetType === 'course' ? '2px solid #ea580c' : '1px solid #d6d3d1',
-                      background: targetType === 'course' ? '#fafaf9' : '#ffffff',
-                      color: targetType === 'course' ? '#9a3412' : '#78716c',
-                      fontSize: '13px',
-                      fontWeight: 800,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      transition: 'all 0.15s ease',
-                    }}
+                    className={`${styles.segment} ${targetType === 'course' ? styles.segmentActive : ''}`}
                   >
-                    <BookOpen size={16} />
-                    <span>Technical Courses ({courses.length})</span>
+                    Course ({courses.length})
                   </button>
                 </div>
               </div>
 
-              {/* Select Specific Course or Program */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Assign to Program / Batch <span style={{ color: '#ef4444' }}>*</span>
+              <div className={styles.field}>
+                <label htmlFor="live-program" className={styles.label}>
+                  Program
                 </label>
                 <select
+                  id="live-program"
                   value={selectedProgramId}
                   onChange={(e) => handleProgramChange(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13.5px',
-                    color: '#1c1917',
-                    background: '#ffffff',
-                    outline: 'none',
-                  }}
+                  className={styles.input}
                 >
                   {(targetType === 'internship' ? trainingPrograms : courses).map((prog) => (
                     <option key={prog.id} value={prog.id}>
@@ -1079,137 +634,82 @@ export function ScheduleLiveModal({
                 </select>
               </div>
 
-              {/* Select Section (Training, Minor Project, Major Project, or Course Chapter) */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Curriculum Section <span style={{ color: '#ef4444' }}>*</span>
-                </label>
+              <div className={styles.field}>
+                <span className={styles.label} id="live-section-label">
+                  Section
+                </span>
                 {targetType === 'internship' ? (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                  <div className={styles.segmented} role="group" aria-labelledby="live-section-label">
                     {[
-                      { key: 'training', label: '1. Training' },
-                      { key: 'minor', label: '2. Minor Project' },
-                      { key: 'major', label: '3. Major Project' },
+                      { key: 'training', label: 'Training' },
+                      { key: 'minor', label: 'Minor project' },
+                      { key: 'major', label: 'Major project' },
                     ].map((sec) => (
                       <button
                         key={sec.key}
                         type="button"
+                        aria-pressed={section === sec.key}
                         onClick={() => setSection(sec.key)}
-                        style={{
-                          padding: '10px 12px',
-                          borderRadius: '8px',
-                          border: section === sec.key ? '2px solid #059669' : '1px solid #d6d3d1',
-                          background: section === sec.key ? '#ecfdf5' : '#ffffff',
-                          color: section === sec.key ? '#065f46' : '#78716c',
-                          fontSize: '12.5px',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          textAlign: 'center',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={`${styles.segment} ${section === sec.key ? styles.segmentActive : ''}`}
                       >
                         {sec.label}
                       </button>
                     ))}
                   </div>
+                ) : courseChapters.length > 0 ? (
+                  <select
+                    aria-labelledby="live-section-label"
+                    value={section}
+                    onChange={(e) => setSection(e.target.value)}
+                    className={styles.input}
+                  >
+                    {courseChapters.map((ch, idx) => (
+                      <option key={ch.title || idx} value={ch.title || `Chapter ${idx + 1}`}>
+                        Chapter {idx + 1}: {ch.title}
+                      </option>
+                    ))}
+                    <option value="General Live Session">General live session</option>
+                  </select>
                 ) : (
-                  <div>
-                    {(() => {
-                      const selectedCourse = courses.find((c) => c.id === selectedProgramId);
-                      const chapters = selectedCourse?.chapters || [];
-
-                      if (chapters.length > 0) {
-                        return (
-                          <select
-                            value={section}
-                            onChange={(e) => setSection(e.target.value)}
-                            style={{
-                              width: '100%',
-                              padding: '10px 14px',
-                              borderRadius: '10px',
-                              border: '1px solid #d6d3d1',
-                              fontSize: '13.5px',
-                              color: '#1c1917',
-                              background: '#ffffff',
-                              outline: 'none',
-                            }}
-                          >
-                            {chapters.map((ch, idx) => (
-                              <option key={ch.title || idx} value={ch.title || `Chapter ${idx + 1}`}>
-                                Chapter {idx + 1}: {ch.title}
-                              </option>
-                            ))}
-                            <option value="General Live Session">General Live Masterclass</option>
-                          </select>
-                        );
-                      }
-
-                      return (
-                        <input
-                          type="text"
-                          value={section}
-                          onChange={(e) => setSection(e.target.value)}
-                          placeholder="e.g. Chapter 1: Core Fundamentals"
-                          style={{
-                            width: '100%',
-                            padding: '10px 14px',
-                            borderRadius: '10px',
-                            border: '1px solid #d6d3d1',
-                            fontSize: '13.5px',
-                            color: '#1c1917',
-                            outline: 'none',
-                          }}
-                        />
-                      );
-                    })()}
-                  </div>
+                  <input
+                    type="text"
+                    aria-labelledby="live-section-label"
+                    value={section}
+                    onChange={(e) => setSection(e.target.value)}
+                    placeholder="e.g. Chapter 1: Fundamentals"
+                    className={styles.input}
+                  />
                 )}
-                <span style={{ fontSize: '11.5px', color: '#78716c', marginTop: '4px', display: 'block' }}>
-                  Students will see this live session under their {targetType === 'internship' ? 'selected track (Training / Minor / Major)' : 'chapter section'}.
+                <span className={styles.hint}>
+                  Students see the class under this {targetType === 'internship' ? 'track' : 'chapter'}.
                 </span>
               </div>
 
-              {/* Session Title */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Live Session Title <span style={{ color: '#ef4444' }}>*</span>
+              <div className={styles.field}>
+                <label htmlFor="live-title" className={styles.label}>
+                  Title
                 </label>
                 <input
+                  id="live-title"
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Masterclass: Full-Stack React 19 & Next.js Architecture"
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13.5px',
-                    color: '#1c1917',
-                    outline: 'none',
-                  }}
+                  placeholder="e.g. React state and effects"
+                  className={styles.input}
                 />
               </div>
 
-              {/* Scheduled Date & Time */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Scheduled Date &amp; Time
+              <div className={styles.field}>
+                <label htmlFor="live-when" className={styles.label}>
+                  Date and time
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className={styles.inline}>
                   <input
+                    id="live-when"
                     type="datetime-local"
                     value={scheduledAt}
                     onChange={(e) => setScheduledAt(e.target.value)}
-                    style={{
-                      flex: 1,
-                      padding: '10px 14px',
-                      borderRadius: '10px',
-                      border: '1px solid #d6d3d1',
-                      fontSize: '13.5px',
-                      color: '#1c1917',
-                      outline: 'none',
-                    }}
+                    className={styles.input}
                   />
                   <button
                     type="button"
@@ -1217,76 +717,39 @@ export function ScheduleLiveModal({
                       const isoLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
                       setScheduledAt(isoLocal);
                     }}
-                    style={{
-                      padding: '10px 14px',
-                      borderRadius: '10px',
-                      border: '1px solid #d6d3d1',
-                      background: '#fafaf9',
-                      color: '#57534e',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap',
-                    }}
+                    className={styles.secondaryBtn}
                   >
-                    Set to Now
+                    Now
                   </button>
                 </div>
               </div>
 
-              {/* Custom Thumbnail Upload */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Live Class Banner / Thumbnail
-                </label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div className={styles.field}>
+                <span className={styles.label}>
+                  Thumbnail <span className={styles.optional}>(optional)</span>
+                </span>
+                <div className={styles.thumbRow}>
                   {thumbnail ? (
-                    <div style={{ position: 'relative', width: '130px', height: '74px', borderRadius: '10px', overflow: 'hidden' }}>
-                      <img src={thumbnail} alt="Thumbnail preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <div className={styles.thumb}>
+                      <img src={thumbnail} alt="Thumbnail preview" />
                       <button
                         type="button"
                         onClick={() => setThumbnail('')}
-                        style={{
-                          position: 'absolute',
-                          top: 4,
-                          right: 4,
-                          background: 'rgba(0,0,0,0.6)',
-                          color: '#ffffff',
-                          border: 'none',
-                          borderRadius: '50%',
-                          width: '22px',
-                          height: '22px',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
+                        className={styles.thumbRemove}
+                        aria-label="Remove thumbnail"
                         title="Remove"
                       >
                         <X size={12} />
                       </button>
                     </div>
                   ) : (
-                    <div
+                    <button
+                      type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      style={{
-                        width: '130px',
-                        height: '74px',
-                        borderRadius: '10px',
-                        border: '1.5px dashed #d6d3d1',
-                        background: '#fafaf9',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '4px',
-                        color: '#78716c',
-                        cursor: 'pointer',
-                      }}
+                      className={`${styles.thumb} ${styles.thumbEmpty}`}
                     >
-                      <Upload size={18} />
-                      <span style={{ fontSize: '11px', fontWeight: 700 }}>Upload Image</span>
-                    </div>
+                      No image
+                    </button>
                   )}
 
                   <input
@@ -1294,138 +757,65 @@ export function ScheduleLiveModal({
                     type="file"
                     accept="image/*"
                     onChange={handleThumbnailUpload}
-                    style={{ display: 'none' }}
+                    className={styles.hiddenInput}
                   />
 
-                  <div style={{ flex: 1 }}>
+                  <div className={styles.field}>
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={compressing}
-                      style={{
-                        padding: '8px 14px',
-                        borderRadius: '8px',
-                        border: '1px solid #d6d3d1',
-                        background: '#ffffff',
-                        fontSize: '12.5px',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        color: '#292524',
-                      }}
+                      className={styles.linkBtn}
                     >
-                      {compressing ? 'Compressing...' : 'Browse Image'}
+                      {compressing ? 'Compressing...' : thumbnail ? 'Replace image' : 'Choose image'}
                     </button>
-                    <span style={{ fontSize: '11.5px', color: '#78716c', display: 'block', marginTop: '4px' }}>
-                      Recommended: 1280x720 (16:9). Auto-compressed.
-                    </span>
+                    <span className={styles.hint}>16:9, 1280x720 works best. Compressed on upload.</span>
                   </div>
                 </div>
               </div>
 
-              {/* Description */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#57534e', marginBottom: '6px' }}>
-                  Session Notes (Optional)
+              <div className={styles.field}>
+                <label htmlFor="live-notes" className={styles.label}>
+                  Notes <span className={styles.optional}>(optional)</span>
                 </label>
                 <textarea
+                  id="live-notes"
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Notes, instructions or topics..."
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    fontSize: '13.5px',
-                    color: '#1c1917',
-                    outline: 'none',
-                    resize: 'vertical',
-                  }}
+                  placeholder="Topics, links or instructions for students"
+                  className={styles.input}
                 />
               </div>
 
-              {/* Form Action Buttons */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  paddingTop: '16px',
-                  borderTop: '1px solid #f5f5f4',
-                  gap: '12px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setModalView('list')}
-                  style={{
-                    padding: '10px 18px',
-                    borderRadius: '10px',
-                    border: '1px solid #d6d3d1',
-                    background: '#ffffff',
-                    color: '#57534e',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
+              <div className={`${styles.footer} ${styles.footerSplit}`}>
+                <button type="button" onClick={() => setModalView('list')} className={styles.secondaryBtn}>
                   Cancel
                 </button>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className={styles.footerGroup}>
                   <button
                     type="button"
                     disabled={submitting || compressing}
                     onClick={() => handleSubmitForm('scheduled')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '10px 18px',
-                      borderRadius: '10px',
-                      border: '1px solid #d6d3d1',
-                      background: '#ffffff',
-                      color: '#292524',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
+                    className={styles.secondaryBtn}
                   >
-                    <Calendar size={15} color="#ea580c" />
-                    <span>{editingSessionId ? 'Save as Scheduled' : 'Schedule for Later'}</span>
+                    {editingSessionId ? 'Save as scheduled' : 'Schedule'}
                   </button>
-
                   <button
                     type="button"
                     disabled={submitting || compressing}
                     onClick={() => handleSubmitForm('live')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '10px 20px',
-                      borderRadius: '10px',
-                      border: 'none',
-                      background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                      color: '#ffffff',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(239, 68, 68, 0.35)',
-                    }}
+                    className={styles.primaryBtn}
                   >
                     {submitting ? (
                       <>
-                        <Loader2 size={16} className="animate-spin" />
-                        <span>Saving...</span>
+                        <Loader2 size={15} className={styles.spin} />
+                        Saving...
                       </>
+                    ) : editingSessionId ? (
+                      'Save and start now'
                     ) : (
-                      <>
-                        <Radio size={16} />
-                        <span>{editingSessionId ? 'Update & Broadcast Live' : 'Go Live Now'}</span>
-                      </>
+                      'Start now'
                     )}
                   </button>
                 </div>

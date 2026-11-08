@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { UserPlus, UserCheck, ChevronDown, Check } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 
 interface AgentOption {
   _id: string;
@@ -57,110 +57,90 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
     }
   };
 
+  const reassignToggle = isSuperAdmin && (
+    <button
+      type="button"
+      onClick={() => setShowDropdown(!showDropdown)}
+      style={{
+        background: 'none',
+        border: 'none',
+        cursor: 'pointer',
+        color: 'var(--text-muted)',
+        padding: '3px',
+        borderRadius: '4px',
+        display: 'flex',
+        alignItems: 'center',
+      }}
+      title="Reassign to another counsellor"
+      aria-label="Reassign to another counsellor"
+      aria-expanded={showDropdown}
+    >
+      <ChevronDown size={13} />
+    </button>
+  );
+
   return (
     <div style={{ position: 'relative' }} onClick={(e) => e.stopPropagation()}>
-      {/* If lead is unassigned */}
       {!assignedTo || assignedTo === '' ? (
         <button
+          type="button"
           onClick={handleClaim}
           disabled={loading}
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            padding: '4px 10px',
-            borderRadius: '7px',
-            border: '1px solid #e7e5e4',
-            background: '#fafaf9',
-            color: '#ea580c',
-            fontSize: '11px',
-            fontWeight: 700,
+            height: '28px',
+            padding: '0 10px',
+            borderRadius: '6px',
+            border: '1px solid var(--border-strong)',
+            background: 'var(--bg-card)',
+            color: 'var(--brand-text)',
+            fontSize: '12.5px',
+            fontWeight: 600,
+            fontFamily: 'inherit',
             cursor: loading ? 'wait' : 'pointer',
-            transition: 'all 0.15s ease',
             whiteSpace: 'nowrap',
           }}
         >
-          <UserPlus size={12} />
-          {loading ? 'Claiming...' : 'Claim Lead'}
+          {loading ? 'Claiming...' : 'Claim'}
         </button>
       ) : isAssignedToMe ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
           <span
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '3px 8px',
-              borderRadius: '6px',
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#065f46',
-              fontSize: '11px',
-              fontWeight: 700,
+              padding: '1px 7px',
+              borderRadius: '4px',
+              background: 'var(--success-light)',
+              border: '1px solid var(--success-border)',
+              color: 'var(--success-text)',
+              fontSize: '12px',
+              fontWeight: 600,
               whiteSpace: 'nowrap',
             }}
           >
-            <UserCheck size={12} color="#059669" />
             You
           </span>
-
-          {isSuperAdmin && (
-            <button
-              onClick={() => setShowDropdown(!showDropdown)}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: '#78716c',
-                padding: '2px',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-              title="Reassign to another agent"
-            >
-              <ChevronDown size={12} />
-            </button>
-          )}
+          {reassignToggle}
         </div>
       ) : (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
           <span
             style={{
-              fontSize: '11px',
-              color: '#44403c',
-              fontWeight: 600,
+              fontSize: '13px',
+              color: 'var(--text-secondary)',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
-              maxWidth: '100px',
+              maxWidth: '110px',
               display: 'inline-block',
             }}
             title={assignedAgentName || 'Assigned'}
           >
             {assignedAgentName || 'Assigned'}
           </span>
-
-          {isSuperAdmin && (
-            <button
-              onClick={() => setShowDropdown(!showDropdown)}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: '#78716c',
-                padding: '2px',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-              title="Reassign to another agent"
-            >
-              <ChevronDown size={12} />
-            </button>
-          )}
+          {reassignToggle}
         </div>
       )}
 
-      {/* Admin Reassign Dropdown */}
+      {/* Reassign menu (super admin only) */}
       {showDropdown && isSuperAdmin && (
         <div
           style={{
@@ -169,21 +149,20 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
             left: 0,
             zIndex: 100,
             marginTop: '4px',
-            background: '#ffffff',
-            borderRadius: '10px',
-            border: '1px solid #d6d3d1',
-            boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
+            background: 'var(--bg-card)',
+            borderRadius: '8px',
+            border: '1px solid var(--border-strong)',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
             minWidth: '180px',
             maxHeight: '220px',
             overflowY: 'auto',
             padding: '4px',
           }}
         >
-          <div style={{ fontSize: '10px', fontWeight: 700, color: '#a8a29e', padding: '6px 8px', textTransform: 'uppercase' }}>
-            Reassign Lead To
-          </div>
+          <div style={{ fontSize: '12px', color: 'var(--text-muted)', padding: '6px 8px' }}>Reassign to</div>
           {availableAgents.map((ag) => (
             <button
+              type="button"
               key={ag._id}
               onClick={(e) => handleSelectAgent(ag, e)}
               style={{
@@ -194,16 +173,17 @@ export const ClaimOrReassignCell: React.FC<ClaimOrReassignCellProps> = ({
                 padding: '7px 8px',
                 borderRadius: '6px',
                 border: 'none',
-                background: ag._id === assignedTo ? '#fafaf9' : 'transparent',
-                color: ag._id === assignedTo ? '#ea580c' : '#1c1917',
-                fontSize: '12px',
-                fontWeight: ag._id === assignedTo ? 700 : 500,
+                background: ag._id === assignedTo ? 'var(--bg-subtle)' : 'transparent',
+                color: 'var(--text-main)',
+                fontSize: '13px',
+                fontWeight: ag._id === assignedTo ? 600 : 400,
+                fontFamily: 'inherit',
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
             >
               <span>{ag.name}</span>
-              {ag._id === assignedTo && <Check size={12} />}
+              {ag._id === assignedTo && <Check size={13} />}
             </button>
           ))}
         </div>

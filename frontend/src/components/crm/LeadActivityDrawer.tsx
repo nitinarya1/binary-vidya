@@ -1,20 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import {
-  X,
-  Phone,
-  Link as LinkIcon,
-  MessageCircle,
-  Calendar,
-  Clock,
-  User,
-  School,
-  GraduationCap,
-  BookOpen,
-  CheckCircle2,
-  RefreshCw,
-} from 'lucide-react';
+import { X } from 'lucide-react';
+import styles from './CrmModal.module.css';
 import { TemperatureBadge } from './TemperatureBadge';
 
 interface LeadActivityDrawerProps {
@@ -75,307 +63,130 @@ export const LeadActivityDrawer: React.FC<LeadActivityDrawerProps> = ({
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9500,
-        display: 'flex',
-        justifyContent: 'flex-end',
-        background: 'rgba(28, 25, 23, 0.45)',
-        backdropFilter: 'blur(3px)',
-        animation: 'fadeIn 0.2s ease',
-      }}
-      onClick={onClose}
-    >
+    <div className={styles.drawerOverlay} style={{ zIndex: 9500 }} onClick={onClose}>
       <div
-        style={{
-          width: '100%',
-          maxWidth: '520px',
-          background: '#ffffff',
-          height: '100%',
-          boxShadow: '-10px 0 35px rgba(0,0,0,0.15)',
-          display: 'flex',
-          flexDirection: 'column',
-          animation: 'slideInRight 0.25s ease-out',
-        }}
+        className={styles.drawer}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lead-drawer-title"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div
-          style={{
-            padding: '20px 24px',
-            borderBottom: '1px solid #e7e5e4',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            background: '#fafaf9',
-          }}
-        >
+        <div className={styles.header}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#1c1917', margin: 0 }}>
-                {lead ? lead.name : 'Lead Activity'}
-              </h2>
+            <div className={styles.drawerTitle}>
+              <h2 id="lead-drawer-title">{lead ? lead.name : 'Lead activity'}</h2>
               {lead && <TemperatureBadge createdAt={lead.createdAt} />}
             </div>
             {lead && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-                <a
-                  href={`tel:${lead.phone}`}
-                  style={{ fontSize: '13px', color: '#ea580c', fontWeight: 700, textDecoration: 'none' }}
-                >
+              <div className={styles.contact}>
+                <a href={`tel:${lead.phone}`} className={styles.phoneLink}>
                   {lead.phone}
                 </a>
-                {lead.email && <span style={{ fontSize: '12px', color: '#78716c' }}>· {lead.email}</span>}
+                {lead.email && <span> · {lead.email}</span>}
               </div>
             )}
           </div>
-          <button
-            onClick={onClose}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: '#78716c',
-              padding: '4px',
-            }}
-          >
+          <button type="button" onClick={onClose} className={styles.close} aria-label="Close">
             <X size={20} />
           </button>
         </div>
 
-        {/* Action Toolbar */}
         {lead && (
-          <div
-            style={{
-              padding: '12px 24px',
-              borderBottom: '1px solid #f5f5f4',
-              background: '#ffffff',
-              display: 'flex',
-              gap: '8px',
-              flexWrap: 'wrap',
-            }}
-          >
+          <div className={styles.toolbar}>
             <button
+              type="button"
               onClick={() => onOpenDisposition(lead)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '7px 12px',
-                borderRadius: '8px',
-                border: '1px solid #e7e5e4',
-                background: '#fafaf9',
-                color: '#ea580c',
-                fontSize: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+              className={`${styles.btnPrimary} ${styles.btnSmall}`}
             >
-              <Phone size={13} />
-              Log Call
+              Log call
             </button>
-            <button
-              onClick={handleWhatsApp}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '7px 12px',
-                borderRadius: '8px',
-                border: '1px solid #bbf7d0',
-                background: '#f0fdf4',
-                color: '#059669',
-                fontSize: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              <MessageCircle size={13} />
+            <button type="button" onClick={handleWhatsApp} className={`${styles.btnSecondary} ${styles.btnSmall}`}>
               WhatsApp
             </button>
             <button
+              type="button"
               onClick={() => onOpenSendLink(lead)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '7px 12px',
-                borderRadius: '8px',
-                border: '1px solid #e7e5e4',
-                background: '#fafaf9',
-                color: '#44403c',
-                fontSize: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+              className={`${styles.btnSecondary} ${styles.btnSmall}`}
             >
-              <LinkIcon size={13} />
-              Send Link
+              Send link
             </button>
           </div>
         )}
 
-        {/* Content Body */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
+        <div className={styles.body}>
           {loading ? (
-            <div style={{ padding: '60px 0', textAlign: 'center', color: '#78716c', fontSize: '13px' }}>
-              <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px', display: 'block', color: '#ea580c' }} />
-              Loading lead timeline...
-            </div>
+            <p className={styles.muted}>Loading lead history...</p>
           ) : !lead ? (
-            <div style={{ textAlign: 'center', color: '#a8a29e', padding: '40px 0' }}>No details found.</div>
+            <p className={styles.muted}>No details found.</p>
           ) : (
             <div>
-              {/* Academic & Target Profile Box */}
-              <div
-                style={{
-                  background: '#fafaf9',
-                  border: '1px solid #e7e5e4',
-                  borderRadius: '12px',
-                  padding: '14px 16px',
-                  marginBottom: '20px',
-                }}
-              >
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', marginBottom: '8px' }}>
-                  Student Profile
+              <h3 className={styles.sectionTitle}>Student</h3>
+              <dl className={styles.profile}>
+                <div>
+                  <dt>College</dt>
+                  <dd>{lead.collegeName || 'Not given'}</dd>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#78716c' }}>College</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{lead.collegeName || '—'}</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#78716c' }}>Year &amp; Branch</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>
-                      {[lead.year, lead.branch].filter(Boolean).join(' · ') || '—'}
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#78716c' }}>Target Track</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#ea580c' }}>{lead.course || '—'}</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#78716c' }}>Assigned Counselor</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{lead.assignedAgentName || 'Unassigned'}</div>
-                  </div>
+                <div>
+                  <dt>Year and branch</dt>
+                  <dd>{[lead.year, lead.branch].filter(Boolean).join(' · ') || 'Not given'}</dd>
                 </div>
-
+                <div>
+                  <dt>Course</dt>
+                  <dd>{lead.course || 'Not given'}</dd>
+                </div>
+                <div>
+                  <dt>Counselor</dt>
+                  <dd>{lead.assignedAgentName || 'Unassigned'}</dd>
+                </div>
                 {lead.followUpAt && (
-                  <div
-                    style={{
-                      marginTop: '12px',
-                      paddingTop: '10px',
-                      borderTop: '1px dashed #d6d3d1',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      fontSize: '12px',
-                      color: '#d97706',
-                      fontWeight: 700,
-                    }}
-                  >
-                    <Clock size={13} />
-                    <span>
-                      Scheduled Callback: {new Date(lead.followUpAt).toLocaleDateString('en-IN', {
+                  <div className={styles.profileFull}>
+                    <dt>Callback scheduled</dt>
+                    <dd>
+                      {new Date(lead.followUpAt).toLocaleDateString('en-IN', {
                         day: 'numeric',
                         month: 'short',
                         year: 'numeric',
                         hour: '2-digit',
                         minute: '2-digit',
                       })}
-                    </span>
+                    </dd>
                   </div>
                 )}
-              </div>
+              </dl>
 
-              {/* Timeline Stream */}
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#1c1917', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Activity &amp; Call Timeline
-              </div>
+              <h3 className={styles.sectionTitle}>Activity</h3>
 
               {timeline.length === 0 ? (
-                <div style={{ color: '#a8a29e', fontSize: '13px' }}>No events recorded yet.</div>
+                <p className={styles.muted} style={{ padding: 0 }}>No activity recorded yet.</p>
               ) : (
-                <div style={{ position: 'relative', paddingLeft: '24px' }}>
-                  {/* Vertical rule */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '8px',
-                      bottom: '8px',
-                      left: '7px',
-                      width: '2px',
-                      background: '#e7e5e4',
-                    }}
-                  />
-
+                <ol className={styles.timeline}>
                   {timeline.map((item: any, idx: number) => (
-                    <div key={idx} style={{ position: 'relative', marginBottom: '18px' }}>
-                      {/* Node bullet */}
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: '-24px',
-                          top: '3px',
-                          width: '16px',
-                          height: '16px',
-                          borderRadius: '50%',
-                          background: item.type === 'created' ? '#059669' : item.type === 'payment_link' ? '#7c3aed' : '#ea580c',
-                          border: '3px solid #ffffff',
-                          boxShadow: '0 0 0 1px #d6d3d1',
-                        }}
-                      />
-
-                      <div style={{ background: '#fafaf9', padding: '10px 14px', borderRadius: '10px', border: '1px solid #f5f5f4' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#1c1917' }}>{item.title}</span>
-                          <span style={{ fontSize: '10px', color: '#a8a29e' }}>
-                            {new Date(item.timestamp).toLocaleDateString('en-IN', {
-                              day: 'numeric',
-                              month: 'short',
-                              hour: '2-digit',
-                              minute: '2-digit',
-                            })}
-                          </span>
-                        </div>
-                        {item.description && (
-                          <div style={{ fontSize: '12px', color: '#57534e', marginTop: '4px', lineHeight: 1.4 }}>
-                            {item.description}
-                          </div>
-                        )}
-                        <div style={{ fontSize: '10px', color: '#78716c', marginTop: '6px' }}>
-                          By: <strong style={{ color: '#44403c' }}>{item.actor}</strong>
-                        </div>
+                    <li
+                      key={idx}
+                      className={`${styles.event} ${styles.tone}`}
+                      data-status={item.type === 'created' || item.type === 'payment_link' ? item.type : 'other'}
+                    >
+                      <div className={styles.eventHead}>
+                        <span className={styles.eventTitle}>{item.title}</span>
+                        <span className={styles.eventTime}>
+                          {new Date(item.timestamp).toLocaleDateString('en-IN', {
+                            day: 'numeric',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
                       </div>
-                    </div>
+                      {item.description && <div className={styles.eventText}>{item.description}</div>}
+                      <div className={styles.eventBy}>By {item.actor}</div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               )}
             </div>
           )}
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        @keyframes slideInRight {
-          from {
-            transform: translateX(100%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </div>
   );
 };
