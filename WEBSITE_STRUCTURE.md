@@ -735,15 +735,22 @@ Admin uploads go through `backend/src/routes/upload.routes.ts` to Cloudinary. Co
 The site uses a **light mode, orange theme** taken from the Binary Vidya logo (an orange "b" with a graduation cap).
 
 ### 14.1 Logo assets
+The logo is the orange **"bv tick"** tile: a bv monogram whose v ends in a tick. Tagline: **"By engineers, for engineers · Founded by NITians"**.
+
 | File | Used for |
 |---|---|
-| `frontend/public/images/binary-vidya-icon.png` (+ `-32`, `-48`, `-96`, `-192`) | 512px master (PWA, link previews, certificate watermark). On-screen UI uses the 192px file; `-32`/`-48`/`-96` are favicons |
-| `frontend/public/images/binary-vidya-logo.png` | Footer, login card, admin screens, Open Graph image, email header |
-| `frontend/public/images/binary-vidya-wordmark.png` | Orange "BinaryVidya" text logo beside the mark |
-| `frontend/public/favicon.ico`, `apple-touch-icon.png`, `src/app/icon.png`, `src/app/apple-icon.png` | Browser tab and home-screen icons |
+| `frontend/public/brand/logo.svg` | Master artwork. Every PNG below is rendered from it |
+| `frontend/src/components/BrandLogo.tsx` | Inline SVG tile + "Binary Vidya" name. Used in the navbar, footer, CRM sidebar, sales login, admin header and counselling page. Keep its paths in step with `logo.svg` |
+| `frontend/public/icons/bv-tile-*.png`, `favicon.ico`, `apple-touch-icon.png` | Browser tab, PWA and home-screen icons, JSON-LD logo |
+| `frontend/public/images/binary-vidya-icon*.png`, `binary-vidya-logo.png`, `binary-vidya-wordmark.png` | Certificate, Razorpay checkout, email header |
+| `frontend/public/images/og-cover.png` | 1200x630 link-preview image (Open Graph, X, blog posts) |
 | `backend/src/assets/binary-vidya-logo.png` | Stacked logo attached to backend emails |
 
-**Replacing a logo:** overwrite the file with the same name and size, then bump the cache-buster on every logo URL (currently `?v=4`, e.g. `/images/binary-vidya-icon-192.png?v=4`) and purge Cloudflare. Static images are cached for up to 7 days, so without the bump visitors keep seeing the old logo.
+**Changing the logo:** edit `logo.svg` (and the paths in `BrandLogo.tsx`), then run `node scripts/brand/render-logo.mjs` and `node scripts/brand/render-og.mjs`. Bump the `?v=` cache-buster on image URLs and purge Cloudflare.
+
+### 14.1a Blog and FAQ
+- Blog posts live in `frontend/src/lib/blog.ts` (newest first) and render at `/blog/[slug]` with BlogPosting and breadcrumb schema. The body is a small Markdown subset, see the comment at the top of that file. New posts are added to the sitemap automatically.
+- The FAQ page (`/faq`) reads `frontend/src/lib/faqs.ts`, which reuses the home page questions from `homeFaqs.ts` and adds more, grouped by topic.
 
 ### 14.2 Performance rules
 - **Thumbnails**: admin uploads are stored in MongoDB as base64 data URIs. Public responses (homepage, `/api/courses`, `/api/courses/[slug]`, `/api/training-internship`) must never embed them; use the helpers in `src/lib/thumbnails.ts`, which swap them for cacheable `/api/thumbnail/[kind]/[id]` URLs. Admin APIs keep the raw data URIs for editing.

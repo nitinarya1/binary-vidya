@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import BrandLogo from '../../components/BrandLogo';
 import styles from './counselling.module.css';
 
 interface DomainOption {
@@ -214,8 +215,7 @@ export default function GetCounsellingPage() {
     <div className={styles.page}>
       <header className={styles.topBar}>
         <Link href="/" className={styles.brand}>
-          <img src="/images/binary-vidya-icon-192.png?v=5" alt="" width={28} height={28} />
-          <span>Binary Vidya</span>
+          <BrandLogo size={30} />
         </Link>
         <a href="mailto:support@binaryvidya.com" className={styles.topLink}>
           support@binaryvidya.com

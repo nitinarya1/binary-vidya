@@ -87,10 +87,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=5',
+        url: 'https://binaryvidya.com/images/og-cover.png?v=1',
         width: 1200,
         height: 630,
-        alt: 'Binary Vidya Academy',
+        alt: 'Binary Vidya: weekend coding classes, then a real 2-month internship',
       },
     ],
   },
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Binary Vidya | Weekend Coding Classes & 2-Month Internship',
     description: 'Live weekend coding classes, a 2-month internship with mentor code reviews, and certificates you can verify online.',
-    images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=5'],
+    images: ['https://binaryvidya.com/images/og-cover.png?v=1'],
   },
   robots: {
     index: true,
@@ -215,6 +215,20 @@ export default function RootLayout({
                   description: 'Schedule a free 1-on-1 personalized technical roadmap consultation with senior software engineers.',
                   url: 'https://binaryvidya.com/get-counselling',
                 },
+                {
+                  '@type': 'SiteNavigationElement',
+                  position: 7,
+                  name: 'Blog',
+                  description: 'Practical advice on internships, placements and coding roadmaps from working engineers.',
+                  url: 'https://binaryvidya.com/blog',
+                },
+                {
+                  '@type': 'SiteNavigationElement',
+                  position: 8,
+                  name: 'FAQ',
+                  description: 'Answers about fees, classes, the internship, certificates and refunds.',
+                  url: 'https://binaryvidya.com/faq',
+                },
               ],
             }),
           }}
@@ -236,8 +250,9 @@ export default function RootLayout({
                 width: 512,
                 height: 512,
               },
-              image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=5',
-              description: 'Bengaluru coding institute running live weekend classes, self-paced courses and a 2-month internship with mentor code reviews. Certificates carry an ID and QR code for online verification.',
+              image: 'https://binaryvidya.com/images/og-cover.png?v=1',
+              slogan: 'By engineers, for engineers',
+              description: 'Bengaluru coding institute founded by NIT alumni, running live weekend classes, self-paced courses and a 2-month internship with mentor code reviews. Certificates carry an ID and QR code for online verification.',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Outer Ring Road, Bellandur',

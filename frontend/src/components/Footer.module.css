@@ -14,7 +14,7 @@
 
 .footerTopGrid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: 40px;
   padding-bottom: 40px;
 }
@@ -25,15 +25,17 @@
 }
 
 .footerLogoImg {
-  height: 22px;
-  width: auto;
-  object-fit: contain;
+  display: inline-flex;
   align-self: flex-start;
   margin-bottom: 14px;
+  text-decoration: none;
 }
 
-:global([data-theme='dark']) .footerLogoImg {
-  filter: brightness(1.15);
+.footerTagline {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-text);
 }
 
 .footerBrandDesc {
@@ -109,10 +111,10 @@
 
 @media (max-width: 900px) {
   .footerTopGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
   .footerBrandCol {
-    grid-column: span 3;
+    grid-column: span 4;
   }
 }
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import BrandLogo from '../BrandLogo';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCrm } from '../../context/CrmContext';
 import styles from './CrmSidebar.module.css';
@@ -67,25 +67,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
             if (onClose) onClose();
           }}
         >
-          <Image
-            src="/images/binary-vidya-icon-192.png?v=5"
-            alt=""
-            width={28}
-            height={28}
-            style={{ width: '28px', height: '28px', objectFit: 'contain' }}
-            priority
-          />
-          <span className={styles.brandText}>
-            <Image
-              src="/images/binary-vidya-wordmark.png?v=5"
-              alt="Binary Vidya"
-              width={110}
-              height={22}
-              style={{ height: '18px', width: 'auto', objectFit: 'contain' }}
-              priority
-            />
-            <span className={styles.brandSub}>Sales CRM</span>
-          </span>
+          <BrandLogo size={30} sub="Sales CRM" />
         </Link>
 
         {isDrawer && (
@@ -146,22 +128,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       {/* Mobile top bar (< 1024px) */}
       <header className={styles.mobileTopBar}>
         <Link href="/sales" className={styles.mobileTopBrand}>
-          <Image
-            src="/images/binary-vidya-icon-192.png?v=5"
-            alt=""
-            width={28}
-            height={28}
-            style={{ width: '28px', height: '28px', objectFit: 'contain' }}
-            priority
-          />
-          <Image
-            src="/images/binary-vidya-wordmark.png?v=5"
-            alt="Binary Vidya"
-            width={105}
-            height={22}
-            style={{ height: '18px', width: 'auto', objectFit: 'contain' }}
-            priority
-          />
+          <BrandLogo size={28} />
         </Link>
 
         <div className={styles.mobileTopRight}>
