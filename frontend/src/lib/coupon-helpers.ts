@@ -132,6 +132,15 @@ export async function validateAndApplyCoupon(
     };
   }
 
+  if (couponDoc.maxUsageLimit && (couponDoc.usageCount || 0) >= couponDoc.maxUsageLimit) {
+    return {
+      valid: false,
+      message: `Coupon code "${code}" has already been used.`,
+      discountAmount: 0,
+      finalAmount: amount,
+    };
+  }
+
   const normalizedItemType = (itemType === 'course' || itemType === 'courses') ? 'courses' : itemType;
   const isApplicable =
     couponDoc.applicableTo === 'all' ||

@@ -482,10 +482,6 @@ function CourseCheckoutContent() {
                   <dt>Certificate</dt>
                   <dd>Valid for life, with a verification link for LinkedIn and your CV.</dd>
                 </div>
-                <div>
-                  <dt>Refunds</dt>
-                  <dd>Full refund within 7 days of purchase.</dd>
-                </div>
               </dl>
             </section>
 
@@ -684,7 +680,10 @@ function CourseCheckoutContent() {
                   )}
                 </button>
 
-                <p className={styles.footnote}>Payments are processed securely by Razorpay.</p>
+                <p className={styles.footnote}>
+                  Payments are processed securely by Razorpay. By paying, you agree to our{' '}
+                  <Link href="/terms">Terms of use</Link>.
+                </p>
               </div>
             )}
           </div>

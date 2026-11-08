@@ -8,6 +8,8 @@ const COLUMNS = [
     links: [
       { href: '/training-and-internship', label: 'Training & internship' },
       { href: '/courses', label: 'Self-paced courses' },
+      { href: '/placement-prep', label: 'Placement prep pack' },
+      { href: '/skill-test', label: 'Free skill test' },
       { href: '/get-counselling', label: 'Free counselling' },
     ],
   },
@@ -23,6 +25,7 @@ const COLUMNS = [
     title: 'Company',
     links: [
       { href: '/careers', label: 'Careers' },
+      { href: '/campus-ambassador', label: 'Student ambassadors' },
       { href: '/careers', label: 'Become a mentor' },
       { href: 'mailto:support@binaryvidya.com', label: 'Contact us' },
     ],
@@ -67,6 +70,10 @@ export default function Footer() {
 
         <div className={styles.footerBottomBar}>
           <span>&copy; {new Date().getFullYear()} Binary Vidya Technologies Pvt. Ltd.</span>
+          <nav aria-label="Legal" className={styles.footerLegal}>
+            <Link href="/privacy-policy">Privacy policy</Link>
+            <Link href="/terms">Terms of use</Link>
+          </nav>
           <span>ISO 9001:2015 certified · Payments by Razorpay</span>
         </div>
       </div>

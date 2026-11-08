@@ -67,7 +67,6 @@ const INCLUDED = [
   { title: 'Project code', text: 'Starter templates and complete project repositories you can keep.' },
   { title: 'Certificate', text: 'Issued on completion, with its own verification link for LinkedIn or your CV.' },
   { title: 'Lifetime access', text: 'No deadlines. Later updates to the course are included at no extra cost.' },
-  { title: 'Refunds', text: 'Not satisfied? Ask for a full refund within 7 days of purchase.' },
 ];
 
 export default function CourseDetailPage() {

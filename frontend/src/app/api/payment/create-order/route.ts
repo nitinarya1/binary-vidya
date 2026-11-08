@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db';
 import { Course, TrainingInternship, Order, Enrollment, Coupon } from '../../../../lib/models';
 import { FRONTEND_INTERNSHIP_PROGRAM } from '../../../../lib/trainingProgramData';
+import { PLACEMENT_PREP_PACK } from '../../../../lib/placementPrep';
 import { validateAndApplyCoupon } from '../../../../lib/coupon-helpers';
 import { getAuthUser, escapeRegex } from '../../../../lib/server-auth';
 
@@ -49,8 +50,21 @@ export async function POST(req: Request) {
     let course: any = null;
     let isInternship = false;
 
+    // 0. Fixed products that don't live in the database
+    if (courseId === PLACEMENT_PREP_PACK.slug) {
+      course = {
+        _id: PLACEMENT_PREP_PACK.slug,
+        title: PLACEMENT_PREP_PACK.title,
+        slug: PLACEMENT_PREP_PACK.slug,
+        price: PLACEMENT_PREP_PACK.price,
+        originalPrice: PLACEMENT_PREP_PACK.originalPrice,
+        thumbnail: '',
+        category: PLACEMENT_PREP_PACK.category,
+      };
+    }
+
     // 1. Try finding in Course model
-    if (typeof courseId === 'string' && courseId.match(/^[0-9a-fA-F]{24}$/)) {
+    if (!course && typeof courseId === 'string' && courseId.match(/^[0-9a-fA-F]{24}$/)) {
       course = await Course.findById(courseId).lean();
     }
     if (!course && typeof courseId === 'string') {
