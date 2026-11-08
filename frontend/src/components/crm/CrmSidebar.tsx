@@ -68,7 +68,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           }}
         >
           <Image
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt=""
             width={28}
             height={28}
@@ -77,7 +77,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           />
           <span className={styles.brandText}>
             <Image
-              src="/images/binary-vidya-wordmark.png?v=4"
+              src="/images/binary-vidya-wordmark.png?v=5"
               alt="Binary Vidya"
               width={110}
               height={22}
@@ -147,7 +147,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       <header className={styles.mobileTopBar}>
         <Link href="/sales" className={styles.mobileTopBrand}>
           <Image
-            src="/images/binary-vidya-icon-192.png?v=4"
+            src="/images/binary-vidya-icon-192.png?v=5"
             alt=""
             width={28}
             height={28}
@@ -155,7 +155,7 @@ export const CrmSidebar: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
             priority
           />
           <Image
-            src="/images/binary-vidya-wordmark.png?v=4"
+            src="/images/binary-vidya-wordmark.png?v=5"
             alt="Binary Vidya"
             width={105}
             height={22}

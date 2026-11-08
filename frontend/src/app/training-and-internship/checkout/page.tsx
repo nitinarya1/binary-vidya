@@ -311,7 +311,7 @@ function TrainingCheckoutContent({ initialSlug }: { initialSlug?: string }) {
           currency: orderData.currency || 'INR',
           name: 'Binary Vidya',
           description: programTitle,
-          image: '/images/binary-vidya-icon.png?v=4',
+          image: '/images/binary-vidya-icon.png?v=5',
           order_id: orderData.orderId,
           handler: async function (response: any) {
             setPaymentStep('verifying');

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Binary Vidya">
+  <!-- lowercase b drawn as a "1" (stem with flag) joined to a slashed "0" (bowl) -->
+  <path fill="#ea580c" fill-rule="evenodd" d="M22 10h16v28.5A26 26 0 0 1 50 36h12c14.4 0 26 11.6 26 26v2c0 14.4-11.6 26-26 26H22V27l-10 5V20z M52 50a10 10 0 0 0-10 10v6a10 10 0 0 0 10 10h10a10 10 0 0 0 10-10v-6a10 10 0 0 0-10-10z"/>
+  <path d="M51 71l22-18" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/>
+</svg>

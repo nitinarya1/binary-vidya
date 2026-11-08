@@ -43,7 +43,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
           {/* Brand Logo Lockup */}
           <Link href="/" className={styles.brandLink} title="Binary Vidya Home">
             <img
-              src="/images/binary-vidya-icon-192.png?v=4"
+              src="/images/binary-vidya-icon-192.png?v=5"
               alt="Binary Vidya"
               width={32}
               height={32}
@@ -51,7 +51,7 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
               className={styles.brandNavIcon}
             />
             <img
-              src="/images/binary-vidya-wordmark.png?v=4"
+              src="/images/binary-vidya-wordmark.png?v=5"
               alt="Binary Vidya"
               width={130}
               height={18}

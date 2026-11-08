@@ -36,7 +36,7 @@ export default function Footer() {
         <div className={styles.footerTopGrid}>
           <div className={styles.footerBrandCol}>
             <img
-              src="/images/binary-vidya-wordmark.png?v=4"
+              src="/images/binary-vidya-wordmark.png?v=5"
               alt="Binary Vidya"
               className={styles.footerLogoImg}
               loading="lazy"

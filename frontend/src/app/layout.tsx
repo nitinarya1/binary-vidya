@@ -65,16 +65,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://binaryvidya.com',
   },
-  // New file paths (not just a ?v= bump) so Google re-fetches the orange logo instead of
-  // reusing the old blue favicon it cached. Google wants square icons, multiples of 48px.
+  // New file paths (not just a ?v= bump) so Google re-fetches the logo instead of reusing
+  // a cached one: bv-tile-* is the "bv tick" tile from public/brand/logo.svg. Google wants square icons, multiples of 48px.
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },
-      { url: '/icons/bv-logo-48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/icons/bv-logo-96.png', sizes: '96x96', type: 'image/png' },
-      { url: '/icons/bv-logo-144.png', sizes: '144x144', type: 'image/png' },
-      { url: '/icons/bv-logo-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/bv-logo-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icons/bv-tile-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icons/bv-tile-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icons/bv-tile-144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/icons/bv-tile-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/bv-tile-512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
+        url: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=5',
         width: 1200,
         height: 630,
         alt: 'Binary Vidya Academy',
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Binary Vidya | Weekend Coding Classes & 2-Month Internship',
     description: 'Live weekend coding classes, a 2-month internship with mentor code reviews, and certificates you can verify online.',
-    images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=4'],
+    images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=5'],
   },
   robots: {
     index: true,
@@ -232,11 +232,11 @@ export default function RootLayout({
               url: 'https://binaryvidya.com',
               logo: {
                 '@type': 'ImageObject',
-                url: 'https://binaryvidya.com/icons/bv-logo-512.png',
+                url: 'https://binaryvidya.com/icons/bv-tile-512.png',
                 width: 512,
                 height: 512,
               },
-              image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
+              image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=5',
               description: 'Bengaluru coding institute running live weekend classes, self-paced courses and a 2-month internship with mentor code reviews. Certificates carry an ID and QR code for online verification.',
               address: {
                 '@type': 'PostalAddress',

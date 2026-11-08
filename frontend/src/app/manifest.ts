@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#ffffff',
     theme_color: '#ea580c',
     icons: [
-      { src: '/icons/bv-logo-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/bv-logo-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icons/bv-tile-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icons/bv-tile-512.png', sizes: '512x512', type: 'image/png' },
     ],
   };
 }
