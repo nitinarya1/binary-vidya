@@ -1,0 +1,294 @@
+/* Standalone internship application form (no site navbar). Theme tokens only. */
+
+.page {
+  min-height: 100vh;
+  background: var(--bg-soft);
+  color: var(--text-main);
+  overflow-x: clip;
+}
+
+.topBar {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+}
+
+.card {
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 4vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.lead strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.credentials {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.errorAlert {
+  margin-top: 20px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-light);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Form ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.subField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: var(--text-light);
+}
+
+.input:focus {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 0;
+  border-color: var(--brand-primary);
+}
+
+.input:disabled {
+  background: var(--bg-subtle);
+  cursor: wait;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.select option {
+  color: var(--text-main);
+}
+
+.placeholder {
+  color: var(--text-light);
+}
+
+.phoneWrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.phonePrefix {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: var(--bg-subtle);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.phoneInput {
+  border-radius: 0 8px 8px 0;
+  min-width: 0;
+}
+
+.submitBtn,
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.submitBtn:hover:not(:disabled),
+.btnPrimary:hover {
+  background: var(--brand-primary-hover);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.formNote {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- Success ---------- */
+.summary {
+  margin-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.summary > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14.5px;
+}
+
+.summary dt {
+  color: var(--text-muted);
+}
+
+.summary dd {
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+
+.textBtn {
+  background: none;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+
+.textBtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand:focus-visible,
+.submitBtn:focus-visible,
+.btnPrimary:focus-visible,
+.textBtn:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    padding: 16px 16px 0;
+  }
+
+  .main {
+    padding: 16px 16px 48px;
+  }
+
+  .card {
+    padding: 24px 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .summary > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

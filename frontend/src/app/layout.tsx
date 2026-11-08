@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     default: 'Binary Vidya | Coding Courses, Training & Internships',
     template: '%s | Binary Vidya',
   },
-  description: 'Master full-stack development, AI, data science and engineering with certified courses, live mentorship, and industrial training at Binary Vidya.',
+  description: 'Weekend coding classes, self-paced courses and a 2-month internship with mentor code reviews. Certificates can be verified online.',
   keywords: [
     'Binary Vidya',
     'BinaryVidya',
@@ -79,8 +79,8 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Binary Vidya | Premier Learning, Courses & Training',
-    description: 'Learn and advance your technical craft with certified courses, 2-month internships, and live mentorship.',
+    title: 'Binary Vidya | Weekend Coding Classes & 2-Month Internship',
+    description: 'Live weekend coding classes, a 2-month internship with mentor code reviews, and certificates you can verify online.',
     url: 'https://binaryvidya.com',
     siteName: 'Binary Vidya',
     locale: 'en_IN',
@@ -96,8 +96,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Binary Vidya | Premier Learning, Courses & Training',
-    description: 'Master full-stack development, AI, and software engineering with certified courses and mentorship.',
+    title: 'Binary Vidya | Weekend Coding Classes & 2-Month Internship',
+    description: 'Live weekend coding classes, a 2-month internship with mentor code reviews, and certificates you can verify online.',
     images: ['https://binaryvidya.com/images/binary-vidya-logo.png?v=4'],
   },
   robots: {
@@ -237,7 +237,7 @@ export default function RootLayout({
                 height: 512,
               },
               image: 'https://binaryvidya.com/images/binary-vidya-logo.png?v=4',
-              description: 'India\'s premier modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.',
+              description: 'Bengaluru coding institute running live weekend classes, self-paced courses and a 2-month internship with mentor code reviews. Certificates carry an ID and QR code for online verification.',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Outer Ring Road, Bellandur',

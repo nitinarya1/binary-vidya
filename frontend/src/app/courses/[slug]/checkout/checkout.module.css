@@ -1,359 +1,474 @@
-.container {
-  min-height: 100vh;
-  background-color: transparent;
+/* Course checkout. Flat, bordered surfaces; colours from theme tokens only. */
+
+.page {
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
 }
 
-/* Navbar */
-.navbar {
-  background: rgba(var(--surface-rgb), 0.82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(245, 245, 244, 0.75);
-  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.06);
-  padding: 14px 24px;
-}
-
-.navWrapper {
-  max-width: 1200px;
+.wrap {
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 28px 24px 80px;
 }
 
-.brandLink {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.brandNavIcon {
-  height: 34px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brandNavWordmark {
-  height: 19px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brandLogo {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: #ea580c;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 15px;
+.centered {
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--text-muted);
 }
 
-.brandName {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.secureBadge {
+/* ---------- Links & buttons ---------- */
+.backLink,
+.textLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #059669;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+
+.backLink:hover,
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.fullBtn {
+  width: 100%;
+}
+
+.backLink:focus-visible,
+.textLink:focus-visible,
+.primaryBtn:focus-visible,
+.printBtn:focus-visible,
+.removeBtn:focus-visible,
+.applyBtn:focus-visible,
+.input:focus-visible,
+.method:focus-within {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Heading ---------- */
+.pageTitle {
+  margin: 12px 0 28px;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.4vw, 32px);
   font-weight: 700;
-  background: var(--success-light);
-  padding: 5px 12px;
-  border-radius: 20px;
-  border: 1px solid var(--success-border);
+  letter-spacing: -0.02em;
 }
 
-/* Main Layout */
-.mainLayout {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 36px 24px 80px;
-}
-
-.checkoutGrid {
+.grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 48px;
   align-items: start;
 }
 
-@media (max-width: 960px) {
-  .checkoutGrid {
-    grid-template-columns: 1fr;
-  }
+.details {
+  min-width: 0;
 }
 
-.cardSection {
-  background: rgba(var(--surface-rgb), 0.82);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1.5px solid rgba(245, 245, 244, 0.8);
-  border-radius: 20px;
-  padding: 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.06);
-}
-
-.cardHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1.5px solid var(--border-light);
-}
-
-.cardTitle {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0;
-}
-
-/* About Course Details */
-.courseSummaryRow {
-  display: flex;
+/* ---------- Course summary ---------- */
+.courseRow {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
   gap: 20px;
-  align-items: center;
-  margin-bottom: 18px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.courseMiniThumb {
-  width: 140px;
-  height: 84px;
-  border-radius: 10px;
+.thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--bg-inverse);
-  flex-shrink: 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
 }
 
-.miniThumbImg {
+.thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.metaPillsRow {
+.thumbFallback {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 8px;
-}
-
-.metaPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 600;
-}
-
-/* Expiry & Validity Card */
-.validityGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 12px;
-}
-
-@media (max-width: 600px) {
-  .validityGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.validityBox {
-  padding: 16px;
-  border-radius: 12px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-light);
-}
-
-.validityLabel {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.validityValue {
-  font-size: 15px;
-  font-weight: 800;
-  color: #059669;
-}
-
-/* About Us Section */
-.aboutUsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 14px;
-}
-
-@media (max-width: 600px) {
-  .aboutUsGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.aboutUsBox {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-light);
-}
-
-.aboutUsIcon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--bg-soft);
-  color: #ea580c;
-  display: flex;
+  height: 100%;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
-/* Right Sticky Order Summary Card */
-.orderCard {
-  position: sticky;
-  top: 90px;
-  background: rgba(var(--surface-rgb), 0.86);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border: 1.5px solid rgba(234, 88, 12, 0.6);
-  border-radius: 22px;
-  padding: 26px;
-  box-shadow: 0 20px 45px -10px rgba(234, 88, 12, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+.courseInfo {
+  min-width: 0;
 }
 
-.orderTitle {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0 0 16px 0;
-  padding-bottom: 12px;
+.meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.courseTitle {
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.courseDesc {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Blocks ---------- */
+.block {
+  padding: 28px 0;
   border-bottom: 1px solid var(--border-light);
 }
 
-.summaryRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  font-size: 13px;
+.block:last-child {
+  border-bottom: none;
+}
+
+.blockTitle {
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bodyText {
+  font-size: 15px;
+  line-height: 1.65;
   color: var(--text-secondary);
+  max-width: 620px;
 }
 
-.totalRow {
+.facts > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.facts > div + div {
+  border-top: 1px solid var(--border-light);
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  color: var(--text-main);
+}
+
+/* ---------- Side panel ---------- */
+.side {
+  position: sticky;
+  top: 96px;
+}
+
+.panel {
+  padding: 22px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.panelTitle {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.account {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.account strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.line {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1.5px dashed var(--border-strong);
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-light);
+  font-size: 15px;
 }
 
-.totalAmount {
-  font-size: 26px;
-  font-weight: 900;
-  color: #059669;
-}
-
-.buyNowBtn {
-  composes: btn primary lg block from '../../../../styles/ui.module.css';
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.userStatusPill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--bg-subtle);
-  border-radius: 10px;
-  margin-bottom: 16px;
-  font-size: 12px;
-}
-
-/* Authentic Razorpay Gateway Badge */
-.razorpayTrustBadge {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--success-light);
-  border: 1px solid var(--success-border);
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  font-size: 12px;
+.discountLine {
   color: var(--success-text);
   font-weight: 600;
 }
 
-.razorpayLogoText {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  color: #d97706;
+.removeBtn {
+  margin-left: 8px;
+  background: none;
+  padding: 0;
   font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-/* Supported Methods Row */
-.methodsGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-  padding-top: 14px;
+.removeBtn:hover {
+  color: var(--text-main);
+}
+
+/* Coupon */
+.coupon {
+  padding: 12px 0 14px;
   border-top: 1px solid var(--border-light);
 }
 
-.methodBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
+.couponLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
-/* Spinner */
+.couponRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.input::placeholder {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-light);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
+.inputError {
+  border-color: var(--error);
+}
+
+.applyBtn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.applyBtn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.applyBtn:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+.fieldError {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error-text);
+}
+
+.couponApplied {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--success-text);
+}
+
+/* Total */
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.totalLabel {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.totalNote {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.totalAmount {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.errorBanner {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--error-light);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+/* Payment method */
+.methods {
+  margin-top: 20px;
+  border: none;
+  padding: 0;
+}
+
+.methodsLegend {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.method {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.method + .method {
+  margin-top: 8px;
+}
+
+.method:hover {
+  border-color: var(--border-strong);
+}
+
+.methodActive,
+.methodActive:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+}
+
+.method input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.method input:focus {
+  outline: none;
+}
+
+.methodName {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.methodHint {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.payBtn {
+  margin-top: 20px;
+}
+
 .spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: var(--bg-card);
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
   border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -362,192 +477,120 @@
   }
 }
 
-.errorBanner {
-  background: var(--error-light);
-  border: 1px solid var(--error-border);
-  color: var(--error-text);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 12px;
-  margin-top: 14px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  line-height: 1.4;
-}
-
-/* Success Receipt Layout */
-.receiptContainer {
-  background: rgba(var(--surface-rgb), 0.88);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1.5px solid rgba(16, 185, 129, 0.5);
-  border-radius: 24px;
-  padding: 32px 28px;
-  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+.footnote {
+  margin-top: 12px;
+  font-size: 13px;
   text-align: center;
-  animation: fadeInScale 0.3s ease-out;
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.receiptIconWrap {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: var(--success-light);
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 16px;
-  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2);
-}
-
-.receiptTitle {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--text-main);
-  margin: 0 0 6px 0;
-}
-
-.receiptSubtitle {
-  font-size: 13px;
   color: var(--text-muted);
-  margin: 0 auto 20px;
-  max-width: 480px;
-  line-height: 1.5;
 }
 
-.receiptTable {
-  background: var(--bg-soft);
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 24px;
-  text-align: left;
-  font-size: 13px;
+/* Receipt */
+.receiptLead {
+  margin: 6px 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
-.receiptRow {
+.receipt {
+  margin-bottom: 20px;
+}
+
+.receipt > div {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--border-light);
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border-light);
+  font-size: 14px;
 }
 
-.receiptRow:last-child {
-  border-bottom: none;
-}
-
-.receiptLabel {
+.receipt dt {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
-.receiptValue {
+.receipt dd {
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.printBtn {
+  display: block;
+  margin: 14px auto 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+
+.printBtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Not found */
+.notFound {
+  max-width: 520px;
+  margin: 48px 0;
+}
+
+.notFoundTitle {
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 24px;
   font-weight: 700;
-  color: var(--text-main);
+  letter-spacing: -0.02em;
 }
 
-.receiptActions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.startCourseBtn {
-  composes: btn primary from '../../../../styles/ui.module.css';
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.printReceiptBtn {
-  composes: btn glass from '../../../../styles/ui.module.css';
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-/* Mobile Responsive Optimization (< 960px) */
-@media (max-width: 959px) {
-  .mainLayout {
-    padding: 14px 12px calc(80px + env(safe-area-inset-bottom, 16px));
-    max-width: 100vw;
-    overflow-x: hidden;
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 
-  .checkoutGrid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  /* Right column (Order Summary & Payment Card) appears first on mobile for fastest checkout */
-  .checkoutGrid > div:nth-child(2) {
-    order: -1;
-  }
-
-  .cardSection {
-    padding: 18px 14px;
-    border-radius: 18px;
-    margin-bottom: 14px;
-  }
-
-  .orderCard {
+  .side {
     position: static;
-    top: auto;
-    padding: 20px 16px;
-    border-radius: 20px;
-    margin-bottom: 0;
-  }
-
-  .orderTitle {
-    font-size: 17px;
-    margin-bottom: 14px;
-  }
-
-  .courseSummaryRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .courseMiniThumb {
-    width: 100%;
-    height: 140px;
-  }
-
-  .totalAmount {
-    font-size: 24px !important;
-  }
-
-  .buyNowBtn {
-    padding: 14px 18px;
-    font-size: 15px;
-    min-height: 48px;
-    border-radius: 12px;
-    touch-action: manipulation;
-  }
-
-  .aboutUsGrid {
-    grid-template-columns: 1fr;
-    gap: 10px;
   }
 }
 
+@media (max-width: 640px) {
+  .wrap {
+    padding: 20px 16px 96px;
+  }
+
+  .courseRow {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .courseDesc {
+    -webkit-line-clamp: 2;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+@media print {
+  .backLink,
+  .details,
+  .printBtn,
+  .primaryBtn {
+    display: none;
+  }
+}

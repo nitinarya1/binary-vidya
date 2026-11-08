@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Award, BookOpen, PlayCircle, ShieldCheck, User } from 'lucide-react';
+import { Home, Award, BookOpen, PlayCircle, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import styles from './AppBottomNav.module.css';
 
@@ -32,14 +32,15 @@ export default function AppBottomNav() {
 
   return (
     <nav className={styles.bottomNavContainer} aria-label="Main navigation">
-      <div className={styles.glassBar}>
+      <div className={styles.bar}>
         <Link
           href="/"
           className={`${styles.navItem} ${isHome ? styles.activeItem : ''}`}
+          aria-current={isHome ? 'page' : undefined}
           id="mobile-nav-home"
         >
           <div className={styles.iconWrap}>
-            <Home size={19} strokeWidth={isHome ? 2.5 : 1.9} />
+            <Home size={19} strokeWidth={isHome ? 2.2 : 1.8} />
           </div>
           <span className={styles.label}>Home</span>
         </Link>
@@ -47,10 +48,11 @@ export default function AppBottomNav() {
         <Link
           href="/training-and-internship"
           className={`${styles.navItem} ${isTraining ? styles.activeItem : ''}`}
+          aria-current={isTraining ? 'page' : undefined}
           id="mobile-nav-internship"
         >
           <div className={styles.iconWrap}>
-            <Award size={19} strokeWidth={isTraining ? 2.5 : 1.9} />
+            <Award size={19} strokeWidth={isTraining ? 2.2 : 1.8} />
           </div>
           <span className={styles.label}>Internships</span>
         </Link>
@@ -58,10 +60,11 @@ export default function AppBottomNav() {
         <Link
           href="/courses"
           className={`${styles.navItem} ${isCourses ? styles.activeItem : ''}`}
+          aria-current={isCourses ? 'page' : undefined}
           id="mobile-nav-courses"
         >
           <div className={styles.iconWrap}>
-            <BookOpen size={19} strokeWidth={isCourses ? 2.5 : 1.9} />
+            <BookOpen size={19} strokeWidth={isCourses ? 2.2 : 1.8} />
           </div>
           <span className={styles.label}>Courses</span>
         </Link>
@@ -69,17 +72,19 @@ export default function AppBottomNav() {
         <Link
           href="/my-learning"
           className={`${styles.navItem} ${isLMS ? styles.activeItem : ''}`}
+          aria-current={isLMS ? 'page' : undefined}
           id="mobile-nav-mylearning"
         >
           <div className={styles.iconWrap}>
-            <PlayCircle size={19} strokeWidth={isLMS ? 2.5 : 1.9} />
+            <PlayCircle size={19} strokeWidth={isLMS ? 2.2 : 1.8} />
           </div>
-          <span className={styles.label}>My Learning</span>
+          <span className={styles.label}>My learning</span>
         </Link>
 
         <Link
           href={profileHref}
           className={`${styles.navItem} ${isProfile ? styles.activeItem : ''}`}
+          aria-current={isProfile ? 'page' : undefined}
           id="mobile-nav-profile"
         >
           <div className={styles.iconWrap}>
@@ -87,19 +92,13 @@ export default function AppBottomNav() {
               <img
                 src={user.avatar}
                 alt={user.name || 'User'}
-                style={{
-                  width: '20px',
-                  height: '20px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: isProfile ? '2px solid #ea580c' : '1.5px solid var(--border-strong)'
-                }}
+                className={styles.avatar}
               />
             ) : (
-              <User size={19} strokeWidth={isProfile ? 2.5 : 1.9} />
+              <User size={19} strokeWidth={isProfile ? 2.2 : 1.8} />
             )}
           </div>
-          <span className={styles.label}>{user ? 'Profile' : 'Profile'}</span>
+          <span className={styles.label}>Profile</span>
         </Link>
       </div>
     </nav>

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Binary Vidya',
     short_name: 'Binary Vidya',
-    description: 'Premier modern technical academy providing industry-grade software engineering training, 2-month verified industrial internships, production project mentorship, and verifiable ISO-compliant credentials.',
+    description: 'Live weekend coding classes, a 2-month internship with mentor code reviews, and certificates you can verify online.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

@@ -2,7 +2,6 @@
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import Link from 'next/link';
-import { AlertCircle, RefreshCw, Home } from 'lucide-react';
 
 interface Props {
   children: ReactNode;
@@ -46,78 +45,71 @@ export class ErrorBoundary extends Component<Props, State> {
           style={{
             minHeight: '60vh',
             display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'center',
-            padding: '40px 24px',
-            textAlign: 'center',
-            fontFamily: 'system-ui, sans-serif',
+            padding: '64px 16px',
+            color: 'var(--text-main)',
           }}
         >
           <div
             style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: 'var(--error-light)',
-              color: '#dc2626',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '20px',
+              width: '100%',
+              maxWidth: '440px',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-light)',
+              borderRadius: '12px',
+              padding: '28px',
             }}
           >
-            <AlertCircle size={32} />
-          </div>
-
-          <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 10px' }}>
-            Something went wrong while loading this page
-          </h2>
-
-          <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '480px', margin: '0 0 24px', lineHeight: 1.5 }}>
-            An unexpected client transition issue occurred. Please try reloading or navigating back to the home page.
-          </p>
-
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button
-              type="button"
-              onClick={this.handleReset}
+            <h2
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                background: '#ea580c',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '14px',
+                fontFamily: 'var(--font-heading)',
+                fontSize: '22px',
                 fontWeight: 700,
-                cursor: 'pointer',
+                letterSpacing: '-0.02em',
+                lineHeight: 1.25,
               }}
             >
-              <RefreshCw size={15} /> Reload Page
-            </button>
+              Something went wrong
+            </h2>
 
-            <Link
-              href="/"
-              onClick={() => this.setState({ hasError: false, error: null })}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                background: 'var(--bg-subtle)',
-                color: 'var(--text-secondary)',
-                border: '1px solid var(--border-strong)',
-                borderRadius: '10px',
-                fontSize: '14px',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              <Home size={15} /> Back to Home
-            </Link>
+            <p style={{ marginTop: '8px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-secondary)' }}>
+              This part of the page failed to load. Reload to try again.
+            </p>
+
+            <style>{'.bv-err-action:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px}.bv-err-action:hover{text-decoration:underline;text-underline-offset:3px}button.bv-err-action:hover{text-decoration:none;background:var(--brand-primary-hover)!important}'}</style>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px', marginTop: '24px' }}>
+              <button
+                type="button"
+                className="bv-err-action"
+                onClick={this.handleReset}
+                style={{
+                  height: '42px',
+                  padding: '0 18px',
+                  background: 'var(--brand-primary)',
+                  color: '#fff',
+                  borderRadius: '8px',
+                  fontSize: '15px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Reload page
+              </button>
+
+              <Link
+                href="/"
+                className="bv-err-action"
+                onClick={() => this.setState({ hasError: false, error: null })}
+                style={{
+                  fontSize: '15px',
+                  fontWeight: 600,
+                  color: 'var(--brand-text)',
+                }}
+              >
+                Go to the home page
+              </Link>
+            </div>
           </div>
         </div>
       );

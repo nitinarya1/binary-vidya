@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Careers: Engineering & Mentor Jobs',
+  title: 'Careers: Engineering and Mentor Jobs',
   description:
-    'Explore hiring opportunities at Binary Vidya. We are hiring mentors, full-stack software engineers, course instructors, and campus ambassadors.',
+    'Open roles at Binary Vidya for mentors, full-stack engineers, course instructors and campus ambassadors. Remote, anywhere in India.',
   keywords: [
     'careers at binary vidya',
     'tech jobs binary vidya',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Careers at Binary Vidya',
     description:
-      'Join the team building India\'s premier tech learning academy. Explore openings for engineers and mentors.',
+      'Open roles for engineers and mentors at Binary Vidya. The team is fully remote.',
     url: 'https://binaryvidya.com/careers',
     siteName: 'Binary Vidya',
     type: 'website',

@@ -41,115 +41,78 @@ export default function GlobalError({
   return (
     <div
       style={{
-        minHeight: '100vh',
+        minHeight: '70vh',
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'center',
-        padding: '24px',
+        padding: '80px 16px',
         background: 'var(--bg-soft)',
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        color: 'var(--text-main)',
       }}
     >
       <div
         style={{
           width: '100%',
-          maxWidth: '460px',
+          maxWidth: '440px',
           background: 'var(--bg-card)',
-          borderRadius: '20px',
-          padding: '36px 32px',
-          boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1)',
           border: '1px solid var(--border-light)',
-          textAlign: 'center',
+          borderRadius: '12px',
+          padding: '28px',
         }}
       >
-        <div
+        <h1
           style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '18px',
-            background: 'linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-subtle) 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 20px',
-            border: '1px solid var(--border-light)',
-          }}
-        >
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#ea580c"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
-          </svg>
-        </div>
-
-        <h2
-          style={{
+            fontFamily: 'var(--font-heading)',
             fontSize: '22px',
             fontWeight: 700,
-            color: 'var(--text-main)',
-            marginBottom: '8px',
-            letterSpacing: '-0.3px',
+            letterSpacing: '-0.02em',
+            lineHeight: 1.25,
           }}
         >
-          New Version Available
-        </h2>
+          This page didn&apos;t load
+        </h1>
 
         <p
           style={{
-            fontSize: '14px',
+            marginTop: '8px',
+            fontSize: '15px',
             lineHeight: 1.6,
-            color: 'var(--text-muted)',
-            marginBottom: '28px',
+            color: 'var(--text-secondary)',
           }}
         >
-          A new application update was deployed. Please refresh the page to load the latest verified portal experience.
+          This usually happens right after we release an update. Refreshing the page normally fixes it.
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <style>{'.bv-err-action:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px}.bv-err-action:hover{text-decoration:underline;text-underline-offset:3px}button.bv-err-action:hover{text-decoration:none;background:var(--brand-primary-hover)!important}'}</style>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px', marginTop: '24px' }}>
           <button
+            type="button"
+            className="bv-err-action"
             onClick={handleHardRefresh}
             style={{
-              width: '100%',
-              padding: '13px 20px',
-              borderRadius: '12px',
-              border: 'none',
-              background: '#ea580c',
-              color: '#ffffff',
-              fontSize: '14.5px',
+              height: '42px',
+              padding: '0 18px',
+              borderRadius: '8px',
+              background: 'var(--brand-primary)',
+              color: '#fff',
+              fontSize: '15px',
               fontWeight: 600,
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
-              transition: 'all 0.15s ease',
             }}
           >
-            Refresh Application
+            Refresh page
           </button>
 
           <Link
             href="/"
+            className="bv-err-action"
             style={{
-              width: '100%',
-              padding: '12px 20px',
-              borderRadius: '12px',
-              border: '1px solid var(--border-light)',
-              background: 'var(--bg-soft)',
-              color: 'var(--text-secondary)',
-              fontSize: '14px',
+              fontSize: '15px',
               fontWeight: 600,
-              textDecoration: 'none',
-              display: 'inline-block',
-              boxSizing: 'border-box',
+              color: 'var(--brand-text)',
             }}
           >
-            Return to Home
+            Go to the home page
           </Link>
         </div>
       </div>

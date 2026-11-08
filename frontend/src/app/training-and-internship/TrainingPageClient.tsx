@@ -5,36 +5,103 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { useRouter, useSearchParams } from 'next/navigation';
 import confetti from 'canvas-confetti';
-import { useAuth } from '../../context/AuthContext';
 import { AuthModal } from '../../components/AuthModal';
 import Footer from '../../components/Footer';
-import Navbar from '../../components/Navbar';
 import BinaryLoadingCircle from '../../components/BinaryLoadingCircle';
 import styles from './training.module.css';
-import {
-  ShieldCheck,
-  CheckCircle2,
-  Calendar,
-  Award,
-  FileText,
-  Briefcase,
-  Sparkles,
-  Code,
-  Layers,
-  Zap,
-  ArrowRight,
-  X,
-  Printer,
-  BookOpen,
-  Search,
-  Filter,
-  Check,
-  GraduationCap,
-  Clock,
-  ChevronRight,
-  Star,
-  ExternalLink,
-} from 'lucide-react';
+import { ArrowRight, ExternalLink, Search } from 'lucide-react';
+
+// Shown when a program has no syllabus saved yet.
+const FALLBACK_MODULES = [
+  {
+    moduleNumber: '1.1',
+    title: 'Foundations and architecture',
+    topics: [
+      'Semantic design, the box model, and fluid layouts',
+      'Responsive layouts, CSS variables, and layout engines',
+      'Accessibility (a11y), clean DOM structure, and Core Web Vitals',
+    ],
+  },
+  {
+    moduleNumber: '1.2',
+    title: 'Modern JavaScript (ES6+) and async',
+    topics: [
+      'The event loop, call stack, microtask queue, and promises',
+      'Async/await error handling, closures, scope, and functional patterns',
+      'Modular JS, ES modules, npm, and bundling',
+    ],
+  },
+  {
+    moduleNumber: '1.3',
+    title: 'TypeScript for production systems',
+    topics: [
+      'Static vs dynamic typing, strict mode, type guards and narrowing',
+      'Interfaces, type aliases, generics, union types, and utility types',
+      'Typing API responses, events, and component props',
+    ],
+  },
+  {
+    moduleNumber: '1.4',
+    title: 'Modern frameworks and state',
+    topics: [
+      'Component lifecycles, reactive state trees, and hook dependencies',
+      'Custom hooks for reusable logic and UI reactivity',
+      'Global state, context, and memoization',
+    ],
+  },
+  {
+    moduleNumber: '1.5',
+    title: 'Full-stack and API integration',
+    topics: [
+      'Server vs client components, streaming, and SSR',
+      'API routes, secure authentication, and databases',
+      'Data fetching, caching, incremental regeneration, and SEO',
+    ],
+  },
+  {
+    moduleNumber: '1.6',
+    title: 'Tooling, Git and cloud deployment',
+    topics: [
+      'Git workflows: branches, pull requests, and CI/CD',
+      'Automated code quality with ESLint, Prettier, and the TypeScript compiler',
+      'Cloud deployment, custom domains, and telemetry',
+    ],
+  },
+];
+
+// Shown when a program has no credentials saved yet.
+const FALLBACK_CREDENTIALS = [
+  {
+    title: 'Letter of Recommendation (LOR)',
+    description: 'A personal letter covering your project work, technical skills and problem-solving.',
+    highlight: 'Signed by our lead architect and mentor',
+  },
+  {
+    title: 'Internship Completion Certificate',
+    description: 'Records two months of hands-on internship work on production web systems.',
+    highlight: 'Credential ID and QR code you can verify online',
+  },
+  {
+    title: 'Training Certificate',
+    description: 'Covers the training modules, checked through graded code assignments.',
+    highlight: 'Academic Council accredited',
+  },
+  {
+    title: 'Outstanding & Excellence Certificate',
+    description: 'Given to students whose Minor and Major projects stand out for code quality and design.',
+    highlight: 'Awarded on merit',
+  },
+];
+
+const FILTERS: { id: 'all' | 'internship' | 'training' | 'bootcamp'; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'internship', label: 'Internships' },
+  { id: 'training', label: 'Trainings' },
+  { id: 'bootcamp', label: 'Bootcamps' },
+];
+
+const inr = (n: number) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
+const priceOf = (p: any) => (p?.pricing?.trainingPrice !== undefined ? p.pricing.trainingPrice : 2400);
 
 // Safely loads official Razorpay Checkout SDK
 const ensureRazorpayLoaded = (): Promise<boolean> => {
@@ -71,7 +138,7 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedSlug = searchParams?.get('program') || '';
-  const { user } = useAuth();
+
 
   // Dynamic Programs from Database
   // Programs arrive pre-rendered from the server, so the page appears complete
@@ -296,744 +363,448 @@ function TrainingAndInternshipContent({ initialPrograms }: { initialPrograms: an
     }
   };
 
-  const scrollToCurriculum = (prog: any) => {
-    setSelectedProgram(prog);
-    if (prog) {
-      setSelectedProgram(prog);
-    }
-    setTimeout(() => {
-      const element = document.getElementById('curriculum-deepdive');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
-  };
-
   const currentProg = selectedProgram;
 
+  // Details for the selected program
+  const trainingSection = currentProg?.sections?.[0];
+  const modules: any[] =
+    Array.isArray(trainingSection?.modules) && trainingSection.modules.length > 0
+      ? trainingSection.modules
+      : FALLBACK_MODULES;
+  const projects: any[] = (currentProg?.sections || [])
+    .slice(1)
+    .filter((s: any) => s && (s.projectOverview || s.description || s.projectTitle));
+  const credentials: any[] =
+    Array.isArray(currentProg?.credentials) && currentProg.credentials.length > 0
+      ? currentProg.credentials
+      : FALLBACK_CREDENTIALS;
+  const highlights: string[] = Array.isArray(currentProg?.highlights) ? currentProg.highlights : [];
+  const currentPrice = priceOf(currentProg);
+  const currentOriginal = currentProg?.pricing?.originalPrice;
+  const internshipPrice = currentProg?.pricing?.internshipPrice;
+
   return (
-    <div className={styles.container}>
+    <div className={styles.page}>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      {/* HERO SECTION */}
+      {/* Intro */}
       <header className={styles.hero}>
-        <div className={styles.heroContent}>
-          {/* Pill Badges */}
-          <div className={styles.pillGroup}>
-            <span className={styles.badgeTrack}>
-              <Code size={14} color="#fbbf24" /> Industry-certified programs
-            </span>
-            <span className={styles.badgeWeekend}>
-              <Calendar size={14} color="#059669" /> Live weekend classes (Sat &amp; Sun)
-            </span>
-            <span className={styles.badgeFreeInternship}>
-              <Sparkles size={14} color="#ea580c" /> 2-month internship, 100% free
-            </span>
-          </div>
-
-          <h1 className={styles.heroTitle}>
-            Industrial training &amp; <br />
-            <span className={styles.heroGradientText}>a 2-month industrial internship</span>
-          </h1>
-
-          <p className={styles.heroSubtitle}>
-            Learn from mentors in live weekend sessions, build a Minor and a Major portfolio project, and finish a verified 2-month industrial internship with 4 accredited credentials.
+        <div className={styles.wrap}>
+          <p className={styles.overline}>Live online · Saturdays &amp; Sundays</p>
+          <h1 className={styles.heroTitle}>Industrial training and a 2‑month internship</h1>
+          <p className={styles.heroLead}>
+            Live weekend classes with a mentor, a Minor and a Major portfolio project, then a 2-month industrial
+            internship. You finish with 4 credentials, each with an ID that can be checked on this site.
           </p>
 
-          {/* Key Stats Row */}
-          <div className={styles.statsRow}>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>{programs.length || 3}+ tracks</div>
-              <div className={styles.statLabel}>Programs available</div>
+          <dl className={styles.heroFacts}>
+            <div>
+              <dt>Classes</dt>
+              <dd>Live, Saturday and Sunday</dd>
             </div>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>Weekend</div>
-              <div className={styles.statLabel}>Live classes (Sat &amp; Sun)</div>
+            <div>
+              <dt>Internship</dt>
+              <dd>2 months, no extra fee</dd>
             </div>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>2 months</div>
-              <div className={styles.statLabel}>Hands-on internship</div>
+            <div>
+              <dt>Credentials</dt>
+              <dd>4, including an LOR</dd>
             </div>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>4 credentials</div>
-              <div className={styles.statLabel}>LOR + verification badges</div>
-            </div>
-          </div>
+          </dl>
         </div>
       </header>
 
-      {/* =========================================================================
-          CATALOG SECTION: ALL INTERNSHIPS & TRAININGS UPDATED BY SUPER ADMIN
-          ========================================================================= */}
-      <section className={styles.catalogSection}>
-        <div className={styles.catalogHeader}>
-          <span className={styles.catalogBadge}>
-            <GraduationCap size={15} /> Active programs ({filteredPrograms.length})
-          </span>
-          <h2 className={styles.catalogTitle}>Explore training &amp; internships</h2>
-          <p className={styles.catalogSubtitle}>
-            Every program includes live weekend classes, capstone projects and an industrial certificate.
-          </p>
-        </div>
-
-        {/* Filter Tabs & Real-Time Search */}
-        <div className={styles.catalogControls}>
-          <div className={styles.catalogTabs}>
-            <button
-              onClick={() => setActiveFilter('all')}
-              className={`${styles.catalogTabBtn} ${activeFilter === 'all' ? styles.catalogTabBtnActive : ''}`}
-            >
-              All programs ({programs.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('internship')}
-              className={`${styles.catalogTabBtn} ${activeFilter === 'internship' ? styles.catalogTabBtnActive : ''}`}
-            >
-              Internships
-            </button>
-            <button
-              onClick={() => setActiveFilter('training')}
-              className={`${styles.catalogTabBtn} ${activeFilter === 'training' ? styles.catalogTabBtnActive : ''}`}
-            >
-              Trainings
-            </button>
-            <button
-              onClick={() => setActiveFilter('bootcamp')}
-              className={`${styles.catalogTabBtn} ${activeFilter === 'bootcamp' ? styles.catalogTabBtnActive : ''}`}
-            >
-              Bootcamps
-            </button>
+      {/* Program list */}
+      <section className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="programs-title">
+        <div className={styles.wrap}>
+          <div className={styles.rowHead}>
+            <div>
+              <h2 id="programs-title" className={styles.sectionTitle}>
+                Programs
+              </h2>
+              <p className={styles.sectionLead}>
+                Every program has live weekend classes, two projects and an industrial certificate. Pick one to see
+                its syllabus and fees.
+              </p>
+            </div>
           </div>
 
-          <div className={styles.catalogSearchWrap}>
-            <Search size={15} className={styles.catalogSearchIcon} />
-            <input
-              type="text"
-              placeholder="Search by track, domain or title"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={styles.catalogSearchInput}
-            />
-          </div>
-        </div>
-
-        {/* Program Cards Grid */}
-        {loading ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 20px' }}>
-            <BinaryLoadingCircle fullscreen={false} size={42} text="Loading programs…" />
-          </div>
-        ) : filteredPrograms.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--bg-card)', borderRadius: '16px', border: '1px dashed var(--border-strong)' }}>
-            <GraduationCap size={44} color="var(--text-light)" style={{ marginBottom: '12px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 6px' }}>No programs found</h3>
-            <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0 }}>
-              Try a different search or filter.
-            </p>
-          </div>
-        ) : (
-          <div className={styles.catalogGrid}>
-            {filteredPrograms.map((prog) => {
-              const isSelected = selectedProgram && (selectedProgram.id === prog.id || selectedProgram.slug === prog.slug);
-              const trainingPrice = prog.pricing?.trainingPrice !== undefined ? prog.pricing.trainingPrice : 2400;
-              const originalPrice = prog.pricing?.originalPrice !== undefined ? prog.pricing.originalPrice : 7999;
-              const discountPct = prog.pricing?.discountPercentage || Math.round((1 - (trainingPrice / originalPrice)) * 100) || 70;
-
-              return (
-                <div
-                  key={prog.id || prog.slug}
-                  className={`${styles.progCard} ${isSelected ? styles.progCardSelected : ''}`}
-                  onClick={() => {
-                    setSelectedProgram(prog);
-                    router.push(`/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`);
-                  }}
-                  style={{ cursor: 'pointer' }}
+          <div className={styles.controls}>
+            <div className={styles.filters} role="group" aria-label="Program type">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  aria-pressed={activeFilter === f.id}
+                  className={`${styles.filter} ${activeFilter === f.id ? styles.filterActive : ''}`}
                 >
-                  {isSelected && (
-                    <div className={styles.progActiveIndicator}>
-                      <Check size={11} /> Viewing
-                    </div>
-                  )}
+                  {f.label}
+                </button>
+              ))}
+            </div>
 
-                  {/* Program Thumbnail Image or Modern Tech Fallback */}
-                  <div className={styles.progThumbBox}>
-                    {prog.thumbnail ? (
-                      <img
-                        src={prog.thumbnail}
-                        loading="lazy"
-                        decoding="async"
-                        alt={prog.title}
-                        className={styles.progThumbImg}
-                      />
-                    ) : (
-                      <div className={styles.progThumbFallback}>
-                        <div className={styles.progThumbFallbackIcon}>
-                          <Code size={22} />
-                        </div>
-                        <span style={{ fontSize: '13px', fontWeight: 800, color: '#e7e5e4', letterSpacing: '-0.01em' }}>
-                          {prog.track || prog.domain || 'Engineering track'}
+            <label className={styles.search}>
+              <span className={styles.srOnly}>Search programs</span>
+              <Search size={16} className={styles.searchIcon} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search by track, domain or title"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className={styles.searchInput}
+              />
+            </label>
+          </div>
+
+          {loading ? (
+            <div className={styles.loading}>
+              <BinaryLoadingCircle fullscreen={false} size={42} text="Loading programs…" />
+            </div>
+          ) : filteredPrograms.length === 0 ? (
+            <p className={styles.empty}>
+              {programs.length === 0
+                ? 'No programs are open for enrolment right now.'
+                : 'No programs match. Try a different search or filter.'}
+            </p>
+          ) : (
+            <div className={styles.cardGrid}>
+              {filteredPrograms.map((prog) => {
+                const isSelected =
+                  selectedProgram && (selectedProgram.id === prog.id || selectedProgram.slug === prog.slug);
+                const trainingPrice = priceOf(prog);
+                const originalPrice = prog.pricing?.originalPrice !== undefined ? prog.pricing.originalPrice : 7999;
+                const discountPct =
+                  prog.pricing?.discountPercentage || Math.round((1 - trainingPrice / originalPrice) * 100) || 70;
+
+                return (
+                  <article
+                    key={prog.id || prog.slug}
+                    className={`${styles.card} ${isSelected ? styles.cardSelected : ''}`}
+                  >
+                    <div className={styles.cardMedia}>
+                      {prog.thumbnail ? (
+                        <img src={prog.thumbnail} loading="lazy" decoding="async" alt="" />
+                      ) : (
+                        <span className={styles.mediaFallback}>{(prog.track || prog.title || 'B')[0]}</span>
+                      )}
+                    </div>
+
+                    <div className={styles.cardBody}>
+                      <p className={styles.cardMeta}>{prog.track || prog.domain || 'Engineering track'}</p>
+                      <h3 className={styles.cardTitle}>
+                        <Link
+                          href={`/training-and-internship?program=${prog.slug || prog.id}#curriculum-deepdive`}
+                          onClick={() => setSelectedProgram(prog)}
+                          className={styles.cardLink}
+                        >
+                          {prog.title}
+                        </Link>
+                      </h3>
+                      <p className={`${styles.cardText} ${styles.clamp2}`}>
+                        {prog.subtitle || 'Hands-on training, Minor and Major projects, and verified credentials.'}
+                      </p>
+                      <p className={styles.cardDetail}>
+                        {prog.schedule?.badge || 'Live weekend batches'} ·{' '}
+                        {prog.rawDuration || prog.duration?.total || '2-month internship + training'}
+                      </p>
+
+                      <div className={styles.cardFoot}>
+                        <span className={styles.price}>
+                          {inr(trainingPrice)}
+                          {originalPrice > trainingPrice && (
+                            <>
+                              {' '}
+                              <s className={styles.priceWas}>{inr(originalPrice)}</s>
+                              <span className={styles.priceOff}>{discountPct}% off</span>
+                            </>
+                          )}
                         </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Card Content */}
-                  <div className={styles.progCardBody}>
-                    <h3 className={styles.progCardTitle} title={prog.title}>
-                      {prog.title}
-                    </h3>
-                    <p className={styles.progCardSubtitle} title={prog.subtitle || prog.title}>
-                      {prog.subtitle || 'Hands-on training, Minor and Major industry projects, and verified credentials.'}
-                    </p>
-
-                    {/* Schedule & Duration Info */}
-                    <div className={styles.progCardMetaRow}>
-                      <div className={styles.progCardMetaItem}>
-                        <Calendar size={14} color="#059669" />
-                        <span>{prog.schedule?.badge || 'Live weekend batches'}</span>
-                      </div>
-                      <div className={styles.progCardMetaItem}>
-                        <Clock size={14} color="#ea580c" />
-                        <span>{prog.rawDuration || prog.duration?.total || '2-month internship + training'}</span>
-                      </div>
-                    </div>
-
-                    {/* Price Block */}
-                    <div className={styles.progCardPriceBlock}>
-                      <div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tuition bundle</div>
-                        <span className={styles.progCardPriceVal}>₹{trainingPrice.toLocaleString('en-IN')}</span>
-                        {originalPrice > trainingPrice && (
-                          <span className={styles.progCardOrigPrice}>₹{originalPrice.toLocaleString('en-IN')}</span>
+                        {isSelected ? (
+                          <span className={styles.cardState}>Shown below</span>
+                        ) : (
+                          <span className={styles.cardCta} aria-hidden="true">
+                            Details <ArrowRight size={14} />
+                          </span>
                         )}
                       </div>
-                      <span className={styles.progCardScholarship}>{discountPct}% off</span>
-                    </div>
 
-                    {/* Actions */}
-                    <div className={styles.progCardBtnGroup} onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (prog.brochureUrl) {
-                            window.open(prog.brochureUrl, '_blank', 'noopener,noreferrer');
-                          } else {
-                            scrollToCurriculum(prog);
-                          }
-                        }}
-                        className={styles.progCardViewBtn}
-                        title={prog.brochureUrl ? 'View brochure' : 'View curriculum'}
-                      >
-                        <BookOpen size={13} />
-                        <span>Brochure</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleEnrollClick(prog);
-                        }}
-                        className={styles.progCardEnrollBtn}
-                      >
-                        <Zap size={13} />
-                        <span>Enroll now</span>
-                      </button>
+                      {prog.brochureUrl && (
+                        <a
+                          href={prog.brochureUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.cardBrochure}
+                        >
+                          Brochure (PDF) <ExternalLink size={13} aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
-      {/* Error Banner */}
       {paymentError && (
-        <div
-          style={{
-            maxWidth: '650px',
-            margin: '20px auto',
-            background: 'var(--error-light)',
-            border: '1px solid var(--error-border)',
-            borderRadius: '12px',
-            padding: '12px 18px',
-            color: 'var(--error-text)',
-            fontSize: '13px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            textAlign: 'left',
-          }}
-        >
-          <X size={18} color="#dc2626" style={{ flexShrink: 0 }} />
-          <div>{paymentError}</div>
+        <div className={styles.wrap}>
+          <p className={styles.errorBox} role="alert">
+            {paymentError}
+          </p>
         </div>
       )}
 
-      {/* =========================================================================
-          CURRICULUM DEEP-DIVE FOR SELECTED PROGRAM
-          ========================================================================= */}
+      {/* Selected program */}
       {currentProg && (
-        <main id="curriculum-deepdive" className={styles.mainLayout}>
-          {/* Selected Program Header */}
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>Curriculum</span>
-            <h2 className={styles.sectionTitle}>{currentProg.title}</h2>
-            <p className={styles.sectionSubtitle}>
-              {currentProg.subtitle ||
-                'A structured path from theory to real-world engineering, with live training and two portfolio projects.'}
-            </p>
-          </div>
+        <main id="curriculum-deepdive" className={styles.details}>
+          <div className={styles.wrap}>
+            <div className={styles.detailsHead}>
+              <p className={styles.overline}>{currentProg.track || currentProg.domain || 'Program'}</p>
+              <h2 className={styles.detailsTitle}>{currentProg.title}</h2>
+              {currentProg.subtitle && <p className={styles.sectionLead}>{currentProg.subtitle}</p>}
+            </div>
 
-          {/* Pricing & CTA Card for Selected Program */}
-          <div className={styles.pricingHeroCard} style={{ margin: '0 auto 48px' }}>
-            <div className={styles.priceDisplay}>
-              <div className={styles.priceLabel}>All-inclusive tuition</div>
-              <div className={styles.priceValueWrap}>
-                <span className={styles.priceCurrent}>
-                  ₹{(currentProg.pricing?.trainingPrice !== undefined ? currentProg.pricing.trainingPrice : 2400).toLocaleString('en-IN')}
-                </span>
-                {currentProg.pricing?.originalPrice && (
-                  <span className={styles.priceOriginal}>
-                    ₹{currentProg.pricing.originalPrice.toLocaleString('en-IN')}
-                  </span>
+            <div className={styles.detailsGrid}>
+              {/* Fees and enrolment */}
+              <aside className={styles.panel} aria-label="Fees and enrolment">
+                <p className={styles.panelPrice}>
+                  {inr(currentPrice)}
+                  {currentOriginal && currentOriginal > currentPrice && (
+                    <s className={styles.priceWas}>{inr(currentOriginal)}</s>
+                  )}
+                </p>
+                <p className={styles.panelNote}>
+                  {currentProg.pricing?.discountPercentage || 70}% scholarship applied. The internship is free.
+                </p>
+
+                <dl className={styles.facts}>
+                  <div>
+                    <dt>Internship fee</dt>
+                    <dd>{internshipPrice ? inr(internshipPrice) : 'Free, included with the training'}</dd>
+                  </div>
+                  <div>
+                    <dt>Classes</dt>
+                    <dd>{currentProg.schedule?.days || 'Saturday & Sunday'}</dd>
+                  </div>
+                  <div>
+                    <dt>Format</dt>
+                    <dd>{currentProg.schedule?.timings || 'Live sessions + recordings'}</dd>
+                  </div>
+                  <div>
+                    <dt>Duration</dt>
+                    <dd>{currentProg.rawDuration || currentProg.duration?.total || '2-month internship + training'}</dd>
+                  </div>
+                  {currentProg.eligibility && (
+                    <div>
+                      <dt>Open to</dt>
+                      <dd>{currentProg.eligibility}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <button type="button" onClick={() => handleEnrollClick(currentProg)} className={styles.btnPrimary}>
+                  Enroll for {inr(currentPrice)}
+                </button>
+
+                {currentProg.brochureUrl && (
+                  <a
+                    href={currentProg.brochureUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.textLink}
+                  >
+                    Download the brochure <ExternalLink size={14} aria-hidden="true" />
+                  </a>
                 )}
-                <span className={styles.priceDiscountBadge}>
-                  {currentProg.pricing?.discountPercentage || 70}% scholarship applied
-                </span>
-              </div>
-              <div className={styles.priceInternshipTag}>
-                <CheckCircle2 size={16} color="#d97706" />
-                <span>The 2-month industrial internship is <strong>100% free</strong></span>
-              </div>
-            </div>
+              </aside>
 
-            <div className={styles.ctaActionWrap}>
-              <button
-                type="button"
-                onClick={() => handleEnrollClick(currentProg)}
-                className={styles.enrollBtn}
-              >
-                <Zap size={18} />
-                <span>
-                  Enroll now
-                </span>
-              </button>
-
-              {currentProg.brochureUrl ? (
-                <a
-                  href={currentProg.brochureUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.viewInvoiceLink}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#ea580c' }}
-                >
-                  <BookOpen size={15} /> View brochure
-                </a>
-              ) : null}
-            </div>
-          </div>
-
-          {/* ================= SECTION 1: TRAINING ================= */}
-          <section id="training" className={styles.trainingCard}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-              <span
-                style={{
-                  background: '#ea580c',
-                  color: '#ffffff',
-                  fontSize: '11px',
-                  fontWeight: 900,
-                  padding: '4px 10px',
-                  borderRadius: '6px',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Section 1
-              </span>
-              <span style={{ fontSize: '13px', fontWeight: 800, color: '#ea580c' }}>
-                {currentProg.sections?.[0]?.title || 'Engineering training'}
-              </span>
-            </div>
-
-            <h3 style={{ fontSize: '24px', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 8px' }}>
-              {currentProg.domain || 'Software engineering architecture'}
-            </h3>
-            <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: '0 0 20px', lineHeight: 1.6 }}>
-              {currentProg.sections?.[0]?.tagline ||
-                'Modern standards, component lifecycles, reactivity, state machines, strict typing and production deployment, taught in live weekend classes.'}
-            </p>
-
-            {/* Modules Grid */}
-            <div className={styles.modulesGrid}>
-              {currentProg.sections?.[0]?.modules && currentProg.sections[0].modules.length > 0 ? (
-                currentProg.sections[0].modules.map((mod: any, idx: number) => (
-                  <div key={idx} className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod {mod.moduleNumber || idx + 1}</div>
-                      <h4 className={styles.moduleTitle}>{mod.title}</h4>
-                    </div>
-                    {mod.topics && Array.isArray(mod.topics) && (
-                      <ul className={styles.moduleTopicsList}>
-                        {mod.topics.map((t: string, i: number) => (
-                          <li key={i}>{t}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))
-              ) : (
-                <>
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.1</div>
-                      <h4 className={styles.moduleTitle}>Foundations &amp; architecture</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>Semantic design, the box model, and fluid layouts</li>
-                      <li>Responsive layouts, CSS variables, and layout engines</li>
-                      <li>Accessibility (a11y), clean DOM structure, and Core Web Vitals</li>
-                    </ul>
-                  </div>
-
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.2</div>
-                      <h4 className={styles.moduleTitle}>Modern JavaScript (ES6+) &amp; async</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>The event loop, call stack, microtask queue, and promises</li>
-                      <li>Async/await error handling, closures, scope, and functional patterns</li>
-                      <li>Modular JS, ES modules, npm, and bundling</li>
-                    </ul>
-                  </div>
-
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.3</div>
-                      <h4 className={styles.moduleTitle}>TypeScript for production systems</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>Static vs dynamic typing, strict mode, type guards &amp; narrowing</li>
-                      <li>Interfaces, type aliases, generics, union types, and utility types</li>
-                      <li>Typing API responses, events, and component props</li>
-                    </ul>
-                  </div>
-
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.4</div>
-                      <h4 className={styles.moduleTitle}>Modern frameworks &amp; state</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>Component lifecycles, reactive state trees, and hook dependencies</li>
-                      <li>Custom hooks for reusable logic and UI reactivity</li>
-                      <li>Global state, context, and memoization</li>
-                    </ul>
-                  </div>
-
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.5</div>
-                      <h4 className={styles.moduleTitle}>Full-stack &amp; API integration</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>Server vs client components, streaming, and SSR</li>
-                      <li>API routes, secure authentication, and databases</li>
-                      <li>Data fetching, caching, incremental regeneration, and SEO</li>
-                    </ul>
-                  </div>
-
-                  <div className={styles.moduleBox}>
-                    <div className={styles.moduleHeader}>
-                      <div className={styles.moduleNumber}>Mod 1.6</div>
-                      <h4 className={styles.moduleTitle}>Tooling, Git &amp; cloud deployment</h4>
-                    </div>
-                    <ul className={styles.moduleTopicsList}>
-                      <li>Git workflows: branches, pull requests, and CI/CD</li>
-                      <li>Automated code quality with ESLint, Prettier, and the TypeScript compiler</li>
-                      <li>Cloud deployment, custom domains, and telemetry</li>
-                    </ul>
-                  </div>
-                </>
-              )}
-            </div>
-          </section>
-
-          {/* ================= 4 CREDENTIALS SHOWCASE ================= */}
-          <div style={{ marginTop: '64px' }}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>Credentials</span>
-              <h2 className={styles.sectionTitle}>Earn 4 certifications in 2 months</h2>
-              <p className={styles.sectionSubtitle}>
-                Finish the 2-month internship and submit your Minor and Major projects to earn 4 corporate and academic credentials for your resume, LinkedIn and job applications.
-              </p>
-            </div>
-
-            <div className={styles.credentialsGrid}>
-              {/* 1. LOR */}
-              <div className={styles.certCard}>
-                <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: 'var(--bg-soft)', color: '#ea580c' }}>
-                    <FileText size={26} />
-                  </div>
-                  <span className={styles.certBadge} style={{ background: 'var(--bg-soft)', color: 'var(--brand-text)' }}>
-                    Recommendation
-                  </span>
-                  <h3 className={styles.certTitle}>Letter of Recommendation (LOR)</h3>
-                  <p className={styles.certDescription}>
-                    A personal, verifiable letter covering your project work, technical skills and problem-solving.
+              <div className={styles.detailsBody}>
+                {/* Syllabus */}
+                <section className={styles.block} aria-labelledby="syllabus-title">
+                  <h3 id="syllabus-title" className={styles.blockTitle}>
+                    Syllabus
+                  </h3>
+                  <p className={styles.blockLead}>
+                    {trainingSection?.tagline ||
+                      'Modern standards, component lifecycles, state, strict typing and production deployment, taught in live weekend classes.'}
                   </p>
-                </div>
-                <div className={styles.certFooter}>
-                  <ShieldCheck size={14} /> Signed by our lead architect &amp; mentor
-                </div>
-              </div>
+                  {trainingSection?.description && <p className={styles.blockText}>{trainingSection.description}</p>}
 
-              {/* 2. Internship Completion Certificate */}
-              <div className={styles.certCard}>
-                <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: 'var(--success-light)', color: '#16a34a' }}>
-                    <Briefcase size={26} />
-                  </div>
-                  <span className={styles.certBadge} style={{ background: 'var(--success-light)', color: 'var(--success-text)' }}>
-                    2-month industrial
-                  </span>
-                  <h3 className={styles.certTitle}>Internship Completion Certificate</h3>
-                  <p className={styles.certDescription}>
-                    Recognizes 2 months of hands-on industrial internship experience on production web systems.
+                  <ol className={styles.modules}>
+                    {modules.map((mod: any, idx: number) => (
+                      <li key={idx} className={styles.module}>
+                        <span className={styles.moduleNum}>{mod.moduleNumber || idx + 1}</span>
+                        <div>
+                          <h4 className={styles.moduleTitle}>{mod.title}</h4>
+                          {Array.isArray(mod.topics) && mod.topics.length > 0 && (
+                            <ul className={styles.topics}>
+                              {mod.topics.map((t: string, i: number) => (
+                                <li key={i}>{t}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+
+                {/* Projects */}
+                {projects.length > 0 && (
+                  <section className={styles.block} aria-labelledby="projects-title">
+                    <h3 id="projects-title" className={styles.blockTitle}>
+                      Projects
+                    </h3>
+                    <p className={styles.blockLead}>
+                      Built during the internship, with a mentor reviewing your code.
+                    </p>
+
+                    {projects.map((s: any, idx: number) => {
+                      const ov = s.projectOverview || {};
+                      return (
+                        <div key={s.id || idx} className={styles.project}>
+                          <p className={styles.projectMeta}>{ov.type || s.title}</p>
+                          <h4 className={styles.projectTitle}>{ov.name || s.projectTitle || s.tagline || s.title}</h4>
+                          {s.description && <p className={styles.blockText}>{s.description}</p>}
+                          {Array.isArray(ov.deliverables) && ov.deliverables.length > 0 && (
+                            <ul className={styles.topics}>
+                              {ov.deliverables.map((d: string, i: number) => (
+                                <li key={i}>{d}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {Array.isArray(ov.stack) && ov.stack.length > 0 && (
+                            <p className={styles.projectStack}>
+                              <span>Stack:</span> {ov.stack.join(', ')}
+                            </p>
+                          )}
+                          {ov.mentorship && <p className={styles.projectStack}>{ov.mentorship}</p>}
+                        </div>
+                      );
+                    })}
+                  </section>
+                )}
+
+                {/* Credentials */}
+                <section className={styles.block} aria-labelledby="credentials-title">
+                  <h3 id="credentials-title" className={styles.blockTitle}>
+                    {credentials.length} credentials when you finish
+                  </h3>
+                  <p className={styles.blockLead}>
+                    Complete the 2-month internship and submit your Minor and Major projects. Each document has an ID
+                    that anyone can check on the{' '}
+                    <Link href="/verify-certificate" className={styles.inlineLink}>
+                      verification page
+                    </Link>
+                    .
                   </p>
-                </div>
-                <div className={styles.certFooter}>
-                  <CheckCircle2 size={14} /> Verifiable credential ID &amp; QR code
-                </div>
-              </div>
 
-              {/* 3. Training Certificate */}
-              <div className={styles.certCard}>
-                <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: 'var(--purple-light)', color: '#9333ea' }}>
-                    <Award size={26} />
-                  </div>
-                  <span className={styles.certBadge} style={{ background: 'var(--purple-light)', color: '#7e22ce' }}>
-                    Curriculum mastery
-                  </span>
-                  <h3 className={styles.certTitle}>Training Certificate</h3>
-                  <p className={styles.certDescription}>
-                    Certifies your mastery of software engineering, modern frameworks and architecture, verified through code assignments.
+                  <ul className={styles.creds}>
+                    {credentials.map((c: any, idx: number) => (
+                      <li key={c.id || idx} className={styles.cred}>
+                        <h4 className={styles.credTitle}>{c.title}</h4>
+                        {c.description && <p className={styles.blockText}>{c.description}</p>}
+                        {c.highlight && <p className={styles.credNote}>{c.highlight}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                {/* Schedule */}
+                <section className={styles.block} aria-labelledby="schedule-title">
+                  <h3 id="schedule-title" className={styles.blockTitle}>
+                    Classes only on weekends
+                  </h3>
+                  <p className={styles.blockLead}>
+                    Live classes, coding labs and doubt sessions all happen on Saturday and Sunday, so they don&apos;t
+                    clash with college, exams or work.
                   </p>
-                </div>
-                <div className={styles.certFooter}>
-                  <ShieldCheck size={14} /> Academic Council accredited
-                </div>
-              </div>
+                  <ul className={styles.plainList}>
+                    <li>{currentProg.schedule?.days || 'Live Saturday and Sunday classes'}</li>
+                    <li>Recordings of every session, available at any time</li>
+                    <li>One-to-one code reviews and debugging help on weekends</li>
+                    <li>A Discord/WhatsApp group for questions between classes</li>
+                  </ul>
+                </section>
 
-              {/* 4. Outstanding & Excellence Certificate */}
-              <div className={styles.certCard}>
-                <div className={styles.certTop}>
-                  <div className={styles.certIconWrap} style={{ background: 'var(--bg-soft)', color: '#d97706' }}>
-                    <Sparkles size={26} />
-                  </div>
-                  <span className={styles.certBadge} style={{ background: 'var(--bg-soft)', color: '#b45309' }}>
-                    Honors
-                  </span>
-                  <h3 className={styles.certTitle}>Outstanding &amp; Excellence Certificate</h3>
-                  <p className={styles.certDescription}>
-                    Awarded to standout students for exemplary code quality, design fidelity and community mentorship.
+                {highlights.length > 0 && (
+                  <section className={styles.block} aria-labelledby="included-title">
+                    <h3 id="included-title" className={styles.blockTitle}>
+                      Also included
+                    </h3>
+                    <ul className={styles.plainList}>
+                      {highlights.map((h: string, i: number) => (
+                        <li key={i}>{h}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {/* Repeats the enrol action at the end of the page on narrow screens only */}
+                <div className={styles.closing}>
+                  <p className={styles.closingText}>
+                    {currentProg.title}: {inr(currentPrice)}, internship included.
                   </p>
-                </div>
-                <div className={styles.certFooter}>
-                  <Star size={14} /> Honors-tier portfolio recognition
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ================= WEEKEND CLASS SCHEDULE DETAILS ================= */}
-          <div className={styles.scheduleCard}>
-            <div>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: 'rgba(251, 191, 36, 0.15)',
-                  color: '#fbbf24',
-                  padding: '4px 12px',
-                  borderRadius: '100px',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  marginBottom: '12px',
-                }}
-              >
-                <Calendar size={13} /> {currentProg.schedule?.badge || 'Flexible weekend schedule'}
-              </div>
-              <h3 className={styles.scheduleHeading}>Classes only on weekends</h3>
-              <p className={styles.scheduleSub}>
-                No clashes with college, exams or work. Every live class, coding lab and mentor doubt session happens on Saturday and Sunday.
-              </p>
-
-              <div className={styles.schedulePoints}>
-                <div className={styles.scheduleItem}>
-                  <Check size={18} color="#fbbf24" />
-                  <span>{currentProg.schedule?.days || 'Live, interactive Saturday & Sunday masterclasses'}</span>
-                </div>
-                <div className={styles.scheduleItem}>
-                  <Check size={18} color="#fbbf24" />
-                  <span>HD session recordings, available 24/7, forever</span>
-                </div>
-                <div className={styles.scheduleItem}>
-                  <Check size={18} color="#fbbf24" />
-                  <span>1-on-1 weekend code reviews &amp; debugging help</span>
-                </div>
-                <div className={styles.scheduleItem}>
-                  <Check size={18} color="#fbbf24" />
-                  <span>Discord/WhatsApp developer community for questions 24/7</span>
+                  <button type="button" onClick={() => handleEnrollClick(currentProg)} className={styles.btnPrimary}>
+                    Enroll now
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div className={styles.scheduleBoxRight}>
-              <div className={styles.scheduleBoxDays}>Saturday &amp; Sunday</div>
-              <div className={styles.scheduleBoxTimings}>
-                {currentProg.schedule?.timings || 'Live sessions + 24/7 recordings'}
-              </div>
-
-              <button
-                onClick={() => handleEnrollClick(currentProg)}
-                className={styles.enrollBtn}
-                style={{ width: '100%', justifyContent: 'center' }}
-              >
-                Enroll now • ₹{(currentProg.pricing?.trainingPrice !== undefined ? currentProg.pricing.trainingPrice : 2400).toLocaleString('en-IN')}
-              </button>
             </div>
           </div>
         </main>
       )}
 
-      {/* Modern Light Mode Footer */}
       <Footer />
 
-      {/* ================= PAYMENT RECEIPT MODAL ON SUCCESS ================= */}
+      {/* Receipt after a successful payment */}
       {paymentStep === 'success' && paymentReceipt && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 99999,
-            background: 'rgba(28, 25, 23, 0.75)',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-          }}
-        >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '540px',
-              background: 'var(--bg-card)',
-              borderRadius: '24px',
-              border: '1px solid var(--border-light)',
-              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.35)',
-              overflow: 'hidden',
-              textAlign: 'center',
-              padding: '32px 28px',
-            }}
-          >
-            <div
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: 'var(--success-light)',
-                color: '#059669',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 16px',
-              }}
-            >
-              <CheckCircle2 size={38} />
-            </div>
-
-            <h2 style={{ fontSize: '22px', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 6px' }}>
+        <div className={styles.overlay}>
+          <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+            <h2 id="receipt-title" className={styles.dialogTitle}>
               You&apos;re enrolled
             </h2>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 20px', lineHeight: 1.5 }}>
+            <p className={styles.dialogText}>
               Welcome to <strong>{paymentReceipt.courseTitle}</strong> (Weekend Cohort 2026).
             </p>
 
-            <div
-              style={{
-                background: 'var(--bg-soft)',
-                border: '1px solid var(--border-light)',
-                borderRadius: '14px',
-                padding: '16px 20px',
-                textAlign: 'left',
-                fontSize: '13px',
-                marginBottom: '22px',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Student</span>
-                <strong>{paymentReceipt.userEmail}</strong>
+            <dl className={styles.receipt}>
+              <div>
+                <dt>Student</dt>
+                <dd>{paymentReceipt.userEmail}</dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Amount paid</span>
-                <span style={{ color: '#059669', fontWeight: 800 }}>₹{paymentReceipt.amount.toLocaleString('en-IN')}</span>
+              <div>
+                <dt>Amount paid</dt>
+                <dd>{inr(paymentReceipt.amount)}</dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Internship fee</span>
-                <span style={{ color: '#ea580c', fontWeight: 800 }}>₹0 (100% free)</span>
+              <div>
+                <dt>Internship fee</dt>
+                <dd>₹0 (free)</dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Razorpay payment ID</span>
-                <span style={{ fontFamily: 'monospace', fontSize: '12px' }}>{paymentReceipt.paymentId}</span>
+              <div>
+                <dt>Razorpay payment ID</dt>
+                <dd className={styles.mono}>{paymentReceipt.paymentId}</dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Schedule</span>
-                <strong style={{ color: '#d97706' }}>Live weekend classes (Sat &amp; Sun)</strong>
+              <div>
+                <dt>Schedule</dt>
+                <dd>Live weekend classes (Sat &amp; Sun)</dd>
               </div>
-            </div>
+            </dl>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={() => router.push('/lms')}
-                className={styles.enrollBtn}
-                style={{ width: '100%', justifyContent: 'center' }}
-              >
+            <div className={styles.dialogActions}>
+              <button type="button" onClick={() => router.push('/my-learning')} className={styles.btnPrimary}>
                 Go to My Learning
               </button>
-
-              <button
-                type="button"
-                onClick={() => window.print()}
-                style={{
-                  padding: '10px',
-                  background: 'none',
-                  border: '1px solid var(--border-strong)',
-                  borderRadius: '10px',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  color: 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                }}
-              >
-                <Printer size={15} /> Print receipt
+              <button type="button" onClick={() => window.print()} className={styles.textButton}>
+                Print receipt
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Guest Authentication Modal */}
       <AuthModal
         isOpen={showAuthModal}
         onClose={() => setShowAuthModal(false)}
@@ -1049,10 +820,8 @@ export default function TrainingPageClient({ initialPrograms }: { initialProgram
   return (
     <React.Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-soft)' }}>
-          <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-            <p style={{ fontWeight: 700, fontSize: '16px' }}>Loading programs…</p>
-          </div>
+        <div className={styles.suspense}>
+          <p>Loading programs…</p>
         </div>
       }
     >

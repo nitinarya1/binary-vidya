@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Verify a Certificate or Internship Letter',
   description:
-    'Verify the authenticity of student training completion certificates and 2-month industrial internship letters issued by Binary Vidya Technologies.',
+    'Check a training certificate, 2-month internship letter or letter of recommendation issued by Binary Vidya Technologies using its certificate ID.',
   keywords: [
     'verify certificate',
     'certificate verification',
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     canonical: 'https://binaryvidya.com/verify-certificate',
   },
   openGraph: {
-    title: 'Verify Certificate & Credentials | Binary Vidya',
+    title: 'Verify a Certificate | Binary Vidya',
     description:
-      'Instant online verification for Binary Vidya course certificates and 2-month industrial internship completion letters.',
+      'Enter a certificate ID to see the official record for a Binary Vidya certificate or internship letter.',
     url: 'https://binaryvidya.com/verify-certificate',
     siteName: 'Binary Vidya',
     type: 'website',

@@ -2,24 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import {
-  User,
-  Mail,
-  Phone,
-  Building2,
-  GraduationCap,
-  Compass,
-  Calendar,
-  Sparkles,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-  Clock,
-  HelpCircle,
-  Award,
-  CheckCircle,
-} from 'lucide-react';
+import styles from './counselling.module.css';
 
 interface DomainOption {
   id: string;
@@ -198,738 +181,271 @@ export default function GetCounsellingPage() {
     }
   };
 
+  const chosenDomain = formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain;
+
   return (
-    <div style={{
-      minHeight: '100vh',
-      backgroundColor: 'var(--bg-card)',
-      color: 'var(--text-main)',
-      display: 'flex',
-      flexDirection: 'column',
-      fontFamily: "var(--font-jakarta), var(--font-outfit), -apple-system, sans-serif",
-      overflowX: 'hidden',
-      maxWidth: '100vw',
-      width: '100%',
-    }}>
-      {/* Main Content Container */}
-      <main style={{
-        flex: 1,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '32px 16px 48px',
-        boxSizing: 'border-box',
-        width: '100%',
-      }}>
-        <div style={{
-          width: '100%',
-          maxWidth: '700px',
-          margin: '0 auto',
-          boxSizing: 'border-box',
-        }}>
+    <div className={styles.page}>
+      <header className={styles.topBar}>
+        <Link href="/" className={styles.brand}>
+          <img src="/images/binary-vidya-icon-192.png?v=4" alt="" width={28} height={28} />
+          <span>Binary Vidya</span>
+        </Link>
+      </header>
 
-          {submitted ? (
-            /* Catchy Success State */
-            <div style={{
-              backgroundColor: 'var(--bg-card)',
-              borderRadius: '24px',
-              padding: '40px 24px',
-              textAlign: 'center',
-              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #f5f5f4',
-              animation: 'fadeIn 0.3s ease-out',
-            }}>
-              <div style={{
-                width: '72px',
-                height: '72px',
-                borderRadius: '50%',
-                backgroundColor: 'var(--success-light)',
-                border: '2px solid var(--success-border)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 20px',
-                color: '#059669',
-              }}>
-                <CheckCircle2 size={42} strokeWidth={2.5} />
+      <main className={styles.main}>
+        {submitted ? (
+          <div className={styles.card} role="status">
+            <h1 className={styles.title}>Application received</h1>
+            <p className={styles.lead}>
+              Thanks, {formData.name}. A program coordinator will review your application for the{' '}
+              <strong>{chosenDomain}</strong> internship and contact you by call or WhatsApp within 24 hours.
+            </p>
+
+            <dl className={styles.summary}>
+              <div>
+                <dt>Phone</dt>
+                <dd>+91 {formData.phone}</dd>
               </div>
-
-              <h2 style={{
-                fontSize: '26px',
-                fontWeight: 900,
-                color: 'var(--text-main)',
-                marginBottom: '10px',
-                letterSpacing: '-0.02em',
-              }}>
-                Application received
-              </h2>
-
-              <p style={{
-                fontSize: '15px',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.6,
-                maxWidth: '520px',
-                margin: '0 auto 24px',
-              }}>
-                Hi <strong>{formData.name}</strong>, your application for the <strong>{formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</strong> AICTE, MSME &amp; ISO 9001:2015 verified internship is in. Our program coordinator will review it and reach out by call or WhatsApp within <strong>24 hours</strong>.
-              </p>
-
-              <div style={{
-                backgroundColor: 'var(--bg-soft)',
-                borderRadius: '16px',
-                padding: '16px 20px',
-                border: '1px solid var(--border-light)',
-                maxWidth: '460px',
-                margin: '0 auto 28px',
-                textAlign: 'left',
-                fontSize: '13px',
-                color: 'var(--text-secondary)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-              }}>
-                <div><strong>Phone:</strong> +91 {formData.phone}</div>
-                {formData.email.trim() && <div><strong>Email:</strong> {formData.email.trim()}</div>}
-                <div><strong>Qualification:</strong> {formData.education} ({formData.branch})</div>
-                <div><strong>College:</strong> {formData.collegeName}</div>
-                <div><strong>Domain:</strong> {formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain}</div>
-                <div><strong>Certifications:</strong> AICTE Compliant • MSME Registered • ISO 9001:2015</div>
-              </div>
-
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <Link
-                  href="/training-and-internship"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '12px 24px',
-                    borderRadius: '12px',
-                    backgroundColor: '#ea580c',
-                    color: '#ffffff',
-                    fontWeight: 700,
-                    fontSize: '14px',
-                    textDecoration: 'none',
-                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
-                  }}
-                >
-                  Explore programs
-                  <ArrowRight size={16} />
-                </Link>
-
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({
-                      name: '',
-                      email: '',
-                      phone: '',
-                      collegeName: '',
-                      education: '',
-                      branch: '',
-                      year: '',
-                      preferredDomain: '',
-                    });
-                  }}
-                  style={{
-                    padding: '12px 20px',
-                    borderRadius: '12px',
-                    backgroundColor: 'var(--bg-subtle)',
-                    border: '1px solid var(--border-strong)',
-                    color: 'var(--text-secondary)',
-                    fontWeight: 600,
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Apply again
-                </button>
-              </div>
-            </div>
-          ) : (
-            /* Clean, Catchy, Responsive Form Card */
-            <div style={{
-              backgroundColor: 'var(--bg-card)',
-              borderRadius: '24px',
-              padding: '32px 24px',
-              boxShadow: '0 20px 45px -10px rgba(234, 88, 12, 0.12), 0 0 0 1px #f5f5f4',
-              boxSizing: 'border-box',
-              width: '100%',
-            }}>
-              {/* Header inside Card */}
-              <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-                <div style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  backgroundColor: 'var(--bg-soft)',
-                  border: '1px solid var(--border-light)',
-                  color: 'var(--brand-text)',
-                  padding: '5px 14px',
-                  borderRadius: '9999px',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  marginBottom: '12px',
-                }}>
-                  <Sparkles size={13} color="#ea580c" />
-                  AICTE • MSME • ISO 9001:2015 verified
-                </div>
-
-                <h1 style={{
-                  fontSize: 'clamp(22px, 5.5vw, 30px)',
-                  fontWeight: 900,
-                  color: 'var(--text-main)',
-                  lineHeight: 1.25,
-                  letterSpacing: '-0.02em',
-                  marginBottom: '8px',
-                  wordBreak: 'break-word',
-                }}>
-                  Apply for a verified internship
-                </h1>
-
-                <p style={{
-                  fontSize: '14px',
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.5,
-                  maxWidth: '540px',
-                  margin: '0 auto 16px',
-                }}>
-                  Build real-world capstone projects with live mentor guidance, and earn a verifiable AICTE-compliant, ISO 9001:2015 certified credential.
-                </p>
-
-                {/* Trust Badges Strip */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  flexWrap: 'wrap',
-                }}>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: 'var(--bg-soft)',
-                    border: '1px solid var(--border-light)',
-                    color: 'var(--text-secondary)',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '8px',
-                  }}>
-                    <Award size={13} color="#ea580c" /> AICTE compliant
-                  </span>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: 'var(--bg-soft)',
-                    border: '1px solid var(--border-light)',
-                    color: 'var(--text-secondary)',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '8px',
-                  }}>
-                    <CheckCircle size={13} color="#059669" /> MSME registered
-                  </span>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: 'var(--bg-soft)',
-                    border: '1px solid var(--border-light)',
-                    color: 'var(--text-secondary)',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '8px',
-                  }}>
-                    <ShieldCheck size={13} color="#d97706" /> ISO 9001:2015
-                  </span>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: 'var(--bg-soft)',
-                    border: '1px solid var(--border-light)',
-                    color: 'var(--text-secondary)',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '8px',
-                  }}>
-                    <Sparkles size={13} color="#7c3aed" /> Capstone project
-                  </span>
-                </div>
-              </div>
-
-              {/* Error Alert */}
-              {error && (
-                <div style={{
-                  backgroundColor: 'var(--error-light)',
-                  border: '1px solid var(--error-border)',
-                  color: 'var(--error-text)',
-                  padding: '12px 16px',
-                  borderRadius: '12px',
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  marginBottom: '20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                }}>
-                  <HelpCircle size={16} />
-                  {error}
+              {formData.email.trim() && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>{formData.email.trim()}</dd>
                 </div>
               )}
+              <div>
+                <dt>Qualification</dt>
+                <dd>
+                  {formData.education} ({formData.branch})
+                </dd>
+              </div>
+              <div>
+                <dt>College</dt>
+                <dd>{formData.collegeName}</dd>
+              </div>
+              <div>
+                <dt>Domain</dt>
+                <dd>{chosenDomain}</dd>
+              </div>
+            </dl>
 
-              {/* Form Grid */}
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-
-                {/* 1. Full Name & Email (2 Cols on Desktop, 1 Col on Mobile) */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                  gap: '14px',
-                  width: '100%',
-                }}>
-                  {/* Full Name */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Full name <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <User size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="e.g. Rahul Sharma"
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: 'var(--text-main)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          transition: 'all 0.2s',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email Address (Optional) */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Email <span style={{ color: 'var(--text-muted)', fontSize: '11px', fontWeight: 500 }}>(optional)</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Mail size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="rahul@example.com"
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: 'var(--text-main)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          transition: 'all 0.2s',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Phone & College Name */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                  gap: '14px',
-                  width: '100%',
-                }}>
-                  {/* Phone */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Mobile or WhatsApp number <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <div style={{
-                        position: 'absolute',
-                        left: '12px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        color: 'var(--text-secondary)',
-                        fontSize: '13px',
-                        fontWeight: 700,
-                        pointerEvents: 'none',
-                      }}>
-                        <Phone size={14} color="var(--text-light)" />
-                        <span>+91</span>
-                      </div>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="98765 43210"
-                        maxLength={10}
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 64px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: 'var(--text-main)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          transition: 'all 0.2s',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* College Name */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      College or university <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Building2 size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <input
-                        type="text"
-                        name="collegeName"
-                        value={formData.collegeName}
-                        onChange={handleChange}
-                        placeholder="e.g. Delhi Technological University"
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: 'var(--text-main)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          transition: 'all 0.2s',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Education & Branch / Specialization */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                  gap: '14px',
-                  width: '100%',
-                }}>
-                  {/* Education */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Qualification <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <GraduationCap size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <select
-                        name="education"
-                        value={formData.education}
-                        onChange={handleChange}
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: formData.education ? 'var(--text-main)' : 'var(--text-light)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          cursor: 'pointer',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      >
-                        <option value="">Select qualification</option>
-                        {EDUCATION_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} style={{ color: 'var(--text-main)' }}>{opt}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Branch / Specialization */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Branch or specialization <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Compass size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <input
-                        type="text"
-                        name="branch"
-                        value={formData.branch}
-                        onChange={handleChange}
-                        placeholder="e.g. Computer Science, AI, ECE"
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: 'var(--text-main)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          transition: 'all 0.2s',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Current Year & Preferred Internship Domain */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                  gap: '14px',
-                  width: '100%',
-                }}>
-                  {/* Current Year */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Current year or status <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Calendar size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <select
-                        name="year"
-                        value={formData.year}
-                        onChange={handleChange}
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: formData.year ? 'var(--text-main)' : 'var(--text-light)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          cursor: 'pointer',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      >
-                        <option value="">Select year</option>
-                        {CURRENT_YEAR_OPTIONS.map((yr) => (
-                          <option key={yr} value={yr} style={{ color: 'var(--text-main)' }}>{yr}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Preferred Internship Domain (Dynamically loaded & Managed) */}
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                      Internship domain <span style={{ color: '#ef4444' }}>*</span>
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Sparkles size={16} color="var(--text-light)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                      <select
-                        name="preferredDomain"
-                        value={formData.preferredDomain}
-                        onChange={(e) => {
-                          handleChange(e);
-                          if (e.target.value !== 'Other') {
-                            setCustomDomain('');
-                          }
-                        }}
-                        required
-                        disabled={domainsLoading}
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px 12px 40px',
-                          borderRadius: '12px',
-                          border: '1.5px solid var(--border-strong)',
-                          fontSize: '14px',
-                          color: formData.preferredDomain ? 'var(--text-main)' : 'var(--text-light)',
-                          backgroundColor: 'var(--bg-soft)',
-                          boxSizing: 'border-box',
-                          outline: 'none',
-                          cursor: domainsLoading ? 'wait' : 'pointer',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'var(--border-strong)'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                      >
-                        <option value="">
-                          {domainsLoading ? 'Loading domains…' : 'Select a domain'}
-                        </option>
-                        {domains
-                          .filter((dom) => !dom.name.toLowerCase().startsWith('other'))
-                          .map((dom) => (
-                            <option key={dom.id || dom.name} value={dom.name} style={{ color: 'var(--text-main)' }}>
-                              {dom.name}
-                            </option>
-                          ))}
-                        <option value="Other" style={{ color: '#ea580c', fontWeight: 700 }}>
-                          Other (type your own)
-                        </option>
-                      </select>
-                    </div>
-
-                    {/* Custom Domain Input when "Other" is selected */}
-                    {formData.preferredDomain === 'Other' && (
-                      <div style={{ marginTop: '10px' }}>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#ea580c', marginBottom: '6px' }}>
-                          Your domain <span style={{ color: '#ef4444' }}>*</span>
-                        </label>
-                        <div style={{ position: 'relative' }}>
-                          <Compass size={16} color="#ea580c" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-                          <input
-                            type="text"
-                            name="customDomain"
-                            value={customDomain}
-                            onChange={(e) => {
-                              setCustomDomain(e.target.value);
-                              if (error) setError('');
-                            }}
-                            placeholder="e.g. Embedded Systems, Blockchain, UI/UX, VLSI"
-                            required
-                            autoFocus
-                            style={{
-                              width: '100%',
-                              padding: '12px 14px 12px 40px',
-                              borderRadius: '12px',
-                              border: '1.5px solid #f97316',
-                              fontSize: '14px',
-                              color: 'var(--text-main)',
-                              backgroundColor: 'var(--bg-soft)',
-                              boxSizing: 'border-box',
-                              outline: 'none',
-                              transition: 'all 0.2s',
-                            }}
-                            onFocus={(e) => { e.target.style.borderColor = '#ea580c'; e.target.style.backgroundColor = 'var(--bg-card)'; }}
-                            onBlur={(e) => { e.target.style.borderColor = '#f97316'; e.target.style.backgroundColor = 'var(--bg-soft)'; }}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  style={{
-                    marginTop: '12px',
-                    width: '100%',
-                    padding: '14px 20px',
-                    borderRadius: '14px',
-                    backgroundColor: '#ea580c',
-                    backgroundImage: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-                    color: '#ffffff',
-                    fontSize: '15.5px',
-                    fontWeight: 800,
-                    border: 'none',
-                    cursor: loading ? 'not-allowed' : 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '10px',
-                    boxShadow: '0 8px 20px -4px rgba(234, 88, 12, 0.4)',
-                    transition: 'all 0.2s',
-                    opacity: loading ? 0.8 : 1,
-                  }}
-                >
-                  {loading ? (
-                    <>
-                      <div style={{
-                        width: '18px',
-                        height: '18px',
-                        border: '2.5px solid rgba(255, 255, 255, 0.4)',
-                        borderTopColor: 'var(--bg-card)',
-                        borderRadius: '50%',
-                        animation: 'spin 0.8s linear infinite',
-                      }} />
-                      Submitting…
-                    </>
-                  ) : (
-                    <>
-                      Submit application
-                      <ArrowRight size={18} />
-                    </>
-                  )}
-                </button>
-
-                {/* Trust Footer Note */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '16px',
-                  marginTop: '8px',
-                  fontSize: '12px',
-                  color: 'var(--text-muted)',
-                  flexWrap: 'wrap',
-                }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <ShieldCheck size={14} color="#059669" /> AICTE compliant &amp; MSME registered
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <Clock size={14} color="#ea580c" /> Reviewed within 24 hours
-                  </span>
-                </div>
-              </form>
+            <div className={styles.actions}>
+              <Link href="/training-and-internship" className={styles.btnPrimary}>
+                See the internship program
+              </Link>
+              <button
+                type="button"
+                className={styles.textBtn}
+                onClick={() => {
+                  setSubmitted(false);
+                  setFormData({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    collegeName: '',
+                    education: '',
+                    branch: '',
+                    year: '',
+                    preferredDomain: '',
+                  });
+                }}
+              >
+                Submit another application
+              </button>
             </div>
-          )}
+          </div>
+        ) : (
+          <div className={styles.card}>
+            <h1 className={styles.title}>Apply for an internship</h1>
+            <p className={styles.lead}>
+              You work on a capstone project with a mentor and get a certificate anyone can verify online. Fill in
+              your details and a program coordinator will call or WhatsApp you within 24 hours.
+            </p>
+            <p className={styles.credentials}>AICTE compliant · MSME registered · ISO 9001:2015 certified</p>
 
-        </div>
+            {error && (
+              <div className={styles.errorAlert} role="alert">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className={styles.form}>
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label htmlFor="gc-name" className={styles.label}>Full name</label>
+                  <input
+                    id="gc-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="e.g. Rahul Sharma"
+                    autoComplete="name"
+                    required
+                    className={styles.input}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="gc-email" className={styles.label}>
+                    Email <span className={styles.optional}>(optional)</span>
+                  </label>
+                  <input
+                    id="gc-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="rahul@example.com"
+                    autoComplete="email"
+                    className={styles.input}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label htmlFor="gc-phone" className={styles.label}>Mobile or WhatsApp number</label>
+                  <div className={styles.phoneWrap}>
+                    <span className={styles.phonePrefix}>+91</span>
+                    <input
+                      id="gc-phone"
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="98765 43210"
+                      maxLength={10}
+                      autoComplete="tel-national"
+                      required
+                      className={`${styles.input} ${styles.phoneInput}`}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="gc-college" className={styles.label}>College or university</label>
+                  <input
+                    id="gc-college"
+                    type="text"
+                    name="collegeName"
+                    value={formData.collegeName}
+                    onChange={handleChange}
+                    placeholder="e.g. Delhi Technological University"
+                    required
+                    className={styles.input}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label htmlFor="gc-education" className={styles.label}>Qualification</label>
+                  <select
+                    id="gc-education"
+                    name="education"
+                    value={formData.education}
+                    onChange={handleChange}
+                    required
+                    className={`${styles.input} ${styles.select} ${formData.education ? '' : styles.placeholder}`}
+                  >
+                    <option value="">Select qualification</option>
+                    {EDUCATION_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>{opt}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="gc-branch" className={styles.label}>Branch or specialization</label>
+                  <input
+                    id="gc-branch"
+                    type="text"
+                    name="branch"
+                    value={formData.branch}
+                    onChange={handleChange}
+                    placeholder="e.g. Computer Science, AI, ECE"
+                    required
+                    className={styles.input}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label htmlFor="gc-year" className={styles.label}>Current year or status</label>
+                  <select
+                    id="gc-year"
+                    name="year"
+                    value={formData.year}
+                    onChange={handleChange}
+                    required
+                    className={`${styles.input} ${styles.select} ${formData.year ? '' : styles.placeholder}`}
+                  >
+                    <option value="">Select year</option>
+                    {CURRENT_YEAR_OPTIONS.map((yr) => (
+                      <option key={yr} value={yr}>{yr}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="gc-domain" className={styles.label}>Internship domain</label>
+                  <select
+                    id="gc-domain"
+                    name="preferredDomain"
+                    value={formData.preferredDomain}
+                    onChange={(e) => {
+                      handleChange(e);
+                      if (e.target.value !== 'Other') {
+                        setCustomDomain('');
+                      }
+                    }}
+                    required
+                    disabled={domainsLoading}
+                    className={`${styles.input} ${styles.select} ${formData.preferredDomain ? '' : styles.placeholder}`}
+                  >
+                    <option value="">{domainsLoading ? 'Loading domains…' : 'Select a domain'}</option>
+                    {domains
+                      .filter((dom) => !dom.name.toLowerCase().startsWith('other'))
+                      .map((dom) => (
+                        <option key={dom.id || dom.name} value={dom.name}>
+                          {dom.name}
+                        </option>
+                      ))}
+                    <option value="Other">Other (type your own)</option>
+                  </select>
+
+                  {formData.preferredDomain === 'Other' && (
+                    <div className={styles.subField}>
+                      <label htmlFor="gc-custom-domain" className={styles.label}>Your domain</label>
+                      <input
+                        id="gc-custom-domain"
+                        type="text"
+                        name="customDomain"
+                        value={customDomain}
+                        onChange={(e) => {
+                          setCustomDomain(e.target.value);
+                          if (error) setError('');
+                        }}
+                        placeholder="e.g. Embedded Systems, Blockchain, UI/UX, VLSI"
+                        required
+                        autoFocus
+                        className={styles.input}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <button type="submit" disabled={loading} className={styles.submitBtn}>
+                {loading ? 'Submitting…' : 'Submit application'}
+              </button>
+
+              <p className={styles.formNote}>All fields are required unless marked optional.</p>
+            </form>
+          </div>
+        )}
       </main>
-
-      {/* Global Spin Keyframe */}
-      <style jsx global>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(8px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
   );
 }

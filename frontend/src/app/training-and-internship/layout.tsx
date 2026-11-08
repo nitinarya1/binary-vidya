@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Training & 2-Month Internship Programs',
   description:
-    'Apply for Binary Vidya\'s industry-grade software engineering training with a 2-month guaranteed industrial internship, live weekend classes, capstone projects, and 4 verifiable ISO credentials.',
+    'Software engineering training from Binary Vidya with live weekend classes, two portfolio projects, a 2-month industrial internship at no extra fee, and 4 credentials you can verify online.',
   keywords: [
     'internship',
     'web development internship',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Training & Internship Programs | Binary Vidya',
     description:
-      'Guaranteed 2-Month Industrial Internship with Weekend Live Training, Enterprise Projects, and 4 Verifiable Credentials.',
+      'Live weekend training, a Minor and a Major project, a 2-month industrial internship and 4 verifiable credentials.',
     url: 'https://binaryvidya.com/training-and-internship',
     siteName: 'Binary Vidya',
     type: 'website',
@@ -40,7 +40,7 @@ export default function TrainingLayout({ children }: { children: React.ReactNode
             '@type': 'EducationalOccupationalProgram',
             name: 'Industrial Training & 2-Month Internship Program',
             description:
-              'Comprehensive software engineering training with 2-month verified industrial internship, real-world capstone projects, live mentorship, and 4 credentials.',
+              'Software engineering training with live weekend classes and mentors, two portfolio projects, a 2-month industrial internship and 4 credentials.',
             provider: {
               '@type': 'EducationalOrganization',
               name: 'Binary Vidya',
