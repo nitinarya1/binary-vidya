@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import styles from './counselling.module.css';
 
@@ -23,6 +23,28 @@ const DEFAULT_DOMAINS: string[] = [
   'Generative AI & LLM',
   'Prompt Engineering',
 ];
+
+// Companies shown in "Our students now work at" (same list as the home page).
+const ALUMNI_COMPANIES = [
+  { name: 'Google', logo: '/companies/google.webp' },
+  { name: 'Amazon', logo: '/companies/amzon.webp' },
+  { name: 'Adobe', logo: '/companies/adobe.webp' },
+  { name: 'Atlassian', logo: '/companies/atlassian.webp' },
+  { name: 'Walmart', logo: '/companies/walmart.webp' },
+  { name: 'PayPal', logo: '/companies/paypal.webp' },
+  { name: 'Uber', logo: '/companies/uber.webp' },
+  { name: 'Intuit', logo: '/companies/intuit.webp' },
+];
+
+const fmtDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Dates for the sample letter: a two-month internship that ended last month, issued today. */
+function sampleLetterDates() {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth(), 0); // last day of previous month
+  const start = new Date(end.getFullYear(), end.getMonth() - 1, 1); // first day, two months span
+  return { issued: fmtDate(now), start: fmtDate(start), end: fmtDate(end) };
+}
 
 const EDUCATION_OPTIONS = [
   'B.Tech / B.E.',
@@ -182,6 +204,11 @@ export default function GetCounsellingPage() {
   };
 
   const chosenDomain = formData.preferredDomain === 'Other' ? customDomain : formData.preferredDomain;
+  const letterDates = useMemo(sampleLetterDates, []);
+  // The sample letter fills in with what the applicant types, so they see their own letter.
+  const letterName = formData.name.trim() || 'Your Name';
+  const letterCollege = formData.collegeName.trim() || 'your college';
+  const letterDomain = chosenDomain.trim() || 'Full Stack Development';
 
   return (
     <div className={styles.page}>
@@ -190,12 +217,40 @@ export default function GetCounsellingPage() {
           <img src="/images/binary-vidya-icon-192.png?v=4" alt="" width={28} height={28} />
           <span>Binary Vidya</span>
         </Link>
+        <a href="mailto:support@binaryvidya.com" className={styles.topLink}>
+          support@binaryvidya.com
+        </a>
       </header>
 
-      <main className={styles.main}>
+      <main className={styles.layout}>
+        <section className={styles.intro}>
+          <p className={styles.overline}>2-month internship · Live online</p>
+          <h1 className={styles.heroTitle}>Do a real internship, get a letter recruiters can check</h1>
+          <p className={styles.heroLead}>
+            You build a project with a mentor reviewing your code, then receive an internship letter and
+            certificate with a unique ID. Apply here and a program coordinator will call or WhatsApp you
+            within 24 hours.
+          </p>
+          <dl className={styles.facts}>
+            <div>
+              <dt>Duration</dt>
+              <dd>2 months</dd>
+            </div>
+            <div>
+              <dt>Classes</dt>
+              <dd>Live online, weekends</dd>
+            </div>
+            <div>
+              <dt>You receive</dt>
+              <dd>Internship letter and certificate</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div className={styles.formCol}>
         {submitted ? (
           <div className={styles.card} role="status">
-            <h1 className={styles.title}>Application received</h1>
+            <h2 className={styles.title}>Application received</h2>
             <p className={styles.lead}>
               Thanks, {formData.name}. A program coordinator will review your application for the{' '}
               <strong>{chosenDomain}</strong> internship and contact you by call or WhatsApp within 24 hours.
@@ -255,12 +310,8 @@ export default function GetCounsellingPage() {
           </div>
         ) : (
           <div className={styles.card}>
-            <h1 className={styles.title}>Apply for an internship</h1>
-            <p className={styles.lead}>
-              You work on a capstone project with a mentor and get a certificate anyone can verify online. Fill in
-              your details and a program coordinator will call or WhatsApp you within 24 hours.
-            </p>
-            <p className={styles.credentials}>AICTE compliant · MSME registered · ISO 9001:2015 certified</p>
+            <h2 className={styles.title}>Apply now</h2>
+            <p className={styles.lead}>It takes about a minute. No payment at this step.</p>
 
             {error && (
               <div className={styles.errorAlert} role="alert">
@@ -304,7 +355,7 @@ export default function GetCounsellingPage() {
 
               <div className={styles.row}>
                 <div className={styles.field}>
-                  <label htmlFor="gc-phone" className={styles.label}>Mobile or WhatsApp number</label>
+                  <label htmlFor="gc-phone" className={styles.label}>WhatsApp number</label>
                   <div className={styles.phoneWrap}>
                     <span className={styles.phonePrefix}>+91</span>
                     <input
@@ -445,6 +496,96 @@ export default function GetCounsellingPage() {
             </form>
           </div>
         )}
+        </div>
+
+        {/* ===================== Sample internship letter ===================== */}
+        <section className={styles.letterSection} aria-labelledby="sample-letter-title">
+          <div className={styles.sectionHead}>
+            <h2 id="sample-letter-title" className={styles.sectionTitle}>Your internship letter</h2>
+            <p className={styles.sectionLead}>
+              This is what you receive when you finish. It fills in with your details as you type.
+            </p>
+          </div>
+
+          <figure className={styles.paperWrap}>
+            <article className={styles.paper} aria-label="Sample internship letter">
+              <span className={styles.watermark} aria-hidden="true">Sample</span>
+
+              <header className={styles.letterhead}>
+                <img src="/images/binary-vidya-wordmark.png?v=4" alt="Binary Vidya" className={styles.letterLogo} />
+                <address className={styles.letterAddress}>
+                  Binary Vidya Technologies Pvt. Ltd.
+                  <br />
+                  Outer Ring Road, Bellandur, Bengaluru 560103
+                  <br />
+                  support@binaryvidya.com · binaryvidya.com
+                </address>
+              </header>
+
+              <div className={styles.letterMeta}>
+                <span>Ref: BV-INT-2026-0412</span>
+                <span>{letterDates.issued}</span>
+              </div>
+
+              <h3 className={styles.letterTitle}>Internship completion letter</h3>
+
+              <p className={styles.letterBody}>To whom it may concern,</p>
+              <p className={styles.letterBody}>
+                This is to certify that <strong>{letterName}</strong>, a student of <strong>{letterCollege}</strong>,
+                completed a two-month internship in <strong>{letterDomain}</strong> at Binary Vidya Technologies Pvt.
+                Ltd. from {letterDates.start} to {letterDates.end}.
+              </p>
+              <p className={styles.letterBody}>
+                During the internship, {formData.name.trim() ? letterName.split(' ')[0] : 'the intern'} built and deployed a project as part of a small team,
+                took part in weekly code reviews and followed a Git-based workflow. Their work was reviewed by our
+                mentors and met the standard we expect of a junior developer.
+              </p>
+              <p className={styles.letterBody}>We wish them well in their career.</p>
+
+              <footer className={styles.letterFooter}>
+                <div className={styles.signature}>
+                  <img src="/images/cert-signature.png" alt="" className={styles.signatureImg} />
+                  <span className={styles.signLine} />
+                  <strong>Co-Founder &amp; Academic Director</strong>
+                  <span>Binary Vidya Technologies Pvt. Ltd.</span>
+                </div>
+                <div className={styles.marks}>
+                  <img src="/images/cert-aicte-logo.png" alt="AICTE" />
+                  <img src="/images/cert-iso-logo.png" alt="ISO 9001:2015" />
+                </div>
+              </footer>
+
+              <p className={styles.verifyLine}>
+                Verify at binaryvidya.com/verify-certificate · ID BV-INT-2026-0412
+              </p>
+            </article>
+          </figure>
+        </section>
+
+        {/* ===================== How it's checked + alumni ===================== */}
+        <section className={styles.proof}>
+          <h2 className={styles.sectionTitle}>How a recruiter checks it</h2>
+          <ol className={styles.steps}>
+            <li>Every letter and certificate has its own ID and QR code.</li>
+            <li>
+              The recruiter enters the ID at{' '}
+              <Link href="/verify-certificate" className={styles.inlineLink}>
+                binaryvidya.com/verify-certificate
+              </Link>{' '}
+              or scans the code.
+            </li>
+            <li>The page shows your name, internship domain and dates, straight from our records.</li>
+          </ol>
+
+          <p className={styles.alumniLabel}>Our students now work at</p>
+          <ul className={styles.logoRow}>
+            {ALUMNI_COMPANIES.map((c) => (
+              <li key={c.name}>
+                <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </div>
   );

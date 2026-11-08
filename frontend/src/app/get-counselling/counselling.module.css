@@ -8,9 +8,25 @@
 }
 
 .topBar {
-  max-width: 640px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 24px 0;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.topLink {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.topLink:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .brand {
@@ -30,10 +46,283 @@
   object-fit: contain;
 }
 
-.main {
-  max-width: 640px;
+/* Desktop: intro, letter and proof on the left; the form stays in view on the right.
+   Phone: intro, then the form, then the letter. */
+.layout {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 24px 64px;
+  padding: 48px 24px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  grid-template-areas:
+    'intro  form'
+    'letter form'
+    'proof  form';
+  column-gap: 48px;
+  row-gap: 48px;
+  align-items: start;
+}
+
+.intro { grid-area: intro; }
+.formCol { grid-area: form; position: sticky; top: 24px; }
+.letterSection { grid-area: letter; }
+.proof { grid-area: proof; }
+
+.overline {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+  margin-bottom: 14px;
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.2vw, 42px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+.heroLead {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.facts {
+  margin-top: 24px;
+  max-width: 520px;
+  border-top: 1px solid var(--border-light);
+}
+
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 15px;
+}
+
+.facts dt { color: var(--text-muted); }
+.facts dd { font-weight: 600; text-align: right; }
+
+.sectionHead { margin-bottom: 20px; }
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sectionLead {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.inlineLink {
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Sample letter: always white paper, like a printed page ---------- */
+.paperWrap {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.paper {
+  position: relative;
+  overflow: hidden;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 44px 28px;
+  background: #fff;
+  color: #1c1917;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-24deg);
+  font-size: 110px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(185, 28, 28, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #ea580c;
+}
+
+.letterLogo {
+  height: 24px;
+  width: auto;
+}
+
+.letterAddress {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.6;
+  color: #57534e;
+  text-align: right;
+}
+
+.letterMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #57534e;
+}
+
+.letterTitle {
+  margin: 22px 0 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: #1c1917;
+}
+
+.letterBody {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #292524;
+}
+
+.letterBody strong { color: #1c1917; }
+
+.letterFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #57534e;
+}
+
+.signature strong {
+  font-size: 12.5px;
+  color: #1c1917;
+}
+
+.signatureImg {
+  height: 44px;
+  width: auto;
+  align-self: flex-start;
+}
+
+.signLine {
+  width: 180px;
+  height: 1px;
+  margin: 2px 0 6px;
+  background: #a8a29e;
+}
+
+.marks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marks img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.verifyLine {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid #e7e5e4;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: #78716c;
+  text-align: center;
+}
+
+/* ---------- How it's checked + alumni ---------- */
+.steps {
+  margin-top: 16px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.steps li::marker {
+  color: var(--brand-text);
+  font-weight: 700;
+}
+
+.alumniLabel {
+  margin-top: 36px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.logoRow {
+  list-style: none;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 32px;
+  align-items: center;
+}
+
+.logoRow img {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.2);
+  opacity: 0.8;
+}
+
+:global([data-theme='dark']) .logoRow img {
+  filter: grayscale(1) invert(1) contrast(1.2);
+  opacity: 0.75;
 }
 
 .card {
@@ -270,13 +559,69 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-  .topBar {
-    padding: 16px 16px 0;
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'form'
+      'letter'
+      'proof';
+    padding-top: 32px;
+    row-gap: 40px;
   }
 
-  .main {
-    padding: 16px 16px 48px;
+  .formCol {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    padding: 14px 16px;
+  }
+
+  .topLink {
+    display: none;
+  }
+
+  .layout {
+    padding: 24px 16px 56px;
+  }
+
+  .heroLead {
+    font-size: 16px;
+  }
+
+  .paperWrap {
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+  .paper {
+    padding: 24px 18px 18px;
+  }
+
+  .letterhead {
+    flex-direction: column;
+  }
+
+  .letterAddress {
+    text-align: left;
+  }
+
+  .letterFooter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .watermark {
+    font-size: 64px;
+  }
+
+  .logoRow {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .card {
