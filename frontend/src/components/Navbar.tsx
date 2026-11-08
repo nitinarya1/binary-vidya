@@ -31,7 +31,6 @@ export default function Navbar({ currentTrackAction }: NavbarProps) {
     { href: '/training-and-internship', label: 'Internships' },
     { href: '/courses', label: 'Courses' },
     { href: '/skill-test', label: 'Free skill test' },
-    { href: '/blog', label: 'Blog' },
     { href: '/verify-certificate', label: 'Verify certificate' },
     { href: '/careers', label: 'Careers' },
     ...(user ? [{ href: '/my-learning', label: 'My learning' }] : []),
